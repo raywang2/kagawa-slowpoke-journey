@@ -1,0 +1,37 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 32 32"
+  width="32"
+  height="32"
+  shape-rendering="crispEdges"
+>
+  <title>8-bit 呆呆獸</title>
+  <path
+    fill="#543349"
+    d="M5 3h6v2h10V3h6v2h2v6h1v4h1v10h-2v3h-4v1H7v-1H3v-3H1V15h1v-4h1V5h2Z"
+  />
+  <path
+    fill="#f4a7b9"
+    d="M5 5h4v2h14V5h4v6h1v4h1v9h-2v2h-4v1H9v-1H5v-2H3v-9h1v-4h1Z"
+  />
+  <path
+    fill="#d97596"
+    d="M3 19h2v5h4v2h14v-2h4v-5h2v5h-2v2h-4v1H9v-1H5v-2H3Z"
+  />
+  <path fill="#ffd1dc" d="M10 7h12v2H10ZM5 10h3v2H5Z" />
+  <path fill="#ffe8b2" d="M6 5h3v3H6ZM23 5h3v3h-3Z" />
+  <path fill="#fff9ed" d="M7 12h6v5H7ZM20 12h6v5h-6Z" />
+  <path fill="#d97596" d="M7 12h6v1H7ZM20 12h6v1h-6Z" />
+  <path
+    fill="#543349"
+    d="M10 14h2v2h-2ZM23 14h2v2h-2ZM7 17h18v1h3v7h-3v2H7v-2H4v-7h3Z"
+  />
+  <path fill="#ffe8b2" d="M7 18h18v1h2v5h-3v2H8v-2H5v-5h2Z" />
+  <path fill="#dcb47c" d="M5 23h3v2h16v-1h3v1h-3v1H8v-2H5Z" />
+  <path
+    fill="#543349"
+    d="M10 19h2v1h-2ZM20 19h2v1h-2ZM9 22h14v2h-2v1H11v-1H9Z"
+  />
+  <path fill="#fff9ed" d="M10 22h2v1h-2ZM20 22h2v1h-2Z" />
+  <path fill="#d97596" d="M13 24h6v1h-6Z" />
+</svg>

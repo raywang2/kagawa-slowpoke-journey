@@ -35,6 +35,8 @@ src/style.css     頁面樣式、響應式配置與列印樣式
 tsconfig.json     TypeScript 嚴格模式設定
 ```
 
+網站 favicon 為手繪 32×32 網格的 8-bit 呆呆獸頭像，透明背景；原始檔位於 `public/favicon.svg`，另提供 16×16、32×32 PNG 與包含兩種尺寸的 `favicon.ico`。
+
 收集進度、行前清單、目前分頁與出發日期儲存在瀏覽器的 `localStorage`，沿用原頁面的儲存鍵；資料以相同網站來源（協定、主機、連接埠）為範圍，切換網址後不會自動搬移。井蓋圖片仍從 Pokémon 官方網站載入，需要網路連線。
 
 ## 部署
