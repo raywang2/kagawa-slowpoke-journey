@@ -1,4 +1,5 @@
 import L from "leaflet";
+import { installFullscreen } from "./fullscreen";
 import "leaflet/dist/leaflet.css";
 import { days, lids, imgBase, pokemonCenter, G, type LidId } from "./data";
 
@@ -281,9 +282,18 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
   });
   observer.observe(container);
   render();
+  const cleanupFullscreen = installFullscreen(
+    requiredElement("routeMapCard", HTMLElement),
+    requiredElement("mapFullscreen", HTMLButtonElement),
+    () => {
+      map.invalidateSize({ pan: false });
+      fit();
+    },
+  );
 
   if (import.meta.hot)
     import.meta.hot.dispose(() => {
+      cleanupFullscreen();
       observer.disconnect();
       map.remove();
     });
