@@ -46,6 +46,14 @@ tsconfig.json     TypeScript 嚴格模式設定
 npm run build -- --base=/kagawa-slowpoke-journey/
 ```
 
+### GitHub Pages 自動部署
+
+已提供 `.github/workflows/deploy-pages.yml`。推送至 `main` 或在 Actions 頁面手動執行 **Deploy to GitHub Pages**，即可依序安裝相依套件、執行 TypeScript 檢查、建置並部署 `dist/`。
+
+首次部署前，到 repository 的 **Settings → Pages → Build and deployment → Source** 選擇 **GitHub Actions**。Workflow 會依 Pages 設定自動取得 Vite 的部署子路徑，不需要額外設定 token 或修改本機開發路徑。
+
+預設網站網址：<https://raywang2.github.io/kagawa-slowpoke-journey/>。
+
 ## 路線地圖
 
 地圖使用 Leaflet 與 OpenStreetMap 底圖，不需要 API 金鑰。預設顯示 18 面全覽，點選每日卡片、地圖範圍選單或既有 D1–D9 分頁，可同步查看當天井蓋收集順序與交通方式。編號依行程資料自動產生，勾選收藏後地圖同步顯示完成標記；D9 顯示尚未收集的井蓋，供補收安排。
