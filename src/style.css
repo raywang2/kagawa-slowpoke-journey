@@ -1238,9 +1238,7 @@ main {
   min-height: 0;
 }
 .route-map-card.is-fullscreen .map-hint {
-  flex-shrink: 0;
-  padding-top: 8px;
-  padding-bottom: max(8px, env(safe-area-inset-bottom));
+  display: none;
 }
 .route-map-card.is-fullscreen::backdrop {
   background: var(--cream);
@@ -1251,9 +1249,6 @@ main {
   }
   .route-map-card.is-fullscreen .map-layout {
     grid-template-rows: minmax(0, 1fr);
-  }
-  .route-map-card.is-fullscreen .map-hint {
-    font-size: 11px;
   }
 }
 
