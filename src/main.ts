@@ -130,12 +130,28 @@ gallery.addEventListener("click", (event) => {
   });
 });
 const prep = requiredElement("#prep");
-prepItems.forEach((t, i) =>
-  prep.insertAdjacentHTML(
-    "beforeend",
-    `<label class="checkrow"><input type="checkbox" id="prep-${i}"><span>${t}</span></label>`,
-  ),
-);
+prepItems.forEach((parts, i) => {
+  const label = document.createElement("label");
+  label.className = "checkrow";
+  const input = document.createElement("input");
+  input.type = "checkbox";
+  input.id = `prep-${i}`;
+  const text = document.createElement("span");
+  for (const part of parts) {
+    if (typeof part === "string") text.append(part);
+    else {
+      const link = document.createElement("a");
+      link.textContent = part.text;
+      link.href = part.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.title = `${part.text}官方交通資訊（另開分頁）`;
+      text.append(link);
+    }
+  }
+  label.append(input, text);
+  prep.append(label);
+});
 const checks = [
     ...document.querySelectorAll<HTMLInputElement>("input[type=checkbox]"),
   ],

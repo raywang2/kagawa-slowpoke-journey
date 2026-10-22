@@ -428,11 +428,46 @@ export interface Day {
   route?: string;
 }
 
-export const prepItems = [
-  "依旅行日期重查JR、琴電、社區巴士與三座離島船班",
-  "預約琴平／岡田往返かりんの丘公園的計程車",
-  "先排定粟島日，確認巴士與船的完整回程鏈",
-  "確認直島美術館開館日與預約",
-  "下載離線地圖並截圖18面座標",
-  "準備現金：部分巴士、渡輪或高速船未必支援IC卡",
+export type PrepPart = string | { text: string; url: string };
+
+const busTimetable =
+  "https://www.city.mitoyo.lg.jp/kakuka/seisaku/koutsuu/1_1/11655.html";
+const awashimaFerry =
+  "https://www.city.mitoyo.lg.jp/kakuka/seisaku/koutsuu/1_1/1_3/2670.html";
+
+export const prepItems: PrepPart[][] = [
+  [
+    "依旅行日期重查 ",
+    {
+      text: "JR",
+      url: "https://www.jr-shikoku.co.jp/01_trainbus/jikoku/index.html",
+    },
+    "、",
+    {
+      text: "琴電",
+      url: "https://www.kotoden.co.jp/publichtm/kotoden/eg/train.html",
+    },
+    "、",
+    { text: "社區巴士", url: busTimetable },
+    "與離島船班（",
+    { text: "粟島", url: awashimaFerry },
+    "、",
+    { text: "小豆島", url: "https://shodoshima.or.jp/access/" },
+    "、",
+    { text: "直島", url: "https://shikokukisen.com/routes/" },
+    "）",
+  ],
+  ["預約琴平／岡田往返かりんの丘公園的計程車"],
+  [
+    "先排定",
+    { text: "粟島", url: awashimaFerry },
+    "日，確認",
+    { text: "巴士", url: busTimetable },
+    "與",
+    { text: "船", url: awashimaFerry },
+    "的完整回程鏈",
+  ],
+  ["確認直島美術館開館日與預約"],
+  ["下載離線地圖並截圖18面座標"],
+  ["準備現金：部分巴士、渡輪或高速船未必支援IC卡"],
 ];

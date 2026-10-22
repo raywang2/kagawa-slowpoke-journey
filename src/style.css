@@ -1243,3 +1243,21 @@ main {
     font-size: 11px;
   }
 }
+
+.checkrow input {
+  flex-shrink: 0;
+}
+.checkrow a {
+  color: var(--blue);
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.checkrow a:hover {
+  color: #773246;
+}
+.checkrow a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
