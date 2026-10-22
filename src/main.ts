@@ -44,10 +44,12 @@ let sequence = 0;
 days.forEach((d, idx) => {
   const n = idx + 1;
   const tab = document.createElement("button");
+  tab.type = "button";
   tab.className = "tab";
   tab.dataset.day = String(n);
   tab.textContent = `D${n}`;
-  tab.setAttribute("aria-selected", n === 1 ? "true" : "false");
+  tab.title = `D${n}｜${d.t}`;
+  tab.setAttribute("aria-pressed", "false");
   tabBox.appendChild(tab);
   let stops = "";
   d.stops.forEach((s) => {
@@ -74,16 +76,16 @@ days.forEach((d, idx) => {
 if (sequence !== 18) console.error("Poké Lid count mismatch", sequence);
 const routeMap = createRouteMap((day) => showDay(day));
 
-function showDay(value: string | number, updateMap = true) {
+function showDay(value: string | number) {
   const parsed = Number(value);
   const n =
     Number.isInteger(parsed) && parsed >= 1 && parsed <= days.length
       ? String(parsed)
-      : "1";
+      : "all";
   document
     .querySelectorAll<HTMLButtonElement>(".tab")
     .forEach((x) =>
-      x.setAttribute("aria-selected", String(x.dataset.day === String(n))),
+      x.setAttribute("aria-pressed", String(x.dataset.day === n)),
     );
   document
     .querySelectorAll<HTMLElement>(".panel")
@@ -91,7 +93,9 @@ function showDay(value: string | number, updateMap = true) {
       x.classList.toggle("active", x.dataset.panel === String(n)),
     );
   localStorage.setItem("kagawa-day", n);
-  if (updateMap) routeMap.setDay(Number(n));
+  panelBox.hidden = n === "all";
+  requiredElement("#itineraryHint").hidden = n !== "all";
+  routeMap.setDay(n === "all" ? null : Number(n));
 }
 tabBox.addEventListener("click", (e) => {
   const b =
@@ -100,9 +104,9 @@ tabBox.addEventListener("click", (e) => {
       : null;
   if (b?.dataset.day) showDay(b.dataset.day);
 });
-// Restore the timeline while keeping the initial map overview.
+// Restore one shared selection for both the map and the itinerary.
 const initialDay = localStorage.getItem("kagawa-day");
-showDay(initialDay || 1, false);
+showDay(initialDay || "all");
 const gallery = requiredElement("#gallery");
 Object.entries(lids).forEach(([id, x]) =>
   gallery.insertAdjacentHTML(

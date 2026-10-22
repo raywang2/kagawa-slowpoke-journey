@@ -312,7 +312,7 @@ main {
   font-weight: 900;
   cursor: pointer;
 }
-.tab[aria-selected="true"] {
+.tab[aria-pressed="true"] {
   background: var(--ink);
   border-color: var(--ink);
   color: #fff;
@@ -1149,4 +1149,37 @@ main {
   outline: 3px solid var(--blue);
   outline-offset: 3px;
   border-radius: 14px;
+}
+
+.map-day-nav {
+  margin: 0;
+  padding: 0 24px 18px;
+  flex-shrink: 0;
+}
+.map-day-nav .tab {
+  flex-shrink: 0;
+}
+.map-day-nav .tab:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+}
+.itinerary-hint {
+  padding: 18px 22px;
+  margin: 0;
+  background: #fff0f4;
+  border-radius: 16px;
+  color: #773246;
+}
+@media (max-width: 760px) {
+  .map-day-nav {
+    padding: 0 18px 14px;
+  }
+}
+@media print {
+  #panels[hidden] {
+    display: block !important;
+  }
+  .itinerary-hint {
+    display: none;
+  }
 }

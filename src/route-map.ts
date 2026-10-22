@@ -54,7 +54,6 @@ function requiredElement<T extends HTMLElement>(
 
 export function createRouteMap(onSelectDay: (day: number) => void) {
   const container = requiredElement("routeMap", HTMLElement);
-  const select = requiredElement("mapView", HTMLSelectElement);
   const list = requiredElement("mapStops", HTMLElement);
   const title = requiredElement("mapTitle", HTMLElement);
   const summary = requiredElement("mapSummary", HTMLElement);
@@ -62,13 +61,6 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
   const fitButton = requiredElement("mapFit", HTMLElement);
   const retryButton = requiredElement("mapRetry", HTMLElement);
   const centerButton = requiredElement("mapCenterFocus", HTMLButtonElement);
-
-  for (const route of routes) {
-    const option = document.createElement("option");
-    option.value = String(route.number);
-    option.textContent = `D${route.number}｜${route.day.t}`;
-    select.append(option);
-  }
 
   const map = L.map(container, {
     scrollWheelZoom: false,
@@ -177,7 +169,6 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
       : route
         ? (transport[route.number - 1] ?? "")
         : "以高松為住宿基地，沿鐵路向東西延伸，再分日搭船前往三座離島。點選每日卡片，查看當天收集順序。";
-    select.value = selected === null ? "all" : String(selected);
 
     if (!bufferDay) {
       for (const item of routes.filter(
@@ -277,12 +268,6 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     if (refit) fit();
   }
 
-  select.addEventListener("change", () => {
-    if (select.value === "all") {
-      selected = null;
-      render();
-    } else onSelectDay(Number(select.value));
-  });
   fitButton.addEventListener("click", fit);
   centerButton.addEventListener("click", () => {
     onSelectDay(1);
@@ -311,7 +296,7 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
       map.setView(coordinates(id), 16, { animate: false });
       markerById.get(id)?.openPopup();
     },
-    setDay(day: number) {
+    setDay(day: number | null) {
       selected = day;
       render();
     },
