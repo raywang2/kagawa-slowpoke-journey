@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f4a7b9" />
+    <title>香川尋找呆呆獸｜9天8夜・不自駕版</title>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="shell">
+        <p class="kicker">Kagawa Slowpoke Quest · Public Transit Edition</p>
+        <h1>香川・尋找<span>呆呆獸之旅</span></h1>
+        <div class="hero-grid">
+          <p class="lead">
+            9天8夜、全程不自駕。以高松連住8晚，用JR、琴電、社區巴士與渡輪分區收集香川全部18面「ポケふた」，只在沒有固定大眾運輸的滿濃町保留短程計程車。
+          </p>
+          <div class="stamp">
+            <div><strong>18</strong>面全制霸</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="startBtn">查看每日路線</button
+          ><button class="btn yellow" id="shareBtn">分享行程</button
+          ><button class="btn" id="printBtn">列印／存PDF</button>
+        </div>
+      </div>
+    </header>
+    <div class="progress-wrap">
+      <div class="shell progress">
+        <b>收集進度</b>
+        <div
+          class="track"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="18"
+          aria-valuenow="0"
+        >
+          <div class="bar" id="bar"></div>
+        </div>
+        <div class="count"><span id="done">0</span> / 18</div>
+      </div>
+    </div>
+    <main class="shell" id="plan">
+      <section class="grid2">
+        <article class="card pad">
+          <h2>一間飯店，八條放射路線</h2>
+          <div class="route-strip">
+            <span class="route-pill">高松 8晚</span><span class="arrow">→</span
+            ><span class="route-pill">JR東西線</span
+            ><span class="arrow">＋</span><span class="route-pill">琴電</span
+            ><span class="arrow">＋</span
+            ><span class="route-pill">3座離島</span>
+          </div>
+          <div class="metrics">
+            <div class="metric"><b>18面</b><span>17市町全收集</span></div>
+            <div class="metric"><b>0次</b><span>租車與搬飯店</span></div>
+            <div class="metric"><b>1段</b><span>建議搭計程車</span></div>
+          </div>
+        </article>
+        <aside class="card pad warning">
+          <h2>先知道</h2>
+          <ul>
+            <li><b>最難的是滿濃町：</b>從琴平／岡田站往返計程車最實際。</li>
+            <li><b>最脆弱的是粟島：</b>JR、社區巴士及船班必須逐段銜接。</li>
+            <li>直島美術館多數週一休；粟島週日班次可能較少。</li>
+            <li>未提供日期前，本頁不虛構精確車次。</li>
+          </ul>
+        </aside>
+      </section>
+      <section class="card planner">
+        <label for="tripDate">預計出發日</label
+        ><input id="tripDate" type="date" />
+        <div class="date-note" id="dateNote">
+          輸入日期後會顯示星期；再依休館日交換D7、D8或D9。
+        </div>
+      </section>
+      <div class="day-head">
+        <div>
+          <h2 class="section-title">逐日行程</h2>
+          <p>
+            按分頁查看；景點補充參考Japan_Travel板近兩年實際遊記，再以官方交通與營業資訊校正。
+          </p>
+        </div>
+      </div>
+      <nav class="day-nav" id="tabs" aria-label="行程日期"></nav>
+      <section class="card route-map-card" aria-labelledby="routeMapHeading">
+        <div class="map-header">
+          <div>
+            <p class="kicker">Explore Kagawa</p>
+            <h2 id="routeMapHeading">路線地圖</h2>
+          </div>
+          <div class="map-controls">
+            <label for="mapView">地圖範圍</label
+            ><select id="mapView">
+              <option value="all">18 面全覽</option></select
+            ><button type="button" id="mapFit">重設視野</button>
+          </div>
+        </div>
+        <div class="map-layout">
+          <div class="map-canvas-wrap">
+            <div
+              id="routeMap"
+              aria-label="香川井蓋收集路線互動地圖"
+              aria-describedby="mapHint"
+            ></div>
+            <div id="mapStatus" class="map-status" role="status" hidden>
+              底圖暫時無法載入；仍可使用地點清單與導航連結。<button
+                type="button"
+                id="mapRetry"
+              >
+                重試底圖
+              </button>
+            </div>
+          </div>
+          <aside class="map-details">
+            <h3 id="mapTitle"></h3>
+            <p id="mapSummary" aria-live="polite"></p>
+            <button type="button" id="mapCenterFocus" class="map-center-focus">
+              定位香川寶可夢中心 ↗
+            </button>
+            <ol id="mapStops" aria-label="地圖路線與收集順序"></ol>
+          </aside>
+        </div>
+        <p class="map-hint" id="mapHint">
+          <span class="map-line-key" aria-hidden="true"></span
+          >虛線為井蓋收集順序示意，非實際鐵道或航路。轉乘站、選配景點與完整交通說明請看下方行程。人孔蓋縮圖標記位於實際座標；點選可查看位置，✓
+          表示已收集。金色精靈球標記為香川寶可夢中心，可在全覽、D1 或 D9 查看。
+        </p>
+      </section>
+      <div id="panels"></div>
+      <section class="summary">
+        <h2 class="section-title">18面收集圖鑑</h2>
+        <div class="lid-grid" id="gallery"></div>
+      </section>
+      <section class="bottom">
+        <article class="card pad">
+          <h2 class="section-title">出發前清單</h2>
+          <div id="prep"></div>
+        </article>
+        <article class="card pad sources">
+          <h2 class="section-title">查核來源</h2>
+          <a target="_blank" href="https://local.pokemon.jp/manhole/kagawa.html"
+            >Pokémon Local Acts｜香川18面官方清單與座標</a
+          ><a
+            target="_blank"
+            href="https://shop.pokemon.co.jp/en/shop/pokemoncenter-kagawa/"
+            >Pokémon Center KAGAWA｜地址與營業時間</a
+          ><a
+            target="_blank"
+            href="https://www.kotoden.co.jp/publichtm/kotoden/eg/train.html"
+            >琴電｜路線、時刻表與一日券</a
+          ><a
+            target="_blank"
+            href="https://www.city.mitoyo.lg.jp/kakuka/seisaku/koutsuu/1_1/1_3/2670.html"
+            >三豐市｜粟島汽船</a
+          ><a
+            target="_blank"
+            href="https://www.city.mitoyo.lg.jp/kakuka/seisaku/koutsuu/1_1/11655.html"
+            >三豐市｜社區巴士時刻表</a
+          ><a target="_blank" href="https://shodoshima.or.jp/access/"
+            >小豆島觀光協會｜船班與島內交通</a
+          ><a
+            target="_blank"
+            href="https://shikokukisen.com/takamatsu-miyanoura/"
+            >四國汽船｜高松—直島</a
+          ><a target="_blank" href="https://naoshima.net/en/access/access_from/"
+            >直島觀光協會｜島內巴士</a
+          ><a
+            target="_blank"
+            href="https://www.city.kanonji.kagawa.jp/soshiki/26/21150.html"
+            >觀音寺市｜井蓋位置（JR站步行1分鐘）</a
+          >
+          <hr
+            style="border: 0; border-top: 1px solid var(--line); margin: 18px 0"
+          />
+          <b>PTT Japan_Travel｜近兩年實旅參考</b
+          ><a
+            target="_blank"
+            href="https://www.ptt.cc/bbs/Japan_Travel/M.1754235547.A.A57.html"
+            >非自駕：玉藻公園、栗林公園、金刀比羅宮、觀音寺</a
+          ><a
+            target="_blank"
+            href="https://www.ptt.cc/bbs/Japan_Travel/M.1743815671.A.41E.html"
+            >四國大眾運輸新手心得</a
+          ><a
+            target="_blank"
+            href="https://www.ptt.cc/bbs/Japan_Travel/M.1763889902.A.E7E.html"
+            >屋島、栗林公園與金刀比羅宮實遊</a
+          ><a
+            target="_blank"
+            href="https://www.ptt.cc/bbs/Japan_Travel/M.1763996046.A.8F4.html"
+            >三豐與小豆島一日遊</a
+          ><a
+            target="_blank"
+            href="https://www.ptt.cc/bbs/Japan_Travel/M.1767633849.A.CD5.html"
+            >丸龜城實遊</a
+          ><a
+            target="_blank"
+            href="https://www.ptt.cc/bbs/Japan_Travel/M.1772616230.A.64F.html"
+            >小豆島、高木同學巡禮前篇</a
+          ><a
+            target="_blank"
+            href="https://www.ptt.cc/bbs/Japan_Travel/M.1772616291.A.9A4.html"
+            >小豆島、迷路之町與單車巡禮後篇</a
+          ><a
+            target="_blank"
+            href="https://www.ptt.cc/bbs/Japan_Travel/M.1772784429.A.FE1.html"
+            >高松市區烏龍麵四家心得</a
+          >
+        </article>
+      </section>
+    </main>
+    <footer class="footer shell">
+      這是無日期版路線骨架。車次、休館、船況及臨時移設可能變動；訂票與出發前請再開官方連結確認。
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,323 @@
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
+import { days, lids, imgBase, pokemonCenter, G, type LidId } from "./data";
+
+const colors = [
+  "#a63359",
+  "#245b99",
+  "#8b4d16",
+  "#317351",
+  "#7548a3",
+  "#a23b29",
+  "#0b747a",
+  "#614cab",
+  "#555564",
+];
+
+// Derive the order from the itinerary so the map and timeline stay in sync.
+const routes = days.map((day, index) => ({
+  day,
+  number: index + 1,
+  color: colors[index] ?? "#244b83",
+  ids: day.stops.flatMap((stop) => (stop.lid ? [stop.lid] : [])),
+}));
+const numbered = routes.flatMap((route) =>
+  route.ids.map((id, index) => ({ id, route, order: index + 1 })),
+);
+const transport = [
+  "機場巴士 → 市區步行",
+  "JR 高德線 → 琴電志度線／長尾線 → 步行",
+  "琴電琴平線 → 步行／短程接駁 → 預約計程車",
+  "琴電 → JR 土讚線／予讚線 → 步行",
+  "JR 予讚線 → 步行",
+  "JR → 社區巴士 → 粟島渡輪 → JR",
+  "高松渡輪 → 池田港 → 橄欖巴士 → 土庄港渡輪",
+  "高松港 ↔ 宮浦港渡輪 → 步行／島內巴士",
+  "依缺漏補收 → 機場利木津巴士",
+];
+
+function coordinates(id: LidId): L.LatLngTuple {
+  const [lat, lng] = lids[id].c.split(",").map(Number);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng))
+    throw new Error(`Invalid coordinates: ${id}`);
+  return [lat, lng];
+}
+
+function requiredElement<T extends HTMLElement>(
+  id: string,
+  type: { new (): T },
+): T {
+  const element = document.getElementById(id);
+  if (!(element instanceof type)) throw new Error(`Missing map element: ${id}`);
+  return element;
+}
+
+export function createRouteMap(onSelectDay: (day: number) => void) {
+  const container = requiredElement("routeMap", HTMLElement);
+  const select = requiredElement("mapView", HTMLSelectElement);
+  const list = requiredElement("mapStops", HTMLElement);
+  const title = requiredElement("mapTitle", HTMLElement);
+  const summary = requiredElement("mapSummary", HTMLElement);
+  const status = requiredElement("mapStatus", HTMLElement);
+  const fitButton = requiredElement("mapFit", HTMLElement);
+  const retryButton = requiredElement("mapRetry", HTMLElement);
+  const centerButton = requiredElement("mapCenterFocus", HTMLButtonElement);
+
+  for (const route of routes) {
+    const option = document.createElement("option");
+    option.value = String(route.number);
+    option.textContent = `D${route.number}｜${route.day.t}`;
+    select.append(option);
+  }
+
+  const map = L.map(container, {
+    scrollWheelZoom: false,
+    zoomControl: false,
+  }).setView(pokemonCenter.coordinates, 10);
+  L.control
+    .zoom({
+      position: "bottomright",
+      zoomInTitle: "放大地圖",
+      zoomOutTitle: "縮小地圖",
+    })
+    .addTo(map);
+  const tiles = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
+    maxZoom: 19,
+  }).addTo(map);
+  tiles.on("tileerror", () => {
+    status.hidden = false;
+  });
+  retryButton.addEventListener("click", () => {
+    status.hidden = true;
+    tiles.redraw();
+  });
+  // Keep shop markers below the manhole marker pane (Leaflet z-index 600).
+  map.createPane("shopMarkers").style.zIndex = "590";
+  const markers = L.layerGroup().addTo(map);
+  const markerById = new Map<LidId, L.Marker>();
+  const lines = L.layerGroup().addTo(map);
+  let selected: number | null = null;
+  let completed = new Set<LidId>();
+  let visiblePoints: L.LatLngTuple[] = [];
+  let centerMarker: L.Marker | undefined;
+
+  function addPokemonCenter() {
+    const icon = L.divIcon({
+      className: "pokemon-center-marker",
+      html: '<span class="center-pin"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#fff" stroke="#252433" stroke-width="2"/><path d="M3 16a13 13 0 0 1 26 0Z" fill="#d84454" stroke="#252433" stroke-width="2"/><path d="M3 16h26" stroke="#252433" stroke-width="2"/><circle cx="16" cy="16" r="5" fill="#fff" stroke="#252433" stroke-width="2"/></svg></span>',
+      iconSize: [44, 44],
+      iconAnchor: [22, 22],
+      popupAnchor: [0, -24],
+    });
+    centerMarker = L.marker(pokemonCenter.coordinates, {
+      icon,
+      title: pokemonCenter.name,
+      pane: "shopMarkers",
+    }).addTo(markers);
+    const popup = document.createElement("div");
+    popup.className = "map-popup center-popup";
+    const heading = document.createElement("strong");
+    heading.textContent = pokemonCenter.name;
+    const address = document.createElement("p");
+    address.textContent = `${pokemonCenter.englishName}｜${pokemonCenter.address}`;
+    const hours = document.createElement("p");
+    hours.textContent = `營業時間 ${pokemonCenter.hours}；異動以官方公告為準。`;
+    const official = document.createElement("a");
+    official.href = pokemonCenter.website;
+    official.textContent = "官方店舖資訊 ↗";
+    const navigation = document.createElement("a");
+    navigation.href = G(pokemonCenter.coordinates.join(","));
+    navigation.textContent = "在 Google Maps 開啟位置 ↗";
+    for (const link of [official, navigation]) {
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    }
+    popup.append(heading, address, hours, official, navigation);
+    centerMarker.bindPopup(popup);
+  }
+
+  function fit() {
+    if (visiblePoints.length)
+      map.fitBounds(L.latLngBounds(visiblePoints), {
+        padding: [36, 36],
+        maxZoom: 14,
+        animate: false,
+      });
+  }
+
+  function render(refit = true) {
+    markers.clearLayers();
+    centerMarker = undefined;
+    markerById.clear();
+    lines.clearLayers();
+    list.replaceChildren();
+    const route = selected === null ? undefined : routes[selected - 1];
+    const bufferDay = selected === 9;
+    const visible = numbered.filter((point) =>
+      bufferDay
+        ? !completed.has(point.id)
+        : selected === null || point.route.number === selected,
+    );
+    visiblePoints = visible.map((point) => coordinates(point.id));
+    // D9 with everything collected still keeps a helpful regional view.
+    if (!visiblePoints.length)
+      visiblePoints = numbered.map((point) => coordinates(point.id));
+    if (selected === null || selected === 1 || bufferDay) {
+      visiblePoints.push(pokemonCenter.coordinates);
+      addPokemonCenter();
+    }
+
+    title.textContent = route
+      ? `D${route.number}｜${route.day.t}`
+      : "18 面井蓋，一張地圖看懂";
+    summary.textContent = bufferDay
+      ? `尚有 ${visible.length} 面待收集。點選地點查看位置，再依航班時間安排補收；全部完成即可保留返程緩衝。`
+      : route
+        ? (transport[route.number - 1] ?? "")
+        : "以高松為住宿基地，沿鐵路向東西延伸，再分日搭船前往三座離島。點選每日卡片，查看當天收集順序。";
+    select.value = selected === null ? "all" : String(selected);
+
+    if (!bufferDay) {
+      for (const item of routes.filter(
+        (r) => selected === null || r.number === selected,
+      )) {
+        if (item.ids.length < 2) continue;
+        L.polyline(item.ids.map(coordinates), {
+          color: item.color,
+          weight: selected === null ? 3 : 4,
+          dashArray: "7 8",
+          opacity: 0.8,
+          interactive: false,
+        }).addTo(lines);
+      }
+    }
+
+    for (const point of visible) {
+      const lid = lids[point.id];
+      const done = completed.has(point.id);
+      const label =
+        selected === null || bufferDay
+          ? numbered.indexOf(point) + 1
+          : point.order;
+      const marker = L.marker(coordinates(point.id), {
+        icon: L.divIcon({
+          className: "route-marker",
+          html: `<span class="map-pin${done ? " is-done" : ""}" style="--route-color:${point.route.color}"><img src="${imgBase + lid.img}" alt="" loading="lazy"><span class="map-pin-number">${label}</span>${done ? '<i aria-hidden="true">✓</i>' : ""}</span>`,
+          iconSize: [44, 44],
+          iconAnchor: [22, 22],
+          popupAnchor: [0, -25],
+        }),
+        title: `D${point.route.number} 第${point.order}站 ${lid.n}${done ? "（已收集）" : ""}`,
+        alt: `${lid.n}，${lid.loc}`,
+        riseOnHover: true,
+      }).addTo(markers);
+      const popup = document.createElement("div");
+      popup.className = "map-popup";
+      const photo = document.createElement("img");
+      photo.className = "map-popup-photo";
+      photo.src = imgBase + lid.img;
+      photo.alt = `${lid.n}寶可夢人孔蓋`;
+      photo.width = 140;
+      photo.height = 140;
+      const heading = document.createElement("strong");
+      heading.textContent = lid.n;
+      const description = document.createElement("p");
+      description.textContent = `D${point.route.number} · 第${point.order}站｜${lid.loc}${done ? "｜已收集 ✓" : ""}`;
+      const link = document.createElement("a");
+      link.href = G(lid.c);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "在 Google Maps 開啟位置 ↗";
+      const dayButton = document.createElement("button");
+      dayButton.type = "button";
+      dayButton.textContent = `查看 D${point.route.number} 行程`;
+      dayButton.addEventListener("click", () =>
+        onSelectDay(point.route.number),
+      );
+      const position = document.createElement("p");
+      position.className = "map-popup-position";
+      position.textContent = `人孔蓋座標：${lid.c}`;
+      popup.append(photo, heading, description, position, link, dayButton);
+      marker.bindPopup(popup);
+      markerById.set(point.id, marker);
+
+      if (selected !== null) {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "map-stop";
+        button.innerHTML = `<span class="map-stop-number" style="--route-color:${point.route.color}">${label}</span><span><b>${lid.n}${done ? " ✓" : ""}</b><small>${lid.loc}</small></span><span aria-hidden="true">↗</span>`;
+        button.addEventListener("click", () => {
+          map.setView(coordinates(point.id), 15, { animate: false });
+          marker.openPopup();
+        });
+        item.append(button);
+        list.append(item);
+      }
+    }
+    if (selected === null) {
+      for (const item of routes) {
+        const li = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "map-day";
+        button.innerHTML = `<span class="map-day-number" style="--route-color:${item.color}">D${item.number}</span><span><b>${item.day.t}</b><small>${item.ids.length ? item.ids.map((id) => lids[id].n).join(" → ") : "補收缺漏・預留返程緩衝"}</small></span><span class="map-day-count">${item.ids.length ? `${item.ids.length} 面` : "備援"}</span>`;
+        button.addEventListener("click", () => onSelectDay(item.number));
+        li.append(button);
+        list.append(li);
+      }
+    } else if (bufferDay && !visible.length) {
+      const item = document.createElement("li");
+      item.className = "map-empty";
+      item.textContent = "18 面全部收集完成！今天可以安心安排高松散步與返程。";
+      list.append(item);
+    }
+    if (refit) fit();
+  }
+
+  select.addEventListener("change", () => {
+    if (select.value === "all") {
+      selected = null;
+      render();
+    } else onSelectDay(Number(select.value));
+  });
+  fitButton.addEventListener("click", fit);
+  centerButton.addEventListener("click", () => {
+    onSelectDay(1);
+    map.setView(pokemonCenter.coordinates, 16, { animate: false });
+    centerMarker?.openPopup();
+  });
+  // Keep bounds correct when switching between desktop and mobile layouts.
+  const observer = new ResizeObserver(() => {
+    map.invalidateSize({ pan: false });
+    fit();
+  });
+  observer.observe(container);
+  render();
+
+  if (import.meta.hot)
+    import.meta.hot.dispose(() => {
+      observer.disconnect();
+      map.remove();
+    });
+
+  return {
+    focusLid(id: LidId) {
+      const point = numbered.find((item) => item.id === id);
+      if (!point) return;
+      onSelectDay(point.route.number);
+      map.setView(coordinates(id), 16, { animate: false });
+      markerById.get(id)?.openPopup();
+    },
+    setDay(day: number) {
+      selected = day;
+      render();
+    },
+    setCompleted(ids: LidId[]) {
+      completed = new Set(ids);
+      render(false);
+    },
+  };
+}
