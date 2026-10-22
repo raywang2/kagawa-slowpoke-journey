@@ -1,0 +1,57 @@
+# 香川・尋找呆呆獸之旅
+
+9 天 8 夜、不自駕的香川旅行頁面，使用 Vite + TypeScript 開發與建置。
+
+## 環境與啟動
+
+建議使用 Node.js 24 LTS。相依套件的最低要求為 Node.js 20.19 或 22.12 以上。
+
+```bash
+npm ci
+npm run dev
+```
+
+開啟終端機顯示的本機網址（預設為 http://localhost:5173）。
+
+## 常用指令
+
+| 指令                | 用途                                 |
+| ------------------- | ------------------------------------ |
+| `npm run dev`       | 啟動開發伺服器，修改檔案後自動更新   |
+| `npm run typecheck` | 執行 TypeScript 嚴格型別檢查         |
+| `npm run build`     | 先檢查型別，再將正式版輸出到 `dist/` |
+| `npm run preview`   | 在本機預覽已建置的 `dist/`           |
+| `npm run format`    | 使用 Prettier 格式化專案檔案         |
+
+## 檔案結構
+
+```text
+index.html        頁面結構與 TypeScript 入口
+src/main.ts       行程渲染、分頁、進度、日期、分享與列印
+src/data.ts       18 面井蓋、9 天行程、行前清單與資料型別
+src/route-map.ts  Leaflet 路線地圖、每日篩選、收藏同步與補收模式
+src/style.css     頁面樣式、響應式配置與列印樣式
+tsconfig.json     TypeScript 嚴格模式設定
+```
+
+收集進度、行前清單、目前分頁與出發日期儲存在瀏覽器的 `localStorage`，沿用原頁面的儲存鍵；資料以相同網站來源（協定、主機、連接埠）為範圍，切換網址後不會自動搬移。井蓋圖片仍從 Pokémon 官方網站載入，需要網路連線。
+
+## 部署
+
+執行 `npm run build` 後，將 `dist/` 部署到靜態網站服務。原始 `index.html` 需透過 Vite 開發或建置，不能直接雙擊執行 TypeScript。
+
+若部署在子路徑（例如 GitHub Pages 的專案網站），請指定該路徑：
+
+```bash
+npm run build -- --base=/kagawa-slowpoke-journey/
+```
+
+## 路線地圖
+
+地圖使用 Leaflet 與 OpenStreetMap 底圖，不需要 API 金鑰。預設顯示 18 面全覽，點選每日卡片、地圖範圍選單或既有 D1–D9 分頁，可同步查看當天井蓋收集順序與交通方式。編號依行程資料自動產生，勾選收藏後地圖同步顯示完成標記；D9 顯示尚未收集的井蓋，供補收安排。
+
+地圖虛線僅表示井蓋收集順序，並非實際道路、鐵道或渡輪航線；中間轉乘站與選配景點仍以文字行程為準。點選標記可開啟 Google Maps 位置導航。底圖需連線，載入失敗時會提供重試，地點清單與導航連結仍可使用。OpenStreetMap 署名保留在地圖右下角，使用方式須遵守其[圖磚使用政策](https://operations.osmfoundation.org/policies/tiles/)。
+
+「18 面收集圖鑑」與逐日行程的勾選共用同一份收藏狀態，勾選或取消會同步更新兩處、收集進度與地圖完成標記；沿用既有儲存鍵，原有收藏可直接保留。圖鑑的「在地圖查看」可定位該井蓋並切換到對應日期。地圖以井蓋縮圖標出實際座標，點開可查看大圖、位置與 Google Maps 導航連結。
+
+香川寶可夢中心以金色精靈球顯示於全覽、D1 與 D9。點選「定位香川寶可夢中心」會切到 D1 並開啟店舖彈窗，提供官方地址、營業時間、官方頁面與座標導航；店舖座標取自[官方店舖頁](https://shop.pokemon.co.jp/en/shop/pokemoncenter-kagawa/)的 Google Maps 連結。
