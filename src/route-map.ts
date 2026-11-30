@@ -178,7 +178,13 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
 
   const bikeIcon = L.divIcon({
     className: "bike-station-marker",
-    html: '<span class="map-stop-number" aria-hidden="true">車</span>',
+    html: `<span class="map-stop-number" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="5.5" cy="16.5" r="3.25"/>
+        <circle cx="18.5" cy="16.5" r="3.25"/>
+        <path d="M5.5 16.5 9 10.5h7.4l-5.15 6H5.5m5.75 0-3-8m-1.75 0H10m8.5 8L15 6.5h3"/>
+      </svg>
+    </span>`,
     iconSize: [44, 44],
     iconAnchor: [22, 22],
     popupAnchor: [0, -23],
@@ -234,7 +240,7 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
   );
   bikeLayer.addLayers(stations);
   bikeHint.append(
-    `「車」為單車站，數字表示附近站點數。共 ${stations.length} 站（${helloCycling.checkedOn} 核對），即時車輛、電量與還車空位請查 App。 `,
+    `單車圖示表示租借站，數字表示附近站點數。共 ${stations.length} 站（${helloCycling.checkedOn} 核對），即時車輛、電量與還車空位請查 App。 `,
     externalLink("HELLO CYCLING 香川站點 ↗", helloCycling.source),
   );
   function showBikeLayer() {
