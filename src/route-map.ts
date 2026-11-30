@@ -7,6 +7,7 @@ import {
   lids,
   imgBase,
   pokemonCenter,
+  slowpokePost,
   shodoshimaCycling,
   G,
   type LidId,
@@ -161,6 +162,69 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     return link;
   }
 
+  function addPlaceToList(
+    marker: L.Marker,
+    name: string,
+    detail: string,
+    badge: { label: string; className: string },
+  ) {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "map-stop";
+    button.innerHTML =
+      '<span class="map-stop-number" aria-hidden="true"></span><span><b></b><small></small></span><span aria-hidden="true">↗</span>';
+    const icon = button.querySelector(".map-stop-number")!;
+    icon.classList.add(badge.className);
+    icon.textContent = badge.label;
+    button.querySelector("b")!.textContent = name;
+    button.querySelector("small")!.textContent = detail;
+    button.addEventListener("click", () => {
+      map.setView(marker.getLatLng(), 17, { animate: false });
+      marker.openPopup();
+    });
+    item.append(button);
+    list.append(item);
+  }
+
+  function addSlowpokePost() {
+    const marker = L.marker(slowpokePost.coordinates, {
+      title: slowpokePost.name,
+      icon: L.divIcon({
+        className: "slowpoke-post-marker",
+        html: '<span class="map-stop-number slowpoke-post-badge" aria-hidden="true">郵</span>',
+        iconSize: [44, 44],
+        iconAnchor: [22, 22],
+        popupAnchor: [0, -23],
+      }),
+    }).addTo(markers);
+    marker.getElement()?.setAttribute("aria-label", slowpokePost.name);
+    const popup = document.createElement("div");
+    popup.className = "map-popup";
+    const heading = document.createElement("strong");
+    heading.textContent = slowpokePost.name;
+    const address = document.createElement("p");
+    address.textContent = `${slowpokePost.location}｜${slowpokePost.address}`;
+    const note = document.createElement("p");
+    note.textContent = slowpokePost.description;
+    popup.append(
+      heading,
+      address,
+      note,
+      externalLink("香川縣觀光協會資訊 ↗", slowpokePost.website),
+      externalLink(
+        "在 Google Maps 開啟位置 ↗",
+        G(slowpokePost.coordinates.join(",")),
+      ),
+    );
+    marker.bindPopup(popup);
+    if (selected === 1)
+      addPlaceToList(marker, slowpokePost.name, slowpokePost.location, {
+        label: "郵",
+        className: "slowpoke-post-badge",
+      });
+  }
+
   function renderShops() {
     title.textContent = "呆呆獸吉祥物娃娃販售點";
     summary.replaceChildren(
@@ -205,21 +269,10 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
         ),
       );
       marker.bindPopup(popup);
-
-      const item = document.createElement("li");
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "map-stop";
-      button.innerHTML =
-        '<span class="map-stop-number mascot-shop-badge" aria-hidden="true">買</span><span><b></b><small></small></span><span aria-hidden="true">↗</span>';
-      button.querySelector("b")!.textContent = shop.name;
-      button.querySelector("small")!.textContent = shop.area;
-      button.addEventListener("click", () => {
-        map.setView(shop.coordinates, 17, { animate: false });
-        marker.openPopup();
+      addPlaceToList(marker, shop.name, shop.area, {
+        label: "買",
+        className: "mascot-shop-badge",
       });
-      item.append(button);
-      list.append(item);
     }
   }
 
@@ -271,6 +324,10 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     if (selected === null || selected === 1 || bufferDay) {
       visiblePoints.push(pokemonCenter.coordinates);
       addPokemonCenter();
+    }
+    if (selected === null || selected === 1) {
+      visiblePoints.push(slowpokePost.coordinates);
+      addSlowpokePost();
     }
 
     title.textContent = route

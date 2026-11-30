@@ -20,6 +20,16 @@ export const pokemonCenter = {
   hours: "10:00–20:00",
   website: "https://shop.pokemon.co.jp/en/shop/pokemoncenter-kagawa/",
 };
+
+export const slowpokePost = {
+  name: "呆呆獸郵筒（ヤドンのポスト）",
+  address: "香川県高松市内町1-15",
+  location: "高松中央郵便局門口",
+  coordinates: [34.346406, 134.050533] satisfies [number, number],
+  website: "https://yadon.my-kagawa.jp/topics/post.php",
+  description: "可拍照或寄明信片。郵筒在戶外，路過就能看到。",
+};
+
 export const lids = {
   takamatsu: {
     n: "高松市",
@@ -141,7 +151,7 @@ export const days: Day[] = [
     t: "抵達高松",
     night: "高松・1面",
     h: "先取得主角與官方周邊",
-    sub: `日本時間 ${bookedTrip.arrivalTime} 抵達高松機場。下午進市區放行李，再步行收井蓋和逛寶可夢中心。`,
+    sub: `日本時間 ${bookedTrip.arrivalTime} 抵達高松機場。下午進市區放行李，步行經呆呆獸郵筒、寶可夢中心，再到南新町收井蓋。`,
     stops: [
       {
         title: "高松機場 → 高松市區",
@@ -165,7 +175,14 @@ export const days: Day[] = [
         ],
         optional: true,
       },
-      { lid: "takamatsu", m: "從瓦町站步行即可到商店街交會處。" },
+      {
+        title: slowpokePost.name,
+        m: `從玉藻公園往丸龜町商店街途中，順路停在${slowpokePost.location}。${slowpokePost.description}`,
+        links: [
+          ["香川縣觀光協會資訊", slowpokePost.website],
+          ["導航", G(slowpokePost.coordinates.join(","))],
+        ],
+      },
       {
         title: pokemonCenter.englishName,
         m: `${pokemonCenter.address}；官方目前標示每日${pokemonCenter.hours}。`,
@@ -174,6 +191,7 @@ export const days: Day[] = [
           ["導航", G(pokemonCenter.coordinates.join(","))],
         ],
       },
+      { lid: "takamatsu", m: "井蓋在南新町商店街，鄰近瓦町站。" },
       {
         title: "市區烏龍麵",
         m: "白天可選松下製麵所／うどんバカ一代；晚歸可查鶴丸或しんぺいうどん，仍以當日營業為準。",
