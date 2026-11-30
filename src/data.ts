@@ -1,3 +1,8 @@
+import {
+  shodoshimaNorthAndEast,
+  shodoshimaSouthAndWest,
+} from "./shodoshima-route";
+
 export const imgBase = "https://local.pokemon.jp/img/p/manhole/";
 export const bookedTrip = {
   departure: "2026-12-23",
@@ -128,6 +133,9 @@ export const lids = {
 export const G = (c: string) => `https://maps.google.com/?q=${c}`;
 const D = (o: string, d: string, w = "") =>
   `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(o)}&destination=${encodeURIComponent(d)}&travelmode=transit${w ? `&waypoints=${encodeURIComponent(w)}` : ""}`;
+export const shodoshimaCycling = "https://setouchivelo.jp/route/route-291/";
+const tonoshoFerry = "https://www.shikokuferry.com/route2";
+const takamatsuBikeRental = "https://bicyclerental.jp/en/area/kagawa/7/lineup/";
 export const days: Day[] = [
   {
     t: "抵達高松",
@@ -145,7 +153,19 @@ export const days: Day[] = [
           ],
         ],
       },
-      { lid: "takamatsu", m: "從瓦町站步行；井蓋在商店街交會處附近。" },
+      {
+        title: "玉藻公園（高松城跡）",
+        m: "放好行李後先走護城河與城跡。12 月依高松市公告 17:00 閉園，若進城較晚就直往寶可夢中心。",
+        links: [
+          [
+            "開園資訊",
+            "https://www.city.takamatsu.kagawa.jp/smph/kurashi/kurashi/shisetsu/park/tamamo/bunzai2018060.html",
+          ],
+          ["導航", G("玉藻公園")],
+        ],
+        optional: true,
+      },
+      { lid: "takamatsu", m: "從瓦町站步行即可到商店街交會處。" },
       {
         title: pokemonCenter.englishName,
         m: `${pokemonCenter.address}；官方目前標示每日${pokemonCenter.hours}。`,
@@ -153,12 +173,6 @@ export const days: Day[] = [
           ["官方店舖頁", pokemonCenter.website],
           ["導航", G(pokemonCenter.coordinates.join(","))],
         ],
-      },
-      {
-        title: "玉藻公園（高松城跡）",
-        m: "若白天抵達且住高松站附近，先走水城遺構；PTT非自駕旅記認為比預期更有探索感。",
-        links: [["導航", G("玉藻公園")]],
-        optional: true,
       },
       {
         title: "市區烏龍麵",
@@ -179,109 +193,125 @@ export const days: Day[] = [
       { lid: "higashi", m: "JR三本松站步行前往。" },
       { lid: "sanuki", m: "就在JR志度站南口。" },
       {
+        title: "志度寺",
+        m: "從 JR 志度站步行約 10 分鐘。看五重塔與仁王門後，從琴電志度站搭車回瓦町。",
+        links: [
+          ["寺方交通", "https://shidoji.or.jp/access/"],
+          ["導航", G("志度寺")],
+        ],
+      },
+      {
         title: "志度 → 瓦町 → 學園通",
         m: "從琴電志度線回瓦町，轉長尾線；轉乘時預留緩衝。",
       },
       { lid: "miki", m: "學園通站步行至三木町役場。" },
     ],
-    route: D("JR高松站", "三木町役場", "ひとの駅さんぼんまつ|JR志度站"),
+    route: D("JR高松站", "三木町役場", "ひとの駅さんぼんまつ|JR志度站|志度寺"),
   },
   {
     t: "綾川＋滿濃",
     night: "高松・3面",
     h: "兩面綾川，再處理唯一交通缺口",
-    sub: "琴電琴平線往滝宮；下午續往琴平，以預約計程車往返滿濃町。",
+    sub: "上午逛呆呆獸公園與瀧宮道之驛，下午從琴平搭預約計程車往返滿濃町。",
     stops: [
       {
         lid: "ayagawaNew",
-        m: "從滝宮站周邊步行／短程接駁；與下一面相距約1.5公里。",
+        m: "在呆呆獸公園看造型遊具、收井蓋，再步行約 1.5 公里到瀧宮道之驛。",
       },
-      { lid: "ayagawa", m: "道の駅滝宮。若天氣差，可在滝宮站叫短程計程車。" },
+      { lid: "ayagawa", m: "在道の駅滝宮拍第二面井蓋，可一併安排烏龍麵午餐。" },
       { title: "滝宮 → 琴電琴平", m: "搭琴電續往琴平，於車站會合預約計程車。" },
       {
         lid: "manno",
         m: "かりんの丘公園沒有實用的固定公車；琴平或岡田站往返計程車最穩。",
       },
       {
-        title: "琴平溫泉／參道晚餐",
-        m: "回到琴平後只在平地散步，不把金刀比羅宮登山塞進同一天。",
-        optional: true,
+        title: "回高松取環島單車",
+        m: "若向高松 Giant 租車，建議預約 12/25 傍晚取車，確認過夜停車、電輔車充電器與 12/27 還車時限。",
+        links: [["高松 Giant 租車", takamatsuBikeRental]],
       },
     ],
-    tip: "這一天仍是不自駕方案，但不是「零計程車」。若完全拒搭計程車，滿濃町很難納入9天全制霸。",
+    tip: "先預約滿濃町的往返計程車，再按取車時間搭琴電回高松。可先問高松飯店能否寄放一晚的大件行李，環島只帶過夜用品。",
   },
   {
-    t: "琴平＋善通寺＋多度津",
-    night: "高松・3面",
-    h: "參道、古寺、鐵道一次串起",
-    sub: "上午早到琴平，之後用JR土讚線與予讚線回高松。",
+    t: "小豆島環島① 北岸與東岸",
+    night: "小豆島・坂手／古江",
+    h: "土庄港 → 大部 → 福田 → 坂手",
+    sub: "順時針走官方環島線約 55 公里，先完成爬坡較多的北岸與東岸。",
+    cyclingTrack: shodoshimaNorthAndEast,
     stops: [
       {
-        lid: "kotohira",
-        m: "琴電琴平／JR琴平站步行；御本宮785階，奧社合計1,368階。",
+        title: "高松港 → 土庄港",
+        m: "建議搭 07:20 一般渡輪，08:20 抵達。帶車請提早到港買票，成人連單車單程 ¥1,070，自行車按現場順序上船。",
+        links: [["官方渡輪時刻與票價", tonoshoFerry]],
       },
       {
-        title: "金刀比羅宮",
-        m: "一般版走到御本宮後下山；只有體力充足才續攻奧社，並預留3–4小時往返。",
-        links: [["導航", G("金刀比羅宮")]],
+        title: "大坂城殘石記念公園",
+        m: "從土庄沿北岸騎到公園，看大阪城築城留下的採石遺跡，在這裡休息並補水。",
+        links: [["導航", G("道の駅 大坂城残石記念公園")]],
       },
       {
-        title: "JR琴平 → JR善通寺",
-        m: "善通寺井蓋從車站步行約18分鐘；原市民巴士已於2024年3月底廢止。",
+        title: "福田海岸・福田港",
+        m: "經大部到福田，短停看海、吃自備午餐，再依官方 GPX 騎東岸到坂手。出發前帶足水和補給。",
+        links: [
+          ["導航", G("小豆島 福田港")],
+          ["官方環島路線與 GPX", shodoshimaCycling],
+        ],
       },
       {
-        lid: "zentsuji",
-        m: "南大門前にぎわい広場；參觀總本山善通寺後原路回站。",
+        title: "坂手／古江入住",
+        m: "目標 16:00 前抵達。先確認住宿的單車停放、電輔車充電與晚餐安排。",
+        links: [
+          [
+            "ベイリゾートホテル小豆島停車資訊",
+            "https://bayresort-shodoshima.jp/access/",
+          ],
+        ],
       },
-      {
-        title: "釜あげうどん 長田 in 香の香",
-        m: "若營業日與列車銜接合適，可在金藏寺站附近安排午餐；PTT兩篇旅記皆給予高評價。",
-        links: [["導航", G("釜あげうどん 長田 in 香の香")]],
-        optional: true,
-      },
-      { lid: "tadotsu", m: "JR多度津站旁SL展示附近，適合利用轉車空檔。" },
     ],
-    field:
-      "PTT實走提醒：早上參拜較少人，但參道店家約10點後才陸續開；炎熱季節不要再把栗林公園或丸龜城硬塞同一天。",
-    route: D(
-      "琴電琴平站",
-      "JR高松站",
-      "總本山善通寺|釜あげうどん 長田 in 香の香|JR多度津站",
-    ),
+    tip: "前一晚確認風雨、渡輪與縣道路況。若北岸不適合騎車，可先和租車店調整，再徒步登船、用島內巴士走南岸。",
   },
   {
-    t: "中讚三站",
-    night: "高松・3面",
-    h: "最輕鬆的JR收集日",
-    sub: "坂出、宇多津、丸龜都在同一條JR走廊，今天把景點時間留給丸龜。",
+    t: "小豆島環島② 南岸與西岸",
+    night: "高松・2面",
+    h: "坂手 → 橄欖公園 → ふるさと村 → 土庄",
+    sub: "環島主線約 28 公里，沿南岸遊醬油之鄉並收齊兩面井蓋，再走西岸回土庄港。",
+    cyclingTrack: shodoshimaSouthAndWest,
     stops: [
-      { lid: "sakaide", m: "出JR坂出站南口即達。" },
-      { lid: "utazu", m: "從JR宇多津站步行至臨海公園；來回須預留步行時間。" },
       {
-        title: "本格手打うどん おか泉",
-        m: "宇多津人氣店；PTT旅記曾遇約30人排隊但翻桌快。是否前往依排隊與列車時間決定。",
-        links: [["導航", G("本格手打うどん おか泉")]],
-        optional: true,
-      },
-      { lid: "marugame", m: "JR丸龜站旁。" },
-      {
-        title: "丸龜城",
-        m: "現存十二天守之一；從車站步行可達，但登城坡度明顯，建議保留約1.5–2小時。",
-        links: [["導航", G("丸龜城")]],
+        title: "醬油之鄉・馬爾金醬油紀念館",
+        m: "從坂手沿灣岸往草壁途中參觀醬油工廠舊倉庫。紀念館 09:00 開館，已公告 12/29 起跨年休館。",
+        links: [["紀念館開館資訊", "https://marukin.moritakk.com/kinenkan/"]],
       },
       {
-        title: "骨付鳥晚餐",
-        m: "回高松或留在丸龜用餐；避免把晚餐綁死在末班車前。",
-        optional: true,
+        title: "小豆島橄欖公園",
+        m: "上坡進風車廣場拍照，在公園停約 30 分鐘，再往ふるさと村。",
+        links: [["導航", G("道の駅 小豆島オリーブ公園")]],
+      },
+      {
+        lid: "shodoshima",
+        m: "在道の駅小豆島ふるさと村停車收第一面井蓋。",
+      },
+      { lid: "tonosho", m: "到土庄本町收第二面。停好車，步行進迷路之町。" },
+      {
+        title: "迷路之町・土淵海峽",
+        m: "收完井蓋後短走老街與海峽，再沿環島線經小瀨、四海回土庄港。",
+        links: [
+          [
+            "土庄町導覽",
+            "https://www.town.tonosho.kagawa.jp/gyosei/soshiki/shoko/4/3/511.html",
+          ],
+        ],
+      },
+      {
+        title: "土庄港 → 高松港",
+        m: "以 15:45 一般渡輪為目標，16:45 回到高松。若行程延後，可搭 16:30 班次，17:30 抵達，再依約定時間還車。",
+        links: [
+          ["官方渡輪時刻與票價", tonoshoFerry],
+          ["官方環島路線與 GPX", shodoshimaCycling],
+        ],
       },
     ],
-    field:
-      "PTT近期遊記認為丸龜城護城河與石垣值得看，但城內展示不算多；重點是城郭、石垣與登高景觀。",
-    route: D(
-      "JR高松站",
-      "JR高松站",
-      "JR坂出站|宇多津臨海公園|本格手打うどん おか泉|JR丸龜站|丸龜城",
-    ),
+    tip: "從土庄本町到港口還有西岸路段。到迷路之町時先倒推登船時間，再決定逛多久。",
   },
   {
     t: "粟島＋觀音寺",
@@ -305,7 +335,7 @@ export const days: Day[] = [
       },
       {
         lid: "mitoyo",
-        m: "粟島港步行約5分鐘；務必先確認回程船，不在島上壓最後一班。",
+        m: "從粟島港步行約 5 分鐘到粟島海洋記念館。收井蓋後看舊海員學校的木造校舍外觀，再回港搭船。",
       },
       {
         title: "須田港 → JR詫間 → JR觀音寺",
@@ -318,54 +348,61 @@ export const days: Day[] = [
         optional: true,
       },
     ],
-    tip: "若巴士與船班無法銜接，查過年末班表後再考慮與 D9 交換。",
+    tip: "先確認往返船與接駁，再決定是否去錢形砂繪展望台。若港口停航，另查可替換的日期。",
     field:
       "PTT實旅提醒：高屋神社天空鳥居接駁有人數限制，熱門日可能提早售罄，且道路施工或季節會停駛；本方案不把它當成必達點。父母濱則需潮汐與預約回程交通，另列為替代行程。",
   },
   {
-    t: "小豆島",
-    night: "高松・2面",
-    h: "池田進、土庄出的一日穿越",
-    sub: "從高松搭船到池田港，先收小豆島町，再用橄欖巴士往土庄町。",
+    t: "琴平＋善通寺＋多度津",
+    night: "高松・3面",
+    h: "參道、古寺、鐵道一次串起",
+    sub: "上午早到琴平，之後用JR土讚線與予讚線回高松。",
     stops: [
       {
-        title: "高松港 → 池田港",
-        m: "選池田港是為了先接近小豆島ふるさと村；船班約需60分鐘。",
-        links: [["官方船班", "https://shodoshima.or.jp/access/"]],
+        lid: "kotohira",
+        m: "琴電琴平／JR琴平站步行；御本宮785階，奧社合計1,368階。",
       },
       {
-        lid: "shodoshima",
-        m: "池田港轉三都西線等島內巴士，在小豆島ふるさと村下車。",
+        title: "金刀比羅宮",
+        m: "一般版走到御本宮後下山；只有體力充足才續攻奧社，並預留3–4小時往返。",
+        links: [["導航", G("金刀比羅宮")]],
       },
       {
-        title: "橄欖公園",
-        m: "巴士銜接漂亮才停留；可借掃帚拍照，否則直接前往土庄。",
-        links: [["導航", G("道の駅 小豆島オリーブ公園")]],
+        title: "JR琴平 → JR善通寺",
+        m: "善通寺井蓋從車站步行約18分鐘；原市民巴士已於2024年3月底廢止。",
+      },
+      {
+        lid: "zentsuji",
+        m: "在南大門前にぎわい広場收井蓋。",
+      },
+      {
+        title: "總本山善通寺",
+        m: "從井蓋旁的南大門進寺，沿金堂與五重塔散步，離開後步行回 JR 站。",
+        links: [["香川縣觀光資訊", "https://www.my-kagawa.jp/point/332/"]],
+      },
+      {
+        title: "釜あげうどん 長田 in 香の香",
+        m: "若營業日與列車銜接合適，可在金藏寺站附近安排午餐；PTT兩篇旅記皆給予高評價。",
+        links: [["導航", G("釜あげうどん 長田 in 香の香")]],
         optional: true,
       },
-      { lid: "tonosho", m: "搭巴士前往土庄本町周邊，再步行進迷路之町。" },
       {
-        title: "迷路之町＋土淵海峽",
-        m: "井蓋周邊可順遊西光寺、妖怪美術館外圍與世界最窄海峽；住宅區拍照需避開住戶個資。",
-      },
-      {
-        title: "Angel Road",
-        m: "只在退潮時間吻合且仍保有回程船緩衝時加入。",
-        optional: true,
-      },
-      {
-        title: "土庄港 → 高松港",
-        m: "普通船與高速船皆有；把最後一班之前的班次設為目標。",
+        lid: "tadotsu",
+        m: "JR 多度津站旁收井蓋，轉車空檔可看車站北側展示的蒸汽機車。",
       },
     ],
-    tip: "純巴士版以兩面井蓋、迷路之町為核心；想加寒霞溪、丸金醬油與橄欖公園，建議改成預約觀光計程車，不要硬追公車。",
     field:
-      "PTT兩種實旅都指出島內巴士難串多個景點；另有旅客使用HELLO CYCLING電輔車遊土庄，但島上坡度與還車點需先看App。",
+      "PTT實走提醒：早上參拜較少人，但參道店家約10點後才陸續開；炎熱季節不要再把栗林公園或丸龜城硬塞同一天。",
+    route: D(
+      "琴電琴平站",
+      "JR高松站",
+      "總本山善通寺|釜あげうどん 長田 in 香の香|JR多度津站",
+    ),
   },
   {
     t: "直島",
     night: "高松・1面",
-    h: "收完最後一面，再看瀨戶內藝術",
+    h: "港邊戶外藝術與地中美術館",
     sub: "高松港往返宮浦港；井蓋就在港口周邊，不需要先搭島內巴士。",
     stops: [
       {
@@ -373,43 +410,68 @@ export const days: Day[] = [
         m: "普通渡輪目前約50分鐘；船票先到先得，提早到港。",
         links: [["四國汽船", "https://shikokukisen.com/takamatsu-miyanoura/"]],
       },
-      { lid: "naoshima", m: "直島Pavilion附近，先拍完再開始島內行程。" },
+      { lid: "naoshima", m: "先看宮浦港旁的直島 Pavilion，再拍附近的井蓋。" },
       {
-        title: "本村／地中美術館／Benesse",
-        m: "擇一主題深逛；美術館門票與休館日先確認。",
-        optional: true,
+        title: "地中美術館",
+        m: "預約入場時段後，搭町營巴士到つつじ荘，再轉場內接駁。看完照回程船班倒推返回宮浦港的時間。",
+        links: [
+          ["地中美術館與預約", "https://benesse-artsite.jp/art/chichu.html"],
+          ["直島交通", "https://naoshima.net/ja/planning/"],
+        ],
       },
       {
         title: "宮浦港 → 高松港",
         m: "島內巴士容量有限，回程至少保留一班船的緩衝。",
       },
     ],
-    tip: "出發前確認美術館的年末開館日；若休館，可比較 D7 或 D9 的開館與船班再調整。",
+    tip: "出發前確認美術館年末開館日。若地中美術館約不到，可改到本村散步，再搭車回宮浦港。",
   },
   {
-    t: "高松備援日",
-    night: "高松",
-    h: "把不確定性留在最後",
-    sub: "優先補收井蓋，也可留給因天候延期的離島行程；全收齊後再安排高松市區。",
+    t: "中讚三站＋高松跨年",
+    night: "高松・3面",
+    h: "上午收中讚井蓋，晚上在高松參拜",
+    sub: "走 JR 予讚線收坂出、宇多津、丸龜。下午回高松，留出補收與跨年參拜時間。",
     stops: [
+      { lid: "sakaide", m: "出JR坂出站南口即達。" },
       {
-        title: "檢查18面進度",
-        m: "優先補高松、三木、坂出等容易由鐵路抵達的點。",
+        lid: "utazu",
+        m: "從 JR 宇多津站步行至臨海公園，收井蓋後走一段海邊步道看瀨戶大橋。海ホタル室內設施跨年休館。",
       },
       {
-        title: "栗林公園",
-        m: "無缺漏且至少有半天才安排；完整南北庭園建議抓2.5–3小時，掬月亭可休息。",
-        links: [["導航", G("栗林公園")]],
+        title: "本格手打うどん おか泉",
+        m: "宇多津人氣店；PTT旅記曾遇約30人排隊但翻桌快。是否前往依排隊與列車時間決定。",
+        links: [["導航", G("本格手打うどん おか泉")]],
         optional: true,
       },
+      { lid: "marugame", m: "JR丸龜站旁。" },
       {
-        title: "Pokémon Center／商店街補貨",
-        m: "若 D1 抵達太晚，今日可補逛；先確認當日營業時間。",
-        optional: true,
+        title: "丸龜城",
+        m: "由車站步行看石垣與天守。2026 年 12 月起本丸有鋪面工程，登城當天先確認通行公告。",
+        links: [
+          [
+            "丸龜市工程公告",
+            "https://www.city.marugame.lg.jp/site/castle/47717.html",
+          ],
+          ["導航", G("丸龜城")],
+        ],
+      },
+      {
+        title: "石清尾八幡宮跨年參拜",
+        m: "12/31 官網列出 15:00 大祓式與 16:00 除夜祭。想體驗午夜初詣，可在晚餐後再出門，過午夜參拜後步行或搭事先安排的車回飯店。",
+        links: [
+          ["神社行事公告", "https://iwaseo.com/"],
+          ["交通與地圖", "https://iwaseo.com/traffic.php"],
+        ],
       },
     ],
+    tip: "若想參加下午祭典，提早回高松並縮短丸龜城停留。補收以順路的井蓋為主。",
     field:
-      "PTT實走普遍認為栗林公園2小時仍偏趕，且夏季曝曬明顯；不要和金刀比羅宮完整登山排在同一天。",
+      "PTT近期遊記認為丸龜城護城河與石垣值得看，但城內展示不算多；重點是城郭、石垣與登高景觀。",
+    route: D(
+      "JR高松站",
+      "JR高松站",
+      "JR坂出站|宇多津臨海公園|丸龜城|石清尾八幡宮",
+    ),
   },
   {
     t: "返程",
@@ -417,6 +479,12 @@ export const days: Day[] = [
     h: "從高松市區前往機場",
     sub: `日本時間 ${bookedTrip.takeoffTime} 從高松機場起飛。早餐後退房，預計 10:26 抵達機場。`,
     stops: [
+      {
+        title: "サンポート高松港邊廣場",
+        m: "若從 JR 高松站搭機場巴士且已退房，可在站旁的港邊散步 15–20 分鐘，09:25 回到高松站排隊。若從瓦町上車，可直接去巴士站。",
+        links: [["港區步行地圖", "https://www.sunport-hall.jp/access/"]],
+        optional: true,
+      },
       {
         title: "高松站 → 高松機場",
         m: "1/1 可搭 09:41 從 JR 高松站 3 號站牌出發的機場利木津巴士，同一班 09:54 停瓦町 2 號站牌，10:26 抵達高松機場。從高松站上車可提早排隊搭 09:35 或 09:38 的班次。",
@@ -450,6 +518,7 @@ export interface Day {
   tip?: string;
   field?: string;
   route?: string;
+  cyclingTrack?: [number, number][];
 }
 
 export type PrepPart = string | { text: string; url: string };
@@ -494,4 +563,24 @@ export const prepItems: PrepPart[][] = [
   ["確認直島美術館開館日與預約"],
   ["下載離線地圖並截圖18面座標"],
   ["準備現金：部分巴士、渡輪或高速船未必支援IC卡"],
+  [
+    "預約 ",
+    { text: "小豆島環島單車", url: takamatsuBikeRental },
+    "，確認取還車、充電器與 ",
+    {
+      text: "坂手／古江住宿的單車停放",
+      url: "https://bayresort-shodoshima.jp/access/",
+    },
+  ],
+  [
+    "下載 ",
+    { text: "小豆島環島 GPX", url: shodoshimaCycling },
+    "，出發前確認 ",
+    { text: "高松—土庄渡輪", url: tonoshoFerry },
+    " 和 ",
+    {
+      text: "道路通行規制",
+      url: "https://www.pref.kagawa.lg.jp/douro/tuukoukisei/tuukoukisei.html",
+    },
+  ],
 ];

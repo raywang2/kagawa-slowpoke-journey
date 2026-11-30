@@ -1,7 +1,15 @@
 import L from "leaflet";
 import { installFullscreen } from "./fullscreen";
 import "leaflet/dist/leaflet.css";
-import { days, lids, imgBase, pokemonCenter, G, type LidId } from "./data";
+import {
+  days,
+  lids,
+  imgBase,
+  pokemonCenter,
+  shodoshimaCycling,
+  G,
+  type LidId,
+} from "./data";
 
 const colors = [
   "#a63359",
@@ -29,12 +37,12 @@ const transport = [
   "機場巴士 → 市區步行",
   "JR 高德線 → 琴電志度線／長尾線 → 步行",
   "琴電琴平線 → 步行／短程接駁 → 預約計程車",
-  "琴電 → JR 土讚線／予讚線 → 步行",
-  "JR 予讚線 → 步行",
+  "高松 → 土庄渡輪 → 單車經大部與福田到坂手（約 55 公里）",
+  "單車經小豆島南岸與西岸回土庄（約 28 公里） → 高松渡輪",
   "JR → 社區巴士 → 粟島渡輪 → JR",
-  "高松渡輪 → 池田港 → 橄欖巴士 → 土庄港渡輪",
+  "琴電 → JR 土讚線／予讚線 → 步行",
   "高松港 ↔ 宮浦港渡輪 → 步行／島內巴士",
-  "依缺漏補收，或在高松市區散步",
+  "JR 予讚線收中讚三面 → 回高松跨年",
   "高松站 → 機場利木津巴士 → 高松機場",
 ];
 
@@ -150,13 +158,19 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     const route = selected === null ? undefined : routes[selected - 1];
     const bufferDay = selected === 9;
     const returnDay = selected === days.length;
-    const visible = numbered.filter((point) =>
-      bufferDay
-        ? !completed.has(point.id)
-        : selected === null || point.route.number === selected,
-    );
+    const cyclingTrack = route?.day.cyclingTrack;
+    const pending = bufferDay
+      ? numbered.filter(({ id }) => !completed.has(id))
+      : [];
+    const visible =
+      selected === null
+        ? numbered
+        : [
+            ...numbered.filter((point) => point.route.number === selected),
+            ...pending.filter((point) => point.route.number !== selected),
+          ];
     visiblePoints = visible.map((point) => coordinates(point.id));
-    // D9 with everything collected still keeps a helpful regional view.
+    if (cyclingTrack) visiblePoints.push(...cyclingTrack);
     if (!visiblePoints.length)
       visiblePoints = numbered.map((point) => coordinates(point.id));
     if (selected === null || selected === 1 || bufferDay) {
@@ -167,13 +181,20 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     title.textContent = route
       ? `D${route.number}｜${route.day.t}`
       : "18 面井蓋，一張地圖看懂";
-    summary.textContent = bufferDay
-      ? `尚有 ${visible.length} 面待收集。點選地點查看位置，再依當日交通安排補收。`
-      : route
-        ? (transport[route.number - 1] ?? "")
-        : "以高松為住宿基地，沿鐵路向東西延伸，再分日搭船前往三座離島。點選每日卡片，查看當天收集順序。";
+    summary.textContent = route
+      ? transport[route.number - 1]
+      : "以高松為住宿基地，沿鐵路向東西延伸，再分日搭船前往三座離島。點選每日卡片，查看當天行程。";
+    if (bufferDay)
+      summary.append(`。全程尚有 ${pending.length} 面待收集，可順路補收。`);
 
-    if (!bufferDay) {
+    if (cyclingTrack && route) {
+      L.polyline(cyclingTrack, {
+        color: route.color,
+        weight: 4,
+        opacity: 0.9,
+        interactive: false,
+      }).addTo(lines);
+    } else {
       for (const item of routes.filter(
         (r) => selected === null || r.number === selected,
       )) {
@@ -242,7 +263,11 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "map-stop";
-        button.innerHTML = `<span class="map-stop-number" style="--route-color:${point.route.color}">${label}</span><span><b>${lid.n}${done ? " ✓" : ""}</b><small>${lid.loc}</small></span><span aria-hidden="true">↗</span>`;
+        const location =
+          bufferDay && point.route.number !== selected
+            ? `補收｜${lid.loc}`
+            : lid.loc;
+        button.innerHTML = `<span class="map-stop-number" style="--route-color:${point.route.color}">${label}</span><span><b>${lid.n}${done ? " ✓" : ""}</b><small>${location}</small></span><span aria-hidden="true">↗</span>`;
         button.addEventListener("click", () => {
           map.setView(coordinates(point.id), 15, { animate: false });
           marker.openPopup();
@@ -260,17 +285,24 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
         const description = item.ids.length
           ? item.ids.map((id) => lids[id].n).join(" → ")
           : transport[item.number - 1];
-        button.innerHTML = `<span class="map-day-number" style="--route-color:${item.color}">D${item.number}</span><span><b>${item.day.t}</b><small>${description}</small></span><span class="map-day-count">${item.ids.length ? `${item.ids.length} 面` : item.number === days.length ? "機場" : "備援"}</span>`;
+        button.innerHTML = `<span class="map-day-number" style="--route-color:${item.color}">D${item.number}</span><span><b>${item.day.t}</b><small>${description}</small></span><span class="map-day-count">${item.ids.length ? `${item.ids.length} 面` : item.day.cyclingTrack ? "單車" : "機場"}</span>`;
         button.addEventListener("click", () => onSelectDay(item.number));
         li.append(button);
         list.append(li);
       }
-    } else if ((bufferDay && !visible.length) || returnDay) {
+    } else if (cyclingTrack || returnDay) {
       const item = document.createElement("li");
       item.className = "map-empty";
-      item.textContent = returnDay
-        ? "接駁資訊與機場巴士時刻表連結請看下方 D10 行程。"
-        : "18 面全部收集完成！今天可以安排高松市區散步。";
+      if (cyclingTrack) {
+        const link = document.createElement("a");
+        link.textContent = "官方環島路線與 GPX ↗";
+        link.href = shodoshimaCycling;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        item.append(link);
+      } else {
+        item.textContent = "接駁資訊與機場巴士時刻表連結請看下方 D10 行程。";
+      }
       list.append(item);
     }
     if (refit) fit();
