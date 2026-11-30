@@ -8,10 +8,16 @@ import {
   imgBase,
   pokemonCenter,
   slowpokePost,
+  shikokuAquarium,
   shodoshimaCycling,
   G,
   type LidId,
+  type ItineraryPlace,
 } from "./data";
+
+type PlaceBadge = { label: string; className: string };
+const postBadge = { label: "郵", className: "slowpoke-post-badge" };
+const aquariumBadge = { label: "水", className: "aquarium-badge" };
 
 const colors = [
   "#a63359",
@@ -44,7 +50,7 @@ const transport = [
   "JR → 社區巴士 → 粟島渡輪 → JR",
   "琴電 → JR 土讚線／予讚線 → 步行",
   "高松港 ↔ 宮浦港渡輪 → 步行／島內巴士",
-  "JR 予讚線收中讚三面 → 回高松跨年",
+  "JR 予讚線 → 宇多津臨海公園・四國水族館 → 丸龜 → 高松跨年",
   "高松站 → 機場利木津巴士 → 高松機場",
 ];
 
@@ -166,7 +172,7 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     marker: L.Marker,
     name: string,
     detail: string,
-    badge: { label: string; className: string },
+    badge: PlaceBadge,
   ) {
     const item = document.createElement("li");
     const button = document.createElement("button");
@@ -187,42 +193,35 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     list.append(item);
   }
 
-  function addSlowpokePost() {
-    const marker = L.marker(slowpokePost.coordinates, {
-      title: slowpokePost.name,
+  function addItineraryPlace(place: ItineraryPlace, badge: PlaceBadge) {
+    visiblePoints.push(place.coordinates);
+    const marker = L.marker(place.coordinates, {
+      title: place.name,
       icon: L.divIcon({
-        className: "slowpoke-post-marker",
-        html: '<span class="map-stop-number slowpoke-post-badge" aria-hidden="true">郵</span>',
+        className: "itinerary-place-marker",
+        html: `<span class="map-stop-number ${badge.className}" aria-hidden="true">${badge.label}</span>`,
         iconSize: [44, 44],
         iconAnchor: [22, 22],
         popupAnchor: [0, -23],
       }),
     }).addTo(markers);
-    marker.getElement()?.setAttribute("aria-label", slowpokePost.name);
+    marker.getElement()?.setAttribute("aria-label", place.name);
     const popup = document.createElement("div");
     popup.className = "map-popup";
     const heading = document.createElement("strong");
-    heading.textContent = slowpokePost.name;
+    heading.textContent = place.name;
     const address = document.createElement("p");
-    address.textContent = `${slowpokePost.location}｜${slowpokePost.address}`;
+    address.textContent = `${place.location}｜${place.address}`;
     const note = document.createElement("p");
-    note.textContent = slowpokePost.description;
+    note.textContent = place.description;
     popup.append(
       heading,
       address,
       note,
-      externalLink("香川縣觀光協會資訊 ↗", slowpokePost.website),
-      externalLink(
-        "在 Google Maps 開啟位置 ↗",
-        G(slowpokePost.coordinates.join(",")),
-      ),
+      externalLink("官方資訊 ↗", place.website),
+      externalLink("在 Google Maps 開啟位置 ↗", G(place.coordinates.join(","))),
     );
-    marker.bindPopup(popup);
-    if (selected === 1)
-      addPlaceToList(marker, slowpokePost.name, slowpokePost.location, {
-        label: "郵",
-        className: "slowpoke-post-badge",
-      });
+    return marker.bindPopup(popup);
   }
 
   function renderShops() {
@@ -326,8 +325,23 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
       addPokemonCenter();
     }
     if (selected === null || selected === 1) {
-      visiblePoints.push(slowpokePost.coordinates);
-      addSlowpokePost();
+      const marker = addItineraryPlace(slowpokePost, postBadge);
+      if (selected === 1)
+        addPlaceToList(
+          marker,
+          slowpokePost.name,
+          slowpokePost.location,
+          postBadge,
+        );
+    }
+    if (bufferDay) {
+      const marker = addItineraryPlace(shikokuAquarium, aquariumBadge);
+      addPlaceToList(
+        marker,
+        shikokuAquarium.name,
+        shikokuAquarium.location,
+        aquariumBadge,
+      );
     }
 
     title.textContent = route

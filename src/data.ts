@@ -21,13 +21,31 @@ export const pokemonCenter = {
   website: "https://shop.pokemon.co.jp/en/shop/pokemoncenter-kagawa/",
 };
 
-export const slowpokePost = {
+export interface ItineraryPlace {
+  name: string;
+  address: string;
+  location: string;
+  coordinates: [number, number];
+  website: string;
+  description: string;
+}
+
+export const slowpokePost: ItineraryPlace = {
   name: "呆呆獸郵筒（ヤドンのポスト）",
   address: "香川県高松市内町1-15",
   location: "高松中央郵便局門口",
-  coordinates: [34.346406, 134.050533] satisfies [number, number],
+  coordinates: [34.346406, 134.050533],
   website: "https://yadon.my-kagawa.jp/topics/post.php",
   description: "可拍照或寄明信片。郵筒在戶外，路過就能看到。",
+};
+
+export const shikokuAquarium: ItineraryPlace = {
+  name: "四國水族館",
+  address: "香川県綾歌郡宇多津町浜一番丁4",
+  location: "宇多津臨海公園・JR 宇多津站北口步行約 12 分鐘",
+  coordinates: [34.3126414, 133.8079825],
+  website: "https://shikoku-aquarium.jp/tc/",
+  description: "官網營業時間 09:00–18:00（17:30 最後入館），成人 ¥2,600。",
 };
 
 export const lids = {
@@ -445,15 +463,26 @@ export const days: Day[] = [
     tip: "出發前確認美術館年末開館日。若地中美術館約不到，可改到本村散步，再搭車回宮浦港。",
   },
   {
-    t: "中讚三站＋高松跨年",
+    t: "四國水族館＋高松跨年",
     night: "高松・3面",
-    h: "上午收中讚井蓋，晚上在高松參拜",
-    sub: "走 JR 予讚線收坂出、宇多津、丸龜。下午回高松，留出補收與跨年參拜時間。",
+    h: "上午逛四國水族館，晚上在高松參拜",
+    sub: "走 JR 予讚線收坂出、宇多津、丸龜三面井蓋。上午留約兩小時給水族館，下午回高松。",
     stops: [
       { lid: "sakaide", m: "出JR坂出站南口即達。" },
       {
         lid: "utazu",
-        m: "從 JR 宇多津站步行至臨海公園，收井蓋後走一段海邊步道看瀨戶大橋。海ホタル室內設施跨年休館。",
+        m: "從 JR 宇多津站北口步行到臨海公園，先收井蓋再進水族館。海ホタル室內設施跨年休館。",
+      },
+      {
+        title: shikokuAquarium.name,
+        m: `建議 09:30–11:30，先看「綿津見之景」與水母區，再到海豚池看 11:00 場，節目以當日公告為準。${shikokuAquarium.description}`,
+        links: [
+          ["繁中官網", shikokuAquarium.website],
+          ["營業時間", "https://shikoku-aquarium.jp/schedule/"],
+          ["門票", "https://shikoku-aquarium.jp/ticket/"],
+          ["海豚表演時刻", "https://shikoku-aquarium.jp/attraction/"],
+          ["導航", G(shikokuAquarium.coordinates.join(","))],
+        ],
       },
       {
         title: "本格手打うどん おか泉",
@@ -464,7 +493,7 @@ export const days: Day[] = [
       { lid: "marugame", m: "JR丸龜站旁。" },
       {
         title: "丸龜城",
-        m: "由車站步行看石垣與天守。2026 年 12 月起本丸有鋪面工程，登城當天先確認通行公告。",
+        m: "午餐後視時間由車站步行看石垣與天守。2026 年 12 月起本丸有鋪面工程，登城當天先確認通行公告。",
         links: [
           [
             "丸龜市工程公告",
@@ -472,6 +501,7 @@ export const days: Day[] = [
           ],
           ["導航", G("丸龜城")],
         ],
+        optional: true,
       },
       {
         title: "石清尾八幡宮跨年參拜",
@@ -482,13 +512,13 @@ export const days: Day[] = [
         ],
       },
     ],
-    tip: "若想參加下午祭典，提早回高松並縮短丸龜城停留。補收以順路的井蓋為主。",
+    tip: "若想趕上 15:00 大祓式，丸龜只收車站旁井蓋，午餐後搭車回高松。若打算午夜初詣，下午可逛丸龜城。",
     field:
       "PTT近期遊記認為丸龜城護城河與石垣值得看，但城內展示不算多；重點是城郭、石垣與登高景觀。",
     route: D(
       "JR高松站",
       "JR高松站",
-      "JR坂出站|宇多津臨海公園|丸龜城|石清尾八幡宮",
+      "JR坂出站|宇多津臨海公園|四国水族館|JR丸亀站|石清尾八幡宮",
     ),
   },
   {

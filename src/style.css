@@ -881,7 +881,7 @@ main {
   color: var(--muted);
 }
 .mascot-shop-marker,
-.slowpoke-post-marker {
+.itinerary-place-marker {
   display: grid;
   place-items: center;
 }
@@ -891,8 +891,11 @@ main {
 .slowpoke-post-badge {
   --route-color: #962a44;
 }
+.aquarium-badge {
+  --route-color: #245b99;
+}
 .mascot-shop-marker .mascot-shop-badge,
-.slowpoke-post-marker .slowpoke-post-badge {
+.itinerary-place-marker .map-stop-number {
   border: 2px solid white;
   box-shadow: 0 2px 6px #0005;
 }
