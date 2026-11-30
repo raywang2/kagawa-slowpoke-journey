@@ -1,7 +1,9 @@
 export const imgBase = "https://local.pokemon.jp/img/p/manhole/";
 export const bookedTrip = {
   departure: "2026-12-23",
+  arrivalTime: "12:20",
   returnDate: "2027-01-01",
+  takeoffTime: "13:20",
 };
 
 // Coordinates are from the Google Maps link on the official shop page.
@@ -131,8 +133,18 @@ export const days: Day[] = [
     t: "抵達高松",
     night: "高松・1面",
     h: "先取得主角與官方周邊",
-    sub: "抵達日不跨縣移動；機場巴士進市區，步行完成兩個核心點。",
+    sub: `日本時間 ${bookedTrip.arrivalTime} 抵達高松機場。下午進市區放行李，再步行收井蓋和逛寶可夢中心。`,
     stops: [
+      {
+        title: "高松機場 → 高松市區",
+        m: "12/23 的機場利木津巴士可搭 13:20（機場 2 號站牌），13:55 到瓦町、14:10 到 JR 高松站。入境或提領行李較久就搭下一班。",
+        links: [
+          [
+            "琴電巴士｜高松站方向時刻表",
+            "https://www.kotoden.co.jp/publichtm/bus/limousine/2012/pdf/20261201nobori.pdf",
+          ],
+        ],
+      },
       { lid: "takamatsu", m: "從瓦町站步行；井蓋在商店街交會處附近。" },
       {
         title: pokemonCenter.englishName,
@@ -403,15 +415,15 @@ export const days: Day[] = [
     t: "返程",
     night: null,
     h: "從高松市區前往機場",
-    sub: "退房後按航班時間出發，預留機場報到與交通緩衝。",
+    sub: `日本時間 ${bookedTrip.takeoffTime} 從高松機場起飛。早餐後退房，預計 10:26 抵達機場。`,
     stops: [
       {
         title: "高松站 → 高松機場",
-        m: "搭機場利木津巴士；出發前確認當日班次能配合報到時間。",
+        m: "1/1 可搭 09:41 從 JR 高松站 3 號站牌出發的機場利木津巴士，同一班 09:54 停瓦町 2 號站牌，10:26 抵達高松機場。從高松站上車可提早排隊搭 09:35 或 09:38 的班次。",
         links: [
           [
-            "官方機場巴士",
-            "https://www.kotoden.co.jp/publichtm/bus/limousine/index-en.html",
+            "琴電巴士｜機場方向時刻表",
+            "https://www.kotoden.co.jp/publichtm/bus/limousine/2012/pdf/20261201kudari-1.pdf",
           ],
         ],
       },

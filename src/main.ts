@@ -205,7 +205,7 @@ const shortDate = new Intl.DateTimeFormat("zh-TW", {
 const bookedDeparture = fullDate.format(new Date(bookedTrip.departure));
 const bookedReturn = fullDate.format(new Date(bookedTrip.returnDate));
 requiredElement("#bookedDates").textContent =
-  `機票已訂｜${bookedDeparture}出發・${bookedReturn}返程`;
+  `機票已訂｜${bookedDeparture} ${bookedTrip.arrivalTime} 抵達高松・${bookedReturn} ${bookedTrip.takeoffTime} 從高松起飛（日本時間）`;
 date.value = localStorage.getItem(dateKey) || bookedTrip.departure;
 function dateInfo() {
   date.value ||= bookedTrip.departure;
@@ -227,7 +227,7 @@ function dateInfo() {
   dayDate.setUTCDate(dayDate.getUTCDate() - 1);
   dateNote.textContent =
     date.value === bookedTrip.departure
-      ? "請確認離島船班、美術館的年末開館日，以及元旦的機場巴士班次。"
+      ? "機場巴士班次見 D1 和 D10。離島船班與美術館請以年末公告為準。"
       : `試排日期，預計於 ${fullDate.format(dayDate)}返程。`;
 }
 date.addEventListener("change", dateInfo);
