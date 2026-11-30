@@ -72,7 +72,7 @@ const dayOptions = days.map((d, idx) => {
   const p = document.createElement("section");
   p.className = "panel" + (n === 1 ? " active" : "");
   p.dataset.panel = String(n);
-  p.innerHTML = `<aside class="card day-aside"><div class="day-no">${String(n).padStart(2, "0")}</div><div><div class="day-label">${d.t}</div><time class="night"></time>${d.night ? `<div class="night">住宿｜${d.night}</div>` : ""}</div></aside><article class="card day-main"><h3>${d.h}</h3><p class="subtitle">${d.sub}</p><div class="timeline">${stops}</div>${d.tip ? `<div class="tip">${d.tip}</div>` : ""}${d.field ? `<div class="field-note"><b>PTT實旅補充：</b>${d.field}</div>` : ""}${d.route ? `<a class="btn route-btn" target="_blank" href="${d.route}">開啟整日大眾運輸路線</a>` : ""}</article>`;
+  p.innerHTML = `<aside class="card day-aside"><div class="day-no">${String(n).padStart(2, "0")}</div><div><div class="day-label">${d.t}</div><time class="night"></time>${d.night ? `<div class="night">住宿｜${d.night}</div>` : ""}</div></aside><article class="card day-main"><h3>${d.h}</h3><p class="subtitle">${d.sub}</p><p class="bike-plan"><strong>單車｜</strong>${d.bike}</p><div class="timeline">${stops}</div>${d.tip ? `<div class="tip">${d.tip}</div>` : ""}${d.field ? `<div class="field-note"><b>PTT實旅補充：</b>${d.field}</div>` : ""}${d.route ? `<a class="btn route-btn" target="_blank" href="${d.route}">開啟整日大眾運輸路線</a>` : ""}</article>`;
   panelBox.appendChild(p);
   return option;
 });
@@ -148,7 +148,9 @@ prepItems.forEach((parts, i) => {
   prep.append(label);
 });
 const checks = [
-    ...document.querySelectorAll<HTMLInputElement>("input[type=checkbox]"),
+    ...document.querySelectorAll<HTMLInputElement>(
+      "input[data-lid], #prep input[type=checkbox]",
+    ),
   ],
   saved = loadChecks();
 function checkStorageKey(check: HTMLInputElement) {

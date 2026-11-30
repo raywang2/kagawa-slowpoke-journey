@@ -723,6 +723,7 @@ main {
   flex-wrap: wrap;
 }
 .map-day-picker select,
+.map-bike-toggle,
 .map-controls button,
 .map-status button {
   font: inherit;
@@ -736,6 +737,29 @@ main {
 }
 .map-controls button:hover {
   background: #ffe4ec;
+}
+.map-bike-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.map-bike-toggle input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+.map-bike-toggle:has(input:checked) {
+  border-color: var(--blue);
+  background: #e7edf9;
+}
+.map-bike-toggle:has(input:focus-visible),
+.bike-station-marker:focus-visible,
+.bike-cluster-marker:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 12px;
 }
 .map-layout {
   display: grid;
@@ -847,7 +871,9 @@ main {
   color: var(--muted);
 }
 .mascot-shop-marker,
-.itinerary-place-marker {
+.itinerary-place-marker,
+.bike-station-marker,
+.bike-cluster-marker {
   display: grid;
   place-items: center;
 }
@@ -860,8 +886,15 @@ main {
 .aquarium-badge {
   --route-color: #245b99;
 }
+.bike-station-marker .map-stop-number,
+.bike-cluster-marker .map-stop-number {
+  --route-color: #3a3f81;
+  border-radius: 50%;
+}
 .mascot-shop-marker .mascot-shop-badge,
-.itinerary-place-marker .map-stop-number {
+.itinerary-place-marker .map-stop-number,
+.bike-station-marker .map-stop-number,
+.bike-cluster-marker .map-stop-number {
   border: 2px solid white;
   box-shadow: 0 2px 6px #0005;
 }
@@ -873,6 +906,16 @@ main {
   margin: 0;
   color: var(--muted);
   font-size: 12px;
+}
+.map-bike-hint {
+  padding-top: 0;
+}
+.bike-plan {
+  margin: 0 0 18px;
+  padding: 10px 14px;
+  border-left: 3px solid #3a3f81;
+  border-radius: 0 8px 8px 0;
+  background: #eef0fa;
 }
 .map-line-key {
   display: inline-block;

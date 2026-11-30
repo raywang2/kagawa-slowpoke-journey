@@ -1,6 +1,8 @@
 import L from "leaflet";
+import { MarkerClusterGroup } from "leaflet.markercluster";
 import { installFullscreen } from "./fullscreen";
 import { mascotShops, mascotShopList } from "./mascot-shops";
+import helloCycling from "./hello-cycling-stations.json";
 import "leaflet/dist/leaflet.css";
 import {
   days,
@@ -81,6 +83,8 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
   const centerButton = requiredElement("mapCenterFocus", HTMLButtonElement);
   const routeHint = requiredElement("mapHint", HTMLElement);
   const shopHint = requiredElement("mapShopHint", HTMLElement);
+  const bikeToggle = requiredElement("mapBikeLayer", HTMLInputElement);
+  const bikeHint = requiredElement("mapBikeHint", HTMLElement);
 
   const map = L.map(container, {
     scrollWheelZoom: false,
@@ -107,6 +111,7 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
   });
   // Keep shop markers below the manhole marker pane (Leaflet z-index 600).
   map.createPane("shopMarkers").style.zIndex = "590";
+  map.createPane("bikeMarkers").style.zIndex = "580";
   const markers = L.layerGroup().addTo(map);
   const markerById = new Map<LidId, L.Marker>();
   const lines = L.layerGroup().addTo(map);
@@ -151,12 +156,15 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
   }
 
   function fit() {
-    if (visiblePoints.length)
-      map.fitBounds(L.latLngBounds(visiblePoints), {
-        padding: [36, 36],
-        maxZoom: 14,
-        animate: false,
-      });
+    if (!visiblePoints.length) return;
+    const bounds = L.latLngBounds(visiblePoints);
+    if (selected === null && bikeToggle.checked)
+      bounds.extend(bikeLayer.getBounds());
+    map.fitBounds(bounds, {
+      padding: [36, 36],
+      maxZoom: 14,
+      animate: false,
+    });
   }
 
   function externalLink(text: string, url: string) {
@@ -167,6 +175,81 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     link.rel = "noopener noreferrer";
     return link;
   }
+
+  const bikeIcon = L.divIcon({
+    className: "bike-station-marker",
+    html: '<span class="map-stop-number" aria-hidden="true">車</span>',
+    iconSize: [44, 44],
+    iconAnchor: [22, 22],
+    popupAnchor: [0, -23],
+  });
+  // The package declares its base class for Leaflet 2, while its runtime also supports 1.9.
+  const bikeLayer = new MarkerClusterGroup({
+    clusterPane: "bikeMarkers",
+    maxClusterRadius: 44,
+    animate: false,
+    showCoverageOnHover: false,
+    clusterLabel: (cluster) => `${cluster.getChildCount()} 個單車站點`,
+    iconCreateFunction: (cluster) =>
+      L.divIcon({
+        className: "bike-cluster-marker",
+        html: `<span class="map-stop-number" aria-hidden="true">${cluster.getChildCount()}</span>`,
+        iconSize: [44, 44],
+        iconAnchor: [22, 22],
+      }),
+  }) as MarkerClusterGroup & L.FeatureGroup;
+  const stations = Object.entries(helloCycling.municipalities).flatMap(
+    ([municipality, ports]) =>
+      ports.map((port) => {
+        const marker = L.marker([port.latitude, port.longitude], {
+          icon: bikeIcon,
+          pane: "bikeMarkers",
+          title: `HELLO CYCLING｜${port.name}`,
+        });
+        marker.on("add", () =>
+          marker
+            .getElement()
+            ?.setAttribute("aria-label", marker.options.title ?? port.name),
+        );
+        const popup = document.createElement("div");
+        popup.className = "map-popup";
+        const name = document.createElement("strong");
+        name.textContent = port.name;
+        const address = document.createElement("p");
+        address.textContent = port.address;
+        popup.append(
+          name,
+          address,
+          externalLink(
+            "HELLO CYCLING 官方站點 ↗",
+            helloCycling.source + encodeURIComponent(municipality),
+          ),
+          externalLink(
+            "在 Google Maps 開啟位置 ↗",
+            G(`${port.latitude},${port.longitude}`),
+          ),
+        );
+        return marker.bindPopup(popup);
+      }),
+  );
+  bikeLayer.addLayers(stations);
+  bikeHint.append(
+    `「車」為單車站，數字表示附近站點數。共 ${stations.length} 站（${helloCycling.checkedOn} 核對），即時車輛、電量與還車空位請查 App。 `,
+    externalLink("HELLO CYCLING 香川站點 ↗", helloCycling.source),
+  );
+  function showBikeLayer() {
+    if (bikeToggle.checked) bikeLayer.addTo(map);
+    else bikeLayer.remove();
+    bikeHint.hidden = !bikeToggle.checked;
+  }
+  function saveBikeLayer() {
+    localStorage.setItem("kagawa-bike-layer", String(bikeToggle.checked));
+    showBikeLayer();
+    if (selected === null && bikeToggle.checked) fit();
+  }
+  bikeToggle.checked = localStorage.getItem("kagawa-bike-layer") === "true";
+  bikeToggle.addEventListener("change", saveBikeLayer);
+  showBikeLayer();
 
   function addPlaceToList(
     marker: L.Marker,
@@ -498,6 +581,7 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
 
   if (import.meta.hot)
     import.meta.hot.dispose(() => {
+      bikeToggle.removeEventListener("change", saveBikeLayer);
       cleanupFullscreen();
       observer.disconnect();
       map.remove();

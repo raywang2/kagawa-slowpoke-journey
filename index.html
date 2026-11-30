@@ -103,6 +103,14 @@
             <h2 id="routeMapHeading">路線地圖</h2>
           </div>
           <div class="map-controls">
+            <label class="map-bike-toggle">
+              <input
+                type="checkbox"
+                id="mapBikeLayer"
+                aria-controls="routeMap"
+              />
+              HELLO CYCLING
+            </label>
             <button type="button" id="mapFit">重設視野</button>
             <button
               type="button"
@@ -158,6 +166,7 @@
         <p class="map-hint" id="mapShopHint" hidden>
           點選「買」或清單中的販售點，可查看店名、地址與導航。
         </p>
+        <p class="map-hint map-bike-hint" id="mapBikeHint" hidden></p>
       </section>
       <p id="itineraryHint" class="itinerary-hint">
         選擇 D1–D10，即可同時查看當日地圖與詳細行程。
