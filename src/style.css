@@ -813,6 +813,10 @@ main {
   color: var(--muted);
   font-size: 13px;
 }
+#mapSummary a {
+  display: block;
+  margin-top: 4px;
+}
 #mapStops {
   list-style: none;
   padding: 0;
@@ -875,6 +879,20 @@ main {
   font-size: 11px;
   white-space: nowrap;
   color: var(--muted);
+}
+.mascot-shop-marker {
+  display: grid;
+  place-items: center;
+}
+.mascot-shop-badge {
+  --route-color: #14645b;
+}
+.mascot-shop-marker .mascot-shop-badge {
+  border: 2px solid white;
+  box-shadow: 0 2px 6px #0005;
+}
+.map-center-focus[hidden] {
+  display: none;
 }
 .map-hint {
   padding: 14px 24px;

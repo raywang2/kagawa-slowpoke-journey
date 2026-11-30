@@ -85,9 +85,11 @@ const routeMap = createRouteMap((day) => showDay(day));
 function showDay(value: string | number) {
   const parsed = Number(value);
   const n =
-    Number.isInteger(parsed) && parsed >= 1 && parsed <= days.length
-      ? String(parsed)
-      : "all";
+    value === "shops"
+      ? value
+      : Number.isInteger(parsed) && parsed >= 1 && parsed <= days.length
+        ? String(parsed)
+        : "all";
   document
     .querySelectorAll<HTMLButtonElement>(".tab")
     .forEach((x) =>
@@ -99,9 +101,9 @@ function showDay(value: string | number) {
       x.classList.toggle("active", x.dataset.panel === String(n)),
     );
   localStorage.setItem("kagawa-day", n);
-  panelBox.hidden = n === "all";
-  requiredElement("#itineraryHint").hidden = n !== "all";
-  routeMap.setDay(n === "all" ? null : Number(n));
+  panelBox.hidden = n === "all" || n === "shops";
+  requiredElement("#itineraryHint").hidden = !panelBox.hidden;
+  routeMap.setDay(n === "shops" ? n : n === "all" ? null : Number(n));
 }
 tabBox.addEventListener("click", (e) => {
   const b =

@@ -1,5 +1,6 @@
 import L from "leaflet";
 import { installFullscreen } from "./fullscreen";
+import { mascotShops, mascotShopList } from "./mascot-shops";
 import "leaflet/dist/leaflet.css";
 import {
   days,
@@ -71,6 +72,8 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
   const fitButton = requiredElement("mapFit", HTMLElement);
   const retryButton = requiredElement("mapRetry", HTMLElement);
   const centerButton = requiredElement("mapCenterFocus", HTMLButtonElement);
+  const routeHint = requiredElement("mapHint", HTMLElement);
+  const shopHint = requiredElement("mapShopHint", HTMLElement);
 
   const map = L.map(container, {
     scrollWheelZoom: false,
@@ -100,7 +103,7 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
   const markers = L.layerGroup().addTo(map);
   const markerById = new Map<LidId, L.Marker>();
   const lines = L.layerGroup().addTo(map);
-  let selected: number | null = null;
+  let selected: number | "shops" | null = null;
   let completed = new Set<LidId>();
   let visiblePoints: L.LatLngTuple[] = [];
   let centerMarker: L.Marker | undefined;
@@ -149,12 +152,104 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
       });
   }
 
+  function externalLink(text: string, url: string) {
+    const link = document.createElement("a");
+    link.textContent = text;
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    return link;
+  }
+
+  function renderShops() {
+    title.textContent = "呆呆獸吉祥物娃娃販售點";
+    summary.replaceChildren(
+      `共 ${mascotShops.length} 個地點。庫存及年末年初營業時間請向各店確認。`,
+      externalLink("三英貿易販售名單（2026/8/28）↗", mascotShopList),
+    );
+    list.scrollTop = 0;
+    visiblePoints = mascotShops.map((shop) => shop.coordinates);
+    const icon = L.divIcon({
+      className: "mascot-shop-marker",
+      html: '<span class="map-stop-number mascot-shop-badge" aria-hidden="true">買</span>',
+      iconSize: [44, 44],
+      iconAnchor: [22, 22],
+      popupAnchor: [0, -23],
+    });
+
+    for (const shop of mascotShops) {
+      const marker = L.marker(shop.coordinates, {
+        icon,
+        title: shop.name,
+        riseOnHover: true,
+      }).addTo(markers);
+      marker.getElement()?.setAttribute("aria-label", shop.name);
+      const popup = document.createElement("div");
+      popup.className = "map-popup";
+      const heading = document.createElement("strong");
+      heading.textContent = shop.name;
+      const address = document.createElement("p");
+      address.textContent = shop.address;
+      popup.append(heading, address);
+      if (shop.note) {
+        const note = document.createElement("p");
+        note.textContent = shop.note;
+        popup.append(note);
+      }
+      if (shop.website)
+        popup.append(externalLink("店舖與交通資訊 ↗", shop.website));
+      popup.append(
+        externalLink(
+          "在 Google Maps 開啟位置 ↗",
+          G(shop.coordinates.join(",")),
+        ),
+      );
+      marker.bindPopup(popup);
+
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "map-stop";
+      button.innerHTML =
+        '<span class="map-stop-number mascot-shop-badge" aria-hidden="true">買</span><span><b></b><small></small></span><span aria-hidden="true">↗</span>';
+      button.querySelector("b")!.textContent = shop.name;
+      button.querySelector("small")!.textContent = shop.area;
+      button.addEventListener("click", () => {
+        map.setView(shop.coordinates, 17, { animate: false });
+        marker.openPopup();
+      });
+      item.append(button);
+      list.append(item);
+    }
+  }
+
   function render(refit = true) {
     markers.clearLayers();
     centerMarker = undefined;
     markerById.clear();
     lines.clearLayers();
     list.replaceChildren();
+    const showingShops = selected === "shops";
+    centerButton.hidden = showingShops;
+    routeHint.hidden = showingShops;
+    shopHint.hidden = !showingShops;
+    container.setAttribute(
+      "aria-label",
+      showingShops ? "呆呆獸娃娃販售地圖" : "香川井蓋收集路線互動地圖",
+    );
+    container.setAttribute(
+      "aria-describedby",
+      showingShops ? shopHint.id : routeHint.id,
+    );
+    list.setAttribute(
+      "aria-label",
+      showingShops ? "呆呆獸娃娃販售點" : "地圖路線與收集順序",
+    );
+    if (selected === "shops") {
+      renderShops();
+      if (refit) fit();
+      return;
+    }
     const route = selected === null ? undefined : routes[selected - 1];
     const bufferDay = selected === 9;
     const returnDay = selected === days.length;
@@ -345,13 +440,13 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
       map.setView(coordinates(id), 16, { animate: false });
       markerById.get(id)?.openPopup();
     },
-    setDay(day: number | null) {
+    setDay(day: number | "shops" | null) {
       selected = day;
       render();
     },
     setCompleted(ids: LidId[]) {
       completed = new Set(ids);
-      render(false);
+      if (selected !== "shops") render(false);
     },
   };
 }
