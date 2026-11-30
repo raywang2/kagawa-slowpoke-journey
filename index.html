@@ -11,7 +11,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
-    <title>香川尋找呆呆獸｜9天8夜・不自駕版</title>
+    <title>香川尋找呆呆獸｜10天9夜・不自駕版</title>
   </head>
   <body>
     <header class="hero">
@@ -20,7 +20,8 @@
         <h1>香川・尋找<span>呆呆獸之旅</span></h1>
         <div class="hero-grid">
           <p class="lead">
-            9天8夜、全程不自駕。以高松連住8晚，用JR、琴電、社區巴士與渡輪分區收集香川全部18面「ポケふた」，只在沒有固定大眾運輸的滿濃町保留短程計程車。
+            <strong id="bookedDates"></strong><br />
+            10天9夜、全程不自駕。以高松連住9晚，用JR、琴電、社區巴士與渡輪分區收集香川全部18面「ポケふた」，只在沒有固定大眾運輸的滿濃町保留短程計程車。
           </p>
           <div class="stamp">
             <div><strong>18</strong>面全制霸</div>
@@ -51,9 +52,9 @@
     <main class="shell" id="plan">
       <section class="grid2">
         <article class="card pad">
-          <h2>一間飯店，八條放射路線</h2>
+          <h2>以高松為住宿基地</h2>
           <div class="route-strip">
-            <span class="route-pill">高松 8晚</span><span class="arrow">→</span
+            <span class="route-pill">高松 9晚</span><span class="arrow">→</span
             ><span class="route-pill">JR東西線</span
             ><span class="arrow">＋</span><span class="route-pill">琴電</span
             ><span class="arrow">＋</span
@@ -71,16 +72,14 @@
             <li><b>最難的是滿濃町：</b>從琴平／岡田站往返計程車最實際。</li>
             <li><b>最脆弱的是粟島：</b>JR、社區巴士及船班必須逐段銜接。</li>
             <li>直島美術館多數週一休；粟島週日班次可能較少。</li>
-            <li>未提供日期前，本頁不虛構精確車次。</li>
+            <li>年末年始的交通班次與景點營業時間請查官方公告。</li>
           </ul>
         </aside>
       </section>
       <section class="card planner">
-        <label for="tripDate">預計出發日</label
+        <label for="tripDate">行程起始日</label
         ><input id="tripDate" type="date" />
-        <div class="date-note" id="dateNote">
-          輸入日期後會顯示星期；再依休館日交換D7、D8或D9。
-        </div>
+        <div class="date-note" id="dateNote" aria-live="polite"></div>
       </section>
       <div class="day-head">
         <div>
@@ -149,7 +148,7 @@
         </p>
       </section>
       <p id="itineraryHint" class="itinerary-hint">
-        選擇 D1–D9，即可同時查看當日地圖與詳細行程。
+        選擇 D1–D10，即可同時查看當日地圖與詳細行程。
       </p>
       <div id="panels" hidden></div>
       <section class="summary">
@@ -235,7 +234,7 @@
       </section>
     </main>
     <footer class="footer shell">
-      這是無日期版路線骨架。車次、休館、船況及臨時移設可能變動；訂票與出發前請再開官方連結確認。
+      車次、休館、船況及井蓋位置可能變動，出發前請再開官方連結確認。
     </footer>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script type="module" src="/src/main.ts"></script>

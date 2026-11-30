@@ -1,4 +1,9 @@
 export const imgBase = "https://local.pokemon.jp/img/p/manhole/";
+export const bookedTrip = {
+  departure: "2026-12-23",
+  returnDate: "2027-01-01",
+};
+
 // Coordinates are from the Google Maps link on the official shop page.
 export const pokemonCenter = {
   name: "香川寶可夢中心",
@@ -301,7 +306,7 @@ export const days: Day[] = [
         optional: true,
       },
     ],
-    tip: "如果日期落在班次不利的星期，把這天與D9交換；不要臨場賭轉乘。",
+    tip: "若巴士與船班無法銜接，查過年末班表後再考慮與 D9 交換。",
     field:
       "PTT實旅提醒：高屋神社天空鳥居接駁有人數限制，熱門日可能提早售罄，且道路施工或季節會停駛；本方案不把它當成必達點。父母濱則需潮汐與預約回程交通，另列為替代行程。",
   },
@@ -367,13 +372,13 @@ export const days: Day[] = [
         m: "島內巴士容量有限，回程至少保留一班船的緩衝。",
       },
     ],
-    tip: "多數美術館週一休館；若D8是週一，可與D7或D9交換。",
+    tip: "出發前確認美術館的年末開館日；若休館，可比較 D7 或 D9 的開館與船班再調整。",
   },
   {
-    t: "緩衝＋返程",
-    night: "高松機場",
+    t: "高松備援日",
+    night: "高松",
     h: "把不確定性留在最後",
-    sub: "先補缺漏；全部完成且航班夠晚，再安排一個高松經典景點。",
+    sub: "優先補收井蓋，也可留給因天候延期的離島行程；全收齊後再安排高松市區。",
     stops: [
       {
         title: "檢查18面進度",
@@ -387,12 +392,22 @@ export const days: Day[] = [
       },
       {
         title: "Pokémon Center／商店街補貨",
-        m: "若D1抵達太晚，今日補逛；也可改吃最後一碗市區烏龍麵。",
+        m: "若 D1 抵達太晚，今日可補逛；先確認當日營業時間。",
         optional: true,
       },
+    ],
+    field:
+      "PTT實走普遍認為栗林公園2小時仍偏趕，且夏季曝曬明顯；不要和金刀比羅宮完整登山排在同一天。",
+  },
+  {
+    t: "返程",
+    night: null,
+    h: "從高松市區前往機場",
+    sub: "退房後按航班時間出發，預留機場報到與交通緩衝。",
+    stops: [
       {
         title: "高松站 → 高松機場",
-        m: "搭機場利木津巴士；班表每月配合航班調整。",
+        m: "搭機場利木津巴士；出發前確認當日班次能配合報到時間。",
         links: [
           [
             "官方機場巴士",
@@ -401,9 +416,6 @@ export const days: Day[] = [
         ],
       },
     ],
-    tip: "若回程是午前航班，請把D9當純返程日，粟島或直島的天候備援將不存在。",
-    field:
-      "PTT實走普遍認為栗林公園2小時仍偏趕，且夏季曝曬明顯；不要和金刀比羅宮完整登山排在同一天。",
   },
 ];
 
@@ -419,7 +431,7 @@ export interface Stop {
 
 export interface Day {
   t: string;
-  night: string;
+  night: string | null;
   h: string;
   sub: string;
   stops: Stop[];
@@ -437,7 +449,7 @@ const awashimaFerry =
 
 export const prepItems: PrepPart[][] = [
   [
-    "依旅行日期重查 ",
+    "確認年末年始的 ",
     {
       text: "JR",
       url: "https://www.jr-shikoku.co.jp/01_trainbus/jikoku/index.html",

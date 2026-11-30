@@ -34,7 +34,8 @@ const transport = [
   "JR → 社區巴士 → 粟島渡輪 → JR",
   "高松渡輪 → 池田港 → 橄欖巴士 → 土庄港渡輪",
   "高松港 ↔ 宮浦港渡輪 → 步行／島內巴士",
-  "依缺漏補收 → 機場利木津巴士",
+  "依缺漏補收，或在高松市區散步",
+  "高松站 → 機場利木津巴士 → 高松機場",
 ];
 
 function coordinates(id: LidId): L.LatLngTuple {
@@ -148,6 +149,7 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     list.replaceChildren();
     const route = selected === null ? undefined : routes[selected - 1];
     const bufferDay = selected === 9;
+    const returnDay = selected === days.length;
     const visible = numbered.filter((point) =>
       bufferDay
         ? !completed.has(point.id)
@@ -166,7 +168,7 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
       ? `D${route.number}｜${route.day.t}`
       : "18 面井蓋，一張地圖看懂";
     summary.textContent = bufferDay
-      ? `尚有 ${visible.length} 面待收集。點選地點查看位置，再依航班時間安排補收；全部完成即可保留返程緩衝。`
+      ? `尚有 ${visible.length} 面待收集。點選地點查看位置，再依當日交通安排補收。`
       : route
         ? (transport[route.number - 1] ?? "")
         : "以高松為住宿基地，沿鐵路向東西延伸，再分日搭船前往三座離島。點選每日卡片，查看當天收集順序。";
@@ -255,15 +257,20 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "map-day";
-        button.innerHTML = `<span class="map-day-number" style="--route-color:${item.color}">D${item.number}</span><span><b>${item.day.t}</b><small>${item.ids.length ? item.ids.map((id) => lids[id].n).join(" → ") : "補收缺漏・預留返程緩衝"}</small></span><span class="map-day-count">${item.ids.length ? `${item.ids.length} 面` : "備援"}</span>`;
+        const description = item.ids.length
+          ? item.ids.map((id) => lids[id].n).join(" → ")
+          : transport[item.number - 1];
+        button.innerHTML = `<span class="map-day-number" style="--route-color:${item.color}">D${item.number}</span><span><b>${item.day.t}</b><small>${description}</small></span><span class="map-day-count">${item.ids.length ? `${item.ids.length} 面` : item.number === days.length ? "機場" : "備援"}</span>`;
         button.addEventListener("click", () => onSelectDay(item.number));
         li.append(button);
         list.append(li);
       }
-    } else if (bufferDay && !visible.length) {
+    } else if ((bufferDay && !visible.length) || returnDay) {
       const item = document.createElement("li");
       item.className = "map-empty";
-      item.textContent = "18 面全部收集完成！今天可以安心安排高松散步與返程。";
+      item.textContent = returnDay
+        ? "接駁資訊與機場巴士時刻表連結請看下方 D10 行程。"
+        : "18 面全部收集完成！今天可以安排高松市區散步。";
       list.append(item);
     }
     if (refit) fit();

@@ -1,6 +1,14 @@
 import { createRouteMap } from "./route-map";
 import "./style.css";
-import { days, lids, imgBase, G, prepItems, type LidId } from "./data";
+import {
+  bookedTrip,
+  days,
+  lids,
+  imgBase,
+  G,
+  prepItems,
+  type LidId,
+} from "./data";
 
 function requiredElement<T extends HTMLElement>(
   selector: string,
@@ -47,8 +55,6 @@ days.forEach((d, idx) => {
   tab.type = "button";
   tab.className = "tab";
   tab.dataset.day = String(n);
-  tab.textContent = `D${n}`;
-  tab.title = `D${n}｜${d.t}`;
   tab.setAttribute("aria-pressed", "false");
   tabBox.appendChild(tab);
   let stops = "";
@@ -70,7 +76,7 @@ days.forEach((d, idx) => {
   const p = document.createElement("section");
   p.className = "panel" + (n === 1 ? " active" : "");
   p.dataset.panel = String(n);
-  p.innerHTML = `<aside class="card day-aside"><div class="day-no">${String(n).padStart(2, "0")}</div><div><div class="day-label">${d.t}</div><div class="night">住宿｜${d.night}</div></div></aside><article class="card day-main"><h3>${d.h}</h3><p class="subtitle">${d.sub}</p><div class="timeline">${stops}</div>${d.tip ? `<div class="tip">${d.tip}</div>` : ""}${d.field ? `<div class="field-note"><b>PTT實旅補充：</b>${d.field}</div>` : ""}${d.route ? `<a class="btn route-btn" target="_blank" href="${d.route}">開啟整日大眾運輸路線</a>` : ""}</article>`;
+  p.innerHTML = `<aside class="card day-aside"><div class="day-no">${String(n).padStart(2, "0")}</div><div><div class="day-label">${d.t}</div><time class="night"></time>${d.night ? `<div class="night">住宿｜${d.night}</div>` : ""}</div></aside><article class="card day-main"><h3>${d.h}</h3><p class="subtitle">${d.sub}</p><div class="timeline">${stops}</div>${d.tip ? `<div class="tip">${d.tip}</div>` : ""}${d.field ? `<div class="field-note"><b>PTT實旅補充：</b>${d.field}</div>` : ""}${d.route ? `<a class="btn route-btn" target="_blank" href="${d.route}">開啟整日大眾運輸路線</a>` : ""}</article>`;
   panelBox.appendChild(p);
 });
 if (sequence !== 18) console.error("Poké Lid count mismatch", sequence);
@@ -183,22 +189,46 @@ function update() {
 update();
 const date = requiredElement("#tripDate", HTMLInputElement),
   dateNote = requiredElement("#dateNote");
-date.value = localStorage.getItem("kagawa-date") || "";
+const dateKey = `kagawa-date-${bookedTrip.departure}`;
+const fullDate = new Intl.DateTimeFormat("zh-TW", {
+  year: "numeric",
+  month: "numeric",
+  day: "numeric",
+  weekday: "short",
+  timeZone: "UTC",
+});
+const shortDate = new Intl.DateTimeFormat("zh-TW", {
+  month: "numeric",
+  day: "numeric",
+  timeZone: "UTC",
+});
+const bookedDeparture = fullDate.format(new Date(bookedTrip.departure));
+const bookedReturn = fullDate.format(new Date(bookedTrip.returnDate));
+requiredElement("#bookedDates").textContent =
+  `機票已訂｜${bookedDeparture}出發・${bookedReturn}返程`;
+date.value = localStorage.getItem(dateKey) || bookedTrip.departure;
 function dateInfo() {
-  localStorage.setItem("kagawa-date", date.value);
-  if (!date.value) {
-    dateNote.textContent = "輸入日期後會顯示星期；再依休館日交換D7、D8或D9。";
-    return;
-  }
-  const start = new Date(date.value + "T12:00:00");
-  const end = new Date(start);
-  end.setDate(start.getDate() + 8);
-  const f = new Intl.DateTimeFormat("zh-TW", {
-    month: "long",
-    day: "numeric",
-    weekday: "short",
+  date.value ||= bookedTrip.departure;
+  localStorage.setItem(dateKey, date.value);
+  const dayDate = new Date(date.value);
+  days.forEach((day, index) => {
+    const dayNumber = index + 1;
+    const tab = requiredElement(`[data-day="${dayNumber}"]`);
+    const time = requiredElement(
+      `[data-panel="${dayNumber}"] time`,
+      HTMLTimeElement,
+    );
+    time.dateTime = dayDate.toISOString().split("T")[0];
+    time.textContent = fullDate.format(dayDate);
+    tab.textContent = `D${dayNumber} · ${shortDate.format(dayDate)}`;
+    tab.title = `${time.textContent}｜${day.t}`;
+    dayDate.setUTCDate(dayDate.getUTCDate() + 1);
   });
-  dateNote.textContent = `${f.format(start)}出發 → ${f.format(end)}返程。請特別檢查D6粟島與D8直島是否遇週日／週一。`;
+  dayDate.setUTCDate(dayDate.getUTCDate() - 1);
+  dateNote.textContent =
+    date.value === bookedTrip.departure
+      ? "請確認離島船班、美術館的年末開館日，以及元旦的機場巴士班次。"
+      : `試排日期，預計於 ${fullDate.format(dayDate)}返程。`;
 }
 date.addEventListener("change", dateInfo);
 dateInfo();
@@ -214,7 +244,7 @@ requiredElement("#startBtn").addEventListener("click", () =>
 requiredElement("#shareBtn").addEventListener("click", async () => {
   const data = {
     title: document.title,
-    text: "香川9天8夜尋找呆呆獸・不自駕18面全制霸",
+    text: `香川10天9夜尋找呆呆獸・${bookedTrip.departure} 至 ${bookedTrip.returnDate}`,
     url: location.href,
   };
   try {
