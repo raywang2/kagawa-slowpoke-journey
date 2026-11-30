@@ -21,6 +21,11 @@ export const pokemonCenter = {
   website: "https://shop.pokemon.co.jp/en/shop/pokemoncenter-kagawa/",
 };
 
+export interface PlaceBadge {
+  label: string;
+  className: string;
+}
+
 export interface ItineraryPlace {
   name: string;
   address: string;
@@ -28,7 +33,13 @@ export interface ItineraryPlace {
   coordinates: [number, number];
   website: string;
   description: string;
+  badge: PlaceBadge;
 }
+
+const spotBadge: PlaceBadge = { label: "景", className: "spot-badge" };
+const portBadge: PlaceBadge = { label: "港", className: "transit-badge" };
+const stationBadge: PlaceBadge = { label: "站", className: "transit-badge" };
+const airportBadge: PlaceBadge = { label: "機", className: "transit-badge" };
 
 export const slowpokePost: ItineraryPlace = {
   name: "呆呆獸郵筒（ヤドンのポスト）",
@@ -37,6 +48,7 @@ export const slowpokePost: ItineraryPlace = {
   coordinates: [34.346406, 134.050533],
   website: "https://yadon.my-kagawa.jp/topics/post.php",
   description: "可拍照或寄明信片。郵筒在戶外，路過就能看到。",
+  badge: { label: "郵", className: "slowpoke-post-badge" },
 };
 
 export const shikokuAquarium: ItineraryPlace = {
@@ -46,6 +58,127 @@ export const shikokuAquarium: ItineraryPlace = {
   coordinates: [34.3126414, 133.8079825],
   website: "https://shikoku-aquarium.jp/tc/",
   description: "官網營業時間 09:00–18:00（17:30 最後入館），成人 ¥2,600。",
+  badge: { label: "水", className: "aquarium-badge" },
+};
+
+const shidoji: ItineraryPlace = {
+  name: "志度寺",
+  address: "香川県さぬき市志度1102",
+  location: "JR 志度站步行約 10 分鐘",
+  coordinates: [34.3236, 134.1796],
+  website: "https://shidoji.or.jp/access/",
+  description: "四國八十八箇所第 86 番札所，可看五重塔與仁王門。",
+  badge: spotBadge,
+};
+
+const tonoshoPort: ItineraryPlace = {
+  name: "土庄港",
+  address: "香川県小豆郡土庄町甲6194-10",
+  location: "小豆島渡輪進出港・環島起終點",
+  coordinates: [34.4892, 134.1719],
+  website: "https://www.shikokuferry.com/route2",
+  description: "往返高松港的一般渡輪碼頭，單車可隨船上下。",
+  badge: portBadge,
+};
+
+const osakaCastleStonePark: ItineraryPlace = {
+  name: "大坂城殘石記念公園",
+  address: "香川県小豆郡土庄町小海甲909-1",
+  location: "小豆島北岸・道之驛",
+  coordinates: [34.5339, 134.2421],
+  website: "https://setouchivelo.jp/route/route-291/",
+  description: "保留大阪城築城時期的採石遺跡，適合北岸途中休息補水。",
+  badge: spotBadge,
+};
+
+const fukudaPort: ItineraryPlace = {
+  name: "福田港",
+  address: "香川県小豆郡小豆島町福田",
+  location: "小豆島東北岸・午餐補給點",
+  coordinates: [34.5428, 134.3444],
+  website: "https://setouchivelo.jp/route/route-291/",
+  description: "經大部抵達東北岸港口，短停看海與用餐後轉往東岸。",
+  badge: portBadge,
+};
+
+const sakatePort: ItineraryPlace = {
+  name: "坂手港（坂手／古江住宿區）",
+  address: "香川県小豆郡小豆島町坂手",
+  location: "小豆島東南岸・D4 終點與 D5 起點",
+  coordinates: [34.4561, 134.3208],
+  website: "https://bayresort-shodoshima.jp/access/",
+  description: "環島第一天終點周邊，入住坂手／古江一帶。",
+  badge: portBadge,
+};
+
+const marukinMuseum: ItineraryPlace = {
+  name: "馬爾金醬油紀念館",
+  address: "香川県小豆郡小豆島町苗羽甲1850",
+  location: "醬油之鄉・09:00 開館",
+  coordinates: [34.466965, 134.319195],
+  website: "https://marukin.moritakk.com/kinenkan/",
+  description: "合掌造木造醬油廠改建的紀念館，12/29 起跨年休館。",
+  badge: spotBadge,
+};
+
+const olivePark: ItineraryPlace = {
+  name: "小豆島橄欖公園",
+  address: "香川県小豆郡小豆島町西村甲1941-1",
+  location: "小豆島南岸・道之驛",
+  coordinates: [34.472886, 134.273674],
+  website: "https://www.olive-pk.jp/",
+  description: "希臘風車廣場與瀨戶內海景觀，園區有小段上坡。",
+  badge: spotBadge,
+};
+
+const sudaPort: ItineraryPlace = {
+  name: "須田港",
+  address: "香川県三豊市詫間町須田",
+  location: "粟島汽船乘船處",
+  coordinates: [34.234, 133.652],
+  website: "https://www.city.mitoyo.lg.jp/kakuka/seisaku/koutsuu/1_1/1_3/2670.html",
+  description: "由 JR 詫間站搭社區巴士抵達，轉乘渡輪前往粟島。",
+  badge: portBadge,
+};
+
+const chichuMuseum: ItineraryPlace = {
+  name: "地中美術館",
+  address: "香川県香川郡直島町3449-1",
+  location: "直島南岸・採預約入場制",
+  coordinates: [34.4498, 133.9858],
+  website: "https://benesse-artsite.jp/art/chichu.html",
+  description: "安藤忠雄設計的地下美術館，由宮浦港搭町營巴士轉接駁前往。",
+  badge: spotBadge,
+};
+
+const iwaseoShrine: ItineraryPlace = {
+  name: "石清尾八幡宮",
+  address: "香川県高松市宮脇町1-30-3",
+  location: "高松市宮脇町・跨年參拜",
+  coordinates: [34.3374, 134.0344],
+  website: "https://iwaseo.com/",
+  description: "高松市氏神神社，12/31 有 15:00 大祓式、16:00 除夜祭與午夜初詣。",
+  badge: spotBadge,
+};
+
+const takamatsuStation: ItineraryPlace = {
+  name: "JR 高松站・サンポート高松",
+  address: "香川県高松市浜ノ町1-20",
+  location: "機場利木津巴士 3 號站牌與港邊廣場",
+  coordinates: [34.350683, 134.046939],
+  website: "https://www.sunport-hall.jp/access/",
+  description: "1/1 返程從 3 號站牌搭利木津巴士前往高松機場，車站旁可短走港邊。",
+  badge: stationBadge,
+};
+
+const takamatsuAirport: ItineraryPlace = {
+  name: "高松機場",
+  address: "香川県高松市香南町岡1312-7",
+  location: "國際線返程起飛 13:20",
+  coordinates: [34.218705, 134.018547],
+  website: "https://www.takamatsu-airport.com/",
+  description: "搭 09:41 利木津巴士預計 10:26 抵達航廈，辦理登機手續。",
+  badge: airportBadge,
 };
 
 export const lids = {
@@ -197,6 +330,7 @@ export const days: Day[] = [
       {
         title: slowpokePost.name,
         m: `從玉藻公園往丸龜町商店街途中，順路停在${slowpokePost.location}。${slowpokePost.description}`,
+        place: slowpokePost,
         links: [
           ["香川縣觀光協會資訊", slowpokePost.website],
           ["導航", G(slowpokePost.coordinates.join(","))],
@@ -233,6 +367,7 @@ export const days: Day[] = [
       {
         title: "志度寺",
         m: "從 JR 志度站步行約 10 分鐘。看五重塔與仁王門後，從琴電志度站搭車回瓦町。",
+        place: shidoji,
         links: [
           ["寺方交通", "https://shidoji.or.jp/access/"],
           ["導航", G("志度寺")],
@@ -282,16 +417,19 @@ export const days: Day[] = [
       {
         title: "高松港 → 土庄港",
         m: "建議搭 07:20 一般渡輪，08:20 抵達。帶車請提早到港買票，成人連單車單程 ¥1,070，自行車按現場順序上船。",
+        place: tonoshoPort,
         links: [["官方渡輪時刻與票價", tonoshoFerry]],
       },
       {
         title: "大坂城殘石記念公園",
         m: "從土庄沿北岸騎到公園，看大阪城築城留下的採石遺跡，在這裡休息並補水。",
+        place: osakaCastleStonePark,
         links: [["導航", G("道の駅 大坂城残石記念公園")]],
       },
       {
         title: "福田海岸・福田港",
         m: "經大部到福田，短停看海、吃自備午餐，再依官方 GPX 騎東岸到坂手。出發前帶足水和補給。",
+        place: fukudaPort,
         links: [
           ["導航", G("小豆島 福田港")],
           ["官方環島路線與 GPX", shodoshimaCycling],
@@ -300,6 +438,7 @@ export const days: Day[] = [
       {
         title: "坂手／古江入住",
         m: "目標 16:00 前抵達。先確認住宿的單車停放、電輔車充電與晚餐安排。",
+        place: sakatePort,
         links: [
           [
             "ベイリゾートホテル小豆島停車資訊",
@@ -321,11 +460,13 @@ export const days: Day[] = [
       {
         title: "醬油之鄉・馬爾金醬油紀念館",
         m: "從坂手沿灣岸往草壁途中參觀醬油工廠舊倉庫。紀念館 09:00 開館，已公告 12/29 起跨年休館。",
+        place: marukinMuseum,
         links: [["紀念館開館資訊", "https://marukin.moritakk.com/kinenkan/"]],
       },
       {
         title: "小豆島橄欖公園",
         m: "上坡進風車廣場拍照，在公園停約 30 分鐘，再往ふるさと村。",
+        place: olivePark,
         links: [["導航", G("道の駅 小豆島オリーブ公園")]],
       },
       {
@@ -346,6 +487,7 @@ export const days: Day[] = [
       {
         title: "土庄港 → 高松港",
         m: "以 15:45 一般渡輪為目標，16:45 回到高松。若行程延後，可搭 16:30 班次，17:30 抵達，再依約定時間還車。",
+        place: tonoshoPort,
         links: [
           ["官方渡輪時刻與票價", tonoshoFerry],
           ["官方環島路線與 GPX", shodoshimaCycling],
@@ -364,6 +506,7 @@ export const days: Day[] = [
       {
         title: "高松 → JR詫間 → 須田港",
         m: "只採用能接上粟島汽船的班次；假日／週日班次另查。",
+        place: sudaPort,
         links: [
           [
             "社區巴士",
@@ -458,6 +601,7 @@ export const days: Day[] = [
       {
         title: "地中美術館",
         m: "預約入場時段後，搭町營巴士到つつじ荘，再轉場內接駁。看完照回程船班倒推返回宮浦港的時間。",
+        place: chichuMuseum,
         links: [
           ["地中美術館與預約", "https://benesse-artsite.jp/art/chichu.html"],
           ["直島交通", "https://naoshima.net/ja/planning/"],
@@ -485,6 +629,7 @@ export const days: Day[] = [
       {
         title: shikokuAquarium.name,
         m: `建議 09:30–11:30，先看「綿津見之景」與水母區，再到海豚池看 11:00 場，節目以當日公告為準。${shikokuAquarium.description}`,
+        place: shikokuAquarium,
         links: [
           ["繁中官網", shikokuAquarium.website],
           ["營業時間", "https://shikoku-aquarium.jp/schedule/"],
@@ -515,6 +660,7 @@ export const days: Day[] = [
       {
         title: "石清尾八幡宮跨年參拜",
         m: "12/31 官網列出 15:00 大祓式與 16:00 除夜祭。想體驗午夜初詣，可在晚餐後再出門，過午夜參拜後步行或搭事先安排的車回飯店。",
+        place: iwaseoShrine,
         links: [
           ["神社行事公告", "https://iwaseo.com/"],
           ["交通與地圖", "https://iwaseo.com/traffic.php"],
@@ -540,12 +686,14 @@ export const days: Day[] = [
       {
         title: "サンポート高松港邊廣場",
         m: "若從 JR 高松站搭機場巴士且已退房，可在站旁的港邊散步 15–20 分鐘，09:25 回到高松站排隊。若從瓦町上車，可直接去巴士站。",
+        place: takamatsuStation,
         links: [["港區步行地圖", "https://www.sunport-hall.jp/access/"]],
         optional: true,
       },
       {
         title: "高松站 → 高松機場",
         m: "1/1 可搭 09:41 從 JR 高松站 3 號站牌出發的機場利木津巴士，同一班 09:54 停瓦町 2 號站牌，10:26 抵達高松機場。從高松站上車可提早排隊搭 09:35 或 09:38 的班次。",
+        place: takamatsuAirport,
         links: [
           [
             "琴電巴士｜機場方向時刻表",
@@ -563,6 +711,7 @@ export interface Stop {
   lid?: LidId;
   title?: string;
   m: string;
+  place?: ItineraryPlace;
   links?: [label: string, url: string][];
   optional?: boolean;
 }

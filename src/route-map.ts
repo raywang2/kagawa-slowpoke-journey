@@ -10,16 +10,12 @@ import {
   imgBase,
   pokemonCenter,
   slowpokePost,
-  shikokuAquarium,
   shodoshimaCycling,
   G,
   type LidId,
   type ItineraryPlace,
+  type PlaceBadge,
 } from "./data";
-
-type PlaceBadge = { label: string; className: string };
-const postBadge = { label: "郵", className: "slowpoke-post-badge" };
-const aquariumBadge = { label: "水", className: "aquarium-badge" };
 
 const colors = [
   "#a63359",
@@ -282,10 +278,13 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     list.append(item);
   }
 
-  function addItineraryPlace(place: ItineraryPlace, badge: PlaceBadge) {
+  function addItineraryPlace(place: ItineraryPlace) {
+    const { badge } = place;
     visiblePoints.push(place.coordinates);
     const marker = L.marker(place.coordinates, {
       title: place.name,
+      pane: "shopMarkers",
+      riseOnHover: true,
       icon: L.divIcon({
         className: "itinerary-place-marker",
         html: `<span class="map-stop-number ${badge.className}" aria-hidden="true">${badge.label}</span>`,
@@ -392,46 +391,20 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
       return;
     }
     const route = selected === null ? undefined : routes[selected - 1];
-    const bufferDay = selected === 9;
     const returnDay = selected === days.length;
     const cyclingTrack = route?.day.cyclingTrack;
-    const pending = bufferDay
-      ? numbered.filter(({ id }) => !completed.has(id))
-      : [];
     const visible =
       selected === null
         ? numbered
-        : [
-            ...numbered.filter((point) => point.route.number === selected),
-            ...pending.filter((point) => point.route.number !== selected),
-          ];
+        : numbered.filter((point) => point.route.number === selected);
+    const visibleById = new Map(visible.map((point) => [point.id, point]));
     visiblePoints = visible.map((point) => coordinates(point.id));
     if (cyclingTrack) visiblePoints.push(...cyclingTrack);
-    if (!visiblePoints.length)
-      visiblePoints = numbered.map((point) => coordinates(point.id));
-    if (selected === null || selected === 1 || bufferDay) {
+    if (selected === null || selected === 1) {
       visiblePoints.push(pokemonCenter.coordinates);
       addPokemonCenter();
     }
-    if (selected === null || selected === 1) {
-      const marker = addItineraryPlace(slowpokePost, postBadge);
-      if (selected === 1)
-        addPlaceToList(
-          marker,
-          slowpokePost.name,
-          slowpokePost.location,
-          postBadge,
-        );
-    }
-    if (bufferDay) {
-      const marker = addItineraryPlace(shikokuAquarium, aquariumBadge);
-      addPlaceToList(
-        marker,
-        shikokuAquarium.name,
-        shikokuAquarium.location,
-        aquariumBadge,
-      );
-    }
+    if (selected === null) addItineraryPlace(slowpokePost);
 
     title.textContent = route
       ? `D${route.number}｜${route.day.t}`
@@ -439,8 +412,6 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     summary.textContent = route
       ? transport[route.number - 1]
       : "以高松為住宿基地，沿鐵路向東西延伸，再分日搭船前往三座離島。點選每日卡片，查看當天行程。";
-    if (bufferDay)
-      summary.append(`。全程尚有 ${pending.length} 面待收集，可順路補收。`);
 
     if (cyclingTrack && route) {
       L.polyline(cyclingTrack, {
@@ -464,13 +435,11 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
       }
     }
 
-    for (const point of visible) {
+    function addLidMarker(point: (typeof numbered)[number]) {
       const lid = lids[point.id];
       const done = completed.has(point.id);
       const label =
-        selected === null || bufferDay
-          ? numbered.indexOf(point) + 1
-          : point.order;
+        selected === null ? numbered.indexOf(point) + 1 : point.order;
       const marker = L.marker(coordinates(point.id), {
         icon: L.divIcon({
           className: "route-marker",
@@ -512,26 +481,38 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
       popup.append(photo, heading, description, position, link, dayButton);
       marker.bindPopup(popup);
       markerById.set(point.id, marker);
-
-      if (selected !== null) {
-        const item = document.createElement("li");
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "map-stop";
-        const location =
-          bufferDay && point.route.number !== selected
-            ? `補收｜${lid.loc}`
-            : lid.loc;
-        button.innerHTML = `<span class="map-stop-number" style="--route-color:${point.route.color}">${label}</span><span><b>${lid.n}${done ? " ✓" : ""}</b><small>${location}</small></span><span aria-hidden="true">↗</span>`;
-        button.addEventListener("click", () => {
-          map.setView(coordinates(point.id), 15, { animate: false });
-          marker.openPopup();
-        });
-        item.append(button);
-        list.append(item);
-      }
+      return { marker, lid, done, label };
     }
-    if (selected === null) {
+
+    if (route) {
+      for (const stop of route.day.stops) {
+        if (stop.lid) {
+          const point = visibleById.get(stop.lid);
+          if (!point) continue;
+          const { marker, lid, done, label } = addLidMarker(point);
+          const item = document.createElement("li");
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "map-stop";
+          button.innerHTML = `<span class="map-stop-number" style="--route-color:${point.route.color}">${label}</span><span><b>${lid.n}${done ? " ✓" : ""}</b><small>${lid.loc}</small></span><span aria-hidden="true">↗</span>`;
+          button.addEventListener("click", () => {
+            map.setView(coordinates(point.id), 15, { animate: false });
+            marker.openPopup();
+          });
+          item.append(button);
+          list.append(item);
+        } else if (stop.place) {
+          const marker = addItineraryPlace(stop.place);
+          addPlaceToList(
+            marker,
+            stop.place.name,
+            stop.place.location,
+            stop.place.badge,
+          );
+        }
+      }
+    } else {
+      for (const point of visible) addLidMarker(point);
       for (const item of routes) {
         const li = document.createElement("li");
         const button = document.createElement("button");
@@ -545,7 +526,10 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
         li.append(button);
         list.append(li);
       }
-    } else if (cyclingTrack || returnDay) {
+    }
+    if (!visiblePoints.length)
+      visiblePoints = numbered.map((point) => coordinates(point.id));
+    if (selected !== null && (cyclingTrack || returnDay)) {
       const item = document.createElement("li");
       item.className = "map-empty";
       if (cyclingTrack) {

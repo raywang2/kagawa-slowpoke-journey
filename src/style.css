@@ -886,6 +886,12 @@ main {
 .aquarium-badge {
   --route-color: #245b99;
 }
+.spot-badge {
+  --route-color: #2b6b50;
+}
+.transit-badge {
+  --route-color: #4e467c;
+}
 .bike-station-marker .map-stop-number,
 .bike-cluster-marker .map-stop-number {
   --route-color: #3a3f81;
