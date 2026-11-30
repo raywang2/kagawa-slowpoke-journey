@@ -88,7 +88,7 @@
         <div>
           <h2 class="section-title">逐日行程</h2>
           <p>
-            使用路線地圖上方的日期按鈕，同步查看地圖與當日行程。景點補充參考實際遊記，並以官方資訊校正。
+            使用路線地圖上方的日期下拉選單，同步查看地圖與當日行程。景點補充參考實際遊記，並以官方資訊校正。
           </p>
         </div>
       </div>
@@ -114,19 +114,13 @@
             </button>
           </div>
         </div>
-        <nav class="day-nav map-day-nav" id="tabs" aria-label="地圖與行程日期">
-          <button type="button" class="tab" data-day="all" aria-pressed="true">
-            18 面全覽
-          </button>
-          <button
-            type="button"
-            class="tab"
-            data-day="shops"
-            aria-pressed="false"
-          >
-            娃娃販售點
-          </button>
-        </nav>
+        <div class="map-day-picker">
+          <label for="daySelect">地圖與行程日期</label>
+          <select id="daySelect" aria-controls="routeMap panels">
+            <option value="all">18 面全覽</option>
+            <option value="shops">娃娃販售點</option>
+          </select>
+        </div>
         <div class="map-layout">
           <div class="map-canvas-wrap">
             <div

@@ -42,21 +42,17 @@ function loadChecks(): Record<string, boolean> {
   }
 }
 
-const tabBox = requiredElement("#tabs"),
+const daySelect = requiredElement("#daySelect", HTMLSelectElement),
   panelBox = requiredElement("#panels");
 function lidHTML(k: LidId, i: number) {
   const x = lids[k];
   return `<div class="lid"><img loading="lazy" src="${imgBase + x.img}" alt="${x.n}寶可夢人孔蓋"><div><div class="lid-name">${x.n}<span class="pill">${i}/18</span></div><div class="meta">${x.loc}</div><div class="links"><a class="mini" target="_blank" href="${G(x.c)}">開啟位置</a></div></div><input type="checkbox" id="lid-${k}" data-lid="${k}" aria-label="標記${x.n}已完成"></div>`;
 }
 let sequence = 0;
-days.forEach((d, idx) => {
+const dayOptions = days.map((d, idx) => {
   const n = idx + 1;
-  const tab = document.createElement("button");
-  tab.type = "button";
-  tab.className = "tab";
-  tab.dataset.day = String(n);
-  tab.setAttribute("aria-pressed", "false");
-  tabBox.appendChild(tab);
+  const option = new Option("", String(n));
+  daySelect.add(option);
   let stops = "";
   d.stops.forEach((s) => {
     let body;
@@ -78,6 +74,7 @@ days.forEach((d, idx) => {
   p.dataset.panel = String(n);
   p.innerHTML = `<aside class="card day-aside"><div class="day-no">${String(n).padStart(2, "0")}</div><div><div class="day-label">${d.t}</div><time class="night"></time>${d.night ? `<div class="night">住宿｜${d.night}</div>` : ""}</div></aside><article class="card day-main"><h3>${d.h}</h3><p class="subtitle">${d.sub}</p><div class="timeline">${stops}</div>${d.tip ? `<div class="tip">${d.tip}</div>` : ""}${d.field ? `<div class="field-note"><b>PTT實旅補充：</b>${d.field}</div>` : ""}${d.route ? `<a class="btn route-btn" target="_blank" href="${d.route}">開啟整日大眾運輸路線</a>` : ""}</article>`;
   panelBox.appendChild(p);
+  return option;
 });
 if (sequence !== 18) console.error("Poké Lid count mismatch", sequence);
 const routeMap = createRouteMap((day) => showDay(day));
@@ -90,11 +87,7 @@ function showDay(value: string | number) {
       : Number.isInteger(parsed) && parsed >= 1 && parsed <= days.length
         ? String(parsed)
         : "all";
-  document
-    .querySelectorAll<HTMLButtonElement>(".tab")
-    .forEach((x) =>
-      x.setAttribute("aria-pressed", String(x.dataset.day === n)),
-    );
+  daySelect.value = n;
   document
     .querySelectorAll<HTMLElement>(".panel")
     .forEach((x) =>
@@ -105,13 +98,7 @@ function showDay(value: string | number) {
   requiredElement("#itineraryHint").hidden = !panelBox.hidden;
   routeMap.setDay(n === "shops" ? n : n === "all" ? null : Number(n));
 }
-tabBox.addEventListener("click", (e) => {
-  const b =
-    e.target instanceof Element
-      ? e.target.closest<HTMLButtonElement>(".tab")
-      : null;
-  if (b?.dataset.day) showDay(b.dataset.day);
-});
+daySelect.addEventListener("change", () => showDay(daySelect.value));
 // Restore one shared selection for both the map and the itinerary.
 const initialDay = localStorage.getItem("kagawa-day");
 showDay(initialDay || "all");
@@ -215,15 +202,15 @@ function dateInfo() {
   const dayDate = new Date(date.value);
   days.forEach((day, index) => {
     const dayNumber = index + 1;
-    const tab = requiredElement(`[data-day="${dayNumber}"]`);
+    const option = dayOptions[index];
     const time = requiredElement(
       `[data-panel="${dayNumber}"] time`,
       HTMLTimeElement,
     );
     time.dateTime = dayDate.toISOString().split("T")[0];
     time.textContent = fullDate.format(dayDate);
-    tab.textContent = `D${dayNumber} · ${shortDate.format(dayDate)}`;
-    tab.title = `${time.textContent}｜${day.t}`;
+    option.textContent = `D${dayNumber} · ${shortDate.format(dayDate)}`;
+    option.title = `${time.textContent}｜${day.t}`;
     dayDate.setUTCDate(dayDate.getUTCDate() + 1);
   });
   dayDate.setUTCDate(dayDate.getUTCDate() - 1);

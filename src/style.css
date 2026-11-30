@@ -291,32 +291,6 @@ main {
   margin: 0;
   color: var(--muted);
 }
-.day-nav {
-  display: flex;
-  gap: 9px;
-  overflow: auto;
-  padding: 7px 2px 15px;
-  scrollbar-width: none;
-}
-.day-nav::-webkit-scrollbar {
-  display: none;
-}
-.tab {
-  min-width: 68px;
-  min-height: 48px;
-  padding: 8px 13px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: #fff;
-  color: var(--muted);
-  font-weight: 900;
-  cursor: pointer;
-}
-.tab[aria-pressed="true"] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fff;
-}
 .panel {
   display: none;
   grid-template-columns: 218px 1fr;
@@ -681,7 +655,6 @@ main {
 @media print {
   .actions,
   .progress-wrap,
-  .day-nav,
   .route-btn,
   .planner,
   .toast {
@@ -749,11 +722,7 @@ main {
   gap: 10px;
   flex-wrap: wrap;
 }
-.map-controls label {
-  font-size: 13px;
-  font-weight: 800;
-}
-.map-controls select,
+.map-day-picker select,
 .map-controls button,
 .map-status button {
   font: inherit;
@@ -764,9 +733,6 @@ main {
   background: var(--cream);
   color: var(--ink);
   cursor: pointer;
-}
-.map-controls select {
-  max-width: 100%;
 }
 .map-controls button:hover {
   background: #ffe4ec;
@@ -1017,14 +983,6 @@ main {
     width: 100%;
     gap: 8px;
   }
-  .map-controls label {
-    width: 100%;
-  }
-  .map-controls select {
-    flex: 1;
-    min-width: 0;
-    width: 0;
-  }
   .map-layout {
     grid-template-columns: 1fr;
     height: auto;
@@ -1189,17 +1147,20 @@ main {
   border-radius: 14px;
 }
 
-.map-day-nav {
-  margin: 0;
+.map-day-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding: 0 24px 18px;
   flex-shrink: 0;
 }
-.map-day-nav .tab {
-  flex-shrink: 0;
+.map-day-picker label {
+  font-size: 14px;
+  font-weight: 800;
 }
-.map-day-nav .tab:focus-visible {
-  outline: 3px solid var(--blue);
-  outline-offset: -3px;
+.map-day-picker select {
+  width: 12rem;
+  min-width: 0;
 }
 .itinerary-hint {
   padding: 18px 22px;
@@ -1209,7 +1170,7 @@ main {
   color: #773246;
 }
 @media (max-width: 760px) {
-  .map-day-nav {
+  .map-day-picker {
     padding: 0 18px 14px;
   }
 }
