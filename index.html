@@ -86,7 +86,10 @@
             使用路線地圖上方的日期下拉選單，同步查看地圖與當日行程。景點補充參考實際遊記，並以官方資訊校正。
           </p>
         </div>
-        <a class="mini attraction-jump" href="#attractions">景點總覽 ↓</a>
+        <div class="overview-links">
+          <a class="mini attraction-jump" href="#attractions">景點總覽 ↓</a>
+          <a class="mini attraction-jump" href="#noodles">麵店榜單 ↓</a>
+        </div>
       </div>
       <section
         id="routeMapCard"
@@ -114,6 +117,14 @@
                 aria-controls="routeMap mapShopList"
               />
               娃娃販售點
+            </label>
+            <label class="map-layer-toggle">
+              <input
+                type="checkbox"
+                id="mapNoodleLayer"
+                aria-controls="routeMap"
+              />
+              麵店
             </label>
             <button type="button" id="mapFit">重設視野</button>
             <button
@@ -171,6 +182,9 @@
         </p>
         <p class="map-hint map-layer-hint" id="mapShopHint" hidden></p>
         <p class="map-hint map-layer-hint" id="mapBikeHint" hidden></p>
+        <p class="map-hint map-layer-hint" id="mapNoodleHint" hidden>
+          「麵」標記代表榜單店家，橘色數字表示附近店家數。
+        </p>
       </section>
       <p id="itineraryHint" class="itinerary-hint">
         選擇 D1–D10，即可同時查看當日地圖與詳細行程。
@@ -183,6 +197,42 @@
       >
         <h2 class="section-title" id="attractionsHeading">景點總覽</h2>
         <div class="attraction-days" id="attractionDays"></div>
+      </section>
+      <section
+        class="card pad noodle-section"
+        id="noodles"
+        aria-labelledby="noodleHeading"
+      >
+        <h2 class="section-title" id="noodleHeading">香川麵店榜單</h2>
+        <div class="noodle-filters">
+          <label
+            >麵種
+            <select id="noodleType">
+              <option value="udon">烏龍麵</option>
+              <option value="ramen">拉麵</option>
+            </select>
+          </label>
+          <label
+            >地區
+            <select id="noodleRegion"></select>
+          </label>
+          <label
+            >搜尋店名、地址或品項
+            <input id="noodleSearch" type="search" />
+          </label>
+        </div>
+        <p class="noodle-meta" id="noodleResults" role="status"></p>
+        <p class="noodle-meta">
+          榜單與店家資訊擷取於
+          2026/11/30。推薦品項取自評論、菜單或食記。營業時間與供應品項請以店家公告為準。
+          <a id="noodleSource" target="_blank" rel="noopener noreferrer"
+            >查看原榜單 ↗</a
+          >
+        </p>
+        <div class="noodle-grid" id="noodleList"></div>
+        <button type="button" class="mini noodle-more" id="noodleMore">
+          顯示更多
+        </button>
       </section>
       <section class="summary">
         <h2 class="section-title">18面收集圖鑑</h2>

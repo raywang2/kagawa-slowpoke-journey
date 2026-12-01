@@ -1,4 +1,5 @@
 import { createRouteMap } from "./route-map";
+import { installNoodleList } from "./noodle-list";
 import "./style.css";
 import {
   bookedTrip,
@@ -177,6 +178,10 @@ function showDay(value: string | number) {
 daySelect.addEventListener("change", () => showDay(daySelect.value));
 // Restore one shared selection for both the map and the itinerary.
 showDay(initialDay || "all");
+installNoodleList((entry) => {
+  routeMap.focusNoodle(entry.id);
+  scrollToRouteMap();
+});
 const gallery = requiredElement("#gallery");
 Object.entries(lids).forEach(([id, x]) =>
   gallery.insertAdjacentHTML(

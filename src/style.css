@@ -267,6 +267,101 @@ main {
   margin: 0;
   color: var(--muted);
 }
+.overview-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.noodle-section {
+  margin-top: 24px;
+  scroll-margin-top: 84px;
+}
+.noodle-filters,
+.noodle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 12px;
+}
+.noodle-filters label {
+  display: grid;
+  gap: 5px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+.noodle-filters :is(select, input) {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid #cfc4b8;
+  border-radius: 8px;
+  background: #fffdf8;
+  color: var(--ink);
+  font: inherit;
+}
+.noodle-meta,
+.noodle-content p {
+  color: var(--muted);
+  font-size: 13px;
+}
+.noodle-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fffdf8;
+}
+.noodle-card > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.noodle-content {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+.noodle-content :is(h3, p) {
+  margin: 0;
+}
+.noodle-content h3 {
+  font-size: 17px;
+}
+.noodle-content .noodle-rank {
+  color: #8e451e;
+  font-weight: 800;
+}
+.noodle-content summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+  font-size: 13px;
+}
+.noodle-content a {
+  color: var(--blue);
+}
+.noodle-content .links {
+  margin-top: 0;
+}
+.noodle-section :is(input, select, button, a, summary):focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.noodle-content .mini,
+.noodle-more {
+  min-height: 44px;
+  align-content: center;
+}
+.noodle-more {
+  margin-top: 14px;
+}
+.noodle-more[hidden] {
+  display: none;
+}
 .attraction-jump {
   flex-shrink: 0;
   min-height: 44px;
@@ -801,6 +896,8 @@ main {
 .map-layer-toggle:has(input:focus-visible),
 .mascot-shop-marker:focus-visible,
 .mascot-shop-cluster:focus-visible,
+.noodle-shop-marker:focus-visible,
+.noodle-cluster-marker:focus-visible,
 .bike-station-marker:focus-visible,
 .bike-cluster-marker:focus-visible {
   outline: 3px solid var(--blue);
@@ -932,6 +1029,8 @@ main {
 }
 .mascot-shop-marker,
 .mascot-shop-cluster,
+.noodle-shop-marker,
+.noodle-cluster-marker,
 .itinerary-place-marker,
 .bike-station-marker,
 .bike-cluster-marker {
@@ -941,6 +1040,12 @@ main {
 .mascot-shop-badge,
 .mascot-shop-cluster .map-stop-number {
   --route-color: #14645b;
+}
+.noodle-shop-marker .map-stop-number,
+.noodle-cluster-marker .map-stop-number {
+  --route-color: #8e451e;
+  border: 2px solid white;
+  box-shadow: 0 2px 6px #0005;
 }
 .slowpoke-post-badge {
   --route-color: #962a44;

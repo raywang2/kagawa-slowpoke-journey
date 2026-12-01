@@ -3,6 +3,8 @@ import { MarkerClusterGroup } from "leaflet.markercluster";
 import { installFullscreen } from "./fullscreen";
 import { mascotShops, mascotShopList } from "./mascot-shops";
 import helloCycling from "./hello-cycling-stations.json";
+import rankings from "./noodle-rankings.json";
+import { noodleLabels, type NoodleEntry } from "./noodle-list";
 import "leaflet/dist/leaflet.css";
 import {
   days,
@@ -84,6 +86,8 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
   const shopStops = requiredElement("mapShopStops", HTMLUListElement);
   const bikeToggle = requiredElement("mapBikeLayer", HTMLInputElement);
   const bikeHint = requiredElement("mapBikeHint", HTMLElement);
+  const noodleToggle = requiredElement("mapNoodleLayer", HTMLInputElement);
+  const noodleHint = requiredElement("mapNoodleHint", HTMLElement);
 
   const map = L.map(container, {
     scrollWheelZoom: false,
@@ -112,6 +116,7 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
   map.createPane("shopMarkers").style.zIndex = "590";
   map.createPane("mascotShopMarkers").style.zIndex = "585";
   map.createPane("bikeMarkers").style.zIndex = "580";
+  map.createPane("noodleMarkers").style.zIndex = "575";
   const markers = L.layerGroup().addTo(map);
   const markerById = new Map<LidId, L.Marker>();
   const markerByPlace = new Map<ItineraryPlace, L.Marker>();
@@ -162,6 +167,7 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     if (selected === null) {
       if (bikeToggle.checked) bounds.extend(bikeLayer.getBounds());
       if (shopToggle.checked) bounds.extend(shopLayer.getBounds());
+      if (noodleToggle.checked) bounds.extend(noodleLayer.getBounds());
     }
     map.fitBounds(bounds, {
       padding: [36, 36],
@@ -401,6 +407,64 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     }
   }
   populateShopLayer();
+  const noodleLayer = createClusterLayer(
+    "noodleMarkers",
+    "noodle-cluster-marker",
+    "麵店",
+  );
+  const noodleMarkers = new Map<string, L.Marker>();
+  const noodleGroups = new Map<string, NoodleEntry[]>();
+  for (const entry of [...rankings.udon, ...rankings.ramen]) {
+    const matches = noodleGroups.get(entry.id);
+    if (matches) matches.push(entry);
+    else noodleGroups.set(entry.id, [entry]);
+  }
+  const noodleIcon = L.divIcon({
+    className: "noodle-shop-marker",
+    html: '<span class="map-stop-number" aria-hidden="true">麵</span>',
+    iconSize: [44, 44],
+    iconAnchor: [22, 22],
+    popupAnchor: [0, -23],
+  });
+  for (const [id, entries] of noodleGroups) {
+    const first = entries[0];
+    const marker = L.marker([first.latitude, first.longitude], {
+      title: first.name,
+      icon: noodleIcon,
+      pane: "noodleMarkers",
+    });
+    marker.on("add", () =>
+      marker.getElement()?.setAttribute("aria-label", first.name),
+    );
+    const popup = document.createElement("div");
+    popup.className = "map-popup";
+    const name = document.createElement("strong");
+    name.textContent = first.name;
+    const address = document.createElement("p");
+    address.textContent = first.address;
+    const hours = document.createElement("p");
+    hours.textContent = `營業 ${first.hours}｜定休 ${first.closed}`;
+    popup.append(name, address, hours);
+    for (const entry of entries) {
+      const kind =
+        entry.kind === "udon" ? noodleLabels.udon : noodleLabels.ramen;
+      popup.append(
+        externalLink(
+          `${kind}第 ${entry.rank} 名 · ${entry.dish} ↗`,
+          entry.dishUrl,
+        ),
+      );
+    }
+    popup.append(externalLink("在 Google Maps 開啟位置 ↗", first.maps));
+    noodleMarkers.set(id, marker.bindPopup(popup));
+  }
+  noodleLayer.addLayers([...noodleMarkers.values()]);
+  const cleanupNoodleOverlay = connectOverlay(
+    noodleToggle,
+    noodleLayer,
+    "kagawa-noodle-layer",
+    noodleHint,
+  );
   const cleanupBikeOverlay = connectOverlay(
     bikeToggle,
     bikeLayer,
@@ -605,12 +669,26 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     import.meta.hot.dispose(() => {
       cleanupBikeOverlay();
       cleanupShopOverlay();
+      cleanupNoodleOverlay();
       cleanupFullscreen();
       observer.disconnect();
       map.remove();
     });
 
   return {
+    focusNoodle(id: string) {
+      const marker = noodleMarkers.get(id);
+      if (!marker) return;
+      if (!noodleToggle.checked) {
+        noodleToggle.checked = true;
+        noodleToggle.dispatchEvent(new Event("change"));
+      }
+      map.setView(marker.getLatLng(), 17, { animate: false });
+      noodleLayer.zoomToShowLayer(marker, () => {
+        marker.openPopup();
+        marker.getElement()?.focus({ preventScroll: true });
+      });
+    },
     focusAttraction(day: number, stop: Stop) {
       onSelectDay(day);
       const marker = stop.place
