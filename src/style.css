@@ -1077,8 +1077,9 @@ main {
 }
 .map-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 310px;
-  height: 510px;
+  grid-template-columns: minmax(0, 1fr) clamp(250px, 24vw, 280px);
+  height: 620px;
+  height: clamp(560px, 76dvh, 780px);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -1376,7 +1377,8 @@ main {
     height: auto;
   }
   .map-canvas-wrap {
-    height: 350px;
+    height: 460px;
+    height: clamp(420px, 65dvh, 620px);
   }
   .map-details {
     height: clamp(280px, 48dvh, 460px);
