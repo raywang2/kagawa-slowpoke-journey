@@ -6,13 +6,17 @@ import helloCycling from "./hello-cycling-stations.json";
 import { noodleLabels, noodleShops } from "./noodle-shops";
 import "leaflet/dist/leaflet.css";
 import {
+  shodoshimaNorthAndEastKm,
+  shodoshimaSouthAndWestKm,
+} from "./shodoshima-route";
+import {
   days,
   lids,
   imgBase,
   pokemonCenter,
   savedAttractions,
   slowpokePost,
-  shodoshimaCycling,
+  shodoshimaGpx,
   G,
   getStopAttractionName,
   type LidId,
@@ -47,8 +51,8 @@ const transport = [
   "機場巴士 → 市區步行",
   "JR 高德線 → 琴電志度線／長尾線 → 步行",
   "琴電琴平線 → 步行／短程接駁 → 預約計程車",
-  "高松 → 土庄渡輪 → 單車經大部與福田到坂手（約 55 公里）",
-  "單車經小豆島南岸與西岸回土庄（約 28 公里） → 高松渡輪",
+  `高松 → 土庄渡輪 → 單車經大部與福田到坂手（約 ${shodoshimaNorthAndEastKm} 公里）`,
+  `單車經小豆島南岸與西岸回土庄（約 ${shodoshimaSouthAndWestKm} 公里） → 高松渡輪`,
   "JR → 社區巴士 → 粟島渡輪 → JR",
   "琴電 → JR 土讚線／予讚線 → 步行",
   "高松港 ↔ 宮浦港渡輪 → 步行／島內巴士",
@@ -763,8 +767,8 @@ export function createRouteMap(
       item.className = "map-empty";
       if (cyclingTrack) {
         const link = document.createElement("a");
-        link.textContent = "官方環島路線與 GPX ↗";
-        link.href = shodoshimaCycling;
+        link.textContent = "下載完整 KG-2 GPX ↗";
+        link.href = shodoshimaGpx;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
         item.append(link);

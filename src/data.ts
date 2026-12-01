@@ -1,6 +1,10 @@
 import {
   shodoshimaNorthAndEast,
+  shodoshimaNorthAndEastKm,
+  shodoshimaNorthAndEastMaxElevation,
   shodoshimaSouthAndWest,
+  shodoshimaSouthAndWestKm,
+  shodoshimaSouthAndWestMaxElevation,
 } from "./shodoshima-route";
 
 export const imgBase = "https://local.pokemon.jp/img/p/manhole/";
@@ -441,6 +445,9 @@ export const G = (c: string) => `https://maps.google.com/?q=${c}`;
 const D = (o: string, d: string, w = "") =>
   `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(o)}&destination=${encodeURIComponent(d)}&travelmode=transit${w ? `&waypoints=${encodeURIComponent(w)}` : ""}`;
 export const shodoshimaCycling = "https://setouchivelo.jp/route/route-291/";
+export const shodoshimaGpx =
+  "https://setouchivelo.jp/wp/wp-content/uploads/2024/02/" +
+  encodeURIComponent("香川県【KG-2】小豆島一周ルート.gpx");
 const tonoshoFerry = "https://www.shikokuferry.com/route2";
 const takamatsuBikeRental = "https://bicyclerental.jp/en/area/kagawa/7/lineup/";
 export const days: Day[] = [
@@ -565,10 +572,10 @@ export const days: Day[] = [
   },
   {
     t: "小豆島環島① 北岸與東岸",
-    bike: "建議預約兩日租車，北岸與東岸約 55 公里。土庄港、大部港、福田港有共享站可查，臨時借車先確認續航與還車空位。",
+    bike: "建議預約兩日租車。土庄港、大部港、福田港有共享站可查，臨時借車先確認續航與還車空位。",
     night: "小豆島・坂手／古江",
     h: "土庄港 → 大部 → 福田 → 坂手",
-    sub: "順時針走官方環島線約 55 公里，先完成爬坡較多的北岸與東岸。",
+    sub: `KG-2 主線約 ${shodoshimaNorthAndEastKm} 公里，最高海拔約 ${shodoshimaNorthAndEastMaxElevation} 公尺。在坂手港附近分段，港口與住宿的短程繞路另計。`,
     cyclingTrack: shodoshimaNorthAndEast,
     stops: [
       {
@@ -591,7 +598,8 @@ export const days: Day[] = [
         attraction: "福田海岸・福田港",
         links: [
           ["導航", G("小豆島 福田港")],
-          ["官方環島路線與 GPX", shodoshimaCycling],
+          ["官方環島路線", shodoshimaCycling],
+          ["下載完整 KG-2 GPX", shodoshimaGpx],
         ],
       },
       {
@@ -610,10 +618,10 @@ export const days: Day[] = [
   },
   {
     t: "小豆島環島② 南岸與西岸",
-    bike: "沿用昨天的車，南岸與西岸約 28 公里。橄欖公園、ふるさと村和土庄港有共享車站，若改成短程騎乘可查 App。",
+    bike: "沿用昨天的車。橄欖公園、ふるさと村和土庄港有共享車站，若改成短程騎乘可查 App。",
     night: "高松・2面",
     h: "坂手 → 橄欖公園 → ふるさと村 → 土庄",
-    sub: "環島主線約 28 公里，沿南岸遊醬油之鄉並收齊兩面井蓋，再走西岸回土庄港。",
+    sub: `KG-2 主線約 ${shodoshimaSouthAndWestKm} 公里，最高海拔約 ${shodoshimaSouthAndWestMaxElevation} 公尺。沿南岸走醬油之鄉，再循西岸回土庄港，景點與井蓋繞路另計。`,
     cyclingTrack: shodoshimaSouthAndWest,
     stops: [
       {
@@ -653,7 +661,8 @@ export const days: Day[] = [
         place: tonoshoPort,
         links: [
           ["官方渡輪時刻與票價", tonoshoFerry],
-          ["官方環島路線與 GPX", shodoshimaCycling],
+          ["官方環島路線", shodoshimaCycling],
+          ["下載完整 KG-2 GPX", shodoshimaGpx],
         ],
       },
     ],
@@ -974,7 +983,7 @@ export const prepItems: PrepPart[][] = [
   ],
   [
     "下載 ",
-    { text: "小豆島環島 GPX", url: shodoshimaCycling },
+    { text: "小豆島環島 GPX", url: shodoshimaGpx },
     "，出發前確認 ",
     { text: "高松—土庄渡輪", url: tonoshoFerry },
     " 和 ",

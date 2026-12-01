@@ -68,7 +68,7 @@ npm run build -- --base=/kagawa-slowpoke-journey/
 
 地圖虛線僅表示井蓋收集順序，並非實際道路、鐵道或渡輪航線；中間轉乘站與選配景點仍以文字行程為準。點選標記可開啟 Google Maps 位置導航。底圖需連線，載入失敗時會提供重試，地點清單與導航連結仍可使用。OpenStreetMap 署名保留在地圖右下角，使用方式須遵守其[圖磚使用政策](https://operations.osmfoundation.org/policies/tiles/)。
 
-D4、D5 用實線預覽從土庄港出發和返回的單車路線，兩段在坂手港附近相接。預覽取自官方 GPX 並簡化座標，騎乘導航應使用完整 GPX，景點、井蓋與住宿的短程繞路可依逐日行程安排。 [Setouchi Vélo KG-2](https://setouchivelo.jp/route/route-291/)
+D4、D5 用實線顯示 Setouchi Vélo KG-2 環島路線，兩段在坂手港附近相接。地圖預覽座標以約 8 公尺容差簡化，距離和最高海拔由原始 GPX 計算。騎乘導航請使用行程中的官方完整 GPX 下載連結，景點、井蓋與住宿的短程繞路另計。 [Setouchi Vélo KG-2](https://setouchivelo.jp/route/route-291/)
 
 「18 面收集圖鑑」與逐日行程的勾選共用同一份收藏狀態，勾選或取消會同步更新兩處、收集進度與地圖完成標記；沿用既有儲存鍵，原有收藏可直接保留。圖鑑的「在地圖查看」可定位該井蓋並切換到對應日期。地圖以井蓋縮圖標出實際座標，點開可查看大圖、位置與 Google Maps 導航連結。
 
