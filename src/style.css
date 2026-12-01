@@ -55,6 +55,7 @@ a {
   position: absolute;
   border: 2px solid rgba(255, 255, 255, 0.42);
   border-radius: 50%;
+  pointer-events: none;
 }
 .hero:before {
   width: 330px;
@@ -119,7 +120,7 @@ a {
   display: block;
   font-size: 34px;
 }
-.actions {
+.section-nav {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
@@ -145,12 +146,9 @@ a {
   transform: translate(-1px, -2px);
   box-shadow: 5px 6px 0 var(--ink);
 }
-.btn.primary {
-  background: var(--blue);
-  color: #fff;
-}
-.btn.yellow {
-  background: var(--yellow);
+.section-nav a:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
 }
 .progress-wrap {
   position: sticky;
@@ -265,11 +263,17 @@ main {
   justify-content: space-between;
   align-items: end;
   gap: 18px;
-  margin-top: 38px;
+  margin-bottom: 14px;
 }
 .day-head p {
   margin: 0;
   color: var(--muted);
+}
+#itinerary,
+#collection,
+#prepSection,
+#daySelect {
+  scroll-margin-top: 84px;
 }
 .overview-links {
   display: flex;
@@ -851,25 +855,6 @@ main {
   text-align: center;
   font-size: 13px;
 }
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: 24px;
-  z-index: 60;
-  transform: translate(-50%, 16px);
-  padding: 11px 17px;
-  border-radius: 999px;
-  background: var(--ink);
-  color: #fff;
-  font-weight: 800;
-  opacity: 0;
-  pointer-events: none;
-  transition: 0.2s;
-}
-.toast.show {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
 @media (max-width: 760px) {
   :root {
     --shell-gutter: 11px;
@@ -888,12 +873,9 @@ main {
   .stamp strong {
     font-size: 26px;
   }
-  .actions {
+  .section-nav {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .actions .btn:last-child {
-    grid-column: 1/-1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .grid2,
   .bottom {
@@ -951,12 +933,6 @@ main {
   .hero h1 {
     font-size: 39px;
   }
-  .actions {
-    grid-template-columns: 1fr;
-  }
-  .actions .btn:last-child {
-    grid-column: auto;
-  }
   .metrics {
     gap: 7px;
   }
@@ -968,10 +944,9 @@ main {
   }
 }
 @media print {
-  .actions,
+  .section-nav,
   .progress-wrap,
-  .route-btn,
-  .toast {
+  .route-btn {
     display: none !important;
   }
   .hero {
@@ -1011,7 +986,7 @@ main {
 /* Route map shares the itinerary palette and keeps controls above the canvas. */
 .route-map-card {
   scroll-margin-top: 84px;
-  margin: 2px 0 24px;
+  margin: 28px 0 24px;
   border-inline: 0;
   border-radius: 0;
 }

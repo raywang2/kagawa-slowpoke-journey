@@ -27,7 +27,7 @@ npm run dev
 
 ```text
 index.html        頁面結構與 TypeScript 入口
-src/main.ts       行程渲染、分頁、進度、日期、分享與列印
+src/main.ts       行程渲染、日期與收集進度
 src/data.ts       已訂機票日期、18 面井蓋、10 天行程、行前清單與資料型別
 src/route-map.ts  Leaflet 路線地圖、每日篩選、收藏同步與補收模式
 src/mascot-shops.ts  呆呆獸吉祥物娃娃販售點與地址

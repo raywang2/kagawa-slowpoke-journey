@@ -261,30 +261,3 @@ function update() {
   routeMap.setCompleted(collected);
 }
 update();
-const toast = requiredElement("#toast");
-function say(t: string) {
-  toast.textContent = t;
-  toast.classList.add("show");
-  setTimeout(() => toast.classList.remove("show"), 1800);
-}
-requiredElement("#startBtn").addEventListener("click", () =>
-  requiredElement(".day-head").scrollIntoView({ behavior: "smooth" }),
-);
-requiredElement("#shareBtn").addEventListener("click", async () => {
-  const data = {
-    title: document.title,
-    text: `香川10天9夜尋找呆呆獸・${bookedTrip.departure} 至 ${bookedTrip.returnDate}`,
-    url: location.href,
-  };
-  try {
-    if (navigator.share) await navigator.share(data);
-    else {
-      await navigator.clipboard.writeText(location.href);
-      say("網址已複製");
-    }
-  } catch (e) {
-    if (!(e instanceof DOMException && e.name === "AbortError"))
-      say("請使用瀏覽器分享功能");
-  }
-});
-requiredElement("#printBtn").addEventListener("click", () => window.print());

@@ -28,11 +28,14 @@
             <div><strong>18</strong>面全制霸</div>
           </div>
         </div>
-        <div class="actions">
-          <button class="btn primary" id="startBtn">查看每日路線</button
-          ><button class="btn yellow" id="shareBtn">分享行程</button
-          ><button class="btn" id="printBtn">列印／存PDF</button>
-        </div>
+        <nav class="section-nav" aria-label="行程區塊">
+          <a class="btn" href="#routeMapCard">路線地圖</a>
+          <a class="btn" href="#itinerary">逐日行程</a>
+          <a class="btn" href="#attractions">景點總覽</a>
+          <a class="btn" href="#noodles">麵店地圖</a>
+          <a class="btn" href="#collection">人孔蓋圖鑑</a>
+          <a class="btn" href="#prepSection">出發前清單</a>
+        </nav>
       </div>
     </header>
     <div class="progress-wrap">
@@ -79,18 +82,6 @@
           </ul>
         </aside>
       </section>
-      <div class="day-head">
-        <div>
-          <h2 class="section-title">逐日行程</h2>
-          <p>
-            使用路線地圖上方的日期下拉選單，同步查看地圖與當日行程。景點補充參考實際遊記，並以官方資訊校正。
-          </p>
-        </div>
-        <div class="overview-links">
-          <a class="mini attraction-jump" href="#attractions">景點總覽 ↓</a>
-          <a class="mini attraction-jump" href="#noodles">麵店地圖 ↓</a>
-        </div>
-      </div>
       <section
         id="routeMapCard"
         class="card route-map-card"
@@ -197,10 +188,25 @@
         <p class="map-hint map-layer-hint" id="mapShopHint" hidden></p>
         <p class="map-hint map-layer-hint" id="mapBikeHint" hidden></p>
       </section>
-      <p id="itineraryHint" class="itinerary-hint">
-        選擇 D1–D10，即可同時查看當日地圖與詳細行程。
-      </p>
-      <div id="panels" hidden></div>
+      <section id="itinerary" aria-labelledby="itineraryHeading">
+        <div class="day-head">
+          <div>
+            <h2 class="section-title" id="itineraryHeading">逐日行程</h2>
+            <p>
+              使用地圖上方的<a href="#daySelect">日期下拉選單</a
+              >，同步查看地圖與當日行程。
+            </p>
+          </div>
+          <div class="overview-links">
+            <a class="mini attraction-jump" href="#attractions">景點總覽 ↓</a>
+            <a class="mini attraction-jump" href="#noodles">麵店地圖 ↓</a>
+          </div>
+        </div>
+        <p id="itineraryHint" class="itinerary-hint">
+          選擇 D1–D10，即可查看詳細行程。
+        </p>
+        <div id="panels" hidden></div>
+      </section>
       <section
         class="card pad attractions"
         id="attractions"
@@ -253,12 +259,16 @@
           </p>
         </div>
       </section>
-      <section class="summary">
-        <h2 class="section-title">18面收集圖鑑</h2>
+      <section
+        class="summary"
+        id="collection"
+        aria-labelledby="collectionHeading"
+      >
+        <h2 class="section-title" id="collectionHeading">18面收集圖鑑</h2>
         <div class="lid-grid" id="gallery"></div>
       </section>
       <section class="bottom">
-        <article class="card pad">
+        <article class="card pad" id="prepSection">
           <h2 class="section-title">出發前清單</h2>
           <div id="prep"></div>
         </article>
@@ -338,7 +348,6 @@
     <footer class="footer shell">
       車次、休館、船況及井蓋位置可能變動，出發前請再開官方連結確認。
     </footer>
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
