@@ -25,8 +25,6 @@ function createNoodleCard(
 ) {
   const card = document.createElement("article");
   card.className = "noodle-card";
-  const preview = document.createElement("div");
-  preview.className = "noodle-preview";
   const content = document.createElement("div");
   content.className = "noodle-content";
   const meta = document.createElement("p");
@@ -48,17 +46,10 @@ function createNoodleCard(
   locate.className = "noodle-locate";
   locate.textContent = "在地圖查看";
   locate.addEventListener("click", () => onLocate(entry));
-  content.append(meta, heading, recommendation, locate);
-  preview.append(content);
-  if (entry.photo) {
-    const image = document.createElement("img");
-    image.src = `${import.meta.env.BASE_URL}noodles/${entry.photo}`;
-    image.alt = `${entry.name}的店家相關照片`;
-    image.loading = "lazy";
-    image.width = 420;
-    image.height = 268;
-    preview.append(image);
-  }
+  const quickActions = document.createElement("div");
+  quickActions.className = "noodle-card-actions";
+  quickActions.append(recommendation, locate);
+  content.append(meta, heading, quickActions);
   const details = document.createElement("details");
   details.className = "noodle-details";
   const summary = document.createElement("summary");
@@ -87,12 +78,9 @@ function createNoodleCard(
     link("Google Maps ↗", entry.maps),
     link("榜單店頁 ↗", entry.source),
   );
-  if (entry.photoSource) {
-    actions.append(link("照片來源 ↗", entry.photoSource));
-  }
   info.append(actions);
   details.append(summary, info);
-  card.append(preview, details);
+  card.append(content, details);
   return card;
 }
 

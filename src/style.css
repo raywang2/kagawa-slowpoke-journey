@@ -404,29 +404,17 @@ main {
   background: var(--white);
   overflow-wrap: anywhere;
 }
-.noodle-preview {
-  display: grid;
-  align-items: start;
-  gap: 14px;
-  padding: clamp(12px, 2vw, 18px);
-}
-.noodle-preview:has(> img) {
-  grid-template-columns: minmax(0, 1fr) clamp(76px, 24vw, 136px);
-}
-.noodle-preview > img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 10px;
-  background: var(--noodle-tint);
-}
 .noodle-content {
   display: grid;
-  justify-items: start;
-  min-width: 0;
   gap: 6px;
+  padding: clamp(12px, 2vw, 18px);
+}
+.noodle-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 12px;
 }
 .noodle-card :is(h3, p) {
   margin: 0;
@@ -483,7 +471,6 @@ main {
   font-weight: 750;
 }
 .noodle-locate {
-  margin-top: 4px;
   background: var(--noodle-accent);
   color: var(--white);
   font-size: 14px;
