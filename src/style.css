@@ -598,9 +598,24 @@ main {
   flex-shrink: 0;
   color: var(--muted);
 }
-.attraction-days .overview-lid-location {
+.attraction-days .overview-location {
   display: block;
   font-weight: 400;
+}
+.saved-attractions {
+  margin-top: 20px;
+}
+.saved-attractions h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+.saved-attraction-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.saved-attraction-list button {
+  height: 100%;
 }
 .attraction-days .overview-lid-badge {
   padding: 2px 6px;
@@ -1226,6 +1241,9 @@ main {
 }
 .spot-badge {
   --route-color: #2b6b50;
+}
+.saved-attraction-badge {
+  --route-color: #71384d;
 }
 .transit-badge {
   --route-color: #4e467c;

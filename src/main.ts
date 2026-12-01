@@ -9,6 +9,7 @@ import {
   G,
   getStopAttractionName,
   prepItems,
+  savedAttractions,
   type LidId,
   type Stop,
 } from "./data";
@@ -86,7 +87,7 @@ function addAttractionDay(day: number, date: string, stops: Stop[]) {
     if (lid) {
       if (!attractionName) {
         const location = document.createElement("small");
-        location.className = "overview-lid-location";
+        location.className = "overview-location";
         location.textContent = lid.loc;
         label.append(location);
       }
@@ -182,6 +183,26 @@ installNoodleList((entry) => {
   routeMap.focusNoodle(entry.id);
   scrollToRouteMap();
 });
+const savedAttractionList = requiredElement("#savedAttractions");
+for (const place of savedAttractions) {
+  const item = document.createElement("li");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.setAttribute("aria-controls", "routeMap");
+  const label = document.createElement("span");
+  label.textContent = place.name;
+  const location = document.createElement("small");
+  location.className = "overview-location";
+  location.textContent = place.location;
+  label.append(location);
+  button.append(label);
+  button.addEventListener("click", () => {
+    routeMap.focusSavedAttraction(place);
+    scrollToRouteMap();
+  });
+  item.append(button);
+  savedAttractionList.append(item);
+}
 const gallery = requiredElement("#gallery");
 Object.entries(lids).forEach(([id, x]) =>
   gallery.insertAdjacentHTML(

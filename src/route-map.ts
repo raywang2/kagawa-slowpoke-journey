@@ -10,6 +10,7 @@ import {
   lids,
   imgBase,
   pokemonCenter,
+  savedAttractions,
   slowpokePost,
   shodoshimaCycling,
   G,
@@ -74,6 +75,15 @@ const routeAttractions = routes.flatMap(({ day, number }) =>
       : [];
   }),
 );
+const savedAttractionPoints = savedAttractions.map((place, index) => ({
+  id: `saved-${index}`,
+  day: null,
+  stop: null,
+  place,
+  name: place.name,
+  point: place.coordinates,
+}));
+const allAttractions = [...routeAttractions, ...savedAttractionPoints];
 
 function requiredElement<T extends HTMLElement>(
   id: string,
@@ -85,7 +95,7 @@ function requiredElement<T extends HTMLElement>(
 }
 
 export function createRouteMap(
-  onSelectDay: (day: number) => void,
+  onSelectDay: (day: number | "all") => void,
   scrollToRouteMap: () => void,
 ) {
   const card = requiredElement("routeMapCard", HTMLElement);
@@ -376,7 +386,10 @@ export function createRouteMap(
       address,
       note,
       externalLink("官方資訊 ↗", place.website),
-      externalLink("在 Google Maps 開啟位置 ↗", G(place.coordinates.join(","))),
+      externalLink(
+        "在 Google Maps 開啟位置 ↗",
+        place.mapUrl ?? G(place.coordinates.join(",")),
+      ),
     );
     return marker.bindPopup(popup);
   }
@@ -487,7 +500,7 @@ export function createRouteMap(
     );
     return { shop, marker: marker.bindPopup(popup), distance };
   });
-  let noodleAttractions = routeAttractions;
+  let noodleAttractions = allAttractions;
   let locatedNoodle: string | undefined;
   function selectedNoodleAttraction() {
     return noodleAttractions.find(
@@ -536,14 +549,16 @@ export function createRouteMap(
   function setNoodleAttractions(day: number | null) {
     noodleAttractions =
       day === null
-        ? routeAttractions
+        ? allAttractions
         : routeAttractions.filter((point) => point.day === day);
     noodleAttraction.replaceChildren(
       new Option(day === null ? "全行程景點" : "當日景點", ""),
       ...noodleAttractions.map(
         (point) =>
           new Option(
-            day === null ? `D${point.day}｜${point.name}` : point.name,
+            day === null
+              ? `${point.day === null ? "備選" : `D${point.day}`}｜${point.name}`
+              : point.name,
             point.id,
           ),
       ),
@@ -555,7 +570,7 @@ export function createRouteMap(
 
   function changeNearbyAttraction() {
     const point = selectedNoodleAttraction();
-    if (point && selected === null) {
+    if (point && point.day !== null && selected === null) {
       onSelectDay(point.day);
       noodleAttraction.value = point.id;
     }
@@ -608,6 +623,9 @@ export function createRouteMap(
     if (selected === null) {
       addItineraryPlace(pokemonCenter);
       addItineraryPlace(slowpokePost);
+      for (const place of savedAttractions) {
+        markerByPlace.set(place, addItineraryPlace(place));
+      }
     }
 
     title.textContent = route
@@ -796,6 +814,20 @@ export function createRouteMap(
       map.remove();
     });
 
+  function openAttraction(
+    marker: L.Marker,
+    point?: (typeof allAttractions)[number],
+  ) {
+    if (point && noodleToggle.checked) {
+      noodleAttraction.value = point.id;
+      changeNearbyAttraction();
+    } else {
+      map.setView(marker.getLatLng(), 16, { animate: false });
+    }
+    marker.openPopup();
+    marker.getElement()?.focus({ preventScroll: true });
+  }
+
   return {
     focusNoodle(id: string) {
       const entry = noodleMarkers.find(({ shop }) => shop.id === id);
@@ -822,14 +854,16 @@ export function createRouteMap(
           : undefined;
       if (!marker) return;
       const point = noodleAttractions.find((point) => point.stop === stop);
-      if (point && noodleToggle.checked) {
-        noodleAttraction.value = point.id;
-        changeNearbyAttraction();
-      } else {
-        map.setView(marker.getLatLng(), 16, { animate: false });
-      }
-      marker.openPopup();
-      marker.getElement()?.focus({ preventScroll: true });
+      openAttraction(marker, point);
+    },
+    focusSavedAttraction(place: ItineraryPlace) {
+      if (selected !== null) onSelectDay("all");
+      const marker = markerByPlace.get(place);
+      if (!marker) return;
+      const point = savedAttractionPoints.find(
+        (point) => point.place === place,
+      );
+      openAttraction(marker, point);
     },
     focusLid(id: LidId) {
       const point = numbered.find((item) => item.id === id);

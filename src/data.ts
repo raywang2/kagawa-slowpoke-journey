@@ -35,6 +35,7 @@ export interface ItineraryPlace {
   location: string;
   coordinates: [number, number];
   website: string;
+  mapUrl?: string;
   description: string;
   badge: PlaceBadge;
 }
@@ -104,15 +105,75 @@ const naoshimaPavilion: ItineraryPlace = {
   badge: spotBadge,
 };
 
-const marugameCastle: ItineraryPlace = {
+const marugameCastle = {
   name: "丸龜城",
   address: "香川県丸亀市一番丁",
   location: "丸龜城天守周邊",
-  coordinates: [34.28613753, 133.8003445],
+  coordinates: [34.2859887, 133.800375],
   website: "https://www.my-kagawa.jp/point/117/",
+  mapUrl: "https://maps.app.goo.gl/aqSYJVvb56AYMzMP6",
   description: "可看石垣與天守，登城前確認本丸工程的通行公告。",
   badge: spotBadge,
+} satisfies ItineraryPlace;
+
+const savedAttractionBadge: PlaceBadge = {
+  label: "存",
+  className: "saved-attraction-badge",
 };
+
+export const savedAttractions = [
+  {
+    name: "佛生山溫泉（天平湯）",
+    address: "香川県高松市仏生山町乙114-5",
+    location: "香川・高松市",
+    coordinates: [34.2817992, 134.049321],
+    website: "https://busshozan.com/",
+    mapUrl: "https://maps.app.goo.gl/mP6rjmLJdfbJQV4H7",
+    description: "從琴電佛生山站步行約 10 分鐘，有室內與露天浴池。",
+    badge: savedAttractionBadge,
+  },
+  {
+    name: "高屋神社本宮（天空鳥居）",
+    address: "香川県観音寺市高屋町",
+    location: "香川・觀音寺市",
+    coordinates: [34.1607336, 133.654871],
+    website: "https://www.city.kanonji.kagawa.jp/soshiki/21/13387.html",
+    mapUrl: "https://maps.app.goo.gl/fshp3PdjWFHQCGfh6",
+    description: "稻積山山頂的本宮，出發前可查官方交通與步道公告。",
+    badge: savedAttractionBadge,
+  },
+  {
+    name: "鷲羽山展望台",
+    address: "岡山県倉敷市大畠",
+    location: "岡山・倉敷市",
+    coordinates: [34.4339769, 133.8144864],
+    website: "https://www.okayama-kanko.jp/spot/detail_10430.html",
+    mapUrl: "https://maps.app.goo.gl/aGWnuUTRjQK8YDvE8",
+    description: "在瀨戶大橋岡山側，可眺望瀨戶內海。",
+    badge: savedAttractionBadge,
+  },
+  {
+    name: "父母濱（父母ヶ浜）",
+    address: "香川県三豊市仁尾町仁尾乙273-1",
+    location: "香川・三豐市",
+    coordinates: [34.1909187, 133.6488583],
+    website: "https://www.mitoyo-kanko.com/chn/chichibugahama/",
+    mapUrl: "https://maps.app.goo.gl/Wcyb45PEhqj4Hr4J7",
+    description: "想拍海面倒影，可先查退潮和日落時間。",
+    badge: savedAttractionBadge,
+  },
+  {
+    name: "飯野山（讚岐富士）",
+    address: "香川県丸亀市・坂出市",
+    location: "香川・丸龜市／坂出市",
+    coordinates: [34.2742994, 133.8458149],
+    website: "https://www.city.marugame.lg.jp/page/3063.html",
+    mapUrl: "https://maps.app.goo.gl/YfsYj1KxMT112JXX8",
+    description:
+      "標記在山頂。圓錐形山體有「讚岐富士」之稱，登山入口可查官方地圖。",
+    badge: savedAttractionBadge,
+  },
+] satisfies ItineraryPlace[];
 
 const sunportWaterfront: ItineraryPlace = {
   name: "サンポート高松港邊廣場",
@@ -772,7 +833,7 @@ export const days: Day[] = [
             "丸龜市工程公告",
             "https://www.city.marugame.lg.jp/site/castle/47717.html",
           ],
-          ["導航", G("丸龜城")],
+          ["導航", marugameCastle.mapUrl],
         ],
         optional: true,
       },
