@@ -98,16 +98,21 @@ days.forEach((d, idx) => {
   panelBox.appendChild(p);
 });
 if (sequence !== 18) console.error("Poké Lid count mismatch", sequence);
+const initialDay = localStorage.getItem("kagawa-day");
+// Move an old shop-only selection to the overlay on the overview.
+if (
+  initialDay === "shops" &&
+  localStorage.getItem("kagawa-shop-layer") === null
+)
+  localStorage.setItem("kagawa-shop-layer", "true");
 const routeMap = createRouteMap((day) => showDay(day));
 
 function showDay(value: string | number) {
   const parsed = Number(value);
   const n =
-    value === "shops"
-      ? value
-      : Number.isInteger(parsed) && parsed >= 1 && parsed <= days.length
-        ? String(parsed)
-        : "all";
+    Number.isInteger(parsed) && parsed >= 1 && parsed <= days.length
+      ? String(parsed)
+      : "all";
   daySelect.value = n;
   document
     .querySelectorAll<HTMLElement>(".panel")
@@ -115,13 +120,12 @@ function showDay(value: string | number) {
       x.classList.toggle("active", x.dataset.panel === String(n)),
     );
   localStorage.setItem("kagawa-day", n);
-  panelBox.hidden = n === "all" || n === "shops";
+  panelBox.hidden = n === "all";
   requiredElement("#itineraryHint").hidden = !panelBox.hidden;
-  routeMap.setDay(n === "shops" ? n : n === "all" ? null : Number(n));
+  routeMap.setDay(n === "all" ? null : Number(n));
 }
 daySelect.addEventListener("change", () => showDay(daySelect.value));
 // Restore one shared selection for both the map and the itinerary.
-const initialDay = localStorage.getItem("kagawa-day");
 showDay(initialDay || "all");
 const gallery = requiredElement("#gallery");
 Object.entries(lids).forEach(([id, x]) =>

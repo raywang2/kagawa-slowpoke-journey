@@ -692,7 +692,7 @@ main {
   flex-wrap: wrap;
 }
 .map-day-picker select,
-.map-bike-toggle,
+.map-layer-toggle,
 .map-controls button,
 .map-status button {
   font: inherit;
@@ -707,23 +707,25 @@ main {
 .map-controls button:hover {
   background: #ffe4ec;
 }
-.map-bike-toggle {
+.map-layer-toggle {
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
-.map-bike-toggle input {
+.map-layer-toggle input {
   width: 18px;
   height: 18px;
   margin: 0;
   accent-color: var(--blue);
   cursor: pointer;
 }
-.map-bike-toggle:has(input:checked) {
+.map-layer-toggle:has(input:checked) {
   border-color: var(--blue);
   background: #e7edf9;
 }
-.map-bike-toggle:has(input:focus-visible),
+.map-layer-toggle:has(input:focus-visible),
+.mascot-shop-marker:focus-visible,
+.mascot-shop-cluster:focus-visible,
 .bike-station-marker:focus-visible,
 .bike-cluster-marker:focus-visible {
   outline: 3px solid var(--blue);
@@ -772,11 +774,8 @@ main {
   color: var(--muted);
   font-size: 13px;
 }
-#mapSummary a {
-  display: block;
-  margin-top: 4px;
-}
-#mapStops {
+#mapStops,
+#mapShopStops {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -787,6 +786,23 @@ main {
   align-content: start;
   overflow-y: auto;
   scrollbar-width: thin;
+}
+#mapShopList {
+  margin-top: 8px;
+}
+#mapShopList summary {
+  align-content: center;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+#mapShopStops {
+  max-height: min(150px, 16dvh);
+  padding-top: 8px;
 }
 .map-day,
 .map-stop {
@@ -840,13 +856,15 @@ main {
   color: var(--muted);
 }
 .mascot-shop-marker,
+.mascot-shop-cluster,
 .itinerary-place-marker,
 .bike-station-marker,
 .bike-cluster-marker {
   display: grid;
   place-items: center;
 }
-.mascot-shop-badge {
+.mascot-shop-badge,
+.mascot-shop-cluster .map-stop-number {
   --route-color: #14645b;
 }
 .slowpoke-post-badge {
@@ -867,6 +885,7 @@ main {
   border-radius: 50%;
 }
 .mascot-shop-marker .mascot-shop-badge,
+.mascot-shop-cluster .map-stop-number,
 .itinerary-place-marker .map-stop-number,
 .bike-station-marker .map-stop-number,
 .bike-cluster-marker .map-stop-number {
@@ -882,7 +901,7 @@ main {
   color: var(--muted);
   font-size: 12px;
 }
-.map-bike-hint {
+.map-layer-hint {
   padding-top: 0;
 }
 .bike-plan {
@@ -982,7 +1001,7 @@ main {
   color: var(--green);
   border-radius: 12px;
 }
-.route-map-card :is(button, select, a):focus-visible,
+.route-map-card :is(button, select, a, summary):focus-visible,
 .route-marker:focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: 3px;

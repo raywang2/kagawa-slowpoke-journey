@@ -77,8 +77,10 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
   const fitButton = requiredElement("mapFit", HTMLElement);
   const retryButton = requiredElement("mapRetry", HTMLElement);
   const centerButton = requiredElement("mapCenterFocus", HTMLButtonElement);
-  const routeHint = requiredElement("mapHint", HTMLElement);
   const shopHint = requiredElement("mapShopHint", HTMLElement);
+  const shopToggle = requiredElement("mapShopLayer", HTMLInputElement);
+  const shopList = requiredElement("mapShopList", HTMLDetailsElement);
+  const shopStops = requiredElement("mapShopStops", HTMLUListElement);
   const bikeToggle = requiredElement("mapBikeLayer", HTMLInputElement);
   const bikeHint = requiredElement("mapBikeHint", HTMLElement);
 
@@ -105,13 +107,14 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     status.hidden = true;
     tiles.redraw();
   });
-  // Keep shop markers below the manhole marker pane (Leaflet z-index 600).
+  // Keep the overlay markers below itinerary markers and manhole pins.
   map.createPane("shopMarkers").style.zIndex = "590";
+  map.createPane("mascotShopMarkers").style.zIndex = "585";
   map.createPane("bikeMarkers").style.zIndex = "580";
   const markers = L.layerGroup().addTo(map);
   const markerById = new Map<LidId, L.Marker>();
   const lines = L.layerGroup().addTo(map);
-  let selected: number | "shops" | null = null;
+  let selected: number | null = null;
   let completed = new Set<LidId>();
   let visiblePoints: L.LatLngTuple[] = [];
   let centerMarker: L.Marker | undefined;
@@ -154,8 +157,10 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
   function fit() {
     if (!visiblePoints.length) return;
     const bounds = L.latLngBounds(visiblePoints);
-    if (selected === null && bikeToggle.checked)
-      bounds.extend(bikeLayer.getBounds());
+    if (selected === null) {
+      if (bikeToggle.checked) bounds.extend(bikeLayer.getBounds());
+      if (shopToggle.checked) bounds.extend(shopLayer.getBounds());
+    }
     map.fitBounds(bounds, {
       padding: [36, 36],
       maxZoom: 14,
@@ -185,21 +190,28 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     iconAnchor: [22, 22],
     popupAnchor: [0, -23],
   });
-  // The package declares its base class for Leaflet 2, while its runtime also supports 1.9.
-  const bikeLayer = new MarkerClusterGroup({
-    clusterPane: "bikeMarkers",
-    maxClusterRadius: 44,
-    animate: false,
-    showCoverageOnHover: false,
-    clusterLabel: (cluster) => `${cluster.getChildCount()} 個單車站點`,
-    iconCreateFunction: (cluster) =>
-      L.divIcon({
-        className: "bike-cluster-marker",
-        html: `<span class="map-stop-number" aria-hidden="true">${cluster.getChildCount()}</span>`,
-        iconSize: [44, 44],
-        iconAnchor: [22, 22],
-      }),
-  }) as MarkerClusterGroup & L.FeatureGroup;
+  function createClusterLayer(pane: string, className: string, label: string) {
+    // The package declares its base class for Leaflet 2 and supports Leaflet 1.9 at runtime.
+    return new MarkerClusterGroup({
+      clusterPane: pane,
+      maxClusterRadius: 44,
+      animate: false,
+      showCoverageOnHover: false,
+      clusterLabel: (cluster) => `${cluster.getChildCount()} 個${label}`,
+      iconCreateFunction: (cluster) =>
+        L.divIcon({
+          className,
+          html: `<span class="map-stop-number" aria-hidden="true">${cluster.getChildCount()}</span>`,
+          iconSize: [44, 44],
+          iconAnchor: [22, 22],
+        }),
+    }) as MarkerClusterGroup & L.FeatureGroup;
+  }
+  const bikeLayer = createClusterLayer(
+    "bikeMarkers",
+    "bike-cluster-marker",
+    "單車站點",
+  );
   const stations = Object.entries(helloCycling.municipalities).flatMap(
     ([municipality, ports]) =>
       ports.map((port) => {
@@ -239,25 +251,35 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     `單車圖示表示租借站，數字表示附近站點數。共 ${stations.length} 站（${helloCycling.checkedOn} 核對），即時車輛、電量與還車空位請查 App。 `,
     externalLink("HELLO CYCLING 香川站點 ↗", helloCycling.source),
   );
-  function showBikeLayer() {
-    if (bikeToggle.checked) bikeLayer.addTo(map);
-    else bikeLayer.remove();
-    bikeHint.hidden = !bikeToggle.checked;
+  function connectOverlay(
+    toggle: HTMLInputElement,
+    layer: L.Layer,
+    storageKey: string,
+    ...details: HTMLElement[]
+  ) {
+    function update() {
+      if (toggle.checked) layer.addTo(map);
+      else layer.remove();
+      for (const element of details) element.hidden = !toggle.checked;
+    }
+    function handleChange() {
+      localStorage.setItem(storageKey, String(toggle.checked));
+      update();
+      if (selected === null && toggle.checked) fit();
+    }
+    toggle.checked = localStorage.getItem(storageKey) === "true";
+    toggle.addEventListener("change", handleChange);
+    update();
+    return () => toggle.removeEventListener("change", handleChange);
   }
-  function saveBikeLayer() {
-    localStorage.setItem("kagawa-bike-layer", String(bikeToggle.checked));
-    showBikeLayer();
-    if (selected === null && bikeToggle.checked) fit();
-  }
-  bikeToggle.checked = localStorage.getItem("kagawa-bike-layer") === "true";
-  bikeToggle.addEventListener("change", saveBikeLayer);
-  showBikeLayer();
 
   function addPlaceToList(
     marker: L.Marker,
     name: string,
     detail: string,
     badge: PlaceBadge,
+    target = list,
+    openPopup: () => void = () => marker.openPopup(),
   ) {
     const item = document.createElement("li");
     const button = document.createElement("button");
@@ -272,10 +294,10 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     button.querySelector("small")!.textContent = detail;
     button.addEventListener("click", () => {
       map.setView(marker.getLatLng(), 17, { animate: false });
-      marker.openPopup();
+      openPopup();
     });
     item.append(button);
-    list.append(item);
+    target.append(item);
   }
 
   function addItineraryPlace(place: ItineraryPlace) {
@@ -312,17 +334,23 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     return marker.bindPopup(popup);
   }
 
-  function renderShops() {
-    title.textContent = "呆呆獸吉祥物娃娃販售點";
-    summary.replaceChildren(
-      `共 ${mascotShops.length} 個地點。庫存及年末年初營業時間請向各店確認。`,
+  const shopLayer = createClusterLayer(
+    "mascotShopMarkers",
+    "mascot-shop-cluster",
+    "娃娃販售點",
+  );
+  function populateShopLayer() {
+    shopHint.append(
+      `購物袋圖示為娃娃販售點，綠色數字表示附近店家數。共 ${mascotShops.length} 個地點。庫存及年末年初營業時間請向各店確認。 `,
       externalLink("三英貿易販售名單（2026/8/28）↗", mascotShopList),
     );
-    list.scrollTop = 0;
-    visiblePoints = mascotShops.map((shop) => shop.coordinates);
     const icon = L.divIcon({
       className: "mascot-shop-marker",
-      html: '<span class="map-stop-number mascot-shop-badge" aria-hidden="true">買</span>',
+      html: `<span class="map-stop-number mascot-shop-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5.5 8.5h13l1.25 12H4.25l1.25-12Z M9 11V6a3 3 0 0 1 6 0v5"/>
+        </svg>
+      </span>`,
       iconSize: [44, 44],
       iconAnchor: [22, 22],
       popupAnchor: [0, -23],
@@ -332,9 +360,12 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
       const marker = L.marker(shop.coordinates, {
         icon,
         title: shop.name,
+        pane: "mascotShopMarkers",
         riseOnHover: true,
-      }).addTo(markers);
-      marker.getElement()?.setAttribute("aria-label", shop.name);
+      });
+      marker.on("add", () =>
+        marker.getElement()?.setAttribute("aria-label", shop.name),
+      );
       const popup = document.createElement("div");
       popup.className = "map-popup";
       const heading = document.createElement("strong");
@@ -355,13 +386,31 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
           G(shop.coordinates.join(",")),
         ),
       );
-      marker.bindPopup(popup);
-      addPlaceToList(marker, shop.name, shop.area, {
-        label: "買",
-        className: "mascot-shop-badge",
-      });
+      shopLayer.addLayer(marker.bindPopup(popup));
+      addPlaceToList(
+        marker,
+        shop.name,
+        shop.area,
+        { label: "買", className: "mascot-shop-badge" },
+        shopStops,
+        () => shopLayer.zoomToShowLayer(marker, () => marker.openPopup()),
+      );
     }
   }
+  populateShopLayer();
+  const cleanupBikeOverlay = connectOverlay(
+    bikeToggle,
+    bikeLayer,
+    "kagawa-bike-layer",
+    bikeHint,
+  );
+  const cleanupShopOverlay = connectOverlay(
+    shopToggle,
+    shopLayer,
+    "kagawa-shop-layer",
+    shopHint,
+    shopList,
+  );
 
   function render(refit = true) {
     markers.clearLayers();
@@ -369,27 +418,6 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     markerById.clear();
     lines.clearLayers();
     list.replaceChildren();
-    const showingShops = selected === "shops";
-    centerButton.hidden = showingShops;
-    routeHint.hidden = showingShops;
-    shopHint.hidden = !showingShops;
-    container.setAttribute(
-      "aria-label",
-      showingShops ? "呆呆獸娃娃販售地圖" : "香川井蓋收集路線互動地圖",
-    );
-    container.setAttribute(
-      "aria-describedby",
-      showingShops ? shopHint.id : routeHint.id,
-    );
-    list.setAttribute(
-      "aria-label",
-      showingShops ? "呆呆獸娃娃販售點" : "地圖路線與收集順序",
-    );
-    if (selected === "shops") {
-      renderShops();
-      if (refit) fit();
-      return;
-    }
     const route = selected === null ? undefined : routes[selected - 1];
     const returnDay = selected === days.length;
     const cyclingTrack = route?.day.cyclingTrack;
@@ -571,7 +599,8 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
 
   if (import.meta.hot)
     import.meta.hot.dispose(() => {
-      bikeToggle.removeEventListener("change", saveBikeLayer);
+      cleanupBikeOverlay();
+      cleanupShopOverlay();
       cleanupFullscreen();
       observer.disconnect();
       map.remove();
@@ -585,13 +614,13 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
       map.setView(coordinates(id), 16, { animate: false });
       markerById.get(id)?.openPopup();
     },
-    setDay(day: number | "shops" | null) {
+    setDay(day: number | null) {
       selected = day;
       render();
     },
     setCompleted(ids: LidId[]) {
       completed = new Set(ids);
-      if (selected !== "shops") render(false);
+      render(false);
     },
   };
 }
