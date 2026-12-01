@@ -843,6 +843,10 @@ export interface Stop {
   optional?: boolean;
 }
 
+export function getStopAttractionName(stop: Stop) {
+  return stop.attraction === true ? stop.place?.name : stop.attraction;
+}
+
 export interface Day {
   t: string;
   bike: string;

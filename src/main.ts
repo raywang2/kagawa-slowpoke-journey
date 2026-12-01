@@ -7,6 +7,7 @@ import {
   lids,
   imgBase,
   G,
+  getStopAttractionName,
   prepItems,
   type LidId,
   type Stop,
@@ -71,8 +72,7 @@ function lidHTML(k: LidId, i: number) {
 function addAttractionDay(day: number, date: string, stops: Stop[]) {
   const list = document.createElement("ul");
   for (const stop of stops) {
-    const attractionName =
-      stop.attraction === true ? stop.place?.name : stop.attraction;
+    const attractionName = getStopAttractionName(stop);
     const lid = stop.lid ? lids[stop.lid] : undefined;
     const name = attractionName ?? lid?.n;
     if (!name || (!stop.place && !lid)) continue;

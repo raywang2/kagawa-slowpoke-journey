@@ -1038,6 +1038,7 @@ main {
   flex-wrap: wrap;
 }
 .map-day-picker select,
+.map-noodle-filters select,
 .map-layer-toggle,
 .map-controls button,
 .map-status button {
@@ -1238,6 +1239,9 @@ main {
   --route-color: #8e451e;
   border: 2px solid white;
   box-shadow: 0 2px 6px #0005;
+}
+.noodle-ramen-marker .map-stop-number {
+  --route-color: var(--blue);
 }
 .slowpoke-post-badge {
   --route-color: #962a44;
@@ -1553,20 +1557,37 @@ main {
   border-radius: 14px;
 }
 
-.map-day-picker {
+.map-day-picker,
+.map-noodle-filters {
   display: flex;
   align-items: center;
   gap: 10px;
   padding: 0 24px 18px;
   flex-shrink: 0;
 }
-.map-day-picker label {
+.map-noodle-filters {
+  flex-wrap: wrap;
+}
+.map-noodle-filters[hidden] {
+  display: none;
+}
+.map-day-picker label,
+.map-noodle-filters label {
   font-size: 14px;
   font-weight: 800;
 }
 .map-day-picker select {
   width: 12rem;
   min-width: 0;
+}
+.map-noodle-filters select {
+  width: min(100%, 15rem);
+  min-height: 48px;
+}
+.map-noodle-filters p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
 }
 .itinerary-hint {
   padding: 18px 22px;
@@ -1576,7 +1597,8 @@ main {
   color: #773246;
 }
 @media (max-width: 760px) {
-  .map-day-picker {
+  .map-day-picker,
+  .map-noodle-filters {
     padding: 0 18px 14px;
   }
 }

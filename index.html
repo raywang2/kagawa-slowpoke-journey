@@ -122,7 +122,8 @@
               <input
                 type="checkbox"
                 id="mapNoodleLayer"
-                aria-controls="routeMap"
+                aria-controls="routeMap mapNoodleFilters"
+                checked
               />
               麵店
             </label>
@@ -143,6 +144,20 @@
             <option value="all">18 面全覽</option>
           </select>
         </div>
+        <search
+          class="map-noodle-filters"
+          id="mapNoodleFilters"
+          aria-label="景點附近麵店"
+          hidden
+        >
+          <label for="mapNoodleAttraction">附近景點</label>
+          <select
+            id="mapNoodleAttraction"
+            aria-controls="routeMap"
+            aria-describedby="mapNoodleResults"
+          ></select>
+          <p id="mapNoodleResults" role="status"></p>
+        </search>
         <div class="map-canvas-wrap">
           <div
             id="routeMap"
@@ -181,9 +196,6 @@
         </p>
         <p class="map-hint map-layer-hint" id="mapShopHint" hidden></p>
         <p class="map-hint map-layer-hint" id="mapBikeHint" hidden></p>
-        <p class="map-hint map-layer-hint" id="mapNoodleHint" hidden>
-          「麵」標記代表行程沿線麵店，橘色數字表示附近店家數。
-        </p>
       </section>
       <p id="itineraryHint" class="itinerary-hint">
         選擇 D1–D10，即可同時查看當日地圖與詳細行程。

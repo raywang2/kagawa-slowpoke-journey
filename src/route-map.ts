@@ -13,6 +13,7 @@ import {
   slowpokePost,
   shodoshimaCycling,
   G,
+  getStopAttractionName,
   type LidId,
   type ItineraryPlace,
   type PlaceBadge,
@@ -61,6 +62,19 @@ function coordinates(id: LidId): L.LatLngTuple {
   return [lat, lng];
 }
 
+const noodleRadiusKm = 5;
+const routeAttractions = routes.flatMap(({ day, number }) =>
+  day.stops.flatMap((stop, index) => {
+    const lid = stop.lid ? lids[stop.lid] : undefined;
+    const name = getStopAttractionName(stop) ?? lid?.n;
+    const point =
+      stop.place?.coordinates ?? (stop.lid && coordinates(stop.lid));
+    return name && point
+      ? [{ id: `D${number}-${index}`, day: number, stop, name, point }]
+      : [];
+  }),
+);
+
 function requiredElement<T extends HTMLElement>(
   id: string,
   type: { new (): T },
@@ -90,7 +104,12 @@ export function createRouteMap(
   const bikeToggle = requiredElement("mapBikeLayer", HTMLInputElement);
   const bikeHint = requiredElement("mapBikeHint", HTMLElement);
   const noodleToggle = requiredElement("mapNoodleLayer", HTMLInputElement);
-  const noodleHint = requiredElement("mapNoodleHint", HTMLElement);
+  const noodleFilters = requiredElement("mapNoodleFilters", HTMLElement);
+  const noodleAttraction = requiredElement(
+    "mapNoodleAttraction",
+    HTMLSelectElement,
+  );
+  const noodleResults = requiredElement("mapNoodleResults", HTMLElement);
 
   const map = L.map(container, {
     scrollWheelZoom: false,
@@ -176,12 +195,15 @@ export function createRouteMap(
 
   function fit() {
     if (!visiblePoints.length) return;
-    const bounds = L.latLngBounds(visiblePoints);
-    if (selected === null) {
+    const nearby = noodleToggle.checked
+      ? selectedNoodleAttraction()
+      : undefined;
+    const bounds = L.latLngBounds(nearby ? [nearby.point] : visiblePoints);
+    if (selected === null && !nearby) {
       if (bikeToggle.checked) bounds.extend(bikeLayer.getBounds());
       if (shopToggle.checked) bounds.extend(shopLayer.getBounds());
-      if (noodleToggle.checked) bounds.extend(noodleLayer.getBounds());
     }
+    if (noodleToggle.checked) bounds.extend(noodleLayer.getBounds());
     map.fitBounds(bounds, {
       padding: [36, 36],
       maxZoom: 14,
@@ -288,7 +310,8 @@ export function createRouteMap(
       update();
       if (selected === null && toggle.checked) fit();
     }
-    toggle.checked = localStorage.getItem(storageKey) === "true";
+    const saved = localStorage.getItem(storageKey);
+    toggle.checked = saved === null ? toggle.defaultChecked : saved === "true";
     toggle.addEventListener("change", handleChange);
     update();
     return () => toggle.removeEventListener("change", handleChange);
@@ -427,22 +450,20 @@ export function createRouteMap(
     "noodle-cluster-marker",
     "麵店",
   );
-  const noodleMarkers = new Map<string, L.Marker>();
-  const noodleIcon = L.divIcon({
-    className: "noodle-shop-marker",
-    html: '<span class="map-stop-number" aria-hidden="true">麵</span>',
-    iconSize: [44, 44],
-    iconAnchor: [22, 22],
-    popupAnchor: [0, -23],
-  });
-  for (const shop of noodleShops) {
+  const noodleMarkers = noodleShops.map((shop) => {
     const marker = L.marker(shop.coordinates, {
-      title: shop.name,
-      icon: noodleIcon,
+      title: `${noodleLabels[shop.kind]}｜${shop.name}`,
+      icon: L.divIcon({
+        className: `noodle-shop-marker noodle-${shop.kind}-marker`,
+        html: `<span class="map-stop-number" aria-hidden="true">${shop.kind === "udon" ? "烏" : "拉"}</span>`,
+        iconSize: [44, 44],
+        iconAnchor: [22, 22],
+        popupAnchor: [0, -23],
+      }),
       pane: "noodleMarkers",
     });
     marker.on("add", () =>
-      marker.getElement()?.setAttribute("aria-label", shop.name),
+      marker.getElement()?.setAttribute("aria-label", marker.options.title!),
     );
     const popup = document.createElement("div");
     popup.className = "map-popup";
@@ -450,9 +471,11 @@ export function createRouteMap(
     name.textContent = shop.name;
     const address = document.createElement("p");
     address.textContent = `${noodleLabels[shop.kind]}｜${shop.address}`;
+    const distance = document.createElement("p");
+    distance.className = "map-popup-position";
     const hours = document.createElement("p");
     hours.textContent = `營業時間 ${shop.hours}`;
-    popup.append(name, address, hours);
+    popup.append(name, address, distance, hours);
     if (shop.closed) {
       const closed = document.createElement("p");
       closed.textContent = `公休 ${shop.closed}`;
@@ -462,15 +485,95 @@ export function createRouteMap(
       externalLink("官方資料 ↗", shop.source),
       externalLink("在 Google Maps 開啟位置 ↗", G(shop.coordinates.join(","))),
     );
-    noodleMarkers.set(shop.id, marker.bindPopup(popup));
+    return { shop, marker: marker.bindPopup(popup), distance };
+  });
+  let noodleAttractions = routeAttractions;
+  let locatedNoodle: string | undefined;
+  function selectedNoodleAttraction() {
+    return noodleAttractions.find(
+      (point) => point.id === noodleAttraction.value,
+    );
   }
-  noodleLayer.addLayers([...noodleMarkers.values()]);
+
+  function updateNearbyNoodles() {
+    const active = selectedNoodleAttraction();
+    const points = active ? [active] : noodleAttractions;
+    let count = 0;
+    let showingLocated = false;
+    for (const { shop, marker, distance } of noodleMarkers) {
+      const position = marker.getLatLng();
+      let nearest: (typeof points)[number] | undefined;
+      let meters = Infinity;
+      for (const point of points) {
+        const separation = position.distanceTo(point.point);
+        if (separation >= meters) continue;
+        meters = separation;
+        nearest = point;
+      }
+      const nearby = meters <= noodleRadiusKm * 1000;
+      const located = shop.id === locatedNoodle;
+      if (nearby) count++;
+      else if (located) showingLocated = true;
+      if (nearby || located) {
+        distance.hidden = !nearest;
+        if (nearest) {
+          const length =
+            meters < 100
+              ? `${Math.round(meters)} 公尺`
+              : `${(meters / 1000).toFixed(1)} 公里`;
+          distance.textContent = `距${nearest.name} ${length}（直線）`;
+        }
+        if (!noodleLayer.hasLayer(marker)) noodleLayer.addLayer(marker);
+      } else if (noodleLayer.hasLayer(marker)) {
+        noodleLayer.removeLayer(marker);
+      }
+    }
+    const results = count ? `${count} 家麵店` : "暫無收錄麵店";
+    const extra = showingLocated ? "。另顯示手動定位的店家" : "";
+    noodleResults.textContent = `直線 ${noodleRadiusKm} 公里內${results}${extra}｜烏＝烏龍麵、拉＝拉麵`;
+  }
+
+  function setNoodleAttractions(day: number | null) {
+    noodleAttractions =
+      day === null
+        ? routeAttractions
+        : routeAttractions.filter((point) => point.day === day);
+    noodleAttraction.replaceChildren(
+      new Option(day === null ? "全行程景點" : "當日景點", ""),
+      ...noodleAttractions.map(
+        (point) =>
+          new Option(
+            day === null ? `D${point.day}｜${point.name}` : point.name,
+            point.id,
+          ),
+      ),
+    );
+    locatedNoodle = undefined;
+    updateNearbyNoodles();
+  }
+  setNoodleAttractions(selected);
+
+  function changeNearbyAttraction() {
+    const point = selectedNoodleAttraction();
+    if (point && selected === null) {
+      onSelectDay(point.day);
+      noodleAttraction.value = point.id;
+    }
+    locatedNoodle = undefined;
+    updateNearbyNoodles();
+    fit();
+  }
+  function refitNoodleOverlay() {
+    if (selected !== null && noodleToggle.checked) fit();
+  }
+  noodleAttraction.addEventListener("change", changeNearbyAttraction);
   const cleanupNoodleOverlay = connectOverlay(
     noodleToggle,
     noodleLayer,
     "kagawa-noodle-layer",
-    noodleHint,
+    noodleFilters,
   );
+  noodleToggle.addEventListener("change", refitNoodleOverlay);
   const cleanupBikeOverlay = connectOverlay(
     bikeToggle,
     bikeLayer,
@@ -685,6 +788,8 @@ export function createRouteMap(
       cleanupBikeOverlay();
       cleanupShopOverlay();
       cleanupNoodleOverlay();
+      noodleAttraction.removeEventListener("change", changeNearbyAttraction);
+      noodleToggle.removeEventListener("change", refitNoodleOverlay);
       cleanupFullscreen();
       touchPrimary.removeEventListener("change", syncDragging);
       observer.disconnect();
@@ -693,8 +798,11 @@ export function createRouteMap(
 
   return {
     focusNoodle(id: string) {
-      const marker = noodleMarkers.get(id);
-      if (!marker) return;
+      const entry = noodleMarkers.find(({ shop }) => shop.id === id);
+      if (!entry) return;
+      const { marker } = entry;
+      locatedNoodle = id;
+      updateNearbyNoodles();
       if (!noodleToggle.checked) {
         noodleToggle.checked = true;
         noodleToggle.dispatchEvent(new Event("change"));
@@ -713,7 +821,13 @@ export function createRouteMap(
           ? markerById.get(stop.lid)
           : undefined;
       if (!marker) return;
-      map.setView(marker.getLatLng(), 16, { animate: false });
+      const point = noodleAttractions.find((point) => point.stop === stop);
+      if (point && noodleToggle.checked) {
+        noodleAttraction.value = point.id;
+        changeNearbyAttraction();
+      } else {
+        map.setView(marker.getLatLng(), 16, { animate: false });
+      }
       marker.openPopup();
       marker.getElement()?.focus({ preventScroll: true });
     },
@@ -726,6 +840,7 @@ export function createRouteMap(
     },
     setDay(day: number | null) {
       selected = day;
+      setNoodleAttractions(day);
       render();
     },
     setCompleted(ids: LidId[]) {
