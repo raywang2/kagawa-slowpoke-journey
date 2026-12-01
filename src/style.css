@@ -424,32 +424,17 @@ main {
   line-height: 1.35;
   letter-spacing: -0.02em;
 }
-.noodle-card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 8px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.4;
-}
-.noodle-rank {
+.noodle-region {
+  justify-self: start;
   padding: 3px 7px;
   border-radius: 5px;
   background: var(--noodle-tint);
   color: var(--noodle-accent);
+  font-size: 13px;
   font-weight: 800;
+  line-height: 1.4;
 }
-.noodle-rank,
-.noodle-score {
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.noodle-score {
-  padding-inline-start: 8px;
-  border-inline-start: 1px solid var(--line);
-}
-.noodle-dish {
+.noodle-address {
   color: var(--muted);
   font-size: 14px;
 }
@@ -457,23 +442,16 @@ main {
   color: var(--noodle-accent);
   text-underline-offset: 0.2em;
 }
-.noodle-dish a {
-  font-size: 16px;
-  font-weight: 750;
-}
-.noodle-locate,
-.noodle-more {
+.noodle-locate {
   min-height: 44px;
   padding: 6px 14px;
   border: 1px solid var(--noodle-accent);
   border-radius: 9px;
-  cursor: pointer;
-  font-weight: 750;
-}
-.noodle-locate {
   background: var(--noodle-accent);
   color: var(--white);
+  cursor: pointer;
   font-size: 14px;
+  font-weight: 750;
 }
 .noodle-locate:hover {
   background: var(--noodle-accent-hover);
@@ -511,8 +489,7 @@ main {
 .noodle-details[open] summary::after {
   transform: translateY(2px) rotate(225deg);
 }
-.noodle-details summary:hover,
-.noodle-more:hover {
+.noodle-details summary:hover {
   background: var(--noodle-tint);
 }
 .noodle-info {
@@ -537,16 +514,6 @@ main {
 .noodle-switch input:focus-visible + span {
   outline: 3px solid var(--blue);
   outline-offset: 2px;
-}
-.noodle-more {
-  display: block;
-  min-width: min(100%, 160px);
-  margin: 20px auto 0;
-  background: var(--white);
-  color: var(--noodle-accent);
-}
-.noodle-more[hidden] {
-  display: none;
 }
 .noodle-source-note {
   margin: 20px 0 0;

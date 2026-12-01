@@ -88,7 +88,7 @@
         </div>
         <div class="overview-links">
           <a class="mini attraction-jump" href="#attractions">景點總覽 ↓</a>
-          <a class="mini attraction-jump" href="#noodles">麵店榜單 ↓</a>
+          <a class="mini attraction-jump" href="#noodles">麵店地圖 ↓</a>
         </div>
       </div>
       <section
@@ -183,7 +183,7 @@
         <p class="map-hint map-layer-hint" id="mapShopHint" hidden></p>
         <p class="map-hint map-layer-hint" id="mapBikeHint" hidden></p>
         <p class="map-hint map-layer-hint" id="mapNoodleHint" hidden>
-          「麵」標記代表榜單店家，橘色數字表示附近店家數。
+          「麵」標記代表行程沿線麵店，橘色數字表示附近店家數。
         </p>
       </section>
       <p id="itineraryHint" class="itinerary-hint">
@@ -204,7 +204,7 @@
         aria-labelledby="noodleHeading"
       >
         <div class="noodle-header">
-          <h2 class="section-title" id="noodleHeading">香川麵店榜單</h2>
+          <h2 class="section-title" id="noodleHeading">香川麵店地圖</h2>
           <div class="noodle-filters">
             <fieldset class="noodle-types" id="noodleType">
               <legend>麵種</legend>
@@ -225,11 +225,7 @@
             </label>
             <label class="noodle-search">
               搜尋
-              <input
-                id="noodleSearch"
-                type="search"
-                placeholder="店名、地址或推薦品項"
-              />
+              <input id="noodleSearch" type="search" placeholder="店名或地址" />
             </label>
           </div>
         </div>
@@ -241,12 +237,8 @@
             >
           </div>
           <div class="noodle-grid" id="noodleList"></div>
-          <button type="button" class="noodle-more" id="noodleMore">
-            顯示更多
-          </button>
           <p class="noodle-source-note">
-            資料擷取於
-            2026/11/30。推薦品項取自評論、菜單或食記。營業時間與供應品項請以店家公告為準。
+            年末年初的營業時間可能調整，出發前請查看各店官方資料。
           </p>
         </div>
       </section>

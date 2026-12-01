@@ -32,8 +32,8 @@ src/data.ts       已訂機票日期、18 面井蓋、10 天行程、行前清�
 src/route-map.ts  Leaflet 路線地圖、每日篩選、收藏同步與補收模式
 src/mascot-shops.ts  呆呆獸吉祥物娃娃販售點與地址
 src/hello-cycling-stations.json  HELLO CYCLING 官方站點座標快照
-src/noodle-rankings.json  香川烏龍麵及拉麵排名快照
-src/noodle-list.ts  麵店榜單篩選、搜尋與分頁載入
+src/noodle-shops.ts  行程沿線麵店與官方資料
+src/noodle-list.ts  麵店清單篩選與搜尋
 src/shodoshima-route.ts  小豆島單車環島的地圖路線預覽
 src/fullscreen.ts 地圖全螢幕切換、視窗模式備援與鍵盤操作
 src/style.css     頁面樣式、響應式配置與列印樣式
@@ -74,7 +74,7 @@ D4、D5 用實線預覽從土庄港出發和返回的單車路線，兩段在坂
 
 「景點總覽」依日期列出行程中的景點、選配景點與 18 面人孔蓋。同一行程站點若同時包含景點與人孔蓋，會共用一個項目並標示「人孔蓋」。點選任何項目會切換日期並開啟地圖上的對應標記。
 
-「麵店榜單」取自 `rawdata/2026 香川/` 提供的 2026/11/30 排名快照，有 179 筆烏龍麵和 172 筆拉麵資料。清單可按麵種、地區、店名、地址或品項搜尋。店卡可定位至地圖，地圖的「麵店」圖層以店頁 ID 合併重複標記。
+「麵店地圖」收錄行程沿線的烏龍麵與拉麵店。店家依地區及店名排列，可依麵種與地區篩選，或搜尋店名和地址。每張店卡提供官方資料、營業時間和地圖定位。
 
 香川寶可夢中心以金色精靈球顯示於全覽與 D1。點選「定位香川寶可夢中心」會切到 D1 並開啟店舖彈窗，提供官方地址、營業時間、官方頁面與座標導航；店舖座標取自[官方店舖頁](https://shop.pokemon.co.jp/en/shop/pokemoncenter-kagawa/)的 Google Maps 連結。
 
