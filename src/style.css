@@ -256,30 +256,6 @@ main {
 .warning li + li {
   margin-top: 6px;
 }
-.planner {
-  margin-top: 18px;
-  padding: 18px 22px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-.planner label {
-  font-weight: 900;
-}
-.planner input {
-  min-height: 44px;
-  padding: 8px 12px;
-  border: 1px solid #cfc4b8;
-  border-radius: 12px;
-  background: #fff;
-}
-.date-note {
-  font-size: 14px;
-  color: var(--muted);
-  flex: 1;
-  min-width: 240px;
-}
 .day-head {
   display: flex;
   justify-content: space-between;
@@ -622,12 +598,6 @@ main {
   .progress b {
     font-size: 12px;
   }
-  .planner {
-    align-items: flex-start;
-  }
-  .date-note {
-    min-width: 100%;
-  }
 }
 @media (max-width: 470px) {
   .lid-grid {
@@ -656,7 +626,6 @@ main {
   .actions,
   .progress-wrap,
   .route-btn,
-  .planner,
   .toast {
     display: none !important;
   }

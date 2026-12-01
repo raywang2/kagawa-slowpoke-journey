@@ -44,14 +44,36 @@ function loadChecks(): Record<string, boolean> {
 
 const daySelect = requiredElement("#daySelect", HTMLSelectElement),
   panelBox = requiredElement("#panels");
+const fullDate = new Intl.DateTimeFormat("zh-TW", {
+  year: "numeric",
+  month: "numeric",
+  day: "numeric",
+  weekday: "short",
+  timeZone: "UTC",
+});
+const shortDate = new Intl.DateTimeFormat("zh-TW", {
+  month: "numeric",
+  day: "numeric",
+  timeZone: "UTC",
+});
+const bookedDeparture = fullDate.format(new Date(bookedTrip.departure));
+const bookedReturn = fullDate.format(new Date(bookedTrip.returnDate));
+requiredElement("#bookedDates").textContent =
+  `機票已訂｜${bookedDeparture} ${bookedTrip.arrivalTime} 抵達高松・${bookedReturn} ${bookedTrip.takeoffTime} 從高松起飛（日本時間）`;
+
 function lidHTML(k: LidId, i: number) {
   const x = lids[k];
   return `<div class="lid"><img loading="lazy" src="${imgBase + x.img}" alt="${x.n}寶可夢人孔蓋"><div><div class="lid-name">${x.n}<span class="pill">${i}/18</span></div><div class="meta">${x.loc}</div><div class="links"><a class="mini" target="_blank" href="${G(x.c)}">開啟位置</a></div></div><input type="checkbox" id="lid-${k}" data-lid="${k}" aria-label="標記${x.n}已完成"></div>`;
 }
 let sequence = 0;
-const dayOptions = days.map((d, idx) => {
+days.forEach((d, idx) => {
   const n = idx + 1;
-  const option = new Option("", String(n));
+  const dayDate = new Date(bookedTrip.departure);
+  dayDate.setUTCDate(dayDate.getUTCDate() + idx);
+  const dateLabel = fullDate.format(dayDate);
+  const dateTime = dayDate.toISOString().split("T")[0];
+  const option = new Option(`D${n} · ${shortDate.format(dayDate)}`, String(n));
+  option.title = `${dateLabel}｜${d.t}`;
   daySelect.add(option);
   let stops = "";
   d.stops.forEach((s) => {
@@ -72,9 +94,8 @@ const dayOptions = days.map((d, idx) => {
   const p = document.createElement("section");
   p.className = "panel" + (n === 1 ? " active" : "");
   p.dataset.panel = String(n);
-  p.innerHTML = `<aside class="card day-aside"><div class="day-no">${String(n).padStart(2, "0")}</div><div><div class="day-label">${d.t}</div><time class="night"></time>${d.night ? `<div class="night">住宿｜${d.night}</div>` : ""}</div></aside><article class="card day-main"><h3>${d.h}</h3><p class="subtitle">${d.sub}</p><p class="bike-plan"><strong>單車｜</strong>${d.bike}</p><div class="timeline">${stops}</div>${d.tip ? `<div class="tip">${d.tip}</div>` : ""}${d.field ? `<div class="field-note"><b>PTT實旅補充：</b>${d.field}</div>` : ""}${d.route ? `<a class="btn route-btn" target="_blank" href="${d.route}">開啟整日大眾運輸路線</a>` : ""}</article>`;
+  p.innerHTML = `<aside class="card day-aside"><div class="day-no">${String(n).padStart(2, "0")}</div><div><div class="day-label">${d.t}</div><time class="night" datetime="${dateTime}">${dateLabel}</time>${d.night ? `<div class="night">住宿｜${d.night}</div>` : ""}</div></aside><article class="card day-main"><h3>${d.h}</h3><p class="subtitle">${d.sub}</p><p class="bike-plan"><strong>單車｜</strong>${d.bike}</p><div class="timeline">${stops}</div>${d.tip ? `<div class="tip">${d.tip}</div>` : ""}${d.field ? `<div class="field-note"><b>PTT實旅補充：</b>${d.field}</div>` : ""}${d.route ? `<a class="btn route-btn" target="_blank" href="${d.route}">開啟整日大眾運輸路線</a>` : ""}</article>`;
   panelBox.appendChild(p);
-  return option;
 });
 if (sequence !== 18) console.error("Poké Lid count mismatch", sequence);
 const routeMap = createRouteMap((day) => showDay(day));
@@ -178,51 +199,6 @@ function update() {
   routeMap.setCompleted(collected);
 }
 update();
-const date = requiredElement("#tripDate", HTMLInputElement),
-  dateNote = requiredElement("#dateNote");
-const dateKey = `kagawa-date-${bookedTrip.departure}`;
-const fullDate = new Intl.DateTimeFormat("zh-TW", {
-  year: "numeric",
-  month: "numeric",
-  day: "numeric",
-  weekday: "short",
-  timeZone: "UTC",
-});
-const shortDate = new Intl.DateTimeFormat("zh-TW", {
-  month: "numeric",
-  day: "numeric",
-  timeZone: "UTC",
-});
-const bookedDeparture = fullDate.format(new Date(bookedTrip.departure));
-const bookedReturn = fullDate.format(new Date(bookedTrip.returnDate));
-requiredElement("#bookedDates").textContent =
-  `機票已訂｜${bookedDeparture} ${bookedTrip.arrivalTime} 抵達高松・${bookedReturn} ${bookedTrip.takeoffTime} 從高松起飛（日本時間）`;
-date.value = localStorage.getItem(dateKey) || bookedTrip.departure;
-function dateInfo() {
-  date.value ||= bookedTrip.departure;
-  localStorage.setItem(dateKey, date.value);
-  const dayDate = new Date(date.value);
-  days.forEach((day, index) => {
-    const dayNumber = index + 1;
-    const option = dayOptions[index];
-    const time = requiredElement(
-      `[data-panel="${dayNumber}"] time`,
-      HTMLTimeElement,
-    );
-    time.dateTime = dayDate.toISOString().split("T")[0];
-    time.textContent = fullDate.format(dayDate);
-    option.textContent = `D${dayNumber} · ${shortDate.format(dayDate)}`;
-    option.title = `${time.textContent}｜${day.t}`;
-    dayDate.setUTCDate(dayDate.getUTCDate() + 1);
-  });
-  dayDate.setUTCDate(dayDate.getUTCDate() - 1);
-  dateNote.textContent =
-    date.value === bookedTrip.departure
-      ? "機場巴士班次見 D1 和 D10。離島船班與美術館請以年末公告為準。"
-      : `試排日期，預計於 ${fullDate.format(dayDate)}返程。`;
-}
-date.addEventListener("change", dateInfo);
-dateInfo();
 const toast = requiredElement("#toast");
 function say(t: string) {
   toast.textContent = t;
