@@ -392,11 +392,14 @@ export function createRouteMap(
     address.textContent = `${place.location}｜${place.address}`;
     const note = document.createElement("p");
     note.textContent = place.description;
+    popup.append(heading, address, note);
+    if (place.ticket?.[1] !== place.website)
+      popup.append(externalLink("官方資訊 ↗", place.website));
+    if (place.ticket) {
+      const [label, url] = place.ticket;
+      popup.append(externalLink(`${label} ↗`, url));
+    }
     popup.append(
-      heading,
-      address,
-      note,
-      externalLink("官方資訊 ↗", place.website),
       externalLink(
         "在 Google Maps 開啟位置 ↗",
         place.mapUrl ?? G(place.coordinates.join(",")),

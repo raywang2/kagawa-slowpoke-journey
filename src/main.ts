@@ -135,7 +135,10 @@ days.forEach((d, idx) => {
         lidHTML(s.lid, sequence) +
         (s.m ? `<div class="meta">${s.m}</div>` : "");
     } else {
-      const links = (s.links || [])
+      const links = [
+        ...(s.place?.ticket ? [s.place.ticket] : []),
+        ...(s.links ?? []),
+      ]
         .map(([a, u]) => `<a class="mini" target="_blank" href="${u}">${a}</a>`)
         .join("");
       body = `<div class="stop-title">${s.title}</div><div class="meta">${s.m || ""}</div>${links ? `<div class="links">${links}</div>` : ""}`;

@@ -40,6 +40,7 @@ export interface ItineraryPlace {
   coordinates: [number, number];
   website: string;
   mapUrl?: string;
+  ticket?: [label: string, url: string];
   description: string;
   badge: PlaceBadge;
 }
@@ -55,6 +56,10 @@ const tamamoPark: ItineraryPlace = {
   location: "琴電高松築港站旁",
   coordinates: [34.35073514, 134.0509486],
   website: "https://www.my-kagawa.jp/point/285",
+  ticket: [
+    "官方開園時間與入園費",
+    "https://www.city.takamatsu.kagawa.jp/kurashi/kurashi/shisetsu/park/tamamo/bunzai2018060.html",
+  ],
   description: "可沿護城河看高松城跡與城櫓。",
   badge: spotBadge,
 };
@@ -85,6 +90,10 @@ const kotohiragu: ItineraryPlace = {
   location: "御本宮",
   coordinates: [34.1840244, 133.8095133],
   website: "https://www.konpira.or.jp/articles/20200616_guide/article.htm",
+  ticket: [
+    "寶物館與共通票價",
+    "https://www.konpira.or.jp/articles/20200629_treasure-house/article.htm",
+  ],
   description: "由琴平參道步行上 785 階到御本宮。",
   badge: spotBadge,
 };
@@ -95,6 +104,7 @@ const zentsujiTemple: ItineraryPlace = {
   location: "善通寺境內",
   coordinates: [34.2263325, 133.7761791],
   website: "https://www.my-kagawa.jp/point/332/",
+  ticket: ["寶物館與戒壇巡禮票價", "https://zentsuji.com/拝観時間・料金/"],
   description: "從南大門進寺，步行參觀金堂與五重塔。",
   badge: spotBadge,
 };
@@ -115,6 +125,10 @@ const marugameCastle = {
   location: "丸龜城天守周邊",
   coordinates: [34.2859887, 133.800375],
   website: "https://www.my-kagawa.jp/point/117/",
+  ticket: [
+    "天守官方觀覽票價",
+    "https://www.city.marugame.lg.jp/site/castle/7454.html",
+  ],
   mapUrl: "https://maps.app.goo.gl/aqSYJVvb56AYMzMP6",
   description: "可看石垣與天守，登城前確認本丸工程的通行公告。",
   badge: spotBadge,
@@ -132,6 +146,7 @@ export const savedAttractions = [
     location: "高松港・行程中 12/23–12/25 可前往",
     coordinates: [34.353018, 134.045946],
     website: "https://kagawa-christmas-market2026.com/",
+    ticket: ["滑冰費用與預約", "https://kagawa-christmas-market2026.com/"],
     description:
       "2026/12/3–12/25 每日 15:00–21:00，17:00 點燈（日本時間）。免費入場，部分體驗另收費。可排在抵達高松當晚；花火只在指定日期施放，請看官網公告。",
     badge: savedAttractionBadge,
@@ -142,6 +157,7 @@ export const savedAttractions = [
     location: "香川・高松市",
     coordinates: [34.2817992, 134.049321],
     website: "https://busshozan.com/",
+    ticket: ["入浴費與營業時間", "https://busshozan.com/"],
     mapUrl: "https://maps.app.goo.gl/mP6rjmLJdfbJQV4H7",
     description: "從琴電佛生山站步行約 10 分鐘，有室內與露天浴池。",
     badge: savedAttractionBadge,
@@ -215,6 +231,7 @@ export const shikokuAquarium: ItineraryPlace = {
   location: "宇多津臨海公園・JR 宇多津站北口步行約 12 分鐘",
   coordinates: [34.3126414, 133.8079825],
   website: "https://shikoku-aquarium.jp/tc/",
+  ticket: ["官方門票與購票方式", "https://shikoku-aquarium.jp/ticket/"],
   description: "官網營業時間 09:00–18:00（17:30 最後入館），成人 ¥2,600。",
   badge: { label: "水", className: "aquarium-badge" },
 };
@@ -275,6 +292,7 @@ const marukinMuseum: ItineraryPlace = {
   location: "醬油之鄉・09:00 開館",
   coordinates: [34.466965, 134.319195],
   website: "https://marukin.moritakk.com/kinenkan/",
+  ticket: ["官方開館時間與入館費", "https://marukin.moritakk.com/kinenkan/"],
   description: "合掌造木造醬油廠改建的紀念館，12/29 起跨年休館。",
   badge: spotBadge,
 };
@@ -306,6 +324,7 @@ const chichuMuseum: ItineraryPlace = {
   location: "直島南岸・採預約入場制",
   coordinates: [34.4498, 133.9858],
   website: "https://benesse-artsite.jp/art/chichu.html",
+  ticket: ["官方門票與時段預約", "https://benesse-artsite.jp/art/chichu.html"],
   description: "安藤忠雄設計的地下美術館，由宮浦港搭町營巴士轉接駁前往。",
   badge: spotBadge,
 };
@@ -483,13 +502,7 @@ export const days: Day[] = [
         place: tamamoPark,
         attraction: true,
         m: "放好行李後先走護城河與城跡。12 月依高松市公告 17:00 閉園，若進城較晚就直往寶可夢中心。",
-        links: [
-          [
-            "開園資訊",
-            "https://www.city.takamatsu.kagawa.jp/smph/kurashi/kurashi/shisetsu/park/tamamo/bunzai2018060.html",
-          ],
-          ["導航", G("玉藻公園")],
-        ],
+        links: [["導航", G("玉藻公園")]],
         optional: true,
       },
       {
@@ -639,7 +652,6 @@ export const days: Day[] = [
         m: "從坂手沿灣岸往草壁途中參觀醬油工廠舊倉庫。紀念館 09:00 開館，已公告 12/29 起跨年休館。",
         place: marukinMuseum,
         attraction: true,
-        links: [["紀念館開館資訊", "https://marukin.moritakk.com/kinenkan/"]],
       },
       {
         title: "小豆島橄欖公園",
@@ -798,10 +810,7 @@ export const days: Day[] = [
         m: "預約入場時段後，搭町營巴士到つつじ荘，再轉場內接駁。看完照回程船班倒推返回宮浦港的時間。",
         place: chichuMuseum,
         attraction: true,
-        links: [
-          ["地中美術館與預約", "https://benesse-artsite.jp/art/chichu.html"],
-          ["直島交通", "https://naoshima.net/ja/planning/"],
-        ],
+        links: [["直島交通", "https://naoshima.net/ja/planning/"]],
       },
       {
         title: "宮浦港 → 高松港",
@@ -830,7 +839,6 @@ export const days: Day[] = [
         links: [
           ["繁中官網", shikokuAquarium.website],
           ["營業時間", "https://shikoku-aquarium.jp/schedule/"],
-          ["門票", "https://shikoku-aquarium.jp/ticket/"],
           ["海豚表演時刻", "https://shikoku-aquarium.jp/attraction/"],
           ["導航", G(shikokuAquarium.coordinates.join(","))],
         ],
