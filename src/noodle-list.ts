@@ -25,6 +25,31 @@ function createNoodleCard(
 ) {
   const card = document.createElement("article");
   card.className = "noodle-card";
+  const preview = document.createElement("div");
+  preview.className = "noodle-preview";
+  const content = document.createElement("div");
+  content.className = "noodle-content";
+  const meta = document.createElement("p");
+  meta.className = "noodle-card-meta";
+  const rank = document.createElement("span");
+  rank.className = "noodle-rank";
+  rank.textContent = `第 ${entry.rank} 名`;
+  const score = document.createElement("span");
+  score.className = "noodle-score";
+  score.textContent = `${entry.score} 分`;
+  meta.append(rank, ` ${entry.region} `, score);
+  const heading = document.createElement("h3");
+  heading.textContent = entry.name;
+  const recommendation = document.createElement("p");
+  recommendation.className = "noodle-dish";
+  recommendation.append("推薦 ", link(entry.dish, entry.dishUrl));
+  const locate = document.createElement("button");
+  locate.type = "button";
+  locate.className = "noodle-locate";
+  locate.textContent = "在地圖查看";
+  locate.addEventListener("click", () => onLocate(entry));
+  content.append(meta, heading, recommendation, locate);
+  preview.append(content);
   if (entry.photo) {
     const image = document.createElement("img");
     image.src = `${import.meta.env.BASE_URL}noodles/${entry.photo}`;
@@ -32,70 +57,57 @@ function createNoodleCard(
     image.loading = "lazy";
     image.width = 420;
     image.height = 268;
-    card.append(image);
+    preview.append(image);
   }
-  const content = document.createElement("div");
-  content.className = "noodle-content";
-  const rank = document.createElement("p");
-  rank.className = "noodle-rank";
-  rank.textContent = `第 ${entry.rank} 名 · ${entry.score} 分 · ${entry.region}`;
-  const heading = document.createElement("h3");
-  heading.textContent = entry.name;
-  const recommendation = document.createElement("p");
-  recommendation.className = "noodle-dish";
-  recommendation.append(
-    "推薦品項 ",
-    link(entry.dish, entry.dishUrl),
-    `（${entry.dishBasis}）`,
-  );
+  const details = document.createElement("details");
+  details.className = "noodle-details";
+  const summary = document.createElement("summary");
+  summary.textContent = "營業資訊與導航";
+  const info = document.createElement("div");
+  info.className = "noodle-info";
   const address = document.createElement("p");
   address.textContent = entry.address;
   const hours = document.createElement("p");
-  hours.textContent = `營業 ${entry.hours}｜定休 ${entry.closed}`;
-  content.append(rank, heading, recommendation, address, hours);
-  const details = document.createElement("details");
-  const summary = document.createElement("summary");
-  summary.textContent = "分類與備註";
+  hours.textContent = `營業時間 ${entry.hours}`;
+  const closed = document.createElement("p");
+  closed.textContent = `定休 ${entry.closed}`;
   const tags = document.createElement("p");
   tags.textContent = `分類 ${entry.tags}`;
-  details.append(summary, tags);
+  const basis = document.createElement("p");
+  basis.textContent = `推薦依據 ${entry.dishBasis}`;
+  info.append(address, hours, closed, tags, basis);
   if (entry.note) {
     const note = document.createElement("p");
     note.textContent = entry.note;
-    details.append(note);
+    info.append(note);
   }
-  content.append(details);
   const actions = document.createElement("div");
-  actions.className = "links";
-  const locate = document.createElement("button");
-  locate.type = "button";
-  locate.className = "mini";
-  locate.textContent = "在地圖查看";
-  locate.addEventListener("click", () => onLocate(entry));
-  const navigation = link("導航 ↗", entry.maps);
-  navigation.className = "mini";
-  const source = link("榜單店頁 ↗", entry.source);
-  source.className = "mini";
-  actions.append(locate, navigation, source);
+  actions.className = "noodle-info-links";
+  actions.append(
+    link("Google Maps ↗", entry.maps),
+    link("榜單店頁 ↗", entry.source),
+  );
   if (entry.photoSource) {
-    const credit = link("照片來源 ↗", entry.photoSource);
-    credit.className = "mini";
-    actions.append(credit);
+    actions.append(link("照片來源 ↗", entry.photoSource));
   }
-  content.append(actions);
-  card.append(content);
+  info.append(actions);
+  details.append(summary, info);
+  card.append(preview, details);
   return card;
 }
 
 export function installNoodleList(onLocate: (entry: NoodleEntry) => void) {
-  const type = document.querySelector<HTMLSelectElement>("#noodleType")!;
+  const type = document.querySelector<HTMLFieldSetElement>("#noodleType")!;
   const region = document.querySelector<HTMLSelectElement>("#noodleRegion")!;
   const search = document.querySelector<HTMLInputElement>("#noodleSearch")!;
   const list = document.getElementById("noodleList")!;
   const summary = document.getElementById("noodleResults")!;
   const more = document.querySelector<HTMLButtonElement>("#noodleMore")!;
   const source = document.querySelector<HTMLAnchorElement>("#noodleSource")!;
-  const category = () => (type.value === "ramen" ? "ramen" : "udon");
+  const category = () =>
+    type.querySelector<HTMLInputElement>("input:checked")?.value === "ramen"
+      ? "ramen"
+      : "udon";
   let matching: NoodleEntry[] = [];
 
   function appendPage() {

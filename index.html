@@ -199,40 +199,56 @@
         <div class="attraction-days" id="attractionDays"></div>
       </section>
       <section
-        class="card pad noodle-section"
+        class="card noodle-section"
         id="noodles"
         aria-labelledby="noodleHeading"
       >
-        <h2 class="section-title" id="noodleHeading">香川麵店榜單</h2>
-        <div class="noodle-filters">
-          <label
-            >麵種
-            <select id="noodleType">
-              <option value="udon">烏龍麵</option>
-              <option value="ramen">拉麵</option>
-            </select>
-          </label>
-          <label
-            >地區
-            <select id="noodleRegion"></select>
-          </label>
-          <label
-            >搜尋店名、地址或品項
-            <input id="noodleSearch" type="search" />
-          </label>
+        <div class="noodle-header">
+          <h2 class="section-title" id="noodleHeading">香川麵店榜單</h2>
+          <div class="noodle-filters">
+            <fieldset class="noodle-types" id="noodleType">
+              <legend>麵種</legend>
+              <div class="noodle-switch">
+                <label>
+                  <input type="radio" name="noodle-type" value="udon" checked />
+                  <span>烏龍麵</span>
+                </label>
+                <label>
+                  <input type="radio" name="noodle-type" value="ramen" />
+                  <span>拉麵</span>
+                </label>
+              </div>
+            </fieldset>
+            <label>
+              地區
+              <select id="noodleRegion"></select>
+            </label>
+            <label class="noodle-search">
+              搜尋
+              <input
+                id="noodleSearch"
+                type="search"
+                placeholder="店名、地址或推薦品項"
+              />
+            </label>
+          </div>
         </div>
-        <p class="noodle-meta" id="noodleResults" role="status"></p>
-        <p class="noodle-meta">
-          榜單與店家資訊擷取於
-          2026/11/30。推薦品項取自評論、菜單或食記。營業時間與供應品項請以店家公告為準。
-          <a id="noodleSource" target="_blank" rel="noopener noreferrer"
-            >查看原榜單 ↗</a
-          >
-        </p>
-        <div class="noodle-grid" id="noodleList"></div>
-        <button type="button" class="mini noodle-more" id="noodleMore">
-          顯示更多
-        </button>
+        <div class="noodle-body">
+          <div class="noodle-meta">
+            <p id="noodleResults" role="status"></p>
+            <a id="noodleSource" target="_blank" rel="noopener noreferrer"
+              >查看原榜單 ↗</a
+            >
+          </div>
+          <div class="noodle-grid" id="noodleList"></div>
+          <button type="button" class="noodle-more" id="noodleMore">
+            顯示更多
+          </button>
+          <p class="noodle-source-note">
+            資料擷取於
+            2026/11/30。推薦品項取自評論、菜單或食記。營業時間與供應品項請以店家公告為準。
+          </p>
+        </div>
       </section>
       <section class="summary">
         <h2 class="section-title">18面收集圖鑑</h2>
