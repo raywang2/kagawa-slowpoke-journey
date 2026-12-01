@@ -15,6 +15,7 @@ import {
   type LidId,
   type ItineraryPlace,
   type PlaceBadge,
+  type Stop,
 } from "./data";
 
 const colors = [
@@ -113,6 +114,7 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
   map.createPane("bikeMarkers").style.zIndex = "580";
   const markers = L.layerGroup().addTo(map);
   const markerById = new Map<LidId, L.Marker>();
+  const markerByPlace = new Map<ItineraryPlace, L.Marker>();
   const lines = L.layerGroup().addTo(map);
   let selected: number | null = null;
   let completed = new Set<LidId>();
@@ -151,7 +153,7 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
       link.rel = "noopener noreferrer";
     }
     popup.append(heading, address, hours, official, navigation);
-    centerMarker.bindPopup(popup);
+    return centerMarker.bindPopup(popup);
   }
 
   function fit() {
@@ -303,6 +305,7 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
   function addItineraryPlace(place: ItineraryPlace) {
     const { badge } = place;
     visiblePoints.push(place.coordinates);
+    if (place === pokemonCenter) return addPokemonCenter();
     const marker = L.marker(place.coordinates, {
       title: place.name,
       pane: "shopMarkers",
@@ -416,6 +419,7 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     markers.clearLayers();
     centerMarker = undefined;
     markerById.clear();
+    markerByPlace.clear();
     lines.clearLayers();
     list.replaceChildren();
     const route = selected === null ? undefined : routes[selected - 1];
@@ -428,11 +432,10 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     const visibleById = new Map(visible.map((point) => [point.id, point]));
     visiblePoints = visible.map((point) => coordinates(point.id));
     if (cyclingTrack) visiblePoints.push(...cyclingTrack);
-    if (selected === null || selected === 1) {
-      visiblePoints.push(pokemonCenter.coordinates);
-      addPokemonCenter();
+    if (selected === null) {
+      addItineraryPlace(pokemonCenter);
+      addItineraryPlace(slowpokePost);
     }
-    if (selected === null) addItineraryPlace(slowpokePost);
 
     title.textContent = route
       ? `D${route.number}｜${route.day.t}`
@@ -531,6 +534,7 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
           list.append(item);
         } else if (stop.place) {
           const marker = addItineraryPlace(stop.place);
+          markerByPlace.set(stop.place, marker);
           addPlaceToList(
             marker,
             stop.place.name,
@@ -607,6 +611,18 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     });
 
   return {
+    focusAttraction(day: number, stop: Stop) {
+      onSelectDay(day);
+      const marker = stop.place
+        ? markerByPlace.get(stop.place)
+        : stop.lid
+          ? markerById.get(stop.lid)
+          : undefined;
+      if (!marker) return;
+      map.setView(marker.getLatLng(), 16, { animate: false });
+      marker.openPopup();
+      marker.getElement()?.focus({ preventScroll: true });
+    },
     focusLid(id: LidId) {
       const point = numbered.find((item) => item.id === id);
       if (!point) return;

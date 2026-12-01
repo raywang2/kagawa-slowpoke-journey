@@ -8,6 +8,7 @@ import {
   G,
   prepItems,
   type LidId,
+  type Stop,
 } from "./data";
 
 function requiredElement<T extends HTMLElement>(
@@ -43,7 +44,8 @@ function loadChecks(): Record<string, boolean> {
 }
 
 const daySelect = requiredElement("#daySelect", HTMLSelectElement),
-  panelBox = requiredElement("#panels");
+  panelBox = requiredElement("#panels"),
+  attractionDays = requiredElement("#attractionDays");
 const fullDate = new Intl.DateTimeFormat("zh-TW", {
   year: "numeric",
   month: "numeric",
@@ -65,6 +67,35 @@ function lidHTML(k: LidId, i: number) {
   const x = lids[k];
   return `<div class="lid"><img loading="lazy" src="${imgBase + x.img}" alt="${x.n}寶可夢人孔蓋"><div><div class="lid-name">${x.n}<span class="pill">${i}/18</span></div><div class="meta">${x.loc}</div><div class="links"><a class="mini" target="_blank" href="${G(x.c)}">開啟位置</a></div></div><input type="checkbox" id="lid-${k}" data-lid="${k}" aria-label="標記${x.n}已完成"></div>`;
 }
+function addAttractionDay(day: number, date: string, stops: Stop[]) {
+  const list = document.createElement("ul");
+  for (const stop of stops) {
+    const name = stop.attraction === true ? stop.place?.name : stop.attraction;
+    if (!name || (!stop.place && !stop.lid)) continue;
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = name;
+    button.setAttribute("aria-controls", "routeMap");
+    if (stop.optional) {
+      const optional = document.createElement("small");
+      optional.textContent = "選配";
+      button.append(optional);
+    }
+    button.addEventListener("click", () => {
+      routeMap.focusAttraction(day, stop);
+      scrollToRouteMap();
+    });
+    item.append(button);
+    list.append(item);
+  }
+  if (!list.childElementCount) return;
+  const group = document.createElement("section");
+  const heading = document.createElement("h3");
+  heading.textContent = `D${day} · ${date}`;
+  group.append(heading, list);
+  attractionDays.append(group);
+}
 let sequence = 0;
 days.forEach((d, idx) => {
   const n = idx + 1;
@@ -72,7 +103,8 @@ days.forEach((d, idx) => {
   dayDate.setUTCDate(dayDate.getUTCDate() + idx);
   const dateLabel = fullDate.format(dayDate);
   const dateTime = dayDate.toISOString().split("T")[0];
-  const option = new Option(`D${n} · ${shortDate.format(dayDate)}`, String(n));
+  const shortDateLabel = shortDate.format(dayDate);
+  const option = new Option(`D${n} · ${shortDateLabel}`, String(n));
   option.title = `${dateLabel}｜${d.t}`;
   daySelect.add(option);
   let stops = "";
@@ -96,6 +128,7 @@ days.forEach((d, idx) => {
   p.dataset.panel = String(n);
   p.innerHTML = `<aside class="card day-aside"><div class="day-no">${String(n).padStart(2, "0")}</div><div><div class="day-label">${d.t}</div><time class="night" datetime="${dateTime}">${dateLabel}</time>${d.night ? `<div class="night">住宿｜${d.night}</div>` : ""}</div></aside><article class="card day-main"><h3>${d.h}</h3><p class="subtitle">${d.sub}</p><p class="bike-plan"><strong>單車｜</strong>${d.bike}</p><div class="timeline">${stops}</div>${d.tip ? `<div class="tip">${d.tip}</div>` : ""}${d.field ? `<div class="field-note"><b>PTT實旅補充：</b>${d.field}</div>` : ""}${d.route ? `<a class="btn route-btn" target="_blank" href="${d.route}">開啟整日大眾運輸路線</a>` : ""}</article>`;
   panelBox.appendChild(p);
+  addAttractionDay(n, shortDateLabel, d.stops);
 });
 if (sequence !== 18) console.error("Poké Lid count mismatch", sequence);
 const initialDay = localStorage.getItem("kagawa-day");
@@ -142,13 +175,16 @@ gallery.addEventListener("click", (event) => {
   const id = button?.dataset.mapLid;
   if (!id || !Object.hasOwn(lids, id)) return;
   routeMap.focusLid(id as LidId);
+  scrollToRouteMap();
+});
+function scrollToRouteMap() {
   requiredElement(".route-map-card").scrollIntoView({
     behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
       ? "instant"
       : "smooth",
     block: "start",
   });
-});
+}
 const prep = requiredElement("#prep");
 prepItems.forEach((parts, i) => {
   const label = document.createElement("label");

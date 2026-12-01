@@ -267,6 +267,68 @@ main {
   margin: 0;
   color: var(--muted);
 }
+.attraction-jump {
+  flex-shrink: 0;
+  min-height: 44px;
+  align-content: center;
+}
+.attractions {
+  margin-top: 24px;
+  scroll-margin-top: 84px;
+}
+.attraction-days {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 12px;
+}
+.attraction-days > section {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fffdf8;
+}
+.attraction-days h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.attraction-days ul {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+.attraction-days button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  color: var(--blue);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+}
+.attraction-days button:hover {
+  background: #fff0f4;
+}
+.attraction-days small {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+.attraction-days button:focus-visible,
+.attraction-jump:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
 .panel {
   display: none;
   grid-template-columns: 218px 1fr;
@@ -591,6 +653,9 @@ main {
   }
   .day-head {
     display: block;
+  }
+  .attraction-jump {
+    margin-top: 8px;
   }
   .progress {
     gap: 8px;
