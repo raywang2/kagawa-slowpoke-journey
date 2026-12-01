@@ -127,6 +127,16 @@ const savedAttractionBadge: PlaceBadge = {
 
 export const savedAttractions = [
   {
+    name: "香川聖誕市集 2026",
+    address: "香川県高松市 サンポート高松多目的広場",
+    location: "高松港・行程中 12/23–12/25 可前往",
+    coordinates: [34.353018, 134.045946],
+    website: "https://kagawa-christmas-market2026.com/",
+    description:
+      "2026/12/3–12/25 每日 15:00–21:00，17:00 點燈（日本時間）。免費入場，部分體驗另收費。可排在抵達高松當晚；花火只在指定日期施放，請看官網公告。",
+    badge: savedAttractionBadge,
+  },
+  {
     name: "佛生山溫泉（天平湯）",
     address: "香川県高松市仏生山町乙114-5",
     location: "香川・高松市",
