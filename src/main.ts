@@ -70,13 +70,30 @@ function lidHTML(k: LidId, i: number) {
 function addAttractionDay(day: number, date: string, stops: Stop[]) {
   const list = document.createElement("ul");
   for (const stop of stops) {
-    const name = stop.attraction === true ? stop.place?.name : stop.attraction;
-    if (!name || (!stop.place && !stop.lid)) continue;
+    const attractionName =
+      stop.attraction === true ? stop.place?.name : stop.attraction;
+    const lid = stop.lid ? lids[stop.lid] : undefined;
+    const name = attractionName ?? lid?.n;
+    if (!name || (!stop.place && !lid)) continue;
     const item = document.createElement("li");
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = name;
     button.setAttribute("aria-controls", "routeMap");
+    const label = document.createElement("span");
+    label.textContent = name;
+    button.append(label);
+    if (lid) {
+      if (!attractionName) {
+        const location = document.createElement("small");
+        location.className = "overview-lid-location";
+        location.textContent = lid.loc;
+        label.append(location);
+      }
+      const badge = document.createElement("small");
+      badge.className = "overview-lid-badge";
+      badge.textContent = "人孔蓋";
+      button.append(badge);
+    }
     if (stop.optional) {
       const optional = document.createElement("small");
       optional.textContent = "選配";
