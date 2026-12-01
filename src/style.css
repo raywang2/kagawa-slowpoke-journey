@@ -11,6 +11,8 @@
   --green: #277b60;
   --shadow: 0 18px 44px rgba(56, 42, 40, 0.1);
   --r: 22px;
+  --shell-gutter: 14px;
+  --shell-width: min(1120px, calc(100% - 2 * var(--shell-gutter)));
 }
 * {
   box-sizing: border-box;
@@ -34,9 +36,11 @@ input {
 a {
   color: inherit;
 }
-.shell {
-  width: min(1120px, calc(100% - 28px));
-  margin: auto;
+.shell,
+.plan-layout > :not(.route-map-card),
+.route-map-card > :not(.map-canvas-wrap) {
+  width: var(--shell-width);
+  margin-inline: auto;
 }
 .hero {
   position: relative;
@@ -867,8 +871,8 @@ main {
   transform: translate(-50%, 0);
 }
 @media (max-width: 760px) {
-  .shell {
-    width: min(100% - 22px, 1120px);
+  :root {
+    --shell-gutter: 11px;
   }
   .hero {
     padding: 38px 0 30px;
@@ -1008,7 +1012,8 @@ main {
 .route-map-card {
   scroll-margin-top: 84px;
   margin: 2px 0 24px;
-  overflow: hidden;
+  border-inline: 0;
+  border-radius: 0;
 }
 .map-header {
   padding: 22px 24px;
@@ -1075,19 +1080,12 @@ main {
   outline-offset: 3px;
   border-radius: 12px;
 }
-.map-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(250px, 24vw, 280px);
-  height: 620px;
-  height: clamp(560px, 76dvh, 780px);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
 .map-canvas-wrap {
   position: relative;
   min-width: 0;
-  height: 100%;
-  min-height: 0;
+  height: 620px;
+  height: clamp(560px, 76dvh, 780px);
+  border-block: 1px solid var(--line);
 }
 #routeMap {
   height: 100%;
@@ -1095,12 +1093,31 @@ main {
   z-index: 0;
   font-family: inherit;
 }
+.map-touch-hint {
+  display: none;
+}
+@media (pointer: coarse) {
+  .route-map-card:not(.is-fullscreen) #routeMap {
+    touch-action: pan-y;
+  }
+  .route-map-card:not(.is-fullscreen) .map-touch-hint {
+    position: absolute;
+    inset-block-start: 12px;
+    inset-inline-start: 12px;
+    z-index: 1;
+    display: block;
+    margin: 0;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 13px;
+    pointer-events: none;
+  }
+}
 .map-details {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  min-height: 0;
-  overflow: hidden;
   padding: 20px 18px;
   min-width: 0;
   background: #fffdf8;
@@ -1130,6 +1147,9 @@ main {
   align-content: start;
   overflow-y: auto;
   scrollbar-width: thin;
+}
+#mapStops {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
 }
 #mapShopList {
   margin-top: 8px;
@@ -1348,6 +1368,7 @@ main {
   font-size: 12px;
 }
 .map-empty {
+  grid-column: 1 / -1;
   padding: 16px;
   background: #eaf5ee;
   color: var(--green);
@@ -1372,10 +1393,6 @@ main {
     width: 100%;
     gap: 8px;
   }
-  .map-layout {
-    grid-template-columns: 1fr;
-    height: auto;
-  }
   .map-canvas-wrap {
     height: 460px;
     height: clamp(420px, 65dvh, 620px);
@@ -1383,7 +1400,6 @@ main {
   .map-details {
     height: clamp(280px, 48dvh, 460px);
     padding: 18px;
-    border-top: 1px solid var(--line);
   }
   .map-hint {
     padding: 14px 18px;
@@ -1500,7 +1516,7 @@ main {
 
 .map-center-focus {
   display: block;
-  width: 100%;
+  align-self: start;
   min-height: 44px;
   margin: 0 0 14px;
   padding: 10px 12px;
@@ -1597,36 +1613,17 @@ main {
   padding-top: max(12px, env(safe-area-inset-top));
   padding-bottom: 12px;
 }
-.route-map-card.is-fullscreen .map-layout {
-  height: auto;
-  flex: 1;
-  min-height: 0;
-}
 .route-map-card.is-fullscreen .map-canvas-wrap {
-  height: 100%;
+  flex: 1;
+  height: auto;
   min-height: 0;
 }
-.route-map-card.is-fullscreen #routeMap {
-  height: 100%;
-  min-height: 0;
-}
-.route-map-card.is-fullscreen .map-details {
-  overflow-y: auto;
-  min-height: 0;
-}
+.route-map-card.is-fullscreen .map-details,
 .route-map-card.is-fullscreen .map-hint {
   display: none;
 }
 .route-map-card.is-fullscreen::backdrop {
   background: var(--cream);
-}
-@media (max-width: 760px) {
-  .route-map-card.is-fullscreen .map-details {
-    display: none;
-  }
-  .route-map-card.is-fullscreen .map-layout {
-    grid-template-rows: minmax(0, 1fr);
-  }
 }
 
 .checkrow input {

@@ -156,7 +156,7 @@ if (
   localStorage.getItem("kagawa-shop-layer") === null
 )
   localStorage.setItem("kagawa-shop-layer", "true");
-const routeMap = createRouteMap((day) => showDay(day));
+const routeMap = createRouteMap(showDay, scrollToRouteMap);
 
 function showDay(value: string | number) {
   const parsed = Number(value);

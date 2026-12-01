@@ -70,7 +70,11 @@ function requiredElement<T extends HTMLElement>(
   return element;
 }
 
-export function createRouteMap(onSelectDay: (day: number) => void) {
+export function createRouteMap(
+  onSelectDay: (day: number) => void,
+  scrollToRouteMap: () => void,
+) {
+  const card = requiredElement("routeMapCard", HTMLElement);
   const container = requiredElement("routeMap", HTMLElement);
   const list = requiredElement("mapStops", HTMLElement);
   const title = requiredElement("mapTitle", HTMLElement);
@@ -92,6 +96,16 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     scrollWheelZoom: false,
     zoomControl: false,
   }).setView(pokemonCenter.coordinates, 10);
+  const touchPrimary = matchMedia("(pointer: coarse)");
+  function syncDragging() {
+    if (touchPrimary.matches && !card.classList.contains("is-fullscreen")) {
+      map.dragging.disable();
+    } else {
+      map.dragging.enable();
+    }
+  }
+  syncDragging();
+  touchPrimary.addEventListener("change", syncDragging);
   L.control
     .zoom({
       position: "bottomright",
@@ -302,6 +316,8 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     button.addEventListener("click", () => {
       map.setView(marker.getLatLng(), 17, { animate: false });
       openPopup();
+      container.focus({ preventScroll: true });
+      scrollToRouteMap();
     });
     item.append(button);
     target.append(item);
@@ -583,6 +599,8 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
           button.addEventListener("click", () => {
             map.setView(coordinates(point.id), 15, { animate: false });
             marker.openPopup();
+            marker.getElement()?.focus({ preventScroll: true });
+            scrollToRouteMap();
           });
           item.append(button);
           list.append(item);
@@ -608,7 +626,11 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
           ? item.ids.map((id) => lids[id].n).join(" → ")
           : transport[item.number - 1];
         button.innerHTML = `<span class="map-day-number" style="--route-color:${item.color}">D${item.number}</span><span><b>${item.day.t}</b><small>${description}</small></span><span class="map-day-count">${item.ids.length ? `${item.ids.length} 面` : item.day.cyclingTrack ? "單車" : "機場"}</span>`;
-        button.addEventListener("click", () => onSelectDay(item.number));
+        button.addEventListener("click", () => {
+          onSelectDay(item.number);
+          container.focus({ preventScroll: true });
+          scrollToRouteMap();
+        });
         li.append(button);
         list.append(li);
       }
@@ -638,6 +660,8 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
     onSelectDay(1);
     map.setView(pokemonCenter.coordinates, 16, { animate: false });
     centerMarker?.openPopup();
+    centerMarker?.getElement()?.focus({ preventScroll: true });
+    scrollToRouteMap();
   });
   // Keep bounds correct when switching between desktop and mobile layouts.
   const observer = new ResizeObserver(() => {
@@ -647,9 +671,10 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
   observer.observe(container);
   render();
   const cleanupFullscreen = installFullscreen(
-    requiredElement("routeMapCard", HTMLElement),
+    card,
     requiredElement("mapFullscreen", HTMLButtonElement),
     () => {
+      syncDragging();
       map.invalidateSize({ pan: false });
       fit();
     },
@@ -661,6 +686,7 @@ export function createRouteMap(onSelectDay: (day: number) => void) {
       cleanupShopOverlay();
       cleanupNoodleOverlay();
       cleanupFullscreen();
+      touchPrimary.removeEventListener("change", syncDragging);
       observer.disconnect();
       map.remove();
     });

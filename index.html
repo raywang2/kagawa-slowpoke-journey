@@ -50,7 +50,7 @@
         <div class="count"><span id="done">0</span> / 18</div>
       </div>
     </div>
-    <main class="shell" id="plan">
+    <main class="plan-layout" id="plan">
       <section class="grid2">
         <article class="card pad">
           <h2>以高松為住宿基地</h2>
@@ -143,35 +143,34 @@
             <option value="all">18 面全覽</option>
           </select>
         </div>
-        <div class="map-layout">
-          <div class="map-canvas-wrap">
-            <div
-              id="routeMap"
-              aria-label="香川井蓋收集路線互動地圖"
-              aria-describedby="mapHint"
-            ></div>
-            <div id="mapStatus" class="map-status" role="status" hidden>
-              底圖暫時無法載入；仍可使用地點清單與導航連結。<button
-                type="button"
-                id="mapRetry"
-              >
-                重試底圖
-              </button>
-            </div>
-          </div>
-          <aside class="map-details">
-            <h3 id="mapTitle"></h3>
-            <p id="mapSummary" aria-live="polite"></p>
-            <button type="button" id="mapCenterFocus" class="map-center-focus">
-              定位香川寶可夢中心 ↗
+        <div class="map-canvas-wrap">
+          <div
+            id="routeMap"
+            aria-label="香川井蓋收集路線互動地圖"
+            aria-describedby="mapHint mapTouchHint"
+          ></div>
+          <p class="map-touch-hint" id="mapTouchHint">雙指移動或縮放地圖</p>
+          <div id="mapStatus" class="map-status" role="status" hidden>
+            底圖暫時無法載入；仍可使用地點清單與導航連結。<button
+              type="button"
+              id="mapRetry"
+            >
+              重試底圖
             </button>
-            <ol id="mapStops" aria-label="地圖路線與收集順序"></ol>
-            <details id="mapShopList" hidden>
-              <summary>娃娃販售點清單</summary>
-              <ul id="mapShopStops"></ul>
-            </details>
-          </aside>
+          </div>
         </div>
+        <aside class="map-details">
+          <h3 id="mapTitle"></h3>
+          <p id="mapSummary" aria-live="polite"></p>
+          <button type="button" id="mapCenterFocus" class="map-center-focus">
+            定位香川寶可夢中心 ↗
+          </button>
+          <ol id="mapStops" aria-label="地圖路線與收集順序"></ol>
+          <details id="mapShopList" hidden>
+            <summary>娃娃販售點清單</summary>
+            <ul id="mapShopStops"></ul>
+          </details>
+        </aside>
         <p class="map-hint" id="mapHint">
           <span class="map-line-key" aria-hidden="true"></span
           >虛線表示井蓋收集順序，D4 與 D5
