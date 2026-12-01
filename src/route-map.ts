@@ -67,7 +67,12 @@ function coordinates(id: LidId): L.LatLngTuple {
   return [lat, lng];
 }
 
-const noodleRadiusKm = 5;
+const noodleRadiusKm = 2;
+function formatNoodleDistance(meters: number) {
+  return meters < 100
+    ? `${Math.round(meters)} 公尺`
+    : `${(meters / 1000).toFixed(1)} 公里`;
+}
 const routeAttractions = routes.flatMap(({ day, number }) =>
   day.stops.flatMap((stop, index) => {
     const lid = stop.lid ? lids[stop.lid] : undefined;
@@ -124,6 +129,8 @@ export function createRouteMap(
     HTMLSelectElement,
   );
   const noodleResults = requiredElement("mapNoodleResults", HTMLElement);
+  const noodleMatches = requiredElement("mapNoodleMatches", HTMLDetailsElement);
+  const noodleStops = requiredElement("mapNoodleStops", HTMLUListElement);
 
   const map = L.map(container, {
     scrollWheelZoom: false,
@@ -491,7 +498,9 @@ export function createRouteMap(
     const distance = document.createElement("p");
     distance.className = "map-popup-position";
     const hours = document.createElement("p");
-    hours.textContent = `營業時間 ${shop.hours}`;
+    hours.textContent = shop.hours
+      ? `營業時間 ${shop.hours}`
+      : "營業時間請查看店家資料。";
     popup.append(name, address, distance, hours);
     if (shop.closed) {
       const closed = document.createElement("p");
@@ -499,7 +508,7 @@ export function createRouteMap(
       popup.append(closed);
     }
     popup.append(
-      externalLink("官方資料 ↗", shop.source),
+      externalLink("店家資料 ↗", shop.source),
       externalLink("在 Google Maps 開啟位置 ↗", G(shop.coordinates.join(","))),
     );
     return { shop, marker: marker.bindPopup(popup), distance };
@@ -515,7 +524,8 @@ export function createRouteMap(
   function updateNearbyNoodles() {
     const active = selectedNoodleAttraction();
     const points = active ? [active] : noodleAttractions;
-    let count = 0;
+    const matches: { shop: (typeof noodleShops)[number]; meters: number }[] =
+      [];
     let showingLocated = false;
     for (const { shop, marker, distance } of noodleMarkers) {
       const position = marker.getLatLng();
@@ -529,23 +539,48 @@ export function createRouteMap(
       }
       const nearby = meters <= noodleRadiusKm * 1000;
       const located = shop.id === locatedNoodle;
-      if (nearby) count++;
+      if (nearby) matches.push({ shop, meters });
       else if (located) showingLocated = true;
       if (nearby || located) {
         distance.hidden = !nearest;
         if (nearest) {
-          const length =
-            meters < 100
-              ? `${Math.round(meters)} 公尺`
-              : `${(meters / 1000).toFixed(1)} 公里`;
-          distance.textContent = `距${nearest.name} ${length}（直線）`;
+          distance.textContent = `距${nearest.name} ${formatNoodleDistance(meters)}（直線）`;
         }
         if (!noodleLayer.hasLayer(marker)) noodleLayer.addLayer(marker);
       } else if (noodleLayer.hasLayer(marker)) {
         noodleLayer.removeLayer(marker);
       }
     }
-    const results = count ? `${count} 家麵店` : "暫無收錄麵店";
+    matches.sort((a, b) => a.meters - b.meters);
+    noodleStops.replaceChildren(
+      ...matches.map(({ shop, meters }) => {
+        const item = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.setAttribute("aria-controls", "routeMap");
+        const name = document.createElement("span");
+        name.textContent = shop.name;
+        const info = document.createElement("small");
+        info.className = "overview-location";
+        info.textContent = `${noodleLabels[shop.kind]}・${formatNoodleDistance(meters)}`;
+        name.append(info);
+        button.append(name);
+        button.addEventListener("click", () => {
+          focusNoodle(shop.id);
+          scrollToRouteMap();
+        });
+        item.append(button);
+        return item;
+      }),
+    );
+    if (!matches.length) {
+      const empty = document.createElement("li");
+      empty.textContent = "暫無符合距離的店家。";
+      noodleStops.append(empty);
+    }
+    const results = matches.length
+      ? `${matches.length} 家麵店`
+      : "暫無收錄麵店";
     const extra = showingLocated ? "。另顯示手動定位的店家" : "";
     noodleResults.textContent = `直線 ${noodleRadiusKm} 公里內${results}${extra}｜烏＝烏龍麵、拉＝拉麵`;
   }
@@ -591,6 +626,7 @@ export function createRouteMap(
     noodleLayer,
     "kagawa-noodle-layer",
     noodleFilters,
+    noodleMatches,
   );
   noodleToggle.addEventListener("change", refitNoodleOverlay);
   const cleanupBikeOverlay = connectOverlay(
@@ -832,23 +868,27 @@ export function createRouteMap(
     marker.getElement()?.focus({ preventScroll: true });
   }
 
-  return {
-    focusNoodle(id: string) {
-      const entry = noodleMarkers.find(({ shop }) => shop.id === id);
-      if (!entry) return;
-      const { marker } = entry;
+  function focusNoodle(id: string) {
+    const entry = noodleMarkers.find(({ shop }) => shop.id === id);
+    if (!entry) return;
+    const { marker } = entry;
+    if (!noodleLayer.hasLayer(marker) || locatedNoodle) {
       locatedNoodle = id;
       updateNearbyNoodles();
-      if (!noodleToggle.checked) {
-        noodleToggle.checked = true;
-        noodleToggle.dispatchEvent(new Event("change"));
-      }
-      map.setView(marker.getLatLng(), 17, { animate: false });
-      noodleLayer.zoomToShowLayer(marker, () => {
-        marker.openPopup();
-        marker.getElement()?.focus({ preventScroll: true });
-      });
-    },
+    }
+    if (!noodleToggle.checked) {
+      noodleToggle.checked = true;
+      noodleToggle.dispatchEvent(new Event("change"));
+    }
+    map.setView(marker.getLatLng(), 17, { animate: false });
+    noodleLayer.zoomToShowLayer(marker, () => {
+      marker.openPopup();
+      marker.getElement()?.focus({ preventScroll: true });
+    });
+  }
+
+  return {
+    focusNoodle,
     focusAttraction(day: number, stop: Stop) {
       onSelectDay(day);
       const marker = stop.place

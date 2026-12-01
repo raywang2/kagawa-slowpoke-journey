@@ -1582,6 +1582,24 @@ main {
   color: var(--muted);
   font-size: 14px;
 }
+.map-noodle-matches {
+  padding: 12px 18px;
+}
+.map-noodle-matches summary {
+  min-height: 44px;
+  align-content: center;
+  color: var(--blue);
+  font-weight: 800;
+  cursor: pointer;
+}
+.map-noodle-matches ul {
+  max-height: 19rem;
+  overflow: auto;
+  padding: 4px;
+}
+.route-map-card.is-fullscreen .map-noodle-matches {
+  display: none;
+}
 .itinerary-hint {
   padding: 18px 22px;
   margin: 0;

@@ -1,3 +1,5 @@
+import { nearbyNoodleShops } from "./nearby-noodle-shops";
+
 export const noodleLabels = { udon: "烏龍麵", ramen: "拉麵" };
 
 export type NoodleShop = {
@@ -7,7 +9,7 @@ export type NoodleShop = {
   region: string;
   address: string;
   coordinates: [number, number];
-  hours: string;
+  hours?: string;
   closed?: string;
   source: string;
 };
@@ -98,4 +100,5 @@ export const noodleShops: NoodleShop[] = [
     closed: "週三",
     source: "https://hamando.com/tenpo/ichiran.html",
   },
+  ...nearbyNoodleShops,
 ];

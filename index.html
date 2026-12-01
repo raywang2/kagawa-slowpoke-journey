@@ -113,7 +113,7 @@
               <input
                 type="checkbox"
                 id="mapNoodleLayer"
-                aria-controls="routeMap mapNoodleFilters"
+                aria-controls="routeMap mapNoodleFilters mapNoodleMatches"
                 checked
               />
               麵店
@@ -165,6 +165,13 @@
             </button>
           </div>
         </div>
+        <details class="map-noodle-matches" id="mapNoodleMatches" hidden>
+          <summary>附近麵店清單</summary>
+          <ul
+            class="attraction-days saved-attraction-list"
+            id="mapNoodleStops"
+          ></ul>
+        </details>
         <aside class="map-details">
           <h3 id="mapTitle"></h3>
           <p id="mapSummary" aria-live="polite"></p>

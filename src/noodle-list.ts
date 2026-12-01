@@ -52,7 +52,9 @@ function createNoodleCard(
   const info = document.createElement("div");
   info.className = "noodle-info";
   const hours = document.createElement("p");
-  hours.textContent = `營業時間 ${entry.hours}`;
+  hours.textContent = entry.hours
+    ? `營業時間 ${entry.hours}`
+    : "營業時間請查看店家資料。";
   info.append(hours);
   if (entry.closed) {
     const closed = document.createElement("p");
@@ -63,7 +65,7 @@ function createNoodleCard(
   actions.className = "noodle-info-links";
   actions.append(
     link("Google Maps ↗", G(entry.coordinates.join(","))),
-    link("官方資料 ↗", entry.source),
+    link("店家資料 ↗", entry.source),
   );
   info.append(actions);
   details.append(summary, info);
