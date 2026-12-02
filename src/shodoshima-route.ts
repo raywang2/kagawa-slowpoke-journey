@@ -1,10 +1,11 @@
-// Setouchi Vélo KG-2, split near Sakate Port. Map points simplified to 8 m.
+// Setouchi Vélo KG-2, split near Yakatazaki and Sakate Port. Map points simplified to 8 m.
 // Distance and highest elevation use the original GPX points.
 // https://setouchivelo.jp/route/route-291/
 
-export const shodoshimaNorthAndEastKm = 54.7;
-export const shodoshimaNorthAndEastMaxElevation = 173;
-export const shodoshimaNorthAndEast: [number, number][] = [
+export const shodoshimaTonoshoToYakatazakiKm = 13.4;
+export const shodoshimaYakatazakiToSakateKm = 41.3;
+export const shodoshimaYakatazakiToSakateMaxElevation = 173;
+export const shodoshimaTonoshoToYakatazaki: [number, number][] = [
   [34.48861, 134.1722],
   [34.48761, 134.174579],
   [34.48765, 134.17497],
@@ -110,6 +111,10 @@ export const shodoshimaNorthAndEast: [number, number][] = [
   [34.52466, 134.21745],
   [34.52556, 134.21852],
   [34.52593, 134.22049],
+  [34.52558, 134.22157],
+];
+
+export const shodoshimaYakatazakiToSakate: [number, number][] = [
   [34.52558, 134.22157],
   [34.52632, 134.22195],
   [34.52705, 134.22193],

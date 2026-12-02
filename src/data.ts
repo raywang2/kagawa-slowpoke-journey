@@ -1,7 +1,9 @@
 import {
-  shodoshimaNorthAndEast,
-  shodoshimaNorthAndEastKm,
-  shodoshimaNorthAndEastMaxElevation,
+  shodoshimaTonoshoToYakatazaki,
+  shodoshimaTonoshoToYakatazakiKm,
+  shodoshimaYakatazakiToSakate,
+  shodoshimaYakatazakiToSakateKm,
+  shodoshimaYakatazakiToSakateMaxElevation,
   shodoshimaSouthAndWest,
   shodoshimaSouthAndWestKm,
   shodoshimaSouthAndWestMaxElevation,
@@ -141,6 +143,20 @@ const savedAttractionBadge: PlaceBadge = {
 
 export const savedAttractions = [
   {
+    name: "栗林公園",
+    address: "香川県高松市栗林町1-20-16",
+    location: "高松市・星宇贈券適用",
+    coordinates: [34.330496, 134.044366],
+    website:
+      "https://www.my-kagawa.jp/ritsuringarden/feature/ritsuringarden/guide/",
+    ticket: [
+      "栗林公園開園時間與入園資訊",
+      "https://www.my-kagawa.jp/ritsuringarden/feature/ritsuringarden/guide/",
+    ],
+    description: "可用星宇贈券入園。若 12/28 粟島停航，可安排在這天。",
+    badge: savedAttractionBadge,
+  },
+  {
     name: "香川聖誕市集 2026",
     address: "香川県高松市 サンポート高松多目的広場",
     location: "高松港・行程中 12/23–12/25 可前往",
@@ -204,16 +220,6 @@ export const savedAttractions = [
     badge: savedAttractionBadge,
   },
 ] satisfies ItineraryPlace[];
-
-const sunportWaterfront: ItineraryPlace = {
-  name: "サンポート高松港邊廣場",
-  address: "香川県高松市サンポート1-1",
-  location: "高松港海邊",
-  coordinates: [34.352356, 134.04579],
-  website: "https://www.my-kagawa.jp/point/267",
-  description: "搭機場巴士前若有空檔，可在站旁港邊散步。",
-  badge: spotBadge,
-};
 
 export const slowpokePost: ItineraryPlace = {
   name: "呆呆獸郵筒（ヤドンのポスト）",
@@ -329,25 +335,24 @@ const chichuMuseum: ItineraryPlace = {
   badge: spotBadge,
 };
 
-const iwaseoShrine: ItineraryPlace = {
-  name: "石清尾八幡宮",
-  address: "香川県高松市宮脇町1-30-3",
-  location: "高松市宮脇町・跨年參拜",
-  coordinates: [34.3374, 134.0344],
-  website: "https://iwaseo.com/",
-  description:
-    "高松市氏神神社，12/31 有 15:00 大祓式、16:00 除夜祭與午夜初詣。",
-  badge: spotBadge,
+const kotohiraAirportBusStop: ItineraryPlace = {
+  name: "JR 琴平站・機場巴士上車點",
+  address: "香川県仲多度郡琴平町榎井864",
+  location: "JR 琴平站前・琴空巴士",
+  coordinates: [34.191903, 133.821294],
+  website: "https://www.jr-shikoku.co.jp/renraku-bus/bus-sta-map/kotohira.html",
+  description: "1/1 搭 09:45 琴空巴士，10:36 抵達高松機場。",
+  badge: stationBadge,
 };
 
-const takamatsuStation: ItineraryPlace = {
-  name: "JR 高松站・機場巴士上車點",
-  address: "香川県高松市浜ノ町1-20",
-  location: "機場利木津巴士 3 號站牌",
-  coordinates: [34.350683, 134.046939],
-  website: "https://www.kotoden.co.jp/publichtm/bus/limousine/index.html",
-  description: "1/1 返程從 3 號站牌搭利木津巴士前往高松機場。",
-  badge: stationBadge,
+const yakatazakiHotel: ItineraryPlace = {
+  name: "オリビアン小豆島 夕陽ヶ丘ホテル",
+  address: "香川県小豆郡土庄町屋形崎甲63-1",
+  location: "小豆島屋形崎・第一晚住宿備選",
+  coordinates: [34.519972, 134.221408],
+  website: "https://olivean.com/access/",
+  description: "從 KG-2 北岸主線轉入屋形崎。先與住宿確認單車停放與充電。",
+  badge: spotBadge,
 };
 
 const takamatsuAirport: ItineraryPlace = {
@@ -356,7 +361,7 @@ const takamatsuAirport: ItineraryPlace = {
   location: "國際線返程起飛 13:20",
   coordinates: [34.218705, 134.018547],
   website: "https://www.takamatsu-airport.com/",
-  description: "搭 09:41 利木津巴士預計 10:26 抵達航廈，辦理登機手續。",
+  description: "搭 09:45 琴空巴士預計 10:36 抵達航廈，辦理登機手續。",
   badge: airportBadge,
 };
 
@@ -479,6 +484,11 @@ export const shodoshimaGpx =
   encodeURIComponent("香川県【KG-2】小豆島一周ルート.gpx");
 const tonoshoFerry = "https://www.shikokuferry.com/route2";
 const takamatsuBikeRental = "https://bicyclerental.jp/en/area/kagawa/7/lineup/";
+const airlineVouchers =
+  "https://media.starlux-airlines.com/takamatsu/index.html";
+const kotohiraAirportTimetable = "https://kinkuubus.com/R5-12/";
+const konpiraNewYearTrain =
+  "https://www.jr-shikoku.co.jp/03_news/press/assets/2026/10/22/20261022%2001.pdf#page=2";
 export const days: Day[] = [
   {
     t: "抵達高松",
@@ -488,8 +498,13 @@ export const days: Day[] = [
     sub: `日本時間 ${bookedTrip.arrivalTime} 抵達高松機場。下午進市區放行李，步行經呆呆獸郵筒、寶可夢中心，再到南新町收井蓋。`,
     stops: [
       {
+        title: "台中國際機場領星宇贈券",
+        m: "JX300 出發前 3 小時，在星宇報到櫃檯出示護照與機票資料，以手機掃描 QR Code 或感應 NFC，登入並完成問卷。到日本後開啟手機票券供驗證。",
+        links: [["星宇台中—高松贈券活動辦法", airlineVouchers]],
+      },
+      {
         title: "高松機場 → 高松市區",
-        m: "12/23 的機場利木津巴士可搭 13:20（機場 2 號站牌），13:55 到瓦町、14:10 到 JR 高松站。入境或提領行李較久就搭下一班。",
+        m: "12/23 的機場利木津巴士可搭 13:20（機場 2 號站牌），13:55 到瓦町、14:10 到 JR 高松站。這段可用星宇贈券的機場巴士去程。入境或提領行李較久就搭下一班。",
         links: [
           [
             "琴電巴士｜高松站方向時刻表",
@@ -564,52 +579,54 @@ export const days: Day[] = [
     route: D("JR高松站", "三木町役場", "ひとの駅さんぼんまつ|JR志度站|志度寺"),
   },
   {
-    t: "綾川＋滿濃",
-    bike: "照原行程搭琴電、步行與計程車。若準備隔天環島，今天傍晚再到高松取預約的單車。",
-    night: "高松・3面",
-    h: "兩面綾川，再處理唯一交通缺口",
-    sub: "上午逛呆呆獸公園與瀧宮道之驛，下午從琴平搭預約計程車往返滿濃町。",
+    t: "綾川＋小豆島環島①",
+    bike: "上午搭琴電並步行，回高松取車，午後搭一般渡輪把單車帶到小豆島。",
+    night: "小豆島・屋形崎・2面",
+    h: "上午逛綾川，下午從土庄騎到屋形崎",
+    sub: `從土庄港沿 KG-2 北岸主線先騎約 ${shodoshimaTonoshoToYakatazakiKm} 公里，住宿的短程繞路另計。`,
+    cyclingTrack: shodoshimaTonoshoToYakatazaki,
     stops: [
       {
         lid: "ayagawaNew",
         attraction: "呆呆獸公園",
-        m: "在呆呆獸公園看造型遊具、收井蓋，再步行約 1.5 公里到瀧宮道之驛。",
+        m: "早上在呆呆獸公園看造型遊具、收井蓋，再步行約 1.5 公里到瀧宮道之驛。",
       },
       {
         lid: "ayagawa",
         attraction: "瀧宮道之驛",
-        m: "在道の駅滝宮拍第二面井蓋，可一併安排烏龍麵午餐。",
-      },
-      { title: "滝宮 → 琴電琴平", m: "搭琴電續往琴平，於車站會合預約計程車。" },
-      {
-        lid: "manno",
-        m: "かりんの丘公園沒有實用的固定公車；琴平或岡田站往返計程車最穩。",
+        m: "在道の駅滝宮收第二面井蓋，再搭琴電回高松。",
       },
       {
         title: "回高松取環島單車",
-        m: "若向高松 Giant 租車，建議預約 12/25 傍晚取車，確認過夜停車、電輔車充電器與 12/27 還車時限。",
+        m: "預約 12/25 午前取車、12/27 傍晚還車，確認取車時段、電輔車充電器與最晚還車時間。可先問高松飯店是否能寄放兩晚的大行李。",
         links: [["高松 Giant 租車", takamatsuBikeRental]],
       },
-    ],
-    tip: "先預約滿濃町的往返計程車，再按取車時間搭琴電回高松。可先問高松飯店能否寄放一晚的大件行李，環島只帶過夜用品。",
-  },
-  {
-    t: "小豆島環島① 北岸與東岸",
-    bike: "建議預約兩日租車。土庄港、大部港、福田港有共享站可查，臨時借車先確認續航與還車空位。",
-    night: "小豆島・坂手／古江",
-    h: "土庄港 → 大部 → 福田 → 坂手",
-    sub: `KG-2 主線約 ${shodoshimaNorthAndEastKm} 公里，最高海拔約 ${shodoshimaNorthAndEastMaxElevation} 公尺。在坂手港附近分段，港口與住宿的短程繞路另計。`,
-    cyclingTrack: shodoshimaNorthAndEast,
-    stops: [
       {
         title: "高松港 → 土庄港",
-        m: "建議搭 07:20 一般渡輪，08:20 抵達。帶車請提早到港買票，成人連單車單程 ¥1,070，自行車按現場順序上船。",
+        m: "搭 13:40 一般渡輪，14:40 抵達。旅客使用星宇贈券，帶車請提早到港向售票窗口確認自行車加價與購票方式，自行車依現場順序上船。",
         place: tonoshoPort,
         links: [["官方渡輪時刻與票價", tonoshoFerry]],
       },
       {
+        title: "屋形崎入住",
+        m: "日落前只騎到屋形崎。先確認第一晚的單車停放、電輔車充電與晚餐。如果取車或搭船較晚，就住土庄港附近，隔天從土庄出發。",
+        place: yakatazakiHotel,
+        links: [["夕陽ヶ丘ホテル交通", yakatazakiHotel.website]],
+      },
+    ],
+    tip: "平日高松 15:10 發船為危險品指定班次，一般旅客不可搭乘。若錯過 13:40，下一班可搭 16:10，17:10 到土庄後可直接入住港邊。",
+  },
+  {
+    t: "小豆島環島② 北岸與東岸",
+    bike: "沿用昨天的車，出發前確認風雨、道路狀況、輪胎與電輔車電量。",
+    night: "小豆島・坂手／古江",
+    h: "屋形崎 → 大部 → 福田 → 坂手",
+    sub: `從屋形崎接回 KG-2，主線約 ${shodoshimaYakatazakiToSakateKm} 公里，最高海拔約 ${shodoshimaYakatazakiToSakateMaxElevation} 公尺。若前一晚住土庄港附近，需加回約 ${shodoshimaTonoshoToYakatazakiKm} 公里。`,
+    cyclingTrack: shodoshimaYakatazakiToSakate,
+    stops: [
+      {
         title: "大坂城殘石記念公園",
-        m: "從土庄沿北岸騎到公園，看大阪城築城留下的採石遺跡，在這裡休息並補水。",
+        m: "從屋形崎沿北岸騎到公園，看大阪城築城留下的採石遺跡，在這裡休息並補水。",
         place: osakaCastleStonePark,
         attraction: true,
         links: [["導航", G("道の駅 大坂城残石記念公園")]],
@@ -637,10 +654,10 @@ export const days: Day[] = [
         ],
       },
     ],
-    tip: "前一晚確認風雨、渡輪與縣道路況。若北岸不適合騎車，可先和租車店調整，再徒步登船、用島內巴士走南岸。",
+    tip: "若預報強風或持續降雨，出發前先和租車店調整，再徒步搭船、改用島內巴士走南岸。",
   },
   {
-    t: "小豆島環島② 南岸與西岸",
+    t: "小豆島環島③ 南岸與西岸",
     bike: "沿用昨天的車。橄欖公園、ふるさと村和土庄港有共享車站，若改成短程騎乘可查 App。",
     night: "高松・2面",
     h: "坂手 → 橄欖公園 → ふるさと村 → 土庄",
@@ -679,7 +696,7 @@ export const days: Day[] = [
       },
       {
         title: "土庄港 → 高松港",
-        m: "以 15:45 一般渡輪為目標，16:45 回到高松。若行程延後，可搭 16:30 班次，17:30 抵達，再依約定時間還車。",
+        m: "以 15:45 一般渡輪為目標，16:45 回到高松。旅客出示星宇贈券的船票回程，單車向窗口確認加價。16:30 的船到高松已是 17:30，只在能趕上已約定的還車時間時使用。",
         place: tonoshoPort,
         links: [
           ["官方渡輪時刻與票價", tonoshoFerry],
@@ -688,7 +705,7 @@ export const days: Day[] = [
         ],
       },
     ],
-    tip: "從土庄本町到港口還有西岸路段。到迷路之町時先倒推登船時間，再決定逛多久。",
+    tip: "若進度落後，收完土庄本町的井蓋就直回土庄港，省略迷路之町和西岸最後一段。",
   },
   {
     t: "粟島＋觀音寺",
@@ -730,27 +747,24 @@ export const days: Day[] = [
         optional: true,
       },
     ],
-    tip: "先確認往返船與接駁，再決定是否去錢形砂繪展望台。若港口停航，另查可替換的日期。",
+    tip: "先確認往返船與接駁，再決定是否去錢形砂繪展望台。若粟島停航，可改成觀音寺，或用星宇贈券逛栗林公園。",
     field:
       "PTT實旅提醒：高屋神社天空鳥居接駁有人數限制，熱門日可能提早售罄，且道路施工或季節會停駛；本方案不把它當成必達點。父母濱則需潮汐與預約回程交通，另列為替代行程。",
   },
   {
-    t: "琴平＋善通寺＋多度津",
-    bike: "以鐵道和步行串三站最順。琴平參道上山要步行，善通寺與多度津可從車站走到景點。",
+    t: "滿濃＋善通寺＋多度津",
+    bike: "滿濃用預約計程車，善通寺、多度津搭 JR 並步行。",
     night: "高松・3面",
-    h: "參道、古寺、鐵道一次串起",
-    sub: "上午早到琴平，之後用JR土讚線與予讚線回高松。",
+    h: "滿濃收井蓋，下午逛善通寺",
+    sub: "從琴平預約計程車往返滿濃，再搭 JR 到善通寺與多度津。",
     stops: [
       {
-        lid: "kotohira",
-        m: "琴電琴平／JR琴平站步行；御本宮785階，奧社合計1,368階。",
+        title: "高松 → 琴平",
+        m: "搭琴電或 JR 到琴平，和預約的司機會合，先確認往返時間。",
       },
       {
-        title: "金刀比羅宮",
-        place: kotohiragu,
-        attraction: true,
-        m: "一般版走到御本宮後下山；只有體力充足才續攻奧社，並預留3–4小時往返。",
-        links: [["導航", G("金刀比羅宮")]],
+        lid: "manno",
+        m: "到かりんの丘公園收井蓋。固定公車銜接有限，先預約琴平到公園的往返計程車。",
       },
       {
         title: "JR琴平 → JR善通寺",
@@ -775,11 +789,10 @@ export const days: Day[] = [
       },
       {
         lid: "tadotsu",
-        m: "JR 多度津站旁收井蓋，轉車空檔可看車站北側展示的蒸汽機車。",
+        m: "時間充裕再到 JR 多度津站旁收井蓋，轉車空檔可看車站北側展示的蒸汽機車。",
+        optional: true,
       },
     ],
-    field:
-      "PTT實走提醒：早上參拜較少人，但參道店家約10點後才陸續開；炎熱季節不要再把栗林公園或丸龜城硬塞同一天。",
     route: D(
       "琴電琴平站",
       "JR高松站",
@@ -820,11 +833,11 @@ export const days: Day[] = [
     tip: "出發前確認美術館年末開館日。若地中美術館約不到，可改到本村散步，再搭車回宮浦港。",
   },
   {
-    t: "四國水族館＋高松跨年",
-    bike: "步行即可。宇多津有水族館和町役場兩個共享站，從 JR 宇多津站走到水族館約 12 分鐘。丸龜照原行程搭 JR。",
-    night: "高松・3面",
-    h: "上午逛四國水族館，晚上在高松參拜",
-    sub: "走 JR 予讚線收坂出、宇多津、丸龜三面井蓋。上午留約兩小時給水族館，下午回高松。",
+    t: "四國水族館＋金刀比羅宮跨年",
+    bike: "宇多津站到水族館步行約 12 分鐘。下午搭 JR 到琴平，晚上步行上御本宮。",
+    night: "琴平・4面",
+    h: "上午逛水族館，晚上在金刀比羅宮參拜",
+    sub: "經坂出、宇多津與丸龜前往琴平。下午先入住門前町住宿，跨年前步行參拜。",
     stops: [
       { lid: "sakaide", m: "出JR坂出站南口即達。" },
       {
@@ -865,48 +878,55 @@ export const days: Day[] = [
         optional: true,
       },
       {
-        title: "石清尾八幡宮跨年參拜",
-        m: "12/31 官網列出 15:00 大祓式與 16:00 除夜祭。想體驗午夜初詣，可在晚餐後再出門，過午夜參拜後步行或搭事先安排的車回飯店。",
-        place: iwaseoShrine,
+        title: "丸龜／宇多津 → 琴平住宿",
+        m: "搭 JR 往琴平，依班次在多度津轉乘。下午先到琴平寄行李、吃飯與休息。",
+        place: kotohiraAirportBusStop,
+      },
+      {
+        lid: "kotohira",
+        m: "下午在琴平先收井蓋，晚上輕裝走參道。",
+      },
+      {
+        title: "金刀比羅宮跨年參拜",
+        m: "從表參道走 785 階到御本宮，為人潮與排隊預留時間。神社已公告 12/31 除夜祭，跨夜開門時段請查本屆公告。初詣後步行回琴平住宿。",
+        place: kotohiragu,
         attraction: true,
         links: [
-          ["神社行事公告", "https://iwaseo.com/"],
-          ["交通與地圖", "https://iwaseo.com/traffic.php"],
+          ["金刀比羅宮參拜指南", kotohiragu.website],
+          [
+            "金刀比羅宮年度行事",
+            "https://www.konpira.or.jp/articles_2026/20260225_annual-events/article.html",
+          ],
+          ["JR 四國初詣臨時列車", konpiraNewYearTrain],
         ],
       },
     ],
-    tip: "若想趕上 15:00 大祓式，丸龜只收車站旁井蓋，午餐後搭車回高松。若打算午夜初詣，下午可逛丸龜城。",
-    field:
-      "PTT近期遊記認為丸龜城護城河與石垣值得看，但城內展示不算多；重點是城郭、石垣與登高景觀。",
+    tip: "水族館後以去琴平入住為主。丸龜城與排隊麵店擇一或省略。若住回高松，JR 琴平站有 01:40、04:26 的初詣臨時回程車。",
     route: D(
       "JR高松站",
-      "JR高松站",
-      "JR坂出站|宇多津臨海公園|四国水族館|JR丸亀站|石清尾八幡宮",
+      "JR琴平站",
+      "JR坂出站|宇多津臨海公園|四国水族館|JR丸亀站",
     ),
   },
   {
-    t: "返程",
-    bike: "以機場巴士為主。想去高松港邊散步可從車站步行，留時間排隊上車。",
+    t: "琴平 → 高松機場",
+    bike: "早餐後退房，步行到 JR 琴平站前搭琴空巴士。",
     night: null,
-    h: "從高松市區前往機場",
-    sub: `日本時間 ${bookedTrip.takeoffTime} 從高松機場起飛。早餐後退房，預計 10:26 抵達機場。`,
+    h: "從琴平直達高松機場",
+    sub: `日本時間 ${bookedTrip.takeoffTime} 從高松機場起飛。預計 10:36 抵達航廈。`,
     stops: [
       {
-        title: "サンポート高松港邊廣場",
-        m: "若從 JR 高松站搭機場巴士且已退房，可在站旁的港邊散步 15–20 分鐘，09:25 回到高松站排隊。若從瓦町上車，可直接去巴士站。",
-        place: sunportWaterfront,
-        attraction: true,
-        links: [["港區步行地圖", "https://www.sunport-hall.jp/access/"]],
-        optional: true,
+        title: "JR 琴平站前 → 高松機場",
+        m: "1/1 在 JR 琴平站前搭 09:45 琴空巴士，10:36 抵達。琴空巴士琴平線列在星宇贈券的適用路線內，若去程已用琴電巴士，領券時先確認同一張券能否分搭兩家業者。",
+        place: kotohiraAirportBusStop,
+        links: [
+          ["琴空巴士｜2027 年 1 月時刻表", kotohiraAirportTimetable],
+          ["星宇台中—高松贈券活動辦法", airlineVouchers],
+        ],
       },
       {
-        title: "機場巴士上車點",
-        m: "從 JR 高松站出發的話，退房後提早到 3 號站牌排隊。",
-        place: takamatsuStation,
-      },
-      {
-        title: "高松站 → 高松機場",
-        m: "1/1 可搭 09:41 從 JR 高松站 3 號站牌出發的機場利木津巴士，同一班 09:54 停瓦町 2 號站牌，10:26 抵達高松機場。從高松站上車可提早排隊搭 09:35 或 09:38 的班次。",
+        title: "高松機場",
+        m: "預留約 2 小時 44 分辦理報到與登機。若改住高松，可搭 09:41 從 JR 高松站 3 號站牌出發的琴電利木津巴士，10:26 抵達。",
         place: takamatsuAirport,
         links: [
           [
@@ -977,7 +997,18 @@ export const prepItems: PrepPart[][] = [
     { text: "直島", url: "https://shikokukisen.com/routes/" },
     "）",
   ],
-  ["預約琴平／岡田往返かりんの丘公園的計程車"],
+  ["預約 12/29 琴平往返かりんの丘公園的計程車"],
+  [
+    "出發日報到時領取 ",
+    { text: "星宇台中—高松贈券", url: airlineVouchers },
+    "，確認去回分搭琴電與琴空巴士的用法",
+  ],
+  [
+    "訂 12/31 琴平住宿，確認 ",
+    { text: "金刀比羅宮", url: "https://www.konpira.or.jp/" },
+    " 跨夜參拜時段與 ",
+    { text: "元旦琴空巴士", url: kotohiraAirportTimetable },
+  ],
   [
     "先排定",
     { text: "粟島", url: awashimaFerry },
@@ -993,11 +1024,14 @@ export const prepItems: PrepPart[][] = [
   [
     "預約 ",
     { text: "小豆島環島單車", url: takamatsuBikeRental },
-    "，確認取還車、充電器與 ",
+    "，確認 12/25 午前取車、12/27 傍晚還車、充電器，以及 ",
     {
-      text: "坂手／古江住宿的單車停放",
+      text: "坂手／古江",
       url: "https://bayresort-shodoshima.jp/access/",
     },
+    " 與 ",
+    { text: "屋形崎", url: yakatazakiHotel.website },
+    " 兩晚住宿的單車停放與充電",
   ],
   [
     "下載 ",
