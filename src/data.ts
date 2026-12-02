@@ -153,7 +153,7 @@ export const savedAttractions = [
       "栗林公園開園時間與入園資訊",
       "https://www.my-kagawa.jp/ritsuringarden/feature/ritsuringarden/guide/",
     ],
-    description: "可用星宇贈券入園。若 12/28 粟島停航，可安排在這天。",
+    description: "可用星宇贈券入園。若 12/29 粟島停航，可安排在這天。",
     badge: savedAttractionBadge,
   },
   {
@@ -318,8 +318,7 @@ const sudaPort: ItineraryPlace = {
   address: "香川県三豊市詫間町須田",
   location: "粟島汽船乘船處",
   coordinates: [34.234, 133.652],
-  website:
-    "https://www.city.mitoyo.lg.jp/kakuka/seisaku/koutsuu/1_1/1_3/2670.html",
+  website: "https://www.city.mitoyo.lg.jp/bunka/jikoku/5332.html",
   description: "由 JR 詫間站搭社區巴士抵達，轉乘渡輪前往粟島。",
   badge: portBadge,
 };
@@ -552,31 +551,42 @@ export const days: Day[] = [
       "PTT近年回報：高松市區名店多為早開早收；宵夜型店較少，別把所有烏龍麵都留到晚上。",
   },
   {
-    t: "東讚鐵道日",
-    bike: "以鐵道為主。三本松站旁有共享車，但井蓋可步行到。志度和三木按原行程步行接車即可。",
-    night: "高松・3面",
-    h: "JR一路向東，再用琴電收尾",
-    sub: "三本松與志度都靠JR；三木町則由琴電長尾線學園通站步行。",
+    t: "直島",
+    bike: "照原行程搭島內巴士和接駁車最容易配合美術館預約。若要順遊本村，可考慮宮浦港的島上租車店。",
+    night: "高松・1面",
+    h: "港邊戶外藝術與地中美術館",
+    sub: "高松港往返宮浦港；井蓋就在港口周邊，不需要先搭島內巴士。",
     stops: [
-      { lid: "higashi", m: "JR三本松站步行前往。" },
-      { lid: "sanuki", m: "就在JR志度站南口。" },
       {
-        title: "志度寺",
-        m: "從 JR 志度站步行約 10 分鐘。看五重塔與仁王門後，從琴電志度站搭車回瓦町。",
-        place: shidoji,
-        attraction: true,
+        title: "高松港 → 宮浦港",
+        m: "普通渡輪建議搭 08:12，09:02 到宮浦。船票先到先得，提早到港。",
         links: [
-          ["寺方交通", "https://shidoji.or.jp/access/"],
-          ["導航", G("志度寺")],
+          [
+            "四國汽船｜高松港往返宮浦港",
+            "https://shikokukisen.com/takamatsu-miyanoura-ferry-unko/",
+          ],
         ],
       },
       {
-        title: "志度 → 瓦町 → 學園通",
-        m: "從琴電志度線回瓦町，轉長尾線；轉乘時預留緩衝。",
+        title: naoshimaPavilion.name,
+        place: naoshimaPavilion,
+        attraction: true,
+        m: naoshimaPavilion.description,
       },
-      { lid: "miki", m: "學園通站步行至三木町役場。" },
+      { lid: "naoshima", m: "在直島 Pavilion 旁收井蓋。" },
+      {
+        title: "地中美術館",
+        m: "若搭 08:12 渡輪，可預約 11:00–12:30 之間入場。搭町營巴士到つつじ荘，再轉場內接駁。",
+        place: chichuMuseum,
+        attraction: true,
+        links: [["直島交通", "https://naoshima.net/ja/planning/"]],
+      },
+      {
+        title: "宮浦港 → 高松港",
+        m: "以 14:20 普通渡輪回高松為目標，17:00 為備案。出發前核對當日運航。",
+      },
     ],
-    route: D("JR高松站", "三木町役場", "ひとの駅さんぼんまつ|JR志度站|志度寺"),
+    tip: "先查 12/24 地中美術館餘票，再確定直島日期。若約不到，可改到本村散步，再搭車回宮浦港。",
   },
   {
     t: "綾川＋小豆島環島①",
@@ -708,6 +718,34 @@ export const days: Day[] = [
     tip: "若進度落後，收完土庄本町的井蓋就直回土庄港，省略迷路之町和西岸最後一段。",
   },
   {
+    t: "東讚鐵道日",
+    bike: "以鐵道為主。三本松站旁有共享車，但井蓋可步行到。志度和三木按原行程步行接車即可。",
+    night: "高松・3面",
+    h: "JR一路向東，再用琴電收尾",
+    sub: "三本松與志度都靠JR；三木町則由琴電長尾線學園通站步行。",
+    stops: [
+      { lid: "higashi", m: "JR三本松站步行前往。" },
+      { lid: "sanuki", m: "就在JR志度站南口。" },
+      {
+        title: "志度寺",
+        m: "從 JR 志度站步行約 10 分鐘。看五重塔與仁王門後，從琴電志度站搭車回瓦町。",
+        place: shidoji,
+        attraction: true,
+        links: [
+          ["寺方交通", "https://shidoji.or.jp/access/"],
+          ["導航", G("志度寺")],
+        ],
+      },
+      {
+        title: "志度 → 瓦町 → 學園通",
+        m: "從琴電志度線回瓦町，轉長尾線；轉乘時預留緩衝。",
+      },
+      { lid: "miki", m: "學園通站步行至三木町役場。" },
+    ],
+    tip: "若後三天想減少折返，可在回高松拿行李後移到丸龜住宿，12/31 再到琴平。",
+    route: D("JR高松站", "三木町役場", "ひとの駅さんぼんまつ|JR志度站|志度寺"),
+  },
+  {
     t: "粟島＋觀音寺",
     bike: "按原行程搭船、巴士和 JR。粟島海洋記念館與觀音寺井蓋都可從港口或車站步行到。",
     night: "高松・2面",
@@ -716,17 +754,14 @@ export const days: Day[] = [
     stops: [
       {
         title: "高松 → JR詫間 → 須田港",
-        m: "只採用能接上粟島汽船的班次；假日／週日班次另查。",
+        m: "12/29 走詫間線。先確認去回船與接駁；12/30、31 改行年末班表。",
         place: sudaPort,
         links: [
           [
             "社區巴士",
-            "https://www.city.mitoyo.lg.jp/kakuka/seisaku/koutsuu/1_1/11655.html",
+            "https://www.city.mitoyo.lg.jp/kurashi/kotsu/11697.html",
           ],
-          [
-            "粟島汽船",
-            "https://www.city.mitoyo.lg.jp/kakuka/seisaku/koutsuu/1_1/1_3/2670.html",
-          ],
+          ["粟島汽船", "https://www.city.mitoyo.lg.jp/bunka/jikoku/5332.html"],
         ],
       },
       {
@@ -783,8 +818,13 @@ export const days: Day[] = [
       },
       {
         title: "釜あげうどん 長田 in 香の香",
-        m: "若營業日與列車銜接合適，可在金藏寺站附近安排午餐；PTT兩篇旅記皆給予高評價。",
-        links: [["導航", G("釜あげうどん 長田 in 香の香")]],
+        m: "店家公告 12/30 起年末休業，當天可從善通寺周邊的麵店挑午餐。",
+        links: [
+          [
+            "長田 in 香の香｜年末營業公告",
+            "https://www.kanoka.jp/new/2026-10-05-140306.html",
+          ],
+        ],
         optional: true,
       },
       {
@@ -793,44 +833,7 @@ export const days: Day[] = [
         optional: true,
       },
     ],
-    route: D(
-      "琴電琴平站",
-      "JR高松站",
-      "總本山善通寺|釜あげうどん 長田 in 香の香|JR多度津站",
-    ),
-  },
-  {
-    t: "直島",
-    bike: "照原行程搭島內巴士和接駁車最容易配合美術館預約。若要順遊本村，可考慮宮浦港的島上租車店。",
-    night: "高松・1面",
-    h: "港邊戶外藝術與地中美術館",
-    sub: "高松港往返宮浦港；井蓋就在港口周邊，不需要先搭島內巴士。",
-    stops: [
-      {
-        title: "高松港 → 宮浦港",
-        m: "普通渡輪目前約50分鐘；船票先到先得，提早到港。",
-        links: [["四國汽船", "https://shikokukisen.com/takamatsu-miyanoura/"]],
-      },
-      {
-        title: naoshimaPavilion.name,
-        place: naoshimaPavilion,
-        attraction: true,
-        m: naoshimaPavilion.description,
-      },
-      { lid: "naoshima", m: "在直島 Pavilion 旁收井蓋。" },
-      {
-        title: "地中美術館",
-        m: "預約入場時段後，搭町營巴士到つつじ荘，再轉場內接駁。看完照回程船班倒推返回宮浦港的時間。",
-        place: chichuMuseum,
-        attraction: true,
-        links: [["直島交通", "https://naoshima.net/ja/planning/"]],
-      },
-      {
-        title: "宮浦港 → 高松港",
-        m: "島內巴士容量有限，回程至少保留一班船的緩衝。",
-      },
-    ],
-    tip: "出發前確認美術館年末開館日。若地中美術館約不到，可改到本村散步，再搭車回宮浦港。",
+    route: D("琴電琴平站", "JR高松站", "總本山善通寺|JR多度津站"),
   },
   {
     t: "四國水族館＋金刀比羅宮跨年",
@@ -970,10 +973,8 @@ export interface Day {
 
 export type PrepPart = string | { text: string; url: string };
 
-const busTimetable =
-  "https://www.city.mitoyo.lg.jp/kakuka/seisaku/koutsuu/1_1/11655.html";
-const awashimaFerry =
-  "https://www.city.mitoyo.lg.jp/kakuka/seisaku/koutsuu/1_1/1_3/2670.html";
+const busTimetable = "https://www.city.mitoyo.lg.jp/kurashi/kotsu/11697.html";
+const awashimaFerry = "https://www.city.mitoyo.lg.jp/bunka/jikoku/5332.html";
 
 export const prepItems: PrepPart[][] = [
   [
@@ -997,7 +998,7 @@ export const prepItems: PrepPart[][] = [
     { text: "直島", url: "https://shikokukisen.com/routes/" },
     "）",
   ],
-  ["預約 12/29 琴平往返かりんの丘公園的計程車"],
+  ["預約 12/30 琴平往返かりんの丘公園的計程車"],
   [
     "出發日報到時領取 ",
     { text: "星宇台中—高松贈券", url: airlineVouchers },
@@ -1018,7 +1019,7 @@ export const prepItems: PrepPart[][] = [
     { text: "船", url: awashimaFerry },
     "的完整回程鏈",
   ],
-  ["確認直島美術館開館日與預約"],
+  ["確認 12/24 地中美術館開館與預約餘票"],
   ["下載離線地圖並截圖18面座標"],
   ["準備現金：部分巴士、渡輪或高速船未必支援IC卡"],
   [
