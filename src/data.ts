@@ -972,6 +972,7 @@ export const days: Day[] = [
         title: "高松機場辦理報到與登機",
         m: "預計 10:36 抵達航廈，距 13:20 起飛預留約 2 小時 44 分。可順便逛航廈內伴手禮與呆呆獸娃娃販售櫃位。",
         place: takamatsuAirport,
+        attraction: true,
         links: [["高松機場官網", takamatsuAirport.website]],
       },
     ],

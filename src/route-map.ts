@@ -689,8 +689,16 @@ export function createRouteMap(
       for (const item of routes.filter(
         (r) => selected === null || r.number === selected,
       )) {
-        if (item.ids.length < 2) continue;
-        L.polyline(item.ids.map(coordinates), {
+        const linePoints =
+          item.ids.length >= 2
+            ? item.ids.map(coordinates)
+            : selected === item.number
+              ? item.day.stops.flatMap((stop) =>
+                  stop.place ? [stop.place.coordinates] : [],
+                )
+              : [];
+        if (linePoints.length < 2) continue;
+        L.polyline(linePoints, {
           color: item.color,
           weight: selected === null ? 3 : 4,
           dashArray: "7 8",
