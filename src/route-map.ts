@@ -50,9 +50,9 @@ const numbered = routes.flatMap((route) =>
 const transport = [
   "機場巴士（栗林公園前） → 市區步行",
   "JR 高德線 → 琴電志度線／長尾線 → 琴電琴平線（佛生山溫泉）",
-  "高松港 ↔ 宮浦港渡輪 → 高松取車 → 16:10 高松至土庄渡輪",
-  `單車從土庄港經北岸與東岸到坂手（主線約 ${shodoshimaNorthAndEastKm} 公里）`,
-  `單車經小豆島南岸與西岸回土庄（約 ${shodoshimaSouthAndWestKm} 公里） → 高松渡輪 → JR 琴平`,
+  "高松港 ↔ 宮浦港一般渡輪（來回 ¥1,360） → 16:10 高松至土庄渡輪",
+  `HELLO CYCLING 從土庄港經北岸與東岸到坂手（主線約 ${shodoshimaNorthAndEastKm} 公里）`,
+  `HELLO CYCLING 經南岸與西岸回土庄（約 ${shodoshimaSouthAndWestKm} 公里） → 午餐後渡輪回高松 → JR 琴平`,
   "JR 琴平 → JR 詫間 → 社區巴士 → 粟島渡輪 → JR 觀音寺 → JR 琴平",
   "JR 琴平 → JR 善通寺 → JR 多度津 → JR 丸龜 → JR 琴平",
   "琴平往返滿濃計程車 → 琴電琴平線（綾川） → 金刀比羅宮（日間）",
