@@ -120,11 +120,25 @@ a {
   display: block;
   font-size: 34px;
 }
+.nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 249, 237, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
 .section-nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 28px;
+  flex-wrap: nowrap;
+  gap: 8px;
+  padding: 10px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.section-nav::-webkit-scrollbar {
+  display: none;
 }
 .btn {
   min-height: 46px;
@@ -146,20 +160,35 @@ a {
   transform: translate(-1px, -2px);
   box-shadow: 5px 6px 0 var(--ink);
 }
+.section-nav .btn {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 14px;
+  white-space: nowrap;
+  box-shadow: 2px 3px 0 var(--ink);
+}
+.section-nav .btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 4px 0 var(--ink);
+}
 .section-nav a:focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: 3px;
 }
 .progress-wrap {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  background: rgba(255, 249, 237, 0.93);
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 45;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: rgba(255, 249, 237, 0.95);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -6px 24px rgba(56, 42, 40, 0.08);
 }
 .progress {
-  min-height: 68px;
+  min-height: 54px;
   display: grid;
   grid-template-columns: auto 1fr auto;
   gap: 13px;
@@ -301,6 +330,8 @@ main {
 }
 #itinerary,
 #collection,
+#airlineVouchers,
+#passGuide,
 #prepSection,
 #daySelect {
   scroll-margin-top: 84px;
@@ -895,7 +926,7 @@ main {
   overflow-wrap: anywhere;
 }
 .footer {
-  padding: 22px 0 44px;
+  padding: 22px 0 calc(84px + env(safe-area-inset-bottom));
   color: var(--muted);
   text-align: center;
   font-size: 13px;
@@ -917,10 +948,6 @@ main {
   }
   .stamp strong {
     font-size: 26px;
-  }
-  .section-nav {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .grid2,
   .bottom {
@@ -989,6 +1016,7 @@ main {
   }
 }
 @media print {
+  .nav-wrap,
   .section-nav,
   .progress-wrap,
   .route-btn {
