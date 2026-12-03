@@ -81,6 +81,17 @@ function addAttractionDay(day: number, date: string, stops: Stop[]) {
     const button = document.createElement("button");
     button.type = "button";
     button.setAttribute("aria-controls", "routeMap");
+    const photo = stop.place?.photo ?? (lid ? imgBase + lid.img : undefined);
+    if (photo) {
+      const thumb = document.createElement("img");
+      thumb.className = "overview-thumb";
+      thumb.src = photo;
+      thumb.alt = "";
+      thumb.loading = "lazy";
+      thumb.width = 44;
+      thumb.height = 44;
+      button.append(thumb);
+    }
     const label = document.createElement("span");
     label.textContent = name;
     button.append(label);
@@ -141,7 +152,10 @@ days.forEach((d, idx) => {
       ]
         .map(([a, u]) => `<a class="mini" target="_blank" href="${u}">${a}</a>`)
         .join("");
-      body = `<div class="stop-title">${s.title}</div><div class="meta">${s.m || ""}</div>${links ? `<div class="links">${links}</div>` : ""}`;
+      const text = `<div class="stop-title">${s.title}</div><div class="meta">${s.m || ""}</div>${links ? `<div class="links">${links}</div>` : ""}`;
+      body = s.place?.photo
+        ? `<div class="stop-with-photo"><img class="stop-thumb" loading="lazy" src="${s.place.photo}" alt="${s.place.name}"><div>${text}</div></div>`
+        : text;
     }
     stops += `<div class="stop${s.optional ? " optional" : ""}"><div class="dot"></div><div>${body}</div></div>`;
   });
@@ -192,6 +206,16 @@ for (const place of savedAttractions) {
   const button = document.createElement("button");
   button.type = "button";
   button.setAttribute("aria-controls", "routeMap");
+  if (place.photo) {
+    const thumb = document.createElement("img");
+    thumb.className = "overview-thumb";
+    thumb.src = place.photo;
+    thumb.alt = "";
+    thumb.loading = "lazy";
+    thumb.width = 44;
+    thumb.height = 44;
+    button.append(thumb);
+  }
   const label = document.createElement("span");
   label.textContent = place.name;
   const location = document.createElement("small");

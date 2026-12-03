@@ -194,6 +194,14 @@ export function createRouteMap(
     }).addTo(markers);
     const popup = document.createElement("div");
     popup.className = "map-popup center-popup";
+    if (pokemonCenter.photo) {
+      const photo = document.createElement("img");
+      photo.className = "map-popup-place-photo";
+      photo.src = pokemonCenter.photo;
+      photo.alt = pokemonCenter.name;
+      photo.loading = "lazy";
+      popup.append(photo);
+    }
     const heading = document.createElement("strong");
     heading.textContent = pokemonCenter.name;
     const address = document.createElement("p");
@@ -386,6 +394,14 @@ export function createRouteMap(
     marker.getElement()?.setAttribute("aria-label", place.name);
     const popup = document.createElement("div");
     popup.className = "map-popup";
+    if (place.photo) {
+      const photo = document.createElement("img");
+      photo.className = "map-popup-place-photo";
+      photo.src = place.photo;
+      photo.alt = place.name;
+      photo.loading = "lazy";
+      popup.append(photo);
+    }
     const heading = document.createElement("strong");
     heading.textContent = place.name;
     const address = document.createElement("p");

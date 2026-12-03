@@ -24,6 +24,8 @@ export const pokemonCenter = {
   location: "丸龜町商店街",
   hours: "10:00–20:00",
   website: "https://shop.pokemon.co.jp/en/shop/pokemoncenter-kagawa/",
+  photo:
+    "https://shop.pokemon.co.jp/en/shop/pokemoncenter-kagawa/images/mv-pokemoncenter-kagawa-001.webp",
   description: "在丸龜町 Green 東館 1F。",
   badge: { label: "景", className: "spot-badge" },
 };
@@ -40,6 +42,7 @@ export interface ItineraryPlace {
   coordinates: [number, number];
   website: string;
   mapUrl?: string;
+  photo?: string;
   ticket?: [label: string, url: string];
   description: string;
   badge: PlaceBadge;
@@ -56,6 +59,8 @@ const tamamoPark: ItineraryPlace = {
   location: "琴電高松築港站旁",
   coordinates: [34.35073514, 134.0509486],
   website: "https://www.my-kagawa.jp/point/285",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Takamatsu_castle09s3872.jpg/330px-Takamatsu_castle09s3872.jpg",
   ticket: [
     "官方開園時間與入園費",
     "https://www.city.takamatsu.kagawa.jp/kurashi/kurashi/shisetsu/park/tamamo/bunzai2018060.html",
@@ -70,6 +75,8 @@ const dofuchiStrait: ItineraryPlace = {
   location: "土庄本町・永代橋",
   coordinates: [34.48585, 134.18695],
   website: "https://www.town.tonosho.kagawa.jp/kanko/sightseeing/581.html",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Dofuchi-kaikyou_Strait.jpg/330px-Dofuchi-kaikyou_Strait.jpg",
   description: "從迷路之町步行到永代橋，橋下是土淵海峽。",
   badge: spotBadge,
 };
@@ -80,6 +87,8 @@ const zenigataLookout: ItineraryPlace = {
   location: "象ヶ鼻錢形展望台",
   coordinates: [34.1338437, 133.6456115],
   website: "https://www.city.kanonji.kagawa.jp/soshiki/21/333.html",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Zenigata_sunae.jpeg/500px-Zenigata_sunae.jpeg",
   description: "從琴彈山展望台俯瞰有明濱的寬永通寶砂繪。",
   badge: spotBadge,
 };
@@ -90,6 +99,8 @@ const kotohiragu: ItineraryPlace = {
   location: "御本宮",
   coordinates: [34.1840244, 133.8095133],
   website: "https://www.konpira.or.jp/articles/20200616_guide/article.htm",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Kotohira-gu01s.jpg/500px-Kotohira-gu01s.jpg",
   ticket: [
     "寶物館與共通票價",
     "https://www.konpira.or.jp/articles/20200629_treasure-house/article.htm",
@@ -104,6 +115,8 @@ const zentsujiTemple: ItineraryPlace = {
   location: "善通寺境內",
   coordinates: [34.2263325, 133.7761791],
   website: "https://www.my-kagawa.jp/point/332/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Zentuji20220412_1a.jpg/330px-Zentuji20220412_1a.jpg",
   ticket: ["寶物館與戒壇巡禮票價", "https://zentsuji.com/拝観時間・料金/"],
   description: "從南大門進寺，步行參觀金堂與五重塔。",
   badge: spotBadge,
@@ -115,6 +128,8 @@ const naoshimaPavilion: ItineraryPlace = {
   location: "宮浦港旁",
   coordinates: [34.455975, 133.975416],
   website: "https://naoshima.net/zh_tw/art/art_miyanoura/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Naoshima_Pavilion_2.jpg/500px-Naoshima_Pavilion_2.jpg",
   description: "抵達宮浦港後先看港邊的白色網格裝置。",
   badge: spotBadge,
 };
@@ -125,6 +140,8 @@ const marugameCastle = {
   location: "丸龜城天守周邊",
   coordinates: [34.2859887, 133.800375],
   website: "https://www.my-kagawa.jp/point/117/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Marugame_Castle01.jpg/500px-Marugame_Castle01.jpg",
   ticket: [
     "天守官方觀覽票價",
     "https://www.city.marugame.lg.jp/site/castle/7454.html",
@@ -145,6 +162,7 @@ const busshozanOnsen: ItineraryPlace = {
   location: "琴電佛生山站步行約 10 分鐘",
   coordinates: [34.2817992, 134.049321],
   website: "https://busshozan.com/",
+  photo: "https://busshozan.com/images/1.jpg",
   ticket: ["入浴費與營業時間", "https://busshozan.com/"],
   mapUrl: "https://maps.app.goo.gl/mP6rjmLJdfbJQV4H7",
   description:
@@ -159,6 +177,8 @@ const ritsurinGarden: ItineraryPlace = {
   coordinates: [34.330496, 134.044366],
   website:
     "https://www.my-kagawa.jp/ritsuringarden/feature/ritsuringarden/guide/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Ritsurin.JPG/330px-Ritsurin.JPG",
   ticket: [
     "栗林公園開園時間與入園資訊",
     "https://www.my-kagawa.jp/ritsuringarden/feature/ritsuringarden/guide/",
@@ -175,6 +195,8 @@ export const savedAttractions = [
     location: "高松港・行程中 12/23–12/25 可前往",
     coordinates: [34.353018, 134.045946],
     website: "https://kagawa-christmas-market2026.com/",
+    photo:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/070426_Sunport-Takamatsu_Takamatsu_Kagawa_pref_Japan01s.jpg/330px-070426_Sunport-Takamatsu_Takamatsu_Kagawa_pref_Japan01s.jpg",
     ticket: ["滑冰費用與預約", "https://kagawa-christmas-market2026.com/"],
     description:
       "2026/12/3–12/25 每日 15:00–21:00，17:00 點燈（日本時間）。免費入場，部分體驗另收費。可排在 D1 或 D2 晚上；花火只在指定日期施放，請看官網公告。",
@@ -186,6 +208,8 @@ export const savedAttractions = [
     location: "香川・觀音寺市",
     coordinates: [34.1607336, 133.654871],
     website: "https://www.city.kanonji.kagawa.jp/soshiki/21/13387.html",
+    photo:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Takayazinzya_01.jpg/500px-Takayazinzya_01.jpg",
     mapUrl: "https://maps.app.goo.gl/fshp3PdjWFHQCGfh6",
     description: "稻積山山頂的本宮，出發前可查官方交通與步道公告。",
     badge: savedAttractionBadge,
@@ -196,6 +220,8 @@ export const savedAttractions = [
     location: "岡山・倉敷市",
     coordinates: [34.4339769, 133.8144864],
     website: "https://www.okayama-kanko.jp/spot/detail_10430.html",
+    photo:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Mount_Washu_-_Looking_at_the_Seto_Inland_Sea.jpg/500px-Mount_Washu_-_Looking_at_the_Seto_Inland_Sea.jpg",
     mapUrl: "https://maps.app.goo.gl/aGWnuUTRjQK8YDvE8",
     description: "在瀨戶大橋岡山側，可眺望瀨戶內海。",
     badge: savedAttractionBadge,
@@ -206,6 +232,8 @@ export const savedAttractions = [
     location: "香川・三豐市",
     coordinates: [34.1909187, 133.6488583],
     website: "https://www.mitoyo-kanko.com/chn/chichibugahama/",
+    photo:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Titibugahama_01.jpg/330px-Titibugahama_01.jpg",
     mapUrl: "https://maps.app.goo.gl/Wcyb45PEhqj4Hr4J7",
     description: "想拍海面倒影，可先查退潮和日落時間。",
     badge: savedAttractionBadge,
@@ -216,6 +244,8 @@ export const savedAttractions = [
     location: "香川・丸龜市／坂出市",
     coordinates: [34.2742994, 133.8458149],
     website: "https://www.city.marugame.lg.jp/page/3063.html",
+    photo:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Iinoyama%28sanukihuji%29.jpg/500px-Iinoyama%28sanukihuji%29.jpg",
     mapUrl: "https://maps.app.goo.gl/YfsYj1KxMT112JXX8",
     description:
       "標記在山頂。圓錐形山體有「讚岐富士」之稱，登山入口可查官方地圖。",
@@ -227,6 +257,7 @@ export const savedAttractions = [
     location: "香川・高松市（栗林公園東門旁）",
     coordinates: [34.329737, 134.045763],
     website: "https://www.ritsurinan.jp/",
+    photo: "https://ritsurinan.itembox.cloud/item/img_ogp.jpg",
     description:
       "香川縣產伴手禮與「うどん県×ヤドン」聯名商品專門店，也是 2026 呆呆獸集章方形章點。11–1 月 09:00–17:00 無休，D1 逛栗林公園超順路。",
     badge: savedAttractionBadge,
@@ -237,6 +268,8 @@ export const savedAttractions = [
     location: "香川・高松市（屋島山上）",
     coordinates: [34.3593518, 134.1025828],
     website: "https://www.yashima-navi.jp/jp/yashimaru/",
+    photo:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/%E6%B5%B7%E4%B8%8A%E3%81%8B%E3%82%89%E3%81%AE%E5%B1%8B%E5%B3%B6.JPG/500px-%E6%B5%B7%E4%B8%8A%E3%81%8B%E3%82%89%E3%81%AE%E5%B1%8B%E5%B3%B6.JPG",
     description:
       "俯瞰高松市區與瀨戶內海多島美的熔岩台地與交流設施，2026 呆呆獸集章圓形章點（週二公休）。",
     badge: savedAttractionBadge,
@@ -247,6 +280,8 @@ export const savedAttractions = [
     location: "香川・小豆島土庄町",
     coordinates: [34.478995, 134.188748],
     website: "https://www.town.tonosho.kagawa.jp/kanko/kanko/732.html",
+    photo:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Angel_Road.jpg/500px-Angel_Road.jpg",
     description:
       "一天兩次乾潮時浮現的沙道，離土庄港很近，出發前請查官方潮汐表。",
     badge: savedAttractionBadge,
@@ -257,6 +292,8 @@ export const savedAttractions = [
     location: "香川・小豆島",
     coordinates: [34.515639, 134.300639],
     website: "https://www.kankakei.co.jp/",
+    photo:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/201211Kankakei_Shodoshima_Kagawa_pref_Japan08s3.jpg/500px-201211Kankakei_Shodoshima_Kagawa_pref_Japan08s3.jpg",
     description:
       "日本三大溪谷之一，全年無休，纜車山頂站設 2026 呆呆獸集章圓形章點（惡劣天候可能停駛）。",
     badge: savedAttractionBadge,
@@ -267,6 +304,8 @@ export const savedAttractions = [
     location: "香川・讚岐市（大串自然公園內）",
     coordinates: [34.367125, 134.207153],
     website: "https://sanuki-kanko.jp/spot/post-16.html",
+    photo:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Theatron.jpg/500px-Theatron.jpg",
     description:
       "大串自然公園內面向瀨戶內海的古希臘風格圓形劇場，徒步免費散策。",
     badge: savedAttractionBadge,
@@ -277,6 +316,8 @@ export const savedAttractions = [
     location: "香川・讚岐市（國道 11 號）",
     coordinates: [34.287721, 134.252666],
     website: "https://www.sk-michinoeki.jp/ekis/ka02",
+    photo:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/R011-452.jpg/500px-R011-452.jpg",
     description:
       "位於縣立公園「琴林公園」內的道之驛，物產中心設 2026 呆呆獸集章圓形章點（09:00–17:00，元旦休）。",
     badge: savedAttractionBadge,
@@ -287,6 +328,8 @@ export const savedAttractions = [
     location: "香川・東香川市（引田）",
     coordinates: [34.2276376, 134.4034141],
     website: "https://sansyuidutsuyashiki.com/",
+    photo:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Idutsu_yashiki02s3200.jpg/500px-Idutsu_yashiki02s3200.jpg",
     description:
       "江戶時代釀造商家改建的觀光設施，可體驗和三盆押模，設 2026 呆呆獸集章圓形章點（週三及年末年始休館）。",
     badge: savedAttractionBadge,
@@ -297,6 +340,8 @@ export const savedAttractions = [
     location: "香川・坂出市",
     coordinates: [34.3500177, 133.825466],
     website: "https://www.setoohhashi.com/",
+    photo:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/%E7%80%AC%E6%88%B8%E5%A4%A7%E6%A9%8B%E8%A8%98%E5%BF%B5%E5%85%AC%E5%9C%92.JPG/500px-%E7%80%AC%E6%88%B8%E5%A4%A7%E6%A9%8B%E8%A8%98%E5%BF%B5%E5%85%AC%E5%9C%92.JPG",
     description:
       "位於瀨戶大橋橋腳的綜合公園，館內展示大橋資料與海景（週一公休）。",
     badge: savedAttractionBadge,
@@ -307,6 +352,8 @@ export const savedAttractions = [
     location: "香川・滿濃町",
     coordinates: [34.166878, 133.879831],
     website: "https://sanukimannopark.jp/",
+    photo:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Manoukpark_Open_space_with_grass201505.jpg/500px-Manoukpark_Open_space_with_grass201505.jpg",
     description:
       "四國唯一的國營公園，設 2026 呆呆獸集章圓形章點（週二及 12/29–1/1 休園）。",
     badge: savedAttractionBadge,
@@ -317,6 +364,8 @@ export const savedAttractions = [
     location: "香川・觀音寺市",
     coordinates: [34.056281, 133.7085],
     website: "https://www.shikoku-cable.co.jp/unpenji/",
+    photo:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Unpenji_ropeway.jpg/500px-Unpenji_ropeway.jpg",
     description:
       "搭纜車登頂看天空鞦韆與山頂公園，全年無休，山麓站設 2026 呆呆獸集章圓形章點（往返纜車大人 ¥2,200）。",
     badge: savedAttractionBadge,
@@ -327,6 +376,8 @@ export const savedAttractions = [
     location: "香川・丸龜市",
     coordinates: [34.28933, 133.79487],
     website: "https://www.marugame-ph.co.jp/",
+    photo:
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Marugame_Castle01.jpg/500px-Marugame_Castle01.jpg",
     description:
       "離丸龜城步行約 10 分鐘，設有「ヤドンのお宿」呆呆獸主題房，大廳供住客蓋 2026 集章方形章。",
     badge: savedAttractionBadge,
@@ -337,6 +388,7 @@ export const savedAttractions = [
     location: "香川・琴平町",
     coordinates: [34.189612, 133.81749],
     website: "https://kotosankaku.jp/",
+    photo: "https://kotosankaku.jp/ogp.jpg",
     description:
       "離金刀比羅宮參道步行約 5 分鐘的溫泉旅館，設有和洋室「ヤドンのお宿」主題房，大廳供住客蓋 2026 集章方形章。",
     badge: savedAttractionBadge,
@@ -349,6 +401,7 @@ export const slowpokePost: ItineraryPlace = {
   location: "高松中央郵便局門口",
   coordinates: [34.346406, 134.050533],
   website: "https://yadon.my-kagawa.jp/topics/post.php",
+  photo: "https://yadon.my-kagawa.jp/images/ogp.jpg",
   description: "可拍照或寄明信片。郵筒在戶外，路過就能看到。",
   badge: { label: "郵", className: "slowpoke-post-badge" },
 };
@@ -359,6 +412,8 @@ export const shikokuAquarium: ItineraryPlace = {
   location: "宇多津臨海公園・JR 宇多津站北口步行約 12 分鐘",
   coordinates: [34.3126414, 133.8079825],
   website: "https://shikoku-aquarium.jp/tc/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Shikoku_Aquarium3.jpg/500px-Shikoku_Aquarium3.jpg",
   ticket: ["官方門票與購票方式", "https://shikoku-aquarium.jp/ticket/"],
   description: "官網營業時間 09:00–18:00（17:30 最後入館），成人 ¥2,600。",
   badge: { label: "水", className: "aquarium-badge" },
@@ -370,6 +425,8 @@ const shidoji: ItineraryPlace = {
   location: "JR 志度站步行約 10 分鐘",
   coordinates: [34.3236, 134.1796],
   website: "https://shidoji.or.jp/access/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Sidoji20210416_1.jpg/330px-Sidoji20210416_1.jpg",
   description: "四國八十八箇所第 86 番札所，可看五重塔與仁王門。",
   badge: spotBadge,
 };
@@ -380,6 +437,8 @@ const tonoshoPort: ItineraryPlace = {
   location: "小豆島渡輪進出港・環島起終點",
   coordinates: [34.4892, 134.1719],
   website: "https://www.shikokuferry.com/route2",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Tonosho_port02s3200.jpg/330px-Tonosho_port02s3200.jpg",
   description: "往返高松港的一般渡輪碼頭，單車可隨船上下。",
   badge: portBadge,
 };
@@ -390,6 +449,8 @@ const osakaCastleStonePark: ItineraryPlace = {
   location: "小豆島北岸・道之驛",
   coordinates: [34.5339, 134.2421],
   website: "https://setouchivelo.jp/route/route-291/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Stones_of_Osaka_Castle_Commemorative_Park31s3.jpg/330px-Stones_of_Osaka_Castle_Commemorative_Park31s3.jpg",
   description: "保留大阪城築城時期的採石遺跡，適合北岸途中休息補水。",
   badge: spotBadge,
 };
@@ -400,6 +461,8 @@ const fukudaPort: ItineraryPlace = {
   location: "小豆島東北岸・午餐補給點",
   coordinates: [34.5428, 134.3444],
   website: "https://setouchivelo.jp/route/route-291/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Fukuda_port.jpg/330px-Fukuda_port.jpg",
   description: "經大部抵達東北岸港口，短停看海與用餐後轉往東岸。",
   badge: portBadge,
 };
@@ -410,6 +473,8 @@ const sakatePort: ItineraryPlace = {
   location: "小豆島東南岸・D4 終點與 D5 起點",
   coordinates: [34.4561, 134.3208],
   website: "https://bayresort-shodoshima.jp/access/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/%E3%81%95%E3%81%8B%E3%81%A6%E3%82%89%E3%81%99%E5%A4%96%E8%A6%B3.jpg/330px-%E3%81%95%E3%81%8B%E3%81%A6%E3%82%89%E3%81%99%E5%A4%96%E8%A6%B3.jpg",
   description: "環島第一天終點周邊，入住坂手／古江一帶。",
   badge: portBadge,
 };
@@ -420,6 +485,8 @@ const marukinMuseum: ItineraryPlace = {
   location: "醬油之鄉・09:00 開館",
   coordinates: [34.466965, 134.319195],
   website: "https://marukin.moritakk.com/kinenkan/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Hishio-no-sato_Shodo_Island_Kagawa_pref_Japan00s5.jpg/330px-Hishio-no-sato_Shodo_Island_Kagawa_pref_Japan00s5.jpg",
   ticket: ["官方開館時間與入館費", "https://marukin.moritakk.com/kinenkan/"],
   description: "合掌造木造醬油廠改建的紀念館，12/29 起跨年休館。",
   badge: spotBadge,
@@ -431,6 +498,8 @@ const olivePark: ItineraryPlace = {
   location: "小豆島南岸・道之驛",
   coordinates: [34.472886, 134.273674],
   website: "https://www.olive-pk.jp/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Shodoshima_Olive_Park_Shodo_Island_Japan20s3.jpg/330px-Shodoshima_Olive_Park_Shodo_Island_Japan20s3.jpg",
   description: "希臘風車廣場與瀨戶內海景觀，園區有小段上坡。",
   badge: spotBadge,
 };
@@ -441,6 +510,8 @@ const sudaPort: ItineraryPlace = {
   location: "粟島汽船乘船處",
   coordinates: [34.234, 133.652],
   website: "https://www.city.mitoyo.lg.jp/bunka/jikoku/5332.html",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Awashima_Kagawa.jpg/500px-Awashima_Kagawa.jpg",
   description: "由 JR 詫間站搭社區巴士抵達，轉乘渡輪前往粟島。",
   badge: portBadge,
 };
@@ -451,6 +522,8 @@ const chichuMuseum: ItineraryPlace = {
   location: "直島南岸・採預約入場制",
   coordinates: [34.4498, 133.9858],
   website: "https://benesse-artsite.jp/art/chichu.html",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/150505_Chichu_Art_Museum_Naoshima_Island_Kagawa_pref_Japan01s3.jpg/330px-150505_Chichu_Art_Museum_Naoshima_Island_Kagawa_pref_Japan01s3.jpg",
   ticket: ["官方門票與時段預約", "https://benesse-artsite.jp/art/chichu.html"],
   description: "安藤忠雄設計的地下美術館，由宮浦港搭町營巴士轉接駁前往。",
   badge: spotBadge,
@@ -462,6 +535,8 @@ const kotohiraAirportBusStop: ItineraryPlace = {
   location: "JR 琴平站前・琴空巴士",
   coordinates: [34.191903, 133.821294],
   website: "https://www.jr-shikoku.co.jp/renraku-bus/bus-sta-map/kotohira.html",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Kotohira-station-building.jpg/500px-Kotohira-station-building.jpg",
   description: "D5–D9 住宿據點。1/1 搭 09:45 琴空巴士，10:36 抵達高松機場。",
   badge: stationBadge,
 };
@@ -472,6 +547,8 @@ const takamatsuAirport: ItineraryPlace = {
   location: "國際線返程起飛 13:20",
   coordinates: [34.218705, 134.018547],
   website: "https://www.takamatsu-airport.com/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/TakamatsuKukou01.jpg/500px-TakamatsuKukou01.jpg",
   description: "搭 09:45 琴空巴士預計 10:36 抵達航廈，辦理登機手續。",
   badge: airportBadge,
 };

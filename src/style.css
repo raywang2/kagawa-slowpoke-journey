@@ -660,7 +660,7 @@ main {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 10px;
   width: 100%;
   min-height: 44px;
   padding: 6px 10px;
@@ -673,6 +673,45 @@ main {
   font-weight: 800;
   text-align: left;
   cursor: pointer;
+}
+.attraction-days button > span {
+  flex: 1;
+  min-width: 0;
+}
+.overview-thumb {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: var(--cream);
+}
+.stop-with-photo {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.stop-thumb {
+  width: 76px;
+  height: 56px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  display: block;
+}
+.map-popup-place-photo {
+  width: 100%;
+  max-width: 220px;
+  height: 124px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  background: var(--cream);
+  display: block;
 }
 .attraction-days button:hover {
   background: #fff0f4;
