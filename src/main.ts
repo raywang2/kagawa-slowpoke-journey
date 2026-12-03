@@ -113,6 +113,7 @@ function addAttractionDay(day: number, date: string, stops: Stop[]) {
       button.append(optional);
     }
     button.addEventListener("click", () => {
+      showPage("route", { scroll: false });
       routeMap.focusAttraction(day, stop);
       scrollToRouteMap();
     });
@@ -197,6 +198,7 @@ daySelect.addEventListener("change", () => showDay(daySelect.value));
 // Restore one shared selection for both the map and the itinerary.
 showDay(initialDay || "all");
 installNoodleList((entry) => {
+  showPage("route", { scroll: false });
   routeMap.focusNoodle(entry.id);
   scrollToRouteMap();
 });
@@ -224,6 +226,7 @@ for (const place of savedAttractions) {
   label.append(location);
   button.append(label);
   button.addEventListener("click", () => {
+    showPage("route", { scroll: false });
     routeMap.focusSavedAttraction(place);
     scrollToRouteMap();
   });
@@ -244,6 +247,7 @@ gallery.addEventListener("click", (event) => {
       : null;
   const id = button?.dataset.mapLid;
   if (!id || !Object.hasOwn(lids, id)) return;
+  showPage("route", { scroll: false });
   routeMap.focusLid(id as LidId);
   scrollToRouteMap();
 });
@@ -310,8 +314,90 @@ function update() {
 }
 update();
 
+const pageAliases: Record<string, PageId> = {
+  overview: "overview",
+  airlineVouchers: "overview",
+  passGuide: "overview",
+  route: "route",
+  routeMapCard: "route",
+  itinerary: "route",
+  daySelect: "route",
+  attractions: "attractions",
+  noodles: "noodles",
+  collection: "collection",
+  prep: "prep",
+  prepSection: "prep",
+};
+type PageId =
+  "overview" | "route" | "attractions" | "noodles" | "collection" | "prep";
+
+const pageSections = [...document.querySelectorAll<HTMLElement>("[data-page]")];
+const pageLinks = [
+  ...document.querySelectorAll<HTMLAnchorElement>("[data-page-link]"),
+];
+let currentPage: PageId | null = null;
+let routeMapOpened = false;
+
+function resolvePage(raw: string | null | undefined): PageId {
+  const key = (raw || "").replace(/^#/, "");
+  return pageAliases[key] ?? "route";
+}
+
+function showPage(
+  page: PageId,
+  options: { scroll?: boolean; updateHash?: boolean } = {},
+) {
+  const { scroll = true, updateHash = true } = options;
+  const changed = currentPage !== page;
+  currentPage = page;
+  for (const section of pageSections) {
+    section.hidden = section.dataset.page !== page;
+  }
+  for (const link of pageLinks) {
+    const active = link.dataset.pageLink === page;
+    link.classList.toggle("is-active", active);
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  localStorage.setItem("kagawa-page", page);
+  if (updateHash && location.hash !== `#${page}`) {
+    history.replaceState(null, "", `#${page}`);
+  }
+  if (page === "route") {
+    routeMap.invalidate(!routeMapOpened);
+    routeMapOpened = true;
+  }
+  if (changed && scroll) {
+    const plan = requiredElement("#plan");
+    const top = Math.max(0, plan.offsetTop - navWrap.offsetHeight - 8);
+    window.scrollTo({
+      top,
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
+  }
+}
+
+for (const link of pageLinks) {
+  link.addEventListener("click", (event) => {
+    const target = link.dataset.pageLink as PageId | undefined;
+    if (!target) return;
+    event.preventDefault();
+    showPage(target);
+  });
+}
+
+window.addEventListener("hashchange", () => {
+  showPage(resolvePage(location.hash), { updateHash: false });
+});
+
 const navWrap = requiredElement(".nav-wrap");
 const hero = document.querySelector<HTMLElement>(".hero");
+showPage(
+  resolvePage(location.hash || localStorage.getItem("kagawa-page") || "route"),
+  { scroll: false, updateHash: false },
+);
 let lastScrollY = window.scrollY;
 let navTicking = false;
 window.addEventListener(

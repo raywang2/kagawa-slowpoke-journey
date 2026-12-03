@@ -948,6 +948,10 @@ export function createRouteMap(
       setNoodleAttractions(day);
       render();
     },
+    invalidate(refit = false) {
+      map.invalidateSize({ animate: false });
+      if (refit) fit();
+    },
     setCompleted(ids: LidId[]) {
       completed = new Set(ids);
       render(false);

@@ -181,6 +181,14 @@ a {
   transform: translate(-1px, -1px);
   box-shadow: 3px 4px 0 var(--ink);
 }
+.section-nav .btn.is-active {
+  background: var(--ink);
+  color: var(--yellow);
+  box-shadow: 2px 3px 0 var(--pink2);
+}
+[data-page][hidden] {
+  display: none !important;
+}
 .section-nav a:focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: 3px;
@@ -1077,6 +1085,9 @@ main {
   }
 }
 @media print {
+  [data-page][hidden] {
+    display: block !important;
+  }
   .noodle-grid {
     max-height: none;
     overflow: visible;

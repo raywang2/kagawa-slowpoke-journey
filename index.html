@@ -32,19 +32,21 @@
       </div>
     </header>
     <div class="nav-wrap">
-      <nav class="shell section-nav" aria-label="行程區塊">
-        <a class="btn" href="#routeMapCard">路線地圖</a>
-        <a class="btn" href="#itinerary">逐日行程</a>
-        <a class="btn" href="#attractions">景點總覽</a>
-        <a class="btn" href="#noodles">麵店地圖</a>
-        <a class="btn" href="#collection">人孔蓋圖鑑</a>
-        <a class="btn" href="#airlineVouchers">航空贈券</a>
-        <a class="btn" href="#passGuide">周遊券比較</a>
-        <a class="btn" href="#prepSection">出發前清單</a>
+      <nav class="shell section-nav" aria-label="功能頁面">
+        <a class="btn" href="#overview" data-page-link="overview">總覽＆票券</a>
+        <a class="btn" href="#route" data-page-link="route">地圖＆行程</a>
+        <a class="btn" href="#attractions" data-page-link="attractions"
+          >景點總覽</a
+        >
+        <a class="btn" href="#noodles" data-page-link="noodles">麵店地圖</a>
+        <a class="btn" href="#collection" data-page-link="collection"
+          >人孔蓋圖鑑</a
+        >
+        <a class="btn" href="#prep" data-page-link="prep">行前清單</a>
       </nav>
     </div>
     <main class="plan-layout" id="plan">
-      <section class="grid2">
+      <section class="grid2" data-page="overview">
         <article class="card pad">
           <h2>住宿安排</h2>
           <div class="route-strip">
@@ -99,6 +101,7 @@
       <section
         class="card pad"
         id="airlineVouchers"
+        data-page="overview"
         aria-labelledby="airlineVouchersHeading"
       >
         <h2 id="airlineVouchersHeading">星宇台中—高松贈券</h2>
@@ -151,6 +154,7 @@
       <section
         class="card pad pass-guide"
         id="passGuide"
+        data-page="overview"
         aria-labelledby="passGuideHeading"
       >
         <h2 id="passGuideHeading">這趟要買周遊券嗎？</h2>
@@ -237,6 +241,7 @@
       </section>
       <section
         id="routeMapCard"
+        data-page="route"
         class="card route-map-card"
         aria-labelledby="routeMapHeading"
       >
@@ -348,7 +353,11 @@
         <p class="map-hint map-layer-hint" id="mapShopHint" hidden></p>
         <p class="map-hint map-layer-hint" id="mapBikeHint" hidden></p>
       </section>
-      <section id="itinerary" aria-labelledby="itineraryHeading">
+      <section
+        id="itinerary"
+        data-page="route"
+        aria-labelledby="itineraryHeading"
+      >
         <div class="day-head">
           <div>
             <h2 class="section-title" id="itineraryHeading">逐日行程</h2>
@@ -358,8 +367,18 @@
             </p>
           </div>
           <div class="overview-links">
-            <a class="mini attraction-jump" href="#attractions">景點總覽 ↓</a>
-            <a class="mini attraction-jump" href="#noodles">麵店地圖 ↓</a>
+            <a
+              class="mini attraction-jump"
+              href="#attractions"
+              data-page-link="attractions"
+              >景點總覽 →</a
+            >
+            <a
+              class="mini attraction-jump"
+              href="#noodles"
+              data-page-link="noodles"
+              >麵店地圖 →</a
+            >
           </div>
         </div>
         <p id="itineraryHint" class="itinerary-hint">
@@ -370,6 +389,7 @@
       <section
         class="card pad attractions"
         id="attractions"
+        data-page="attractions"
         aria-labelledby="attractionsHeading"
       >
         <h2 class="section-title" id="attractionsHeading">景點總覽</h2>
@@ -388,6 +408,7 @@
       <section
         class="card noodle-section"
         id="noodles"
+        data-page="noodles"
         aria-labelledby="noodleHeading"
       >
         <div class="noodle-header">
@@ -432,12 +453,13 @@
       <section
         class="summary"
         id="collection"
+        data-page="collection"
         aria-labelledby="collectionHeading"
       >
         <h2 class="section-title" id="collectionHeading">18面收集圖鑑</h2>
         <div class="lid-grid" id="gallery"></div>
       </section>
-      <section class="bottom">
+      <section class="bottom" data-page="prep">
         <article class="card pad" id="prepSection">
           <h2 class="section-title">出發前清單</h2>
           <div id="prep"></div>
