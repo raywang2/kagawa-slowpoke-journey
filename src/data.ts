@@ -221,6 +221,126 @@ export const savedAttractions = [
       "標記在山頂。圓錐形山體有「讚岐富士」之稱，登山入口可查官方地圖。",
     badge: savedAttractionBadge,
   },
+  {
+    name: "かがわ物産館 栗林庵",
+    address: "香川県高松市栗林町1-20-16",
+    location: "香川・高松市（栗林公園東門旁）",
+    coordinates: [34.329737, 134.045763],
+    website: "https://www.ritsurinan.jp/",
+    description:
+      "香川縣產伴手禮與「うどん県×ヤドン」聯名商品專門店，也是 2026 呆呆獸集章方形章點。11–1 月 09:00–17:00 無休，D1 逛栗林公園超順路。",
+    badge: savedAttractionBadge,
+  },
+  {
+    name: "屋島（山上／やしまーる）",
+    address: "香川県高松市屋島東町1784-6",
+    location: "香川・高松市（屋島山上）",
+    coordinates: [34.3593518, 134.1025828],
+    website: "https://www.yashima-navi.jp/jp/yashimaru/",
+    description:
+      "俯瞰高松市區與瀨戶內海多島美的熔岩台地與交流設施，2026 呆呆獸集章圓形章點（週二公休）。",
+    badge: savedAttractionBadge,
+  },
+  {
+    name: "エンジェルロード（天使之路）",
+    address: "香川県小豆郡土庄町甲24-92",
+    location: "香川・小豆島土庄町",
+    coordinates: [34.478995, 134.188748],
+    website: "https://www.town.tonosho.kagawa.jp/kanko/kanko/732.html",
+    description:
+      "一天兩次乾潮時浮現的沙道，離土庄港很近，出發前請查官方潮汐表。",
+    badge: savedAttractionBadge,
+  },
+  {
+    name: "寒霞渓（寒霞溪纜車山頂站）",
+    address: "香川県小豆郡小豆島町神懸通乙168",
+    location: "香川・小豆島",
+    coordinates: [34.515639, 134.300639],
+    website: "https://www.kankakei.co.jp/",
+    description:
+      "日本三大溪谷之一，全年無休，纜車山頂站設 2026 呆呆獸集章圓形章點（惡劣天候可能停駛）。",
+    badge: savedAttractionBadge,
+  },
+  {
+    name: "さぬき市野外音楽広場 テアトロン",
+    address: "香川県さぬき市鴨庄1-20",
+    location: "香川・讚岐市（大串自然公園內）",
+    coordinates: [34.367125, 134.207153],
+    website: "https://sanuki-kanko.jp/spot/post-16.html",
+    description:
+      "大串自然公園內面向瀨戶內海的古希臘風格圓形劇場，徒步免費散策。",
+    badge: savedAttractionBadge,
+  },
+  {
+    name: "道の駅 津田の松原",
+    address: "香川県さぬき市津田町津田103-3",
+    location: "香川・讚岐市（國道 11 號）",
+    coordinates: [34.287721, 134.252666],
+    website: "https://www.sk-michinoeki.jp/ekis/ka02",
+    description:
+      "位於縣立公園「琴林公園」內的道之驛，物產中心設 2026 呆呆獸集章圓形章點（09:00–17:00，元旦休）。",
+    badge: savedAttractionBadge,
+  },
+  {
+    name: "讃州井筒屋敷",
+    address: "香川県東かがわ市引田2163",
+    location: "香川・東香川市（引田）",
+    coordinates: [34.2276376, 134.4034141],
+    website: "https://sansyuidutsuyashiki.com/",
+    description:
+      "江戶時代釀造商家改建的觀光設施，可體驗和三盆押模，設 2026 呆呆獸集章圓形章點（週三及年末年始休館）。",
+    badge: savedAttractionBadge,
+  },
+  {
+    name: "瀬戸大橋記念公園",
+    address: "香川県坂出市番の州緑町6-13",
+    location: "香川・坂出市",
+    coordinates: [34.3500177, 133.825466],
+    website: "https://www.setoohhashi.com/",
+    description:
+      "位於瀨戶大橋橋腳的綜合公園，館內展示大橋資料與海景（週一公休）。",
+    badge: savedAttractionBadge,
+  },
+  {
+    name: "国営讃岐まんのう公園",
+    address: "香川県仲多度郡まんのう町吉野4243-12",
+    location: "香川・滿濃町",
+    coordinates: [34.166878, 133.879831],
+    website: "https://sanukimannopark.jp/",
+    description:
+      "四國唯一的國營公園，設 2026 呆呆獸集章圓形章點（週二及 12/29–1/1 休園）。",
+    badge: savedAttractionBadge,
+  },
+  {
+    name: "雲辺寺ロープウェイ（雲辺寺山頂公園）",
+    address: "香川県観音寺市大野原町丸井1974-57",
+    location: "香川・觀音寺市",
+    coordinates: [34.056281, 133.7085],
+    website: "https://www.shikoku-cable.co.jp/unpenji/",
+    description:
+      "搭纜車登頂看天空鞦韆與山頂公園，全年無休，山麓站設 2026 呆呆獸集章圓形章點（往返纜車大人 ¥2,200）。",
+    badge: savedAttractionBadge,
+  },
+  {
+    name: "丸亀プラザホテル（ヤドンのお宿）",
+    address: "香川県丸亀市塩飽町50-3",
+    location: "香川・丸龜市",
+    coordinates: [34.28933, 133.79487],
+    website: "https://www.marugame-ph.co.jp/",
+    description:
+      "離丸龜城步行約 10 分鐘，設有「ヤドンのお宿」呆呆獸主題房，大廳供住客蓋 2026 集章方形章。",
+    badge: savedAttractionBadge,
+  },
+  {
+    name: "ことひら温泉 琴参閣（ヤドンのお宿）",
+    address: "香川県仲多度郡琴平町685-11",
+    location: "香川・琴平町",
+    coordinates: [34.189612, 133.81749],
+    website: "https://kotosankaku.jp/",
+    description:
+      "離金刀比羅宮參道步行約 5 分鐘的溫泉旅館，設有和洋室「ヤドンのお宿」主題房，大廳供住客蓋 2026 集章方形章。",
+    badge: savedAttractionBadge,
+  },
 ] satisfies ItineraryPlace[];
 
 export const slowpokePost: ItineraryPlace = {
