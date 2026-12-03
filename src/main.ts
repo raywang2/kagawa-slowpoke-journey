@@ -285,3 +285,29 @@ function update() {
   routeMap.setCompleted(collected);
 }
 update();
+
+const navWrap = requiredElement(".nav-wrap");
+const hero = document.querySelector<HTMLElement>(".hero");
+let lastScrollY = window.scrollY;
+let navTicking = false;
+window.addEventListener(
+  "scroll",
+  () => {
+    if (navTicking) return;
+    navTicking = true;
+    requestAnimationFrame(() => {
+      const currentY = Math.max(0, window.scrollY);
+      const delta = currentY - lastScrollY;
+      const threshold = (hero?.offsetHeight ?? 0) + navWrap.offsetHeight;
+      if (currentY <= threshold) {
+        navWrap.classList.remove("is-hidden");
+        lastScrollY = currentY;
+      } else if (Math.abs(delta) >= 6) {
+        navWrap.classList.toggle("is-hidden", delta > 0);
+        lastScrollY = currentY;
+      }
+      navTicking = false;
+    });
+  },
+  { passive: true },
+);

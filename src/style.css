@@ -127,6 +127,15 @@ a {
   background: rgba(255, 249, 237, 0.94);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
+  transition: transform 0.22s ease;
+}
+.nav-wrap.is-hidden {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+.nav-wrap:focus-within {
+  transform: translateY(0);
+  pointer-events: auto;
 }
 .section-nav {
   display: flex;
