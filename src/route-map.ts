@@ -133,7 +133,7 @@ export function createRouteMap(
   const noodleStops = requiredElement("mapNoodleStops", HTMLUListElement);
 
   const map = L.map(container, {
-    scrollWheelZoom: false,
+    scrollWheelZoom: true,
     zoomControl: false,
   }).setView(pokemonCenter.coordinates, 10);
   const touchPrimary = matchMedia("(pointer: coarse)");
