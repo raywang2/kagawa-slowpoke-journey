@@ -113,6 +113,7 @@ export function createRouteMap(
   const title = requiredElement("mapTitle", HTMLElement);
   const summary = requiredElement("mapSummary", HTMLElement);
   const status = requiredElement("mapStatus", HTMLElement);
+  const locateButton = requiredElement("mapLocate", HTMLButtonElement);
   const fitButton = requiredElement("mapFit", HTMLElement);
   const retryButton = requiredElement("mapRetry", HTMLElement);
   const centerButton = requiredElement("mapCenterFocus", HTMLButtonElement);
@@ -171,6 +172,7 @@ export function createRouteMap(
   map.createPane("bikeMarkers").style.zIndex = "580";
   map.createPane("noodleMarkers").style.zIndex = "575";
   const markers = L.layerGroup().addTo(map);
+  const userLocationLayer = L.layerGroup().addTo(map);
   const markerById = new Map<LidId, L.Marker>();
   const markerByPlace = new Map<ItineraryPlace, L.Marker>();
   const lines = L.layerGroup().addTo(map);
@@ -868,6 +870,90 @@ export function createRouteMap(
   }
 
   fitButton.addEventListener("click", fit);
+  let locationWatchId: number | null = null;
+  let userLocationMarker: L.Marker | undefined;
+  let userLocationCircle: L.Circle | undefined;
+
+  function stopLocationWatch(label = "目前位置") {
+    if (locationWatchId !== null && "geolocation" in navigator) {
+      navigator.geolocation.clearWatch(locationWatchId);
+      locationWatchId = null;
+    }
+    userLocationLayer.clearLayers();
+    userLocationMarker = undefined;
+    userLocationCircle = undefined;
+    locateButton.setAttribute("aria-pressed", "false");
+    locateButton.textContent = label;
+  }
+
+  locateButton.addEventListener("click", () => {
+    if (locationWatchId !== null) {
+      stopLocationWatch();
+      return;
+    }
+    if (!("geolocation" in navigator)) {
+      locateButton.textContent = "不支援定位";
+      setTimeout(() => {
+        if (locationWatchId === null) locateButton.textContent = "目前位置";
+      }, 2500);
+      return;
+    }
+    locateButton.setAttribute("aria-pressed", "true");
+    locateButton.textContent = "定位中…";
+    let centered = false;
+    locationWatchId = navigator.geolocation.watchPosition(
+      (position) => {
+        const latlng: L.LatLngTuple = [
+          position.coords.latitude,
+          position.coords.longitude,
+        ];
+        const accuracy = Math.min(position.coords.accuracy, 2000);
+        if (!userLocationCircle) {
+          userLocationCircle = L.circle(latlng, {
+            radius: accuracy,
+            color: "#1d6fe2",
+            fillColor: "#3b82f6",
+            fillOpacity: 0.14,
+            weight: 1,
+            interactive: false,
+          }).addTo(userLocationLayer);
+        } else {
+          userLocationCircle.setLatLng(latlng);
+          userLocationCircle.setRadius(accuracy);
+        }
+        if (!userLocationMarker) {
+          userLocationMarker = L.marker(latlng, {
+            title: "目前位置",
+            zIndexOffset: 900,
+            icon: L.divIcon({
+              className: "user-location-marker",
+              html: '<span class="user-location-dot" aria-hidden="true"></span>',
+              iconSize: [22, 22],
+              iconAnchor: [11, 11],
+            }),
+          })
+            .bindPopup("<strong>目前位置</strong>")
+            .addTo(userLocationLayer);
+        } else {
+          userLocationMarker.setLatLng(latlng);
+        }
+        locateButton.textContent = "目前位置 ●";
+        if (!centered) {
+          centered = true;
+          map.setView(latlng, Math.max(map.getZoom(), 15), { animate: true });
+        }
+      },
+      (error) => {
+        const msg =
+          error.code === error.PERMISSION_DENIED ? "未授權定位" : "定位失敗";
+        stopLocationWatch(msg);
+        setTimeout(() => {
+          if (locationWatchId === null) locateButton.textContent = "目前位置";
+        }, 2500);
+      },
+      { enableHighAccuracy: true, timeout: 12000, maximumAge: 10000 },
+    );
+  });
   centerButton.addEventListener("click", () => {
     onSelectDay(1);
     map.setView(pokemonCenter.coordinates, 16, { animate: false });

@@ -1281,6 +1281,27 @@ body.nav-is-hidden .map-header {
   outline: 3px solid var(--blue);
   outline-offset: 2px;
 }
+#mapLocate[aria-pressed="true"] {
+  background: #e8f1ff;
+  border-color: #1d6fe2;
+  color: #154ea3;
+}
+.user-location-marker {
+  background: transparent;
+  border: 0;
+}
+.user-location-dot {
+  display: block;
+  width: 18px;
+  height: 18px;
+  margin: 2px;
+  border-radius: 50%;
+  background: #1d6fe2;
+  border: 3px solid #fff;
+  box-shadow:
+    0 0 0 4px rgba(29, 111, 226, 0.28),
+    0 2px 8px rgba(37, 36, 51, 0.35);
+}
 #routeMap {
   height: 100%;
   background: #e7eee7;
