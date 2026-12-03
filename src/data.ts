@@ -152,22 +152,23 @@ const busshozanOnsen: ItineraryPlace = {
   badge: spotBadge,
 };
 
+const ritsurinGarden: ItineraryPlace = {
+  name: "栗林公園",
+  address: "香川県高松市栗林町1-20-16",
+  location: "高松市・星宇贈券適用（12 月 07:00–17:00）",
+  coordinates: [34.330496, 134.044366],
+  website:
+    "https://www.my-kagawa.jp/ritsuringarden/feature/ritsuringarden/guide/",
+  ticket: [
+    "栗林公園開園時間與入園資訊",
+    "https://www.my-kagawa.jp/ritsuringarden/feature/ritsuringarden/guide/",
+  ],
+  description:
+    "國家特別名勝庭園，可用星宇贈券入園。D1 抵達栗林公園前放完行李即可就近散步，12 月開園至 17:00。",
+  badge: spotBadge,
+};
+
 export const savedAttractions = [
-  {
-    name: "栗林公園",
-    address: "香川県高松市栗林町1-20-16",
-    location: "高松市・星宇贈券適用",
-    coordinates: [34.330496, 134.044366],
-    website:
-      "https://www.my-kagawa.jp/ritsuringarden/feature/ritsuringarden/guide/",
-    ticket: [
-      "栗林公園開園時間與入園資訊",
-      "https://www.my-kagawa.jp/ritsuringarden/feature/ritsuringarden/guide/",
-    ],
-    description:
-      "可用星宇贈券入園。D1–D2 住栗林公園附近，可趁抵達當天下午或隔天早上空檔順遊。",
-    badge: savedAttractionBadge,
-  },
   {
     name: "香川聖誕市集 2026",
     address: "香川県高松市 サンポート高松多目的広場",
@@ -485,8 +486,8 @@ export const days: Day[] = [
     t: "抵達高松",
     bike: "可選。栗林公園、高松站地下、玉藻公園西、丸龜町和瓦町都有站。只走今天的商店街路線，步行或搭琴電即可。",
     night: "栗林公園附近・1面",
-    h: "先取得主角與官方周邊",
-    sub: `日本時間 ${bookedTrip.arrivalTime} 抵達高松機場。下午搭機場巴士到栗林公園附近放行李，步行經呆呆獸郵筒、寶可夢中心，再到南新町收井蓋。`,
+    h: "先逛栗林公園，再收主角與官方周邊",
+    sub: `日本時間 ${bookedTrip.arrivalTime} 抵達高松機場。下午搭機場巴士到栗林公園附近放行李，趁天黑前用星宇贈券逛栗林公園，傍晚往市區收郵筒、寶可夢中心與南新町井蓋。`,
     stops: [
       {
         title: "台中國際機場領星宇贈券",
@@ -504,10 +505,20 @@ export const days: Day[] = [
         ],
       },
       {
+        title: ritsurinGarden.name,
+        place: ritsurinGarden,
+        attraction: true,
+        m: "D1 行程最寬裕，下機場巴士放完行李即可趁 14:15–16:00 趁天黑前用星宇贈券入園散步（12 月 07:00–17:00）。若入境較晚，也可改排隔天 D2 一早 07:30 散步。",
+        links: [
+          ["栗林公園入園資訊", ritsurinGarden.website],
+          ["導航", G(ritsurinGarden.coordinates.join(","))],
+        ],
+      },
+      {
         title: "玉藻公園（高松城跡）",
         place: tamamoPark,
         attraction: true,
-        m: "放好行李後可先走護城河與城跡，或就近用星宇贈券逛栗林公園。12 月玉藻公園 17:00 閉園，若進城較晚就直往寶可夢中心。",
+        m: "12 月 17:00 閉園，若逛完栗林公園已接近傍晚可直接略過，前往郵筒與寶可夢中心。",
         links: [["導航", G("玉藻公園")]],
         optional: true,
       },
