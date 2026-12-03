@@ -89,24 +89,29 @@ function addAttractionDay(day: number, date: string, stops: Stop[]) {
     }
     const label = document.createElement("span");
     label.textContent = name;
-    button.append(label);
-    if (lid) {
-      if (!attractionName) {
-        const location = document.createElement("small");
-        location.className = "overview-location";
-        location.textContent = lid.loc;
-        label.append(location);
+    if (lid && !attractionName) {
+      const location = document.createElement("small");
+      location.className = "overview-location";
+      location.textContent = lid.loc;
+      label.append(location);
+    }
+    if (lid || stop.optional) {
+      const tags = document.createElement("span");
+      tags.className = "overview-tags";
+      if (lid) {
+        const badge = document.createElement("small");
+        badge.className = "overview-lid-badge";
+        badge.textContent = "人孔蓋";
+        tags.append(badge);
       }
-      const badge = document.createElement("small");
-      badge.className = "overview-lid-badge";
-      badge.textContent = "人孔蓋";
-      button.append(badge);
+      if (stop.optional) {
+        const optional = document.createElement("small");
+        optional.textContent = "選配";
+        tags.append(optional);
+      }
+      label.append(tags);
     }
-    if (stop.optional) {
-      const optional = document.createElement("small");
-      optional.textContent = "選配";
-      button.append(optional);
-    }
+    button.append(label);
     button.addEventListener("click", () => {
       showPage("route", { scroll: false });
       routeMap.focusAttraction(day, stop);
