@@ -359,7 +359,7 @@ export function createRouteMap(
     button.type = "button";
     button.className = "map-stop";
     button.innerHTML =
-      '<span class="map-stop-number" aria-hidden="true"></span><span><b></b><small></small></span><span aria-hidden="true">↗</span>';
+      '<span class="map-stop-number" aria-hidden="true"></span><span><b></b><small></small></span><span aria-hidden="true">📍</span>';
     const icon = button.querySelector(".map-stop-number")!;
     icon.classList.add(badge.className);
     icon.textContent = badge.label;
@@ -783,7 +783,7 @@ export function createRouteMap(
           const button = document.createElement("button");
           button.type = "button";
           button.className = "map-stop";
-          button.innerHTML = `<span class="map-stop-number" style="--route-color:${point.route.color}">${label}</span><span><b>${lid.n}${done ? " ✓" : ""}</b><small>${lid.loc}</small></span><span aria-hidden="true">↗</span>`;
+          button.innerHTML = `<span class="map-stop-number" style="--route-color:${point.route.color}">${label}</span><span><b>${lid.n}${done ? " ✓" : ""}</b><small>${lid.loc}</small></span><span aria-hidden="true">📍</span>`;
           button.addEventListener("click", () => {
             map.setView(coordinates(point.id), 15, { animate: false });
             marker.openPopup();

@@ -39,7 +39,7 @@ function createNoodleCard(
   const locate = document.createElement("button");
   locate.type = "button";
   locate.className = "noodle-locate";
-  locate.textContent = "在地圖查看";
+  locate.textContent = "在地圖定位 📍";
   locate.addEventListener("click", () => onLocate(entry));
   const quickActions = document.createElement("div");
   quickActions.className = "noodle-card-actions";

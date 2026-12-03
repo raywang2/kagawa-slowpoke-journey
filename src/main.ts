@@ -63,7 +63,7 @@ requiredElement("#bookedDates").textContent =
 
 function lidHTML(k: LidId, i: number) {
   const x = lids[k];
-  return `<div class="lid"><img loading="lazy" src="${imgBase + x.img}" alt="${x.n}寶可夢人孔蓋"><div><div class="lid-name">${x.n}<span class="pill">${i}/18</span></div><div class="meta">${x.loc}</div><div class="links"><button type="button" class="mini stop-map-focus" data-stop-lid="${k}">在地圖定位 ↗</button><a class="mini" target="_blank" href="${G(x.c)}">開啟位置</a></div></div><input type="checkbox" id="lid-${k}" data-lid="${k}" aria-label="標記${x.n}已完成"></div>`;
+  return `<div class="lid"><img loading="lazy" src="${imgBase + x.img}" alt="${x.n}寶可夢人孔蓋"><div><div class="lid-name">${x.n}<span class="pill">${i}/18</span></div><div class="meta">${x.loc}</div><div class="links"><button type="button" class="mini stop-map-focus" data-stop-lid="${k}">在地圖定位 📍</button><a class="mini" target="_blank" rel="noopener noreferrer" href="${G(x.c)}">開啟位置 ↗</a></div></div><input type="checkbox" id="lid-${k}" data-lid="${k}" aria-label="標記${x.n}已完成"></div>`;
 }
 function addAttractionDay(day: number, date: string, stops: Stop[]) {
   const list = document.createElement("ul");
@@ -143,13 +143,16 @@ days.forEach((d, idx) => {
         (s.m ? `<div class="meta">${s.m}</div>` : "");
     } else {
       const mapBtn = s.place
-        ? `<button type="button" class="mini stop-map-focus" data-stop-day="${n}" data-stop-index="${stopIdx}">在地圖定位 ↗</button>`
+        ? `<button type="button" class="mini stop-map-focus" data-stop-day="${n}" data-stop-index="${stopIdx}">在地圖定位 📍</button>`
         : "";
       const links = [
         ...(s.place?.ticket ? [s.place.ticket] : []),
         ...(s.links ?? []),
       ]
-        .map(([a, u]) => `<a class="mini" target="_blank" href="${u}">${a}</a>`)
+        .map(
+          ([a, u]) =>
+            `<a class="mini" target="_blank" rel="noopener noreferrer" href="${u}">${a} ↗</a>`,
+        )
         .join("");
       const allLinks = mapBtn + links;
       const text = `<div class="stop-title">${s.title}</div><div class="meta">${s.m || ""}</div>${allLinks ? `<div class="links">${allLinks}</div>` : ""}`;
@@ -162,7 +165,7 @@ days.forEach((d, idx) => {
   const p = document.createElement("section");
   p.className = "panel" + (n === 1 ? " active" : "");
   p.dataset.panel = String(n);
-  p.innerHTML = `<aside class="card day-aside"><div class="day-no">${String(n).padStart(2, "0")}</div><div><div class="day-label">${d.t}</div><time class="night" datetime="${dateTime}">${dateLabel}</time>${d.night ? `<div class="night">住宿｜${d.night}</div>` : ""}</div></aside><article class="card day-main"><h3>${d.h}</h3><p class="subtitle">${d.sub}</p><p class="bike-plan"><strong>單車｜</strong>${d.bike}</p><div class="timeline">${stops}</div>${d.tip ? `<div class="tip">${d.tip}</div>` : ""}${d.field ? `<div class="field-note"><b>PTT實旅補充：</b>${d.field}</div>` : ""}${d.route ? `<a class="btn route-btn" target="_blank" href="${d.route}">開啟整日大眾運輸路線</a>` : ""}</article>`;
+  p.innerHTML = `<aside class="card day-aside"><div class="day-no">${String(n).padStart(2, "0")}</div><div><div class="day-label">${d.t}</div><time class="night" datetime="${dateTime}">${dateLabel}</time>${d.night ? `<div class="night">住宿｜${d.night}</div>` : ""}</div></aside><article class="card day-main"><h3>${d.h}</h3><p class="subtitle">${d.sub}</p><p class="bike-plan"><strong>單車｜</strong>${d.bike}</p><div class="timeline">${stops}</div>${d.tip ? `<div class="tip">${d.tip}</div>` : ""}${d.field ? `<div class="field-note"><b>PTT實旅補充：</b>${d.field}</div>` : ""}${d.route ? `<a class="btn route-btn" target="_blank" rel="noopener noreferrer" href="${d.route}">開啟整日大眾運輸路線 ↗</a>` : ""}</article>`;
   panelBox.appendChild(p);
   addAttractionDay(n, shortDateLabel, d.stops);
 });
@@ -261,7 +264,7 @@ const gallery = requiredElement("#gallery");
 Object.entries(lids).forEach(([id, x]) =>
   gallery.insertAdjacentHTML(
     "beforeend",
-    `<article class="lid-card"><img loading="lazy" src="${imgBase + x.img}" alt="${x.n}寶可夢人孔蓋"><div class="lid-card-details"><b>${x.n}</b><span>${x.loc}</span><div class="links"><button type="button" class="mini gallery-map" data-map-lid="${id}">在地圖查看</button><a class="mini" target="_blank" rel="noopener noreferrer" href="${G(x.c)}">導航 ↗</a></div></div><label class="lid-card-check" for="gallery-lid-${id}"><input type="checkbox" id="gallery-lid-${id}" data-lid="${id}" aria-label="圖鑑：標記${x.n}已完成"><span>已收集</span></label></article>`,
+    `<article class="lid-card"><img loading="lazy" src="${imgBase + x.img}" alt="${x.n}寶可夢人孔蓋"><div class="lid-card-details"><b>${x.n}</b><span>${x.loc}</span><div class="links"><button type="button" class="mini gallery-map" data-map-lid="${id}">在地圖定位 📍</button><a class="mini" target="_blank" rel="noopener noreferrer" href="${G(x.c)}">導航 ↗</a></div></div><label class="lid-card-check" for="gallery-lid-${id}"><input type="checkbox" id="gallery-lid-${id}" data-lid="${id}" aria-label="圖鑑：標記${x.n}已完成"><span>已收集</span></label></article>`,
   ),
 );
 gallery.addEventListener("click", (event) => {
@@ -295,7 +298,7 @@ prepItems.forEach((parts, i) => {
     if (typeof part === "string") text.append(part);
     else {
       const link = document.createElement("a");
-      link.textContent = part.text;
+      link.textContent = `${part.text} ↗`;
       link.href = part.url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
