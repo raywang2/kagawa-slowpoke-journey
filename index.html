@@ -160,9 +160,9 @@
         <p>
           <strong>建議逐段買車票、單買景點門票，並優先使用星宇贈券。</strong>
           12/27 傍晚起改住 JR
-          琴平站附近後，西側各站往返大幅縮短；以普通或快速列車估算，12/24 東讚與
-          12/27–31 琴平據點周邊的 JR、琴電合計仍在 ¥10,000
-          以內。船、巴士、計程車及特急加價另計。
+          琴平站附近後，西側各站往返大幅縮短；以普通或快速列車估算，整趟 10 天
+          JR＋琴電合計約 ¥9,000（遠低於四國鐵路 3 日券 ¥15,000）。僅 12/24
+          東讚＋佛生山溫泉當天琴電搭乘較多，可依需求評估琴電一日券（¥1,400），其餘各天逐段買最省。船、巴士、計程車及特急加價另計。
         </p>
         <table class="pass-table">
           <caption>
@@ -300,15 +300,6 @@
                 />
                 麵店
               </label>
-              <button type="button" id="mapFit">重設視野</button>
-              <button
-                type="button"
-                id="mapFullscreen"
-                aria-controls="routeMapCard"
-                aria-pressed="false"
-              >
-                全螢幕
-              </button>
             </div>
           </div>
           <search
@@ -331,6 +322,17 @@
               aria-label="香川井蓋收集路線互動地圖"
               aria-describedby="mapHint mapTouchHint"
             ></div>
+            <div class="map-canvas-actions">
+              <button type="button" id="mapFit">重設視野</button>
+              <button
+                type="button"
+                id="mapFullscreen"
+                aria-controls="routeMapCard"
+                aria-pressed="false"
+              >
+                全螢幕
+              </button>
+            </div>
             <p class="map-touch-hint" id="mapTouchHint">雙指移動或縮放地圖</p>
             <div id="mapStatus" class="map-status" role="status" hidden>
               底圖暫時無法載入；仍可使用地點清單與導航連結。<button

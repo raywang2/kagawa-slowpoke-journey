@@ -1238,6 +1238,35 @@ body.nav-is-hidden .map-header {
   height: clamp(560px, 76dvh, 780px);
   border-block: 1px solid var(--line);
 }
+.map-canvas-actions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 450;
+  display: flex;
+  gap: 6px;
+}
+.map-canvas-actions button {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  min-height: 36px;
+  padding: 5px 11px;
+  border: 1px solid #cfc4b8;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  box-shadow: 0 3px 10px rgba(37, 36, 51, 0.16);
+  cursor: pointer;
+}
+.map-canvas-actions button:hover {
+  background: #ffe4ec;
+}
+.map-canvas-actions button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
 #routeMap {
   height: 100%;
   background: #e7eee7;
