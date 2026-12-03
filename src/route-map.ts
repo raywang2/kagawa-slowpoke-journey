@@ -6,8 +6,7 @@ import helloCycling from "./hello-cycling-stations.json";
 import { noodleLabels, noodleShops } from "./noodle-shops";
 import "leaflet/dist/leaflet.css";
 import {
-  shodoshimaTonoshoToYakatazakiKm,
-  shodoshimaYakatazakiToSakateKm,
+  shodoshimaNorthAndEastKm,
   shodoshimaSouthAndWestKm,
 } from "./shodoshima-route";
 import {
@@ -49,16 +48,16 @@ const numbered = routes.flatMap((route) =>
   route.ids.map((id, index) => ({ id, route, order: index + 1 })),
 );
 const transport = [
-  "機場巴士 → 市區步行",
-  "高松港 ↔ 宮浦港渡輪 → 步行／島內巴士",
-  `琴電 → 高松至土庄渡輪 → 單車到屋形崎（主線約 ${shodoshimaTonoshoToYakatazakiKm} 公里）`,
-  `單車從屋形崎經大部與福田到坂手（主線約 ${shodoshimaYakatazakiToSakateKm} 公里）`,
-  `單車經小豆島南岸與西岸回土庄（約 ${shodoshimaSouthAndWestKm} 公里） → 高松渡輪`,
-  "JR 高德線 → 琴電志度線／長尾線 → 步行",
-  "JR → 社區巴士 → 粟島渡輪 → JR",
-  "琴平往返滿濃計程車 → JR 善通寺／多度津",
-  "JR 予讚線 → 四國水族館 → JR 琴平 → 金刀比羅宮跨年",
-  "JR 琴平站前 → 琴空巴士 → 高松機場",
+  "機場巴士（栗林公園前） → 市區步行",
+  "JR 高德線 → 琴電志度線／長尾線 → 琴電琴平線（佛生山溫泉）",
+  "高松港 ↔ 宮浦港渡輪 → 高松取車 → 16:10 高松至土庄渡輪",
+  `單車從土庄港經北岸與東岸到坂手（主線約 ${shodoshimaNorthAndEastKm} 公里）`,
+  `單車經小豆島南岸與西岸回土庄（約 ${shodoshimaSouthAndWestKm} 公里） → 高松渡輪 → JR 琴平`,
+  "JR 琴平 → JR 詫間 → 社區巴士 → 粟島渡輪 → JR 觀音寺 → JR 琴平",
+  "JR 琴平 → JR 善通寺 → JR 多度津 → JR 丸龜 → JR 琴平",
+  "琴平往返滿濃計程車 → 琴電琴平線（綾川） → 金刀比羅宮（日間）",
+  "JR 琴平 → JR 宇多津（四國水族館） → JR 坂出 → 金刀比羅宮跨年",
+  "JR 琴平站前 → 琴空巴士（09:45–10:36） → 高松機場",
 ];
 
 function coordinates(id: LidId): L.LatLngTuple {

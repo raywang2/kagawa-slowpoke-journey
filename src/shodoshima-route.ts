@@ -5,6 +5,11 @@
 export const shodoshimaTonoshoToYakatazakiKm = 13.4;
 export const shodoshimaYakatazakiToSakateKm = 41.3;
 export const shodoshimaYakatazakiToSakateMaxElevation = 173;
+export const shodoshimaNorthAndEastKm = Number(
+  (shodoshimaTonoshoToYakatazakiKm + shodoshimaYakatazakiToSakateKm).toFixed(1),
+);
+export const shodoshimaNorthAndEastMaxElevation =
+  shodoshimaYakatazakiToSakateMaxElevation;
 export const shodoshimaTonoshoToYakatazaki: [number, number][] = [
   [34.48861, 134.1722],
   [34.48761, 134.174579],
@@ -752,4 +757,9 @@ export const shodoshimaSouthAndWest: [number, number][] = [
   [34.48969, 134.167848],
   [34.48904, 134.171078],
   [34.48861, 134.1722],
+];
+
+export const shodoshimaNorthAndEast: [number, number][] = [
+  ...shodoshimaTonoshoToYakatazaki,
+  ...shodoshimaYakatazakiToSakate.slice(1),
 ];
