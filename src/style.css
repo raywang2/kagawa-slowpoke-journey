@@ -751,6 +751,20 @@ main {
   background: #e8eef9;
   color: var(--blue);
 }
+.overview-tags .overview-backup-badge,
+.stop-backup-badge {
+  background: #fff0e0;
+  color: #9a4d12;
+}
+.stop-backup-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  vertical-align: middle;
+}
 .saved-attractions {
   margin-top: 20px;
 }

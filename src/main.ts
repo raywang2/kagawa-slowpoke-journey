@@ -106,7 +106,8 @@ function addAttractionDay(day: number, date: string, stops: Stop[]) {
       }
       if (stop.optional) {
         const optional = document.createElement("small");
-        optional.textContent = "選配";
+        optional.className = "overview-backup-badge";
+        optional.textContent = "備選";
         tags.append(optional);
       }
       label.append(tags);
@@ -160,7 +161,10 @@ days.forEach((d, idx) => {
         )
         .join("");
       const allLinks = mapBtn + links;
-      const text = `<div class="stop-title">${s.title}</div><div class="meta">${s.m || ""}</div>${allLinks ? `<div class="links">${allLinks}</div>` : ""}`;
+      const backupTag = s.optional
+        ? `<span class="stop-backup-badge">備選</span>`
+        : "";
+      const text = `<div class="stop-title">${s.title}${backupTag}</div><div class="meta">${s.m || ""}</div>${allLinks ? `<div class="links">${allLinks}</div>` : ""}`;
       body = s.place?.photo
         ? `<div class="stop-with-photo"><img class="stop-thumb" loading="lazy" src="${s.place.photo}" alt="${s.place.name}"><div>${text}</div></div>`
         : text;
@@ -234,36 +238,39 @@ installNoodleList((entry) => {
   routeMap.focusNoodle(entry.id);
   scrollToRouteMap();
 });
-const savedAttractionList = requiredElement("#savedAttractions");
-for (const place of savedAttractions) {
-  const item = document.createElement("li");
-  const button = document.createElement("button");
-  button.type = "button";
-  button.setAttribute("aria-controls", "routeMap");
-  if (place.photo) {
-    const thumb = document.createElement("img");
-    thumb.className = "overview-thumb";
-    thumb.src = place.photo;
-    thumb.alt = "";
-    thumb.loading = "lazy";
-    thumb.width = 44;
-    thumb.height = 44;
-    button.append(thumb);
+const savedAttractionList =
+  document.querySelector<HTMLElement>("#savedAttractions");
+if (savedAttractionList) {
+  for (const place of savedAttractions) {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-controls", "routeMap");
+    if (place.photo) {
+      const thumb = document.createElement("img");
+      thumb.className = "overview-thumb";
+      thumb.src = place.photo;
+      thumb.alt = "";
+      thumb.loading = "lazy";
+      thumb.width = 44;
+      thumb.height = 44;
+      button.append(thumb);
+    }
+    const label = document.createElement("span");
+    label.textContent = place.name;
+    const location = document.createElement("small");
+    location.className = "overview-location";
+    location.textContent = place.location;
+    label.append(location);
+    button.append(label);
+    button.addEventListener("click", () => {
+      showPage("route", { scroll: false });
+      routeMap.focusSavedAttraction(place);
+      scrollToRouteMap();
+    });
+    item.append(button);
+    savedAttractionList.append(item);
   }
-  const label = document.createElement("span");
-  label.textContent = place.name;
-  const location = document.createElement("small");
-  location.className = "overview-location";
-  location.textContent = place.location;
-  label.append(location);
-  button.append(label);
-  button.addEventListener("click", () => {
-    showPage("route", { scroll: false });
-    routeMap.focusSavedAttraction(place);
-    scrollToRouteMap();
-  });
-  item.append(button);
-  savedAttractionList.append(item);
 }
 const gallery = requiredElement("#gallery");
 Object.entries(lids).forEach(([id, x]) =>

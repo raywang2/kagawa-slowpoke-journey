@@ -151,11 +151,6 @@ const marugameCastle = {
   badge: spotBadge,
 } satisfies ItineraryPlace;
 
-const savedAttractionBadge: PlaceBadge = {
-  label: "存",
-  className: "saved-attraction-badge",
-};
-
 const busshozanOnsen: ItineraryPlace = {
   name: "佛生山溫泉（天平湯）",
   address: "香川県高松市仏生山町乙114-5",
@@ -188,212 +183,226 @@ const ritsurinGarden: ItineraryPlace = {
   badge: spotBadge,
 };
 
-export const savedAttractions = [
-  {
-    name: "香川聖誕市集 2026",
-    address: "香川県高松市 サンポート高松多目的広場",
-    location: "高松港・行程中 12/23–12/25 可前往",
-    coordinates: [34.353018, 134.045946],
-    website: "https://kagawa-christmas-market2026.com/",
-    photo:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/070426_Sunport-Takamatsu_Takamatsu_Kagawa_pref_Japan01s.jpg/330px-070426_Sunport-Takamatsu_Takamatsu_Kagawa_pref_Japan01s.jpg",
-    ticket: ["滑冰費用與預約", "https://kagawa-christmas-market2026.com/"],
-    description:
-      "2026/12/3–12/25 每日 15:00–21:00，17:00 點燈（日本時間）。免費入場，部分體驗另收費。可排在 D1 或 D2 晚上；花火只在指定日期施放，請看官網公告。",
-    badge: savedAttractionBadge,
-  },
-  {
-    name: "高屋神社本宮（天空鳥居）",
-    address: "香川県観音寺市高屋町",
-    location: "香川・觀音寺市",
-    coordinates: [34.1607336, 133.654871],
-    website: "https://www.city.kanonji.kagawa.jp/soshiki/21/13387.html",
-    photo:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Takayazinzya_01.jpg/500px-Takayazinzya_01.jpg",
-    mapUrl: "https://maps.app.goo.gl/fshp3PdjWFHQCGfh6",
-    description: "稻積山山頂的本宮，出發前可查官方交通與步道公告。",
-    badge: savedAttractionBadge,
-  },
-  {
-    name: "鷲羽山展望台",
-    address: "岡山県倉敷市大畠",
-    location: "岡山・倉敷市",
-    coordinates: [34.4339769, 133.8144864],
-    website: "https://www.okayama-kanko.jp/spot/detail_10430.html",
-    photo:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Mount_Washu_-_Looking_at_the_Seto_Inland_Sea.jpg/500px-Mount_Washu_-_Looking_at_the_Seto_Inland_Sea.jpg",
-    mapUrl: "https://maps.app.goo.gl/aGWnuUTRjQK8YDvE8",
-    description: "在瀨戶大橋岡山側，可眺望瀨戶內海。",
-    badge: savedAttractionBadge,
-  },
-  {
-    name: "父母濱（父母ヶ浜）",
-    address: "香川県三豊市仁尾町仁尾乙273-1",
-    location: "香川・三豐市",
-    coordinates: [34.1909187, 133.6488583],
-    website: "https://www.mitoyo-kanko.com/chn/chichibugahama/",
-    photo:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Titibugahama_01.jpg/330px-Titibugahama_01.jpg",
-    mapUrl: "https://maps.app.goo.gl/Wcyb45PEhqj4Hr4J7",
-    description: "想拍海面倒影，可先查退潮和日落時間。",
-    badge: savedAttractionBadge,
-  },
-  {
-    name: "飯野山（讚岐富士）",
-    address: "香川県丸亀市・坂出市",
-    location: "香川・丸龜市／坂出市",
-    coordinates: [34.2742994, 133.8458149],
-    website: "https://www.city.marugame.lg.jp/page/3063.html",
-    photo:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Iinoyama%28sanukihuji%29.jpg/500px-Iinoyama%28sanukihuji%29.jpg",
-    mapUrl: "https://maps.app.goo.gl/YfsYj1KxMT112JXX8",
-    description:
-      "標記在山頂。圓錐形山體有「讚岐富士」之稱，登山入口可查官方地圖。",
-    badge: savedAttractionBadge,
-  },
-  {
-    name: "かがわ物産館 栗林庵",
-    address: "香川県高松市栗林町1-20-16",
-    location: "香川・高松市（栗林公園東門旁）",
-    coordinates: [34.329737, 134.045763],
-    website: "https://www.ritsurinan.jp/",
-    photo: "https://ritsurinan.itembox.cloud/item/img_ogp.jpg",
-    description:
-      "香川縣產伴手禮與「うどん県×ヤドン」聯名商品專門店，也是 2026 呆呆獸集章方形章點。11–1 月 09:00–17:00 無休，D1 逛栗林公園超順路。",
-    badge: savedAttractionBadge,
-  },
-  {
-    name: "屋島（山上／やしまーる）",
-    address: "香川県高松市屋島東町1784-6",
-    location: "香川・高松市（屋島山上）",
-    coordinates: [34.3593518, 134.1025828],
-    website: "https://www.yashima-navi.jp/jp/yashimaru/",
-    photo:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/%E6%B5%B7%E4%B8%8A%E3%81%8B%E3%82%89%E3%81%AE%E5%B1%8B%E5%B3%B6.JPG/500px-%E6%B5%B7%E4%B8%8A%E3%81%8B%E3%82%89%E3%81%AE%E5%B1%8B%E5%B3%B6.JPG",
-    description:
-      "俯瞰高松市區與瀨戶內海多島美的熔岩台地與交流設施，2026 呆呆獸集章圓形章點（週二公休）。",
-    badge: savedAttractionBadge,
-  },
-  {
-    name: "エンジェルロード（天使之路）",
-    address: "香川県小豆郡土庄町甲24-92",
-    location: "香川・小豆島土庄町",
-    coordinates: [34.478995, 134.188748],
-    website: "https://www.town.tonosho.kagawa.jp/kanko/kanko/732.html",
-    photo:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Angel_Road.jpg/500px-Angel_Road.jpg",
-    description:
-      "一天兩次乾潮時浮現的沙道，離土庄港很近，出發前請查官方潮汐表。",
-    badge: savedAttractionBadge,
-  },
-  {
-    name: "寒霞渓（寒霞溪纜車山頂站）",
-    address: "香川県小豆郡小豆島町神懸通乙168",
-    location: "香川・小豆島",
-    coordinates: [34.515639, 134.300639],
-    website: "https://www.kankakei.co.jp/",
-    photo:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/201211Kankakei_Shodoshima_Kagawa_pref_Japan08s3.jpg/500px-201211Kankakei_Shodoshima_Kagawa_pref_Japan08s3.jpg",
-    description:
-      "日本三大溪谷之一，全年無休，纜車山頂站設 2026 呆呆獸集章圓形章點（惡劣天候可能停駛）。",
-    badge: savedAttractionBadge,
-  },
-  {
-    name: "さぬき市野外音楽広場 テアトロン",
-    address: "香川県さぬき市鴨庄1-20",
-    location: "香川・讚岐市（大串自然公園內）",
-    coordinates: [34.367125, 134.207153],
-    website: "https://sanuki-kanko.jp/spot/post-16.html",
-    photo:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Theatron.jpg/500px-Theatron.jpg",
-    description:
-      "大串自然公園內面向瀨戶內海的古希臘風格圓形劇場，徒步免費散策。",
-    badge: savedAttractionBadge,
-  },
-  {
-    name: "道の駅 津田の松原",
-    address: "香川県さぬき市津田町津田103-3",
-    location: "香川・讚岐市（國道 11 號）",
-    coordinates: [34.287721, 134.252666],
-    website: "https://www.sk-michinoeki.jp/ekis/ka02",
-    photo:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/R011-452.jpg/500px-R011-452.jpg",
-    description:
-      "位於縣立公園「琴林公園」內的道之驛，物產中心設 2026 呆呆獸集章圓形章點（09:00–17:00，元旦休）。",
-    badge: savedAttractionBadge,
-  },
-  {
-    name: "讃州井筒屋敷",
-    address: "香川県東かがわ市引田2163",
-    location: "香川・東香川市（引田）",
-    coordinates: [34.2276376, 134.4034141],
-    website: "https://sansyuidutsuyashiki.com/",
-    photo:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Idutsu_yashiki02s3200.jpg/500px-Idutsu_yashiki02s3200.jpg",
-    description:
-      "江戶時代釀造商家改建的觀光設施，可體驗和三盆押模，設 2026 呆呆獸集章圓形章點（週三及年末年始休館）。",
-    badge: savedAttractionBadge,
-  },
-  {
-    name: "瀬戸大橋記念公園",
-    address: "香川県坂出市番の州緑町6-13",
-    location: "香川・坂出市",
-    coordinates: [34.3500177, 133.825466],
-    website: "https://www.setoohhashi.com/",
-    photo:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/%E7%80%AC%E6%88%B8%E5%A4%A7%E6%A9%8B%E8%A8%98%E5%BF%B5%E5%85%AC%E5%9C%92.JPG/500px-%E7%80%AC%E6%88%B8%E5%A4%A7%E6%A9%8B%E8%A8%98%E5%BF%B5%E5%85%AC%E5%9C%92.JPG",
-    description:
-      "位於瀨戶大橋橋腳的綜合公園，館內展示大橋資料與海景（週一公休）。",
-    badge: savedAttractionBadge,
-  },
-  {
-    name: "国営讃岐まんのう公園",
-    address: "香川県仲多度郡まんのう町吉野4243-12",
-    location: "香川・滿濃町",
-    coordinates: [34.166878, 133.879831],
-    website: "https://sanukimannopark.jp/",
-    photo:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Manoukpark_Open_space_with_grass201505.jpg/500px-Manoukpark_Open_space_with_grass201505.jpg",
-    description:
-      "四國唯一的國營公園，設 2026 呆呆獸集章圓形章點（週二及 12/29–1/1 休園）。",
-    badge: savedAttractionBadge,
-  },
-  {
-    name: "雲辺寺ロープウェイ（雲辺寺山頂公園）",
-    address: "香川県観音寺市大野原町丸井1974-57",
-    location: "香川・觀音寺市",
-    coordinates: [34.056281, 133.7085],
-    website: "https://www.shikoku-cable.co.jp/unpenji/",
-    photo:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Unpenji_ropeway.jpg/500px-Unpenji_ropeway.jpg",
-    description:
-      "搭纜車登頂看天空鞦韆與山頂公園，全年無休，山麓站設 2026 呆呆獸集章圓形章點（往返纜車大人 ¥2,200）。",
-    badge: savedAttractionBadge,
-  },
-  {
-    name: "丸亀プラザホテル（ヤドンのお宿）",
-    address: "香川県丸亀市塩飽町50-3",
-    location: "香川・丸龜市",
-    coordinates: [34.28933, 133.79487],
-    website: "https://www.marugame-ph.co.jp/",
-    photo:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Marugame_Castle01.jpg/500px-Marugame_Castle01.jpg",
-    description:
-      "離丸龜城步行約 10 分鐘，設有「ヤドンのお宿」呆呆獸主題房，大廳供住客蓋 2026 集章方形章。",
-    badge: savedAttractionBadge,
-  },
-  {
-    name: "ことひら温泉 琴参閣（ヤドンのお宿）",
-    address: "香川県仲多度郡琴平町685-11",
-    location: "香川・琴平町",
-    coordinates: [34.189612, 133.81749],
-    website: "https://kotosankaku.jp/",
-    photo: "https://kotosankaku.jp/ogp.jpg",
-    description:
-      "離金刀比羅宮參道步行約 5 分鐘的溫泉旅館，設有和洋室「ヤドンのお宿」主題房，大廳供住客蓋 2026 集章方形章。",
-    badge: savedAttractionBadge,
-  },
-] satisfies ItineraryPlace[];
+const kagawaChristmasMarket: ItineraryPlace = {
+  name: "香川聖誕市集 2026",
+  address: "香川県高松市 サンポート高松多目的広場",
+  location: "高松港・行程中 12/23–12/25 可前往",
+  coordinates: [34.353018, 134.045946],
+  website: "https://kagawa-christmas-market2026.com/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/070426_Sunport-Takamatsu_Takamatsu_Kagawa_pref_Japan01s.jpg/330px-070426_Sunport-Takamatsu_Takamatsu_Kagawa_pref_Japan01s.jpg",
+  ticket: ["滑冰費用與預約", "https://kagawa-christmas-market2026.com/"],
+  description:
+    "2026/12/3–12/25 每日 15:00–21:00，17:00 點燈（日本時間）。免費入場，部分體驗另收費；花火只在指定日期施放，請看官網公告。",
+  badge: spotBadge,
+};
+
+const takayaShrine: ItineraryPlace = {
+  name: "高屋神社本宮（天空鳥居）",
+  address: "香川県観音寺市高屋町",
+  location: "香川・觀音寺市",
+  coordinates: [34.1607336, 133.654871],
+  website: "https://www.city.kanonji.kagawa.jp/soshiki/21/13387.html",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Takayazinzya_01.jpg/500px-Takayazinzya_01.jpg",
+  mapUrl: "https://maps.app.goo.gl/fshp3PdjWFHQCGfh6",
+  description: "稻積山山頂的本宮，出發前可查官方交通與步道公告。",
+  badge: spotBadge,
+};
+
+const washuzanLookout: ItineraryPlace = {
+  name: "鷲羽山展望台",
+  address: "岡山県倉敷市大畠",
+  location: "岡山・倉敷市（瀨戶大橋岡山側）",
+  coordinates: [34.4339769, 133.8144864],
+  website: "https://www.okayama-kanko.jp/spot/detail_10430.html",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Mount_Washu_-_Looking_at_the_Seto_Inland_Sea.jpg/500px-Mount_Washu_-_Looking_at_the_Seto_Inland_Sea.jpg",
+  mapUrl: "https://maps.app.goo.gl/aGWnuUTRjQK8YDvE8",
+  description: "在瀨戶大橋岡山側，可眺望瀨戶內海。",
+  badge: spotBadge,
+};
+
+const chichibugahama: ItineraryPlace = {
+  name: "父母濱（父母ヶ浜）",
+  address: "香川県三豊市仁尾町仁尾乙273-1",
+  location: "香川・三豐市",
+  coordinates: [34.1909187, 133.6488583],
+  website: "https://www.mitoyo-kanko.com/chn/chichibugahama/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Titibugahama_01.jpg/330px-Titibugahama_01.jpg",
+  mapUrl: "https://maps.app.goo.gl/Wcyb45PEhqj4Hr4J7",
+  description: "想拍海面倒影，可先查退潮和日落時間。",
+  badge: spotBadge,
+};
+
+const iinoYama: ItineraryPlace = {
+  name: "飯野山（讚岐富士）",
+  address: "香川県丸亀市・坂出市",
+  location: "香川・丸龜市／坂出市",
+  coordinates: [34.2742994, 133.8458149],
+  website: "https://www.city.marugame.lg.jp/page/3063.html",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Iinoyama%28sanukihuji%29.jpg/500px-Iinoyama%28sanukihuji%29.jpg",
+  mapUrl: "https://maps.app.goo.gl/YfsYj1KxMT112JXX8",
+  description:
+    "標記在山頂。圓錐形山體有「讚岐富士」之稱，登山入口可查官方地圖。",
+  badge: spotBadge,
+};
+
+const ritsurinan: ItineraryPlace = {
+  name: "かがわ物産館 栗林庵",
+  address: "香川県高松市栗林町1-20-16",
+  location: "高松市（栗林公園東門旁）",
+  coordinates: [34.329737, 134.045763],
+  website: "https://www.ritsurinan.jp/",
+  photo: "https://ritsurinan.itembox.cloud/item/img_ogp.jpg",
+  description:
+    "香川縣產伴手禮與「うどん県×ヤドン」聯名商品專門店，也是 2026 呆呆獸集章方形章點。11–1 月 09:00–17:00 無休。",
+  badge: spotBadge,
+};
+
+const yashimaSummit: ItineraryPlace = {
+  name: "屋島（山上／やしまーる）",
+  address: "香川県高松市屋島東町1784-6",
+  location: "高松市（屋島山上）",
+  coordinates: [34.3593518, 134.1025828],
+  website: "https://www.yashima-navi.jp/jp/yashimaru/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/%E6%B5%B7%E4%B8%8A%E3%81%8B%E3%82%89%E3%81%AE%E5%B1%8B%E5%B3%B6.JPG/500px-%E6%B5%B7%E4%B8%8A%E3%81%8B%E3%82%89%E3%81%AE%E5%B1%8B%E5%B3%B6.JPG",
+  description:
+    "俯瞰高松市區與瀨戶內海多島美的熔岩台地與交流設施，2026 呆呆獸集章圓形章點（週二公休）。",
+  badge: spotBadge,
+};
+
+const angelRoad: ItineraryPlace = {
+  name: "エンジェルロード（天使之路）",
+  address: "香川県小豆郡土庄町甲24-92",
+  location: "小豆島土庄町",
+  coordinates: [34.478995, 134.188748],
+  website: "https://www.town.tonosho.kagawa.jp/kanko/kanko/732.html",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Angel_Road.jpg/500px-Angel_Road.jpg",
+  description: "一天兩次乾潮時浮現的沙道，離土庄港很近，出發前請查官方潮汐表。",
+  badge: spotBadge,
+};
+
+const kankakei: ItineraryPlace = {
+  name: "寒霞渓（寒霞溪纜車山頂站）",
+  address: "香川県小豆郡小豆島町神懸通乙168",
+  location: "小豆島",
+  coordinates: [34.515639, 134.300639],
+  website: "https://www.kankakei.co.jp/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/201211Kankakei_Shodoshima_Kagawa_pref_Japan08s3.jpg/500px-201211Kankakei_Shodoshima_Kagawa_pref_Japan08s3.jpg",
+  description:
+    "日本三大溪谷之一，全年無休，纜車山頂站設 2026 呆呆獸集章圓形章點（惡劣天候可能停駛）。",
+  badge: spotBadge,
+};
+
+const theatron: ItineraryPlace = {
+  name: "さぬき市野外音楽広場 テアトロン",
+  address: "香川県さぬき市鴨庄1-20",
+  location: "讚岐市（大串自然公園內）",
+  coordinates: [34.367125, 134.207153],
+  website: "https://sanuki-kanko.jp/spot/post-16.html",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Theatron.jpg/500px-Theatron.jpg",
+  description: "大串自然公園內面向瀨戶內海的古希臘風格圓形劇場，徒步免費散策。",
+  badge: spotBadge,
+};
+
+const tsudaMatsubara: ItineraryPlace = {
+  name: "道の駅 津田の松原",
+  address: "香川県さぬき市津田町津田103-3",
+  location: "讚岐市（國道 11 號）",
+  coordinates: [34.287721, 134.252666],
+  website: "https://www.sk-michinoeki.jp/ekis/ka02",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/R011-452.jpg/500px-R011-452.jpg",
+  description:
+    "位於縣立公園「琴林公園」內的道之驛，物產中心設 2026 呆呆獸集章圓形章點（09:00–17:00，元旦休）。",
+  badge: spotBadge,
+};
+
+const sansyuIdutsu: ItineraryPlace = {
+  name: "讃州井筒屋敷",
+  address: "香川県東かがわ市引田2163",
+  location: "東香川市（引田）",
+  coordinates: [34.2276376, 134.4034141],
+  website: "https://sansyuidutsuyashiki.com/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Idutsu_yashiki02s3200.jpg/500px-Idutsu_yashiki02s3200.jpg",
+  description:
+    "江戶時代釀造商家改建的觀光設施，可體驗和三盆押模，設 2026 呆呆獸集章圓形章點（週三及年末年始休館）。",
+  badge: spotBadge,
+};
+
+const setoOhashiPark: ItineraryPlace = {
+  name: "瀬戸大橋記念公園",
+  address: "香川県坂出市番の州緑町6-13",
+  location: "坂出市",
+  coordinates: [34.3500177, 133.825466],
+  website: "https://www.setoohhashi.com/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/%E7%80%AC%E6%88%B8%E5%A4%A7%E6%A9%8B%E8%A8%98%E5%BF%B5%E5%85%AC%E5%9C%92.JPG/500px-%E7%80%AC%E6%88%B8%E5%A4%A7%E6%A9%8B%E8%A8%98%E5%BF%B5%E5%85%AC%E5%9C%92.JPG",
+  description:
+    "位於瀨戶大橋橋腳的綜合公園，館內展示大橋資料與海景（週一公休）。",
+  badge: spotBadge,
+};
+
+const mannoNationalPark: ItineraryPlace = {
+  name: "国営讃岐まんのう公園",
+  address: "香川県仲多度郡まんのう町吉野4243-12",
+  location: "滿濃町",
+  coordinates: [34.166878, 133.879831],
+  website: "https://sanukimannopark.jp/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Manoukpark_Open_space_with_grass201505.jpg/500px-Manoukpark_Open_space_with_grass201505.jpg",
+  description:
+    "四國唯一的國營公園，設 2026 呆呆獸集章圓形章點（週二及 12/29–1/1 休園，若想去須提前改排 12/28 前）。",
+  badge: spotBadge,
+};
+
+const unpenjiRopeway: ItineraryPlace = {
+  name: "雲辺寺ロープウェイ（雲辺寺山頂公園）",
+  address: "香川県観音寺市大野原町丸井1974-57",
+  location: "觀音寺市",
+  coordinates: [34.056281, 133.7085],
+  website: "https://www.shikoku-cable.co.jp/unpenji/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Unpenji_ropeway.jpg/500px-Unpenji_ropeway.jpg",
+  description:
+    "搭纜車登頂看天空鞦韆與山頂公園，全年無休，山麓站設 2026 呆呆獸集章圓形章點（往返纜車大人 ¥2,200）。",
+  badge: spotBadge,
+};
+
+const marugamePlazaHotel: ItineraryPlace = {
+  name: "丸亀プラザホテル（ヤドンのお宿）",
+  address: "香川県丸亀市塩飽町50-3",
+  location: "丸龜市",
+  coordinates: [34.28933, 133.79487],
+  website: "https://www.marugame-ph.co.jp/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Marugame_Castle01.jpg/500px-Marugame_Castle01.jpg",
+  description:
+    "離丸龜城步行約 10 分鐘，設有「ヤドンのお宿」呆呆獸主題房，大廳供住客蓋 2026 集章方形章。",
+  badge: spotBadge,
+};
+
+const kotosankaku: ItineraryPlace = {
+  name: "ことひら温泉 琴参閣（ヤドンのお宿）",
+  address: "香川県仲多度郡琴平町685-11",
+  location: "琴平町",
+  coordinates: [34.189612, 133.81749],
+  website: "https://kotosankaku.jp/",
+  photo: "https://kotosankaku.jp/ogp.jpg",
+  description:
+    "離金刀比羅宮參道步行約 5 分鐘的溫泉旅館，設有和洋室「ヤドンのお宿」主題房，大廳供住客蓋 2026 集章方形章。",
+  badge: spotBadge,
+};
+
+export const savedAttractions: ItineraryPlace[] = [];
 
 export const slowpokePost: ItineraryPlace = {
   name: "呆呆獸郵筒（ヤドンのポスト）",
@@ -712,6 +721,17 @@ export const days: Day[] = [
         ],
       },
       {
+        title: ritsurinan.name,
+        place: ritsurinan,
+        attraction: true,
+        m: ritsurinan.description,
+        links: [
+          ["栗林庵官網", ritsurinan.website],
+          ["導航", G(ritsurinan.coordinates.join(","))],
+        ],
+        optional: true,
+      },
+      {
         title: "玉藻公園（高松城跡）",
         place: tamamoPark,
         attraction: true,
@@ -743,6 +763,28 @@ export const days: Day[] = [
       {
         title: "市區烏龍麵",
         m: "白天可選松下製麵所／うどんバカ一代；晚歸可查鶴丸或しんぺいうどん，仍以當日營業為準。晚上若想逛聖誕市集，高松港場地開放至 21:00。",
+        optional: true,
+      },
+      {
+        title: kagawaChristmasMarket.name,
+        place: kagawaChristmasMarket,
+        attraction: true,
+        m: kagawaChristmasMarket.description,
+        links: [
+          ["香川聖誕市集官網", kagawaChristmasMarket.website],
+          ["導航", G(kagawaChristmasMarket.coordinates.join(","))],
+        ],
+        optional: true,
+      },
+      {
+        title: yashimaSummit.name,
+        place: yashimaSummit,
+        attraction: true,
+        m: yashimaSummit.description,
+        links: [
+          ["やしまーる官網", yashimaSummit.website],
+          ["導航", G(yashimaSummit.coordinates.join(","))],
+        ],
         optional: true,
       },
     ],
@@ -786,6 +828,39 @@ export const days: Day[] = [
             busshozanOnsen.mapUrl ?? G(busshozanOnsen.coordinates.join(",")),
           ],
         ],
+      },
+      {
+        title: sansyuIdutsu.name,
+        place: sansyuIdutsu,
+        attraction: true,
+        m: sansyuIdutsu.description,
+        links: [
+          ["讃州井筒屋敷官網", sansyuIdutsu.website],
+          ["導航", G(sansyuIdutsu.coordinates.join(","))],
+        ],
+        optional: true,
+      },
+      {
+        title: tsudaMatsubara.name,
+        place: tsudaMatsubara,
+        attraction: true,
+        m: tsudaMatsubara.description,
+        links: [
+          ["道の駅 津田の松原官網", tsudaMatsubara.website],
+          ["導航", G(tsudaMatsubara.coordinates.join(","))],
+        ],
+        optional: true,
+      },
+      {
+        title: theatron.name,
+        place: theatron,
+        attraction: true,
+        m: theatron.description,
+        links: [
+          ["讚岐市觀光協會", theatron.website],
+          ["導航", G(theatron.coordinates.join(","))],
+        ],
+        optional: true,
       },
     ],
     tip: "佛生山溫泉固定週二公休，12/24（四）正常營業。從瓦町搭琴電琴平線會經過栗林公園站再到佛生山站，若想先回飯店放東西再去泡湯也很順路。",
@@ -882,6 +957,17 @@ export const days: Day[] = [
           ],
         ],
       },
+      {
+        title: kankakei.name,
+        place: kankakei,
+        attraction: true,
+        m: kankakei.description,
+        links: [
+          ["寒霞溪纜車官網", kankakei.website],
+          ["導航", G(kankakei.coordinates.join(","))],
+        ],
+        optional: true,
+      },
     ],
     tip: "使用 HELLO CYCLING 前請先在 App 確認目的地站點可還車空位；若預報強風或持續降雨，可隨時改搭島內巴士走南岸。",
   },
@@ -922,6 +1008,17 @@ export const days: Day[] = [
             "https://www.town.tonosho.kagawa.jp/gyosei/soshiki/shoko/4/3/511.html",
           ],
         ],
+      },
+      {
+        title: angelRoad.name,
+        place: angelRoad,
+        attraction: true,
+        m: angelRoad.description,
+        links: [
+          ["土庄町官方資訊", angelRoad.website],
+          ["導航", G(angelRoad.coordinates.join(","))],
+        ],
+        optional: true,
       },
       {
         title: "土庄港 → 高松港（午餐後離島）",
@@ -983,6 +1080,45 @@ export const days: Day[] = [
         m: "回程銜接充裕時從觀音寺站搭計程車上展望台；結束後搭 JR 經多度津回琴平。",
         optional: true,
       },
+      {
+        title: chichibugahama.name,
+        place: chichibugahama,
+        attraction: true,
+        m: chichibugahama.description,
+        links: [
+          ["父母濱官方資訊", chichibugahama.website],
+          [
+            "導航",
+            chichibugahama.mapUrl ?? G(chichibugahama.coordinates.join(",")),
+          ],
+        ],
+        optional: true,
+      },
+      {
+        title: takayaShrine.name,
+        place: takayaShrine,
+        attraction: true,
+        m: takayaShrine.description,
+        links: [
+          ["觀音寺市官方公告", takayaShrine.website],
+          [
+            "導航",
+            takayaShrine.mapUrl ?? G(takayaShrine.coordinates.join(",")),
+          ],
+        ],
+        optional: true,
+      },
+      {
+        title: unpenjiRopeway.name,
+        place: unpenjiRopeway,
+        attraction: true,
+        m: unpenjiRopeway.description,
+        links: [
+          ["雲辺寺纜車官網", unpenjiRopeway.website],
+          ["導航", G(unpenjiRopeway.coordinates.join(","))],
+        ],
+        optional: true,
+      },
     ],
     tip: "住琴平往返西讚車程比住高松省不少。排在 12/28 週一若遇停航，還有 12/29 可以微調補去。",
     field:
@@ -1041,6 +1177,28 @@ export const days: Day[] = [
         ],
         optional: true,
       },
+      {
+        title: marugamePlazaHotel.name,
+        place: marugamePlazaHotel,
+        attraction: true,
+        m: marugamePlazaHotel.description,
+        links: [
+          ["丸亀プラザホテル官網", marugamePlazaHotel.website],
+          ["導航", G(marugamePlazaHotel.coordinates.join(","))],
+        ],
+        optional: true,
+      },
+      {
+        title: iinoYama.name,
+        place: iinoYama,
+        attraction: true,
+        m: iinoYama.description,
+        links: [
+          ["丸龜市官方登山地圖", iinoYama.website],
+          ["導航", iinoYama.mapUrl ?? G(iinoYama.coordinates.join(","))],
+        ],
+        optional: true,
+      },
     ],
     tip: "善通寺、多度津、丸龜都在同一條鐵道軸線上且離琴平很近，節奏輕鬆。",
     route: D("JR琴平站", "JR丸龜站", "總本山善通寺|JR多度津站|丸龜城"),
@@ -1076,6 +1234,28 @@ export const days: Day[] = [
         attraction: true,
         m: "趁白天先逛表參道老街、看白日山景與寶物館，或先試走 785 階到御本宮；12/31 晚上跨年時就能輕裝專心體驗除夜祭與初詣氣氛。",
         links: [["金刀比羅宮參拜指南", kotohiragu.website]],
+      },
+      {
+        title: mannoNationalPark.name,
+        place: mannoNationalPark,
+        attraction: true,
+        m: mannoNationalPark.description,
+        links: [
+          ["國營讚岐滿濃公園官網", mannoNationalPark.website],
+          ["導航", G(mannoNationalPark.coordinates.join(","))],
+        ],
+        optional: true,
+      },
+      {
+        title: kotosankaku.name,
+        place: kotosankaku,
+        attraction: true,
+        m: kotosankaku.description,
+        links: [
+          ["ことひら温泉 琴参閣官網", kotosankaku.website],
+          ["導航", G(kotosankaku.coordinates.join(","))],
+        ],
+        optional: true,
       },
     ],
     tip: "白天先走過金刀比羅宮與表參道，除了能看清石階動線與白天開門的土產店、寶物館，12/31 跨年夜也更輕鬆。",
@@ -1113,6 +1293,31 @@ export const days: Day[] = [
       {
         lid: "sakaide",
         m: "從宇多津搭一站到 JR 坂出站，出南口即達，完成第 18 面井蓋！接著搭 JR 回琴平。",
+      },
+      {
+        title: setoOhashiPark.name,
+        place: setoOhashiPark,
+        attraction: true,
+        m: setoOhashiPark.description,
+        links: [
+          ["瀨戶大橋紀念公園官網", setoOhashiPark.website],
+          ["導航", G(setoOhashiPark.coordinates.join(","))],
+        ],
+        optional: true,
+      },
+      {
+        title: washuzanLookout.name,
+        place: washuzanLookout,
+        attraction: true,
+        m: washuzanLookout.description,
+        links: [
+          ["岡山觀光資訊", washuzanLookout.website],
+          [
+            "導航",
+            washuzanLookout.mapUrl ?? G(washuzanLookout.coordinates.join(",")),
+          ],
+        ],
+        optional: true,
       },
       {
         title: "回琴平休息與晚餐",
