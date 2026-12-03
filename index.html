@@ -238,22 +238,18 @@
           >
         </div>
       </section>
-      <div class="map-day-picker" data-page="route">
-        <label for="daySelect">地圖與行程日期</label>
-        <select id="daySelect" aria-controls="routeMap panels">
-          <option value="all">18 面全覽</option>
-        </select>
-      </div>
       <section
         id="routeMapCard"
         data-page="route"
         class="card route-map-card"
-        aria-labelledby="routeMapHeading"
+        aria-label="路線地圖"
       >
         <div class="map-header">
-          <div>
-            <p class="kicker">Explore Kagawa</p>
-            <h2 id="routeMapHeading">路線地圖</h2>
+          <div class="map-day-picker">
+            <label for="daySelect">日期</label>
+            <select id="daySelect" aria-controls="routeMap panels">
+              <option value="all">18 面全覽</option>
+            </select>
           </div>
           <div class="map-controls">
             <label class="map-layer-toggle">

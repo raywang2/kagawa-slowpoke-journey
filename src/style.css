@@ -1137,25 +1137,31 @@ main {
 /* Route map shares the itinerary palette and keeps controls above the canvas. */
 .route-map-card {
   scroll-margin-top: 84px;
-  margin: 28px 0 24px;
+  margin: 0 0 24px;
   border-inline: 0;
   border-radius: 0;
 }
 .map-header {
-  padding: 22px 24px;
+  position: sticky;
+  top: var(--day-picker-top, 60px);
+  z-index: 35;
+  padding: 12px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 10px 16px;
   flex-wrap: wrap;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  transition: top 0.22s ease;
 }
-.map-header .kicker {
-  font-size: 11px;
-  margin-bottom: 5px;
+body.nav-is-hidden .map-header {
+  --day-picker-top: 0px;
 }
-.map-header h2 {
-  margin: 0;
-  font-size: 28px;
+.route-map-card.is-fullscreen .map-header {
+  position: static;
+  top: auto;
 }
 .map-controls {
   display: flex;
@@ -1687,30 +1693,16 @@ main {
 }
 
 .map-day-picker {
-  position: sticky;
-  top: var(--day-picker-top, 68px);
-  z-index: 35;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 18px;
-  margin-bottom: 14px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: rgba(255, 249, 237, 0.94);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 6px 20px rgba(56, 42, 40, 0.08);
-  transition: top 0.22s ease;
-}
-body.nav-is-hidden .map-day-picker {
-  --day-picker-top: 8px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 .map-noodle-filters {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 24px 18px;
+  padding: 12px 24px;
   flex-shrink: 0;
 }
 .map-noodle-filters {
@@ -1763,11 +1755,11 @@ body.nav-is-hidden .map-day-picker {
   color: #773246;
 }
 @media (max-width: 760px) {
-  .map-day-picker {
-    padding: 8px 14px;
+  .map-header {
+    padding: 10px 16px;
   }
   .map-noodle-filters {
-    padding: 0 18px 14px;
+    padding: 10px 16px;
   }
 }
 @media print {
