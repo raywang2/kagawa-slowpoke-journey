@@ -45,7 +45,7 @@ a {
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 52px 0 42px;
+  padding: 32px 0 28px;
   background: linear-gradient(135deg, #f8bdca, #f3a5b7 58%, #f2d988);
   border-bottom: 1px solid rgba(37, 36, 51, 0.12);
 }
@@ -92,15 +92,16 @@ a {
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 28px;
-  align-items: end;
-  margin-top: 22px;
+  gap: 24px;
+  align-items: center;
 }
-.lead {
-  max-width: 730px;
-  margin: 0;
-  color: #533e48;
-  font-size: 17px;
+.overview-lead {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.overview-lead strong {
+  color: var(--ink);
 }
 .stamp {
   width: 132px;
