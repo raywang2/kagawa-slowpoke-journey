@@ -49,20 +49,15 @@ function loadChecks(): Record<string, boolean> {
 const daySelect = requiredElement("#daySelect", HTMLSelectElement),
   panelBox = requiredElement("#panels"),
   attractionDays = requiredElement("#attractionDays");
-const fullDate = new Intl.DateTimeFormat("zh-TW", {
-  year: "numeric",
-  month: "numeric",
-  day: "numeric",
-  weekday: "short",
-  timeZone: "UTC",
-});
-const shortDate = new Intl.DateTimeFormat("zh-TW", {
-  month: "numeric",
-  day: "numeric",
-  timeZone: "UTC",
-});
-const bookedDeparture = fullDate.format(new Date(bookedTrip.departure));
-const bookedReturn = fullDate.format(new Date(bookedTrip.returnDate));
+const weekdays = ["日", "一", "二", "三", "四", "五", "六"] as const;
+function formatFullDate(date: Date) {
+  return `${date.getUTCFullYear()}/${date.getUTCMonth() + 1}/${date.getUTCDate()}（${weekdays[date.getUTCDay()]}）`;
+}
+function formatShortDate(date: Date) {
+  return `${date.getUTCMonth() + 1}/${date.getUTCDate()}（${weekdays[date.getUTCDay()]}）`;
+}
+const bookedDeparture = formatFullDate(new Date(bookedTrip.departure));
+const bookedReturn = formatFullDate(new Date(bookedTrip.returnDate));
 requiredElement("#bookedDates").textContent =
   `機票已訂｜${bookedDeparture} ${bookedTrip.arrivalTime} 抵達高松・${bookedReturn} ${bookedTrip.takeoffTime} 從高松起飛（日本時間）`;
 
@@ -132,9 +127,9 @@ days.forEach((d, idx) => {
   const n = idx + 1;
   const dayDate = new Date(bookedTrip.departure);
   dayDate.setUTCDate(dayDate.getUTCDate() + idx);
-  const dateLabel = fullDate.format(dayDate);
+  const dateLabel = formatFullDate(dayDate);
   const dateTime = dayDate.toISOString().split("T")[0];
-  const shortDateLabel = shortDate.format(dayDate);
+  const shortDateLabel = formatShortDate(dayDate);
   const option = new Option(`D${n} · ${shortDateLabel}`, String(n));
   option.title = `${dateLabel}｜${d.t}`;
   daySelect.add(option);
