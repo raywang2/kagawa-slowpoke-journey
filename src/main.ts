@@ -63,7 +63,7 @@ requiredElement("#bookedDates").textContent =
 
 function lidHTML(k: LidId, i: number) {
   const x = lids[k];
-  return `<div class="lid"><img loading="lazy" src="${imgBase + x.img}" alt="${x.n}寶可夢人孔蓋"><div><div class="lid-name">${x.n}<span class="pill">${i}/18</span></div><div class="meta">${x.loc}</div><div class="links"><a class="mini" target="_blank" href="${G(x.c)}">開啟位置</a></div></div><input type="checkbox" id="lid-${k}" data-lid="${k}" aria-label="標記${x.n}已完成"></div>`;
+  return `<div class="lid"><img loading="lazy" src="${imgBase + x.img}" alt="${x.n}寶可夢人孔蓋"><div><div class="lid-name">${x.n}<span class="pill">${i}/18</span></div><div class="meta">${x.loc}</div><div class="links"><button type="button" class="mini stop-map-focus" data-stop-lid="${k}">在地圖定位 ↗</button><a class="mini" target="_blank" href="${G(x.c)}">開啟位置</a></div></div><input type="checkbox" id="lid-${k}" data-lid="${k}" aria-label="標記${x.n}已完成"></div>`;
 }
 function addAttractionDay(day: number, date: string, stops: Stop[]) {
   const list = document.createElement("ul");
@@ -134,7 +134,7 @@ days.forEach((d, idx) => {
   option.title = `${dateLabel}｜${d.t}`;
   daySelect.add(option);
   let stops = "";
-  d.stops.forEach((s) => {
+  d.stops.forEach((s, stopIdx) => {
     let body;
     if (s.lid) {
       sequence++;
@@ -142,13 +142,17 @@ days.forEach((d, idx) => {
         lidHTML(s.lid, sequence) +
         (s.m ? `<div class="meta">${s.m}</div>` : "");
     } else {
+      const mapBtn = s.place
+        ? `<button type="button" class="mini stop-map-focus" data-stop-day="${n}" data-stop-index="${stopIdx}">在地圖定位 ↗</button>`
+        : "";
       const links = [
         ...(s.place?.ticket ? [s.place.ticket] : []),
         ...(s.links ?? []),
       ]
         .map(([a, u]) => `<a class="mini" target="_blank" href="${u}">${a}</a>`)
         .join("");
-      const text = `<div class="stop-title">${s.title}</div><div class="meta">${s.m || ""}</div>${links ? `<div class="links">${links}</div>` : ""}`;
+      const allLinks = mapBtn + links;
+      const text = `<div class="stop-title">${s.title}</div><div class="meta">${s.m || ""}</div>${allLinks ? `<div class="links">${allLinks}</div>` : ""}`;
       body = s.place?.photo
         ? `<div class="stop-with-photo"><img class="stop-thumb" loading="lazy" src="${s.place.photo}" alt="${s.place.name}"><div>${text}</div></div>`
         : text;
@@ -172,12 +176,34 @@ if (
   localStorage.setItem("kagawa-shop-layer", "true");
 const routeMap = createRouteMap(showDay, scrollToRouteMap);
 
+const splitLayoutMedia = matchMedia("(min-width: 980px)");
+panelBox.addEventListener("click", (event) => {
+  const button =
+    event.target instanceof Element
+      ? event.target.closest<HTMLButtonElement>(".stop-map-focus")
+      : null;
+  if (!button) return;
+  const lidId = button.dataset.stopLid;
+  if (lidId && Object.hasOwn(lids, lidId)) {
+    routeMap.focusLid(lidId as LidId);
+  } else {
+    const dayNum = Number(button.dataset.stopDay);
+    const stopIdx = Number(button.dataset.stopIndex);
+    const stop = days[dayNum - 1]?.stops[stopIdx];
+    if (!stop) return;
+    routeMap.focusAttraction(dayNum, stop);
+  }
+  if (!splitLayoutMedia.matches) scrollToRouteMap();
+});
 function showDay(value: string | number) {
   const parsed = Number(value);
   const n =
     Number.isInteger(parsed) && parsed >= 1 && parsed <= days.length
       ? String(parsed)
       : "all";
+  const prevMode = document.documentElement.dataset.routeDayMode;
+  const nextMode = n === "all" ? "all" : "single";
+  document.documentElement.dataset.routeDayMode = nextMode;
   daySelect.value = n;
   document
     .querySelectorAll<HTMLElement>(".panel")
@@ -188,6 +214,9 @@ function showDay(value: string | number) {
   panelBox.hidden = n === "all";
   requiredElement("#itineraryHint").hidden = !panelBox.hidden;
   routeMap.setDay(n === "all" ? null : Number(n));
+  if (prevMode !== nextMode) {
+    requestAnimationFrame(() => routeMap.invalidate(true));
+  }
 }
 daySelect.addEventListener("change", () => showDay(daySelect.value));
 // Restore one shared selection for both the map and the itinerary.

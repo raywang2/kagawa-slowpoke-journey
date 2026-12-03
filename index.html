@@ -238,149 +238,146 @@
           >
         </div>
       </section>
-      <section
-        id="routeMapCard"
-        data-page="route"
-        class="card route-map-card"
-        aria-label="路線地圖"
-      >
-        <div class="map-header">
-          <div class="map-day-picker">
-            <label for="daySelect">日期</label>
-            <select id="daySelect" aria-controls="routeMap panels">
-              <option value="all">18 面全覽</option>
-            </select>
-          </div>
-          <div class="map-controls">
-            <label class="map-layer-toggle">
-              <input
-                type="checkbox"
-                id="mapBikeLayer"
-                aria-controls="routeMap"
-              />
-              HELLO CYCLING
-            </label>
-            <label class="map-layer-toggle">
-              <input
-                type="checkbox"
-                id="mapShopLayer"
-                aria-controls="routeMap mapShopList"
-              />
-              娃娃販售點
-            </label>
-            <label class="map-layer-toggle">
-              <input
-                type="checkbox"
-                id="mapNoodleLayer"
-                aria-controls="routeMap mapNoodleFilters mapNoodleMatches"
-                checked
-              />
-              麵店
-            </label>
-            <button type="button" id="mapFit">重設視野</button>
-            <button
-              type="button"
-              id="mapFullscreen"
-              aria-controls="routeMapCard"
-              aria-pressed="false"
-            >
-              全螢幕
-            </button>
-          </div>
-        </div>
-        <search
-          class="map-noodle-filters"
-          id="mapNoodleFilters"
-          aria-label="景點附近麵店"
-          hidden
+      <div class="route-stage" data-page="route">
+        <section
+          id="routeMapCard"
+          class="card route-map-card"
+          aria-label="路線地圖"
         >
-          <label for="mapNoodleAttraction">附近景點</label>
-          <select
-            id="mapNoodleAttraction"
-            aria-controls="routeMap"
-            aria-describedby="mapNoodleResults"
-          ></select>
-          <p id="mapNoodleResults" role="status"></p>
-        </search>
-        <div class="map-canvas-wrap">
-          <div
-            id="routeMap"
-            aria-label="香川井蓋收集路線互動地圖"
-            aria-describedby="mapHint mapTouchHint"
-          ></div>
-          <p class="map-touch-hint" id="mapTouchHint">雙指移動或縮放地圖</p>
-          <div id="mapStatus" class="map-status" role="status" hidden>
-            底圖暫時無法載入；仍可使用地點清單與導航連結。<button
-              type="button"
-              id="mapRetry"
-            >
-              重試底圖
-            </button>
+          <div class="map-header">
+            <div class="map-day-picker">
+              <label for="daySelect">日期</label>
+              <select id="daySelect" aria-controls="routeMap panels">
+                <option value="all">18 面全覽</option>
+              </select>
+            </div>
+            <div class="map-controls">
+              <label class="map-layer-toggle">
+                <input
+                  type="checkbox"
+                  id="mapBikeLayer"
+                  aria-controls="routeMap"
+                />
+                HELLO CYCLING
+              </label>
+              <label class="map-layer-toggle">
+                <input
+                  type="checkbox"
+                  id="mapShopLayer"
+                  aria-controls="routeMap mapShopList"
+                />
+                娃娃販售點
+              </label>
+              <label class="map-layer-toggle">
+                <input
+                  type="checkbox"
+                  id="mapNoodleLayer"
+                  aria-controls="routeMap mapNoodleFilters mapNoodleMatches"
+                  checked
+                />
+                麵店
+              </label>
+              <button type="button" id="mapFit">重設視野</button>
+              <button
+                type="button"
+                id="mapFullscreen"
+                aria-controls="routeMapCard"
+                aria-pressed="false"
+              >
+                全螢幕
+              </button>
+            </div>
           </div>
-        </div>
-        <details class="map-noodle-matches" id="mapNoodleMatches" hidden>
-          <summary>附近麵店清單</summary>
-          <ul
-            class="attraction-days saved-attraction-list"
-            id="mapNoodleStops"
-          ></ul>
-        </details>
-        <aside class="map-details">
-          <h3 id="mapTitle"></h3>
-          <p id="mapSummary" aria-live="polite"></p>
-          <button type="button" id="mapCenterFocus" class="map-center-focus">
-            定位香川寶可夢中心 ↗
-          </button>
-          <ol id="mapStops" aria-label="地圖路線與收集順序"></ol>
-          <details id="mapShopList" hidden>
-            <summary>娃娃販售點清單</summary>
-            <ul id="mapShopStops"></ul>
+          <search
+            class="map-noodle-filters"
+            id="mapNoodleFilters"
+            aria-label="景點附近麵店"
+            hidden
+          >
+            <label for="mapNoodleAttraction">附近景點</label>
+            <select
+              id="mapNoodleAttraction"
+              aria-controls="routeMap"
+              aria-describedby="mapNoodleResults"
+            ></select>
+            <p id="mapNoodleResults" role="status"></p>
+          </search>
+          <div class="map-canvas-wrap">
+            <div
+              id="routeMap"
+              aria-label="香川井蓋收集路線互動地圖"
+              aria-describedby="mapHint mapTouchHint"
+            ></div>
+            <p class="map-touch-hint" id="mapTouchHint">雙指移動或縮放地圖</p>
+            <div id="mapStatus" class="map-status" role="status" hidden>
+              底圖暫時無法載入；仍可使用地點清單與導航連結。<button
+                type="button"
+                id="mapRetry"
+              >
+                重試底圖
+              </button>
+            </div>
+          </div>
+          <details class="map-noodle-matches" id="mapNoodleMatches" hidden>
+            <summary>附近麵店清單</summary>
+            <ul
+              class="attraction-days saved-attraction-list"
+              id="mapNoodleStops"
+            ></ul>
           </details>
-        </aside>
-        <p class="map-hint" id="mapHint">
-          <span class="map-line-key" aria-hidden="true"></span
-          >虛線表示井蓋收集順序，D4 與 D5
-          的實線是小豆島單車路線預覽。導航請使用各日的官方
-          GPX。點選井蓋縮圖可查看位置，✓
-          表示已收集。「存」是全覽中的備選景點。單日檢視會一併標出當日主要景點與港口／機場（「郵」呆呆獸郵筒、「水」四國水族館、「景」景點、「港／站／機」交通節點）。金色精靈球是香川寶可夢中心，可在全覽或
-          D1 查看。
-        </p>
-        <p class="map-hint map-layer-hint" id="mapShopHint" hidden></p>
-        <p class="map-hint map-layer-hint" id="mapBikeHint" hidden></p>
-      </section>
-      <section
-        id="itinerary"
-        data-page="route"
-        aria-labelledby="itineraryHeading"
-      >
-        <div class="day-head">
-          <div>
-            <h2 class="section-title" id="itineraryHeading">逐日行程</h2>
-            <p>
-              使用地圖上方的<a href="#daySelect">日期下拉選單</a
-              >，同步查看地圖與當日行程。
-            </p>
+          <aside class="map-details">
+            <h3 id="mapTitle"></h3>
+            <p id="mapSummary" aria-live="polite"></p>
+            <button type="button" id="mapCenterFocus" class="map-center-focus">
+              定位香川寶可夢中心 ↗
+            </button>
+            <ol id="mapStops" aria-label="地圖路線與收集順序"></ol>
+            <details id="mapShopList" hidden>
+              <summary>娃娃販售點清單</summary>
+              <ul id="mapShopStops"></ul>
+            </details>
+          </aside>
+          <p class="map-hint" id="mapHint">
+            <span class="map-line-key" aria-hidden="true"></span
+            >虛線表示井蓋收集順序，D4 與 D5
+            的實線是小豆島單車路線預覽。導航請使用各日的官方
+            GPX。點選井蓋縮圖可查看位置，✓
+            表示已收集。「存」是全覽中的備選景點。單日檢視會一併標出當日主要景點與港口／機場（「郵」呆呆獸郵筒、「水」四國水族館、「景」景點、「港／站／機」交通節點）。金色精靈球是香川寶可夢中心，可在全覽或
+            D1 查看。
+          </p>
+          <p class="map-hint map-layer-hint" id="mapShopHint" hidden></p>
+          <p class="map-hint map-layer-hint" id="mapBikeHint" hidden></p>
+        </section>
+        <section id="itinerary" aria-labelledby="itineraryHeading">
+          <div class="day-head">
+            <div>
+              <h2 class="section-title" id="itineraryHeading">逐日行程</h2>
+              <p>
+                使用地圖上方的<a href="#daySelect">日期下拉選單</a
+                >，同步查看地圖與當日行程。
+              </p>
+            </div>
+            <div class="overview-links">
+              <a
+                class="mini attraction-jump"
+                href="#attractions"
+                data-page-link="attractions"
+                >景點總覽 →</a
+              >
+              <a
+                class="mini attraction-jump"
+                href="#noodles"
+                data-page-link="noodles"
+                >麵店地圖 →</a
+              >
+            </div>
           </div>
-          <div class="overview-links">
-            <a
-              class="mini attraction-jump"
-              href="#attractions"
-              data-page-link="attractions"
-              >景點總覽 →</a
-            >
-            <a
-              class="mini attraction-jump"
-              href="#noodles"
-              data-page-link="noodles"
-              >麵店地圖 →</a
-            >
-          </div>
-        </div>
-        <p id="itineraryHint" class="itinerary-hint">
-          選擇 D1–D10，即可查看詳細行程。
-        </p>
-        <div id="panels" hidden></div>
-      </section>
+          <p id="itineraryHint" class="itinerary-hint">
+            選擇 D1–D10，即可查看詳細行程。
+          </p>
+          <div id="panels" hidden></div>
+        </section>
+      </div>
       <section
         class="card pad attractions"
         id="attractions"

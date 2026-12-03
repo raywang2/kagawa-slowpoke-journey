@@ -1825,3 +1825,81 @@ body.nav-is-hidden .map-header {
   outline-offset: 2px;
   border-radius: 2px;
 }
+
+/* Split Map + Itinerary layout on single-day view (desktop side-by-side, deduplicated) */
+.route-stage {
+  width: 100%;
+}
+.route-stage > #itinerary {
+  width: var(--shell-width);
+  margin-inline: auto;
+}
+.stop-map-focus {
+  border: 1px solid #d6c5cf;
+  background: #fff5f8;
+  color: var(--blue);
+  cursor: pointer;
+}
+.stop-map-focus:hover {
+  background: #ffe3ec;
+}
+:root[data-route-day-mode="single"] .map-details {
+  display: none;
+}
+@media (min-width: 980px) {
+  :root[data-route-day-mode="single"] .route-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 20px;
+    align-items: start;
+    width: min(1440px, calc(100% - 28px));
+    margin-inline: auto;
+  }
+  :root[data-route-day-mode="single"] #routeMapCard {
+    position: sticky;
+    top: var(--day-picker-top, 68px);
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    overflow: hidden;
+    transition: top 0.22s ease;
+  }
+  :root[data-route-day-mode="single"] body.nav-is-hidden #routeMapCard {
+    --day-picker-top: 8px;
+  }
+  :root[data-route-day-mode="single"]
+    #routeMapCard:not(.is-fullscreen)
+    .map-header {
+    position: static;
+    padding: 10px 14px;
+  }
+  :root[data-route-day-mode="single"]
+    #routeMapCard:not(.is-fullscreen)
+    .map-canvas-wrap,
+  :root[data-route-day-mode="single"]
+    #routeMapCard:not(.is-fullscreen)
+    #routeMap {
+    height: clamp(460px, calc(100vh - 220px), 760px);
+  }
+  :root[data-route-day-mode="single"] #routeMapCard > :not(.map-canvas-wrap) {
+    width: auto;
+    margin-inline: 0;
+  }
+  :root[data-route-day-mode="single"] #itinerary {
+    width: 100%;
+    margin-inline: 0;
+  }
+  :root[data-route-day-mode="single"] .panel {
+    grid-template-columns: 1fr;
+  }
+  :root[data-route-day-mode="single"] .day-aside {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+  }
+  :root[data-route-day-mode="single"] .day-no {
+    font-size: 38px;
+  }
+}
