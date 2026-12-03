@@ -465,6 +465,11 @@ main {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   gap: 14px;
+  max-height: min(65vh, 640px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2px 6px 2px 2px;
+  scrollbar-gutter: stable;
 }
 .noodle-card {
   min-width: 0;
@@ -1016,6 +1021,11 @@ main {
   }
 }
 @media print {
+  .noodle-grid {
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+  }
   .nav-wrap,
   .section-nav,
   .progress-wrap,
