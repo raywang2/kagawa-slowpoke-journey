@@ -178,6 +178,29 @@ export function createRouteMap(
   let completed = new Set<LidId>();
   let visiblePoints: L.LatLngTuple[] = [];
   let centerMarker: L.Marker | undefined;
+  let highlightedMarker: L.Marker | undefined;
+
+  function setHighlight(
+    target: { lid?: LidId; place?: ItineraryPlace } | null,
+  ) {
+    if (highlightedMarker) {
+      highlightedMarker.getElement()?.classList.remove("is-highlighted");
+      highlightedMarker.setZIndexOffset(0);
+      highlightedMarker = undefined;
+    }
+    if (!target) return;
+    const marker = target.lid
+      ? markerById.get(target.lid)
+      : target.place === pokemonCenter
+        ? centerMarker
+        : target.place
+          ? markerByPlace.get(target.place)
+          : undefined;
+    if (!marker) return;
+    highlightedMarker = marker;
+    marker.setZIndexOffset(1000);
+    marker.getElement()?.classList.add("is-highlighted");
+  }
 
   function addPokemonCenter() {
     const icon = L.divIcon({
@@ -665,6 +688,7 @@ export function createRouteMap(
   function render(refit = true) {
     markers.clearLayers();
     centerMarker = undefined;
+    highlightedMarker = undefined;
     markerById.clear();
     markerByPlace.clear();
     lines.clearLayers();
@@ -948,6 +972,7 @@ export function createRouteMap(
       setNoodleAttractions(day);
       render();
     },
+    setHighlight,
     invalidate(refit = false) {
       map.invalidateSize({ animate: false });
       if (refit) fit();

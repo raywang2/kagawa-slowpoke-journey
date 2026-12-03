@@ -169,7 +169,11 @@ days.forEach((d, idx) => {
         ? `<div class="stop-with-photo"><img class="stop-thumb" loading="lazy" src="${s.place.photo}" alt="${s.place.name}"><div>${text}</div></div>`
         : text;
     }
-    stops += `<div class="stop${s.optional ? " optional" : ""}"><div class="dot"></div><div>${body}</div></div>`;
+    const hasMarker = Boolean(s.lid || s.place);
+    const stopAttrs = hasMarker
+      ? ` data-stop-day="${n}" data-stop-index="${stopIdx}"`
+      : "";
+    stops += `<div class="stop${s.optional ? " optional" : ""}"${stopAttrs}><div class="dot"></div><div>${body}</div></div>`;
   });
   const p = document.createElement("section");
   p.className = "panel" + (n === 1 ? " active" : "");
@@ -207,6 +211,31 @@ panelBox.addEventListener("click", (event) => {
   }
   if (!splitLayoutMedia.matches) scrollToRouteMap();
 });
+let hoveredStopEl: HTMLElement | null = null;
+function syncStopHover(target: EventTarget | null) {
+  const stopEl =
+    target instanceof Element
+      ? target.closest<HTMLElement>(".stop[data-stop-day][data-stop-index]")
+      : null;
+  if (stopEl === hoveredStopEl) return;
+  hoveredStopEl = stopEl;
+  if (!stopEl) {
+    routeMap.setHighlight(null);
+    return;
+  }
+  const dayNum = Number(stopEl.dataset.stopDay);
+  const stopIdx = Number(stopEl.dataset.stopIndex);
+  const stop = days[dayNum - 1]?.stops[stopIdx];
+  routeMap.setHighlight(stop ? { lid: stop.lid, place: stop.place } : null);
+}
+panelBox.addEventListener("pointerover", (event) =>
+  syncStopHover(event.target),
+);
+panelBox.addEventListener("pointerleave", () => syncStopHover(null));
+panelBox.addEventListener("focusin", (event) => syncStopHover(event.target));
+panelBox.addEventListener("focusout", (event) =>
+  syncStopHover(event.relatedTarget),
+);
 function showDay(value: string | number) {
   const parsed = Number(value);
   const n =
