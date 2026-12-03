@@ -1686,7 +1686,26 @@ main {
   border-radius: 14px;
 }
 
-.map-day-picker,
+.map-day-picker {
+  position: sticky;
+  top: var(--day-picker-top, 68px);
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 18px;
+  margin-bottom: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 249, 237, 0.94);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px rgba(56, 42, 40, 0.08);
+  transition: top 0.22s ease;
+}
+body.nav-is-hidden .map-day-picker {
+  --day-picker-top: 8px;
+}
 .map-noodle-filters {
   display: flex;
   align-items: center;
@@ -1706,7 +1725,7 @@ main {
   font-weight: 800;
 }
 .map-day-picker select {
-  width: 12rem;
+  width: min(14rem, 100%);
   min-width: 0;
 }
 .map-noodle-filters select {
@@ -1744,7 +1763,9 @@ main {
   color: #773246;
 }
 @media (max-width: 760px) {
-  .map-day-picker,
+  .map-day-picker {
+    padding: 8px 14px;
+  }
   .map-noodle-filters {
     padding: 0 18px 14px;
   }

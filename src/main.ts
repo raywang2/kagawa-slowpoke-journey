@@ -406,9 +406,12 @@ window.addEventListener(
       const threshold = (hero?.offsetHeight ?? 0) + navWrap.offsetHeight;
       if (currentY <= threshold) {
         navWrap.classList.remove("is-hidden");
+        document.body.classList.remove("nav-is-hidden");
         lastScrollY = currentY;
       } else if (Math.abs(delta) >= 6) {
-        navWrap.classList.toggle("is-hidden", delta > 0);
+        const hidden = delta > 0;
+        navWrap.classList.toggle("is-hidden", hidden);
+        document.body.classList.toggle("nav-is-hidden", hidden);
         lastScrollY = currentY;
       }
       navTicking = false;
