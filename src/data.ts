@@ -183,6 +183,17 @@ const ritsurinGarden: ItineraryPlace = {
   badge: spotBadge,
 };
 
+const edionYoumeTown: ItineraryPlace = {
+  name: "EDION ゆめタウン高松店（免稅家電）",
+  address: "香川県高松市上天神町字高田362-1 ゆめタウン高松南館 1F",
+  location: "高松市・10:00–21:00（免稅・琴電三條站步行約 8 分）",
+  coordinates: [34.31698, 134.04152],
+  website: "https://search.edion.co.jp/e_store/spot/detail?code=0000000450",
+  description:
+    "香川大型連鎖免稅家電量販店（家電、3C、美容儀與 Apple 專櫃），商場內另有販售呆呆獸娃娃的 KIDDY LAND。位於琴電琴平線三條站附近，往返栗林公園與佛生山溫泉途中很順路。",
+  badge: spotBadge,
+};
+
 const montbellTakamatsu: ItineraryPlace = {
   name: "mont-bell 高松店（AEON MALL 高松 1F）",
   address: "香川県高松市香西本町1-1 イオンモール高松 1F",
@@ -837,6 +848,16 @@ export const days: Day[] = [
         m: "從琴電志度線回瓦町，轉長尾線；轉乘時預留緩衝。",
       },
       { lid: "miki", m: "學園通站步行至三木町役場。" },
+      {
+        title: edionYoumeTown.name,
+        place: edionYoumeTown,
+        attraction: true,
+        m: "收完三木町回瓦町後，搭琴電琴平線至三條站（步行約 8 分鐘）逛 EDION 免稅家電（營業至 21:00），逛完再續搭往南一站到佛生山站泡溫泉，動線完全順路。",
+        links: [
+          ["EDION ゆめタウン高松店官網", edionYoumeTown.website],
+          ["導航", G(edionYoumeTown.coordinates.join(","))],
+        ],
+      },
       {
         title: busshozanOnsen.name,
         place: busshozanOnsen,
