@@ -184,13 +184,13 @@ const ritsurinGarden: ItineraryPlace = {
 };
 
 const edionYoumeTown: ItineraryPlace = {
-  name: "EDION ゆめタウン高松店（免稅家電）",
-  address: "香川県高松市上天神町字高田362-1 ゆめタウン高松南館 1F",
-  location: "高松市・10:00–21:00（免稅・琴電三條站步行約 8 分）",
+  name: "ゆめタウン高松（EDION 免稅家電＋UNIQLO 大型店）",
+  address: "香川県高松市三条町608-1（南館 1F EDION／東館 3F UNIQLO）",
+  location: "高松市・10:00–21:00（皆免稅・琴電三條站步行約 10 分）",
   coordinates: [34.31698, 134.04152],
   website: "https://search.edion.co.jp/e_store/spot/detail?code=0000000450",
   description:
-    "香川大型連鎖免稅家電量販店（家電、3C、美容儀與 Apple 專櫃），商場內另有販售呆呆獸娃娃的 KIDDY LAND。位於琴電琴平線三條站附近，往返栗林公園與佛生山溫泉途中很順路。",
+    "南館 1F 為 EDION 免稅家電（家電、3C、美容儀、Apple 專櫃），東館 3F 為中四國最大級免稅 UNIQLO 大型店（含 UTme!），1F 另有販售呆呆獸娃娃的 KIDDY LAND。註：AEON MALL 高松的 UNIQLO 已於 2026/2/28 歇業。",
   badge: spotBadge,
 };
 
@@ -866,9 +866,13 @@ export const days: Day[] = [
         title: edionYoumeTown.name,
         place: edionYoumeTown,
         attraction: true,
-        m: "收完三木町回瓦町後，搭琴電琴平線至三條站（步行約 8 分鐘）逛 EDION 免稅家電（營業至 21:00），逛完再續搭往南一站到佛生山站泡溫泉，動線完全順路。",
+        m: "收完三木町回瓦町後，搭琴電琴平線至三條站（步行約 10 分鐘）一次逛完 EDION 免稅家電（南館 1F）與中四國最大級 UNIQLO（東館 3F，皆免稅且開至 21:00），逛完再續搭往南一站到佛生山站泡溫泉。",
         links: [
           ["EDION ゆめタウン高松店官網", edionYoumeTown.website],
+          [
+            "UNIQLO ゆめタウン高松店查詢",
+            "https://map.uniqlo.com/jp/ja/search?keyword=%E3%82%86%E3%82%81%E3%82%BF%E3%82%A6%E3%83%B3%E9%AB%98%E6%9D%BE",
+          ],
           ["導航", G(edionYoumeTown.coordinates.join(","))],
         ],
       },
