@@ -183,6 +183,17 @@ const ritsurinGarden: ItineraryPlace = {
   badge: spotBadge,
 };
 
+const montbellTakamatsu: ItineraryPlace = {
+  name: "mont-bell 高松店（AEON MALL 高松 1F）",
+  address: "香川県高松市香西本町1-1 イオンモール高松 1F",
+  location: "高松市・10:00–21:00（附 Outlet・免稅）",
+  coordinates: [34.3521798, 134.005583],
+  website: "https://store.montbell.jp/search/shop.php?shop_no=618887",
+  description:
+    "附設 Factory Outlet 與免稅服務的戶外用品大型店。由 JR 高松站 9 號站牌或琴電高松築港站 1 號站牌搭公車約 20 分鐘，商場亦設 HELLO CYCLING 站點。",
+  badge: spotBadge,
+};
+
 const kagawaChristmasMarket: ItineraryPlace = {
   name: "香川聖誕市集 2026",
   address: "香川県高松市 サンポート高松多目的広場",
@@ -760,6 +771,16 @@ export const days: Day[] = [
         ],
       },
       { lid: "takamatsu", m: "井蓋在南新町商店街，鄰近瓦町站。" },
+      {
+        title: montbellTakamatsu.name,
+        place: montbellTakamatsu,
+        attraction: true,
+        m: "逛完市區後搭公車前往 AEON MALL 高松 1F（營業至 21:00，含 Outlet 與免稅），剛好在去小豆島騎車前補齊保暖防風裝備。",
+        links: [
+          ["mont-bell 高松店官網", montbellTakamatsu.website],
+          ["導航", G(montbellTakamatsu.coordinates.join(","))],
+        ],
+      },
       {
         title: "市區烏龍麵",
         m: "白天可選松下製麵所／うどんバカ一代；晚歸可查鶴丸或しんぺいうどん，仍以當日營業為準。晚上若想逛聖誕市集，高松港場地開放至 21:00。",
