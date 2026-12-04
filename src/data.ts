@@ -572,6 +572,19 @@ const kotohiraAirportBusStop: ItineraryPlace = {
   badge: stationBadge,
 };
 
+const takamatsuAirportArrival: ItineraryPlace = {
+  name: "高松機場（抵達）",
+  address: "香川県高松市香南町岡1312-7",
+  location: `國際線抵達 ${bookedTrip.arrivalTime}・2 號站牌搭利木津巴士`,
+  coordinates: [34.218705, 134.018547],
+  website: "https://www.takamatsu-airport.com/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/TakamatsuKukou01.jpg/500px-TakamatsuKukou01.jpg",
+  description:
+    "12/23 抵達高松機場，於 2 號站牌搭琴電利木津巴士前往「栗林公園前」。",
+  badge: airportBadge,
+};
+
 const takamatsuAirport: ItineraryPlace = {
   name: "高松機場",
   address: "香川県高松市香南町岡1312-7",
@@ -724,6 +737,7 @@ export const days: Day[] = [
       },
       {
         title: "高松機場 → 栗林公園附近",
+        place: takamatsuAirportArrival,
         m: "12/23 搭機場 2 號站牌的琴電利木津巴士（如 13:20 發車），往市區沿途會停靠「栗林公園前」（車程約 25 分鐘）再往瓦町（13:55）與 JR 高松站（14:10）。這段可用星宇贈券的機場巴士去程；入境或提領行李較久就搭下一班。",
         links: [
           [
