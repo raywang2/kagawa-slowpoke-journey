@@ -1,0 +1,32 @@
+{
+  "name": "香川・尋找呆呆獸之旅",
+  "short_name": "香川呆呆獸",
+  "description": "2026/12/23–2027/01/01 香川 10 天 9 夜不自駕行程、18 面呆呆獸人孔蓋收集與路線地圖。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fff9ed",
+  "theme_color": "#f4a7b9",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
