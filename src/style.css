@@ -1247,24 +1247,58 @@ body.nav-is-hidden .map-header {
 }
 .map-canvas-wrap {
   position: relative;
+  isolation: isolate;
+  z-index: 1;
   min-width: 0;
   height: 620px;
   height: clamp(560px, 76dvh, 780px);
   border-block: 1px solid var(--line);
 }
-.map-canvas-actions {
+.map-overlay-top {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 10px;
+  inset-inline: 10px;
   z-index: 450;
   display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+.map-overlay-top > * {
+  pointer-events: auto;
+}
+.map-overlay-top .map-day-picker {
+  padding: 4px 8px 4px 12px;
+  border: 1px solid #cfc4b8;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 3px 10px rgba(37, 36, 51, 0.16);
+}
+.map-overlay-top .map-day-picker label {
+  font-size: 13px;
+  white-space: nowrap;
+}
+.map-overlay-top .map-day-picker select {
+  min-height: 34px;
+  padding: 4px 8px;
+  font-size: 13px;
+  font-weight: 800;
+  border: 0;
+  background: transparent;
+}
+.map-canvas-actions {
+  display: flex;
+  flex-wrap: wrap;
   gap: 6px;
 }
 .map-canvas-actions button {
   font: inherit;
   font-size: 13px;
   font-weight: 800;
-  min-height: 36px;
+  min-height: 40px;
   padding: 5px 11px;
   border: 1px solid #cfc4b8;
   border-radius: 10px;
@@ -1280,6 +1314,32 @@ body.nav-is-hidden .map-header {
 .map-canvas-actions button:focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: 2px;
+}
+.map-overlay-layers {
+  position: absolute;
+  bottom: 12px;
+  left: 10px;
+  z-index: 450;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: calc(100% - 140px);
+}
+.map-overlay-layers .map-layer-toggle {
+  min-height: 36px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 3px 10px rgba(37, 36, 51, 0.16);
+}
+.route-map-card.is-fullscreen .map-overlay-top {
+  top: max(10px, env(safe-area-inset-top));
+}
+.route-map-card.is-fullscreen .map-overlay-layers {
+  bottom: max(12px, env(safe-area-inset-bottom));
 }
 #mapLocate[aria-pressed="true"] {
   background: #e8f1ff;

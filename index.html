@@ -267,14 +267,35 @@
           class="card route-map-card"
           aria-label="路線地圖"
         >
-          <div class="map-header">
-            <div class="map-day-picker">
-              <label for="daySelect">日期</label>
-              <select id="daySelect" aria-controls="routeMap panels">
-                <option value="all">18 面全覽</option>
-              </select>
+          <div class="map-canvas-wrap">
+            <div
+              id="routeMap"
+              aria-label="香川井蓋收集路線互動地圖"
+              aria-describedby="mapHint mapTouchHint"
+            ></div>
+            <div class="map-overlay-top">
+              <div class="map-day-picker">
+                <label for="daySelect">日期</label>
+                <select id="daySelect" aria-controls="routeMap panels">
+                  <option value="all">18 面全覽</option>
+                </select>
+              </div>
+              <div class="map-canvas-actions">
+                <button type="button" id="mapLocate" aria-pressed="false">
+                  目前位置
+                </button>
+                <button type="button" id="mapFit">重設視野</button>
+                <button
+                  type="button"
+                  id="mapFullscreen"
+                  aria-controls="routeMapCard"
+                  aria-pressed="false"
+                >
+                  全螢幕
+                </button>
+              </div>
             </div>
-            <div class="map-controls">
+            <div class="map-overlay-layers" role="group" aria-label="地圖圖層">
               <label class="map-layer-toggle">
                 <input
                   type="checkbox"
@@ -295,46 +316,11 @@
                 <input
                   type="checkbox"
                   id="mapNoodleLayer"
-                  aria-controls="routeMap mapNoodleFilters mapNoodleMatches"
+                  aria-controls="routeMap"
                   checked
                 />
                 麵店
               </label>
-            </div>
-          </div>
-          <search
-            class="map-noodle-filters"
-            id="mapNoodleFilters"
-            aria-label="景點附近麵店"
-            hidden
-          >
-            <label for="mapNoodleAttraction">附近景點</label>
-            <select
-              id="mapNoodleAttraction"
-              aria-controls="routeMap"
-              aria-describedby="mapNoodleResults"
-            ></select>
-            <p id="mapNoodleResults" role="status"></p>
-          </search>
-          <div class="map-canvas-wrap">
-            <div
-              id="routeMap"
-              aria-label="香川井蓋收集路線互動地圖"
-              aria-describedby="mapHint mapTouchHint"
-            ></div>
-            <div class="map-canvas-actions">
-              <button type="button" id="mapLocate" aria-pressed="false">
-                目前位置
-              </button>
-              <button type="button" id="mapFit">重設視野</button>
-              <button
-                type="button"
-                id="mapFullscreen"
-                aria-controls="routeMapCard"
-                aria-pressed="false"
-              >
-                全螢幕
-              </button>
             </div>
             <p class="map-touch-hint" id="mapTouchHint">雙指移動或縮放地圖</p>
             <div id="mapStatus" class="map-status" role="status" hidden>
@@ -346,13 +332,6 @@
               </button>
             </div>
           </div>
-          <details class="map-noodle-matches" id="mapNoodleMatches" hidden>
-            <summary>附近麵店清單</summary>
-            <ul
-              class="attraction-days saved-attraction-list"
-              id="mapNoodleStops"
-            ></ul>
-          </details>
           <aside class="map-details">
             <h3 id="mapTitle"></h3>
             <p id="mapSummary" aria-live="polite"></p>
