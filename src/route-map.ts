@@ -166,6 +166,10 @@ export function createRouteMap(
     highlightedMarker = marker;
     marker.setZIndexOffset(1000);
     marker.getElement()?.classList.add("is-highlighted");
+    const latlng = marker.getLatLng();
+    if (!map.getBounds().pad(-0.12).contains(latlng)) {
+      map.panTo(latlng, { animate: true, duration: 0.35 });
+    }
   }
 
   function addPokemonCenter() {
