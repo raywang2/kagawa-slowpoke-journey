@@ -195,13 +195,13 @@ const edionYoumeTown: ItineraryPlace = {
 };
 
 const montbellTakamatsu: ItineraryPlace = {
-  name: "mont-bell 高松店（AEON MALL 高松 1F）",
-  address: "香川県高松市香西本町1-1 イオンモール高松 1F",
-  location: "高松市・10:00–21:00（附 Outlet・免稅）",
+  name: "AEON MALL 高松（mont-bell＋Workman Colors）",
+  address: "香川県高松市香西本町1-1 イオンモール高松",
+  location: "高松市・10:00–21:00（mont-bell 附 Outlet／免稅）",
   coordinates: [34.3521798, 134.005583],
   website: "https://store.montbell.jp/search/shop.php?shop_no=618887",
   description:
-    "附設 Factory Outlet 與免稅服務的戶外用品大型店。由 JR 高松站 9 號站牌或琴電高松築港站 1 號站牌搭公車約 20 分鐘，商場亦設 HELLO CYCLING 站點。",
+    "1F 為附設 Factory Outlet 與免稅服務的 mont-bell 高松店，同商場內亦有 Workman Colors イオンモール高松店。由 JR 高松站 9 號站牌或琴電高松築港站 1 號站牌搭公車約 20 分鐘，商場亦設 HELLO CYCLING 站點。",
   badge: spotBadge,
 };
 
@@ -800,9 +800,13 @@ export const days: Day[] = [
         title: montbellTakamatsu.name,
         place: montbellTakamatsu,
         attraction: true,
-        m: "逛完市區後搭公車前往 AEON MALL 高松 1F（營業至 21:00，含 Outlet 與免稅），剛好在去小豆島騎車前補齊保暖防風裝備。",
+        m: "逛完市區後搭公車前往 AEON MALL 高松（營業至 21:00），一次逛完 mont-bell（1F，含 Outlet 與免稅）與 Workman Colors，剛好在去小豆島騎車前補齊保暖防風裝備。",
         links: [
           ["mont-bell 高松店官網", montbellTakamatsu.website],
+          [
+            "Workman 香川店舖查詢",
+            "https://www.workman.co.jp/store/pref/kagawa",
+          ],
           ["導航", G(montbellTakamatsu.coordinates.join(","))],
         ],
       },
