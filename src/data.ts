@@ -190,6 +190,7 @@ const hotelSunshineTakamatsu: ItineraryPlace = {
   location: "JR 栗林站步行約 1 分鐘",
   coordinates: [34.332702, 134.053054],
   website: "https://www.t-palace.co.jp/sp/sunshine/",
+  photo: "https://www.t-palace.co.jp/sp/sunshine/images/top/main_01.jpg",
   description: "12/23–12/25 住宿。",
   badge: hotelBadge,
 };
@@ -200,7 +201,20 @@ const bayResortShodoshima: ItineraryPlace = {
   location: "小豆島古江・坂手港周邊",
   coordinates: [34.461711, 134.316035],
   website: "https://bayresort-shodoshima.jp/access/",
+  photo: "https://bayresort-shodoshima.jp/images/home/img_main.jpg",
   description: "12/25–12/27 住宿。",
+  badge: hotelBadge,
+};
+
+const kotohiraHotelTbd: ItineraryPlace = {
+  name: "琴平住宿（待訂）",
+  address: "香川県仲多度郡琴平町（JR 琴平站周邊）",
+  location: "JR 琴平站附近・尚未預訂",
+  coordinates: [34.191903, 133.821294],
+  website: "https://www.jr-shikoku.co.jp/renraku-bus/bus-sta-map/kotohira.html",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Kotohira-station-building.jpg/500px-Kotohira-station-building.jpg",
+  description: "12/27–1/1 預計連住 5 晚於 JR 琴平站附近。",
   badge: hotelBadge,
 };
 
@@ -756,10 +770,9 @@ export const days: Day[] = [
         ],
       },
       {
-        title: hotelSunshineTakamatsu.name,
+        title: `${hotelSunshineTakamatsu.name}（先放行李）`,
         place: hotelSunshineTakamatsu,
-        attraction: true,
-        m: "先放行李入住（JR 栗林站步行約 1 分鐘、步行約 12 分鐘可達栗林公園）。",
+        m: "抵達後先放行李（JR 栗林站步行約 1 分鐘、步行約 12 分鐘可達栗林公園）。",
         links: [
           ["飯店官網", hotelSunshineTakamatsu.website],
           ["導航", G(hotelSunshineTakamatsu.coordinates.join(","))],
@@ -856,6 +869,16 @@ export const days: Day[] = [
         ],
         optional: true,
       },
+      {
+        title: `${hotelSunshineTakamatsu.name}（入住）`,
+        place: hotelSunshineTakamatsu,
+        attraction: true,
+        m: "返回ホテルサンシャイン高松休息。",
+        links: [
+          ["飯店官網", hotelSunshineTakamatsu.website],
+          ["導航", G(hotelSunshineTakamatsu.coordinates.join(","))],
+        ],
+      },
     ],
     tip: "12/23–25 連住ホテルサンシャイン高松（JR 栗林站步行約 1 分鐘），步行約 12 分鐘可達栗林公園，搭 JR 高德線或琴電都很方便。",
     field:
@@ -868,6 +891,15 @@ export const days: Day[] = [
     h: "JR 向東收集東讚，上小豆島前先泡溫泉",
     sub: "上午走 JR 三本松與志度，下午轉琴電到三木町，傍晚順路搭琴電琴平線到佛生山溫泉泡湯，最後回栗林公園附近住宿。",
     stops: [
+      {
+        title: `${hotelSunshineTakamatsu.name}（出發）`,
+        place: hotelSunshineTakamatsu,
+        m: "從ホテルサンシャイン高松出發，步行約 1 分鐘至 JR 栗林站搭 JR 高德線往東讚。",
+        links: [
+          ["飯店官網", hotelSunshineTakamatsu.website],
+          ["導航", G(hotelSunshineTakamatsu.coordinates.join(","))],
+        ],
+      },
       { lid: "higashi", m: "JR 三本松站步行前往。" },
       { lid: "sanuki", m: "就在 JR 志度站南口。" },
       {
@@ -913,16 +945,6 @@ export const days: Day[] = [
         ],
       },
       {
-        title: `${hotelSunshineTakamatsu.name}（續住）`,
-        place: hotelSunshineTakamatsu,
-        attraction: true,
-        m: "返回ホテルサンシャイン高松休息。",
-        links: [
-          ["飯店官網", hotelSunshineTakamatsu.website],
-          ["導航", G(hotelSunshineTakamatsu.coordinates.join(","))],
-        ],
-      },
-      {
         title: sansyuIdutsu.name,
         place: sansyuIdutsu,
         attraction: true,
@@ -955,6 +977,16 @@ export const days: Day[] = [
         ],
         optional: true,
       },
+      {
+        title: `${hotelSunshineTakamatsu.name}（續住）`,
+        place: hotelSunshineTakamatsu,
+        attraction: true,
+        m: "返回ホテルサンシャイン高松休息。",
+        links: [
+          ["飯店官網", hotelSunshineTakamatsu.website],
+          ["導航", G(hotelSunshineTakamatsu.coordinates.join(","))],
+        ],
+      },
     ],
     tip: "佛生山溫泉固定週二公休，12/24（四）正常營業。從瓦町搭琴電琴平線會經過栗林公園站再到佛生山站，若想先回飯店放東西再去泡湯也很順路。",
     route: D(
@@ -971,7 +1003,16 @@ export const days: Day[] = [
     sub: "高松港往返宮浦港（一般渡輪大人單程 ¥680／來回 ¥1,360）收直島井蓋與地中美術館；回高松後搭 16:10 渡輪至土庄港，再轉飯店預約免費接駁車或橄欖巴士入住。",
     stops: [
       {
-        title: "退房寄放行李 → 高松港 → 宮浦港",
+        title: `${hotelSunshineTakamatsu.name}（退房出發）`,
+        place: hotelSunshineTakamatsu,
+        m: "早上退房出發，搭琴電或 JR 前往高松港／JR 高松站寄放行李。",
+        links: [
+          ["飯店官網", hotelSunshineTakamatsu.website],
+          ["導航", G(hotelSunshineTakamatsu.coordinates.join(","))],
+        ],
+      },
+      {
+        title: "高松港寄放行李 → 宮浦港",
         m: "退房後將行李寄放於高松港碼頭或 JR 高松站置物櫃（亦可隨身帶往直島）。搭 08:12 普通渡輪、09:02 到宮浦港（大人單程 ¥680、來回 ¥1,360；船票先到先得，提早到港）。高速船單程 ¥1,590 但班次極少，本行程全程搭一般渡輪。",
         links: [["四國汽船｜高松—宮浦時刻與票價", naoshimaFerry]],
       },
@@ -1017,6 +1058,15 @@ export const days: Day[] = [
     cyclingTrack: shodoshimaNorthAndEast,
     stops: [
       {
+        title: `${bayResortShodoshima.name}（出發）`,
+        place: bayResortShodoshima,
+        m: "從ベイリゾートホテル小豆島出發，前往土庄港或周邊站點租借 HELLO CYCLING 展開環島。",
+        links: [
+          ["飯店官網與接駁", bayResortShodoshima.website],
+          ["導航", G(bayResortShodoshima.coordinates.join(","))],
+        ],
+      },
+      {
         title: "土庄港借 HELLO CYCLING 出發",
         m: "建議 08:30 左右在土庄港渡輪站入口或周邊站點以 HELLO CYCLING App 租借滿電電輔車（12 小時上限約 ¥2,000），沿 KG-2 北岸主線往大坂城殘石方向出發。",
         place: tonoshoPort,
@@ -1045,16 +1095,6 @@ export const days: Day[] = [
         ],
       },
       {
-        title: `${bayResortShodoshima.name}（還車並續住）`,
-        m: "目標 16:00 前抵達。於坂手港或苗羽周邊站點歸還 HELLO CYCLING（確認 App 顯示返還完成，免計隔夜費），返回飯店休息。",
-        place: bayResortShodoshima,
-        attraction: true,
-        links: [
-          ["飯店官網與接駁", bayResortShodoshima.website],
-          ["導航", G(bayResortShodoshima.coordinates.join(","))],
-        ],
-      },
-      {
         title: kankakei.name,
         place: kankakei,
         attraction: true,
@@ -1064,6 +1104,16 @@ export const days: Day[] = [
           ["導航", G(kankakei.coordinates.join(","))],
         ],
         optional: true,
+      },
+      {
+        title: `${bayResortShodoshima.name}（還車並續住）`,
+        m: "目標 16:00 前抵達。於坂手港或苗羽周邊站點歸還 HELLO CYCLING（確認 App 顯示返還完成，免計隔夜費），返回飯店休息。",
+        place: bayResortShodoshima,
+        attraction: true,
+        links: [
+          ["飯店官網與接駁", bayResortShodoshima.website],
+          ["導航", G(bayResortShodoshima.coordinates.join(","))],
+        ],
       },
     ],
     tip: "使用 HELLO CYCLING 前請先在 App 確認目的地站點可還車空位；若預報強風或持續降雨，可隨時改搭島內巴士走南岸。",
@@ -1076,6 +1126,15 @@ export const days: Day[] = [
     sub: `KG-2 主線約 ${shodoshimaSouthAndWestKm} 公里，最高海拔約 ${shodoshimaSouthAndWestMaxElevation} 公尺。沿南岸與西岸回土庄港還車、吃午餐，午後搭船回高松再搭 JR 往琴平。`,
     cyclingTrack: shodoshimaSouthAndWest,
     stops: [
+      {
+        title: `${bayResortShodoshima.name}（退房出發）`,
+        place: bayResortShodoshima,
+        m: "早上退房出發，於坂手／苗羽站點租借滿電 HELLO CYCLING 展開南岸與西岸行程。",
+        links: [
+          ["飯店官網與接駁", bayResortShodoshima.website],
+          ["導航", G(bayResortShodoshima.coordinates.join(","))],
+        ],
+      },
       {
         title: "醬油之鄉・馬爾金醬油紀念館",
         m: "早上從坂手／苗羽站點借滿電 HELLO CYCLING，沿灣岸往草壁途中參觀醬油工廠舊倉庫。紀念館 09:00 開館，已公告 12/29 起跨年休館，12/27 正常開館。",
@@ -1128,9 +1187,10 @@ export const days: Day[] = [
         ],
       },
       {
-        title: "高松 → JR 琴平站附近入住",
-        m: "回到高松港後步行至 JR 高松站，搭 JR 土讚線（約 50–60 分鐘）直達 JR 琴平站，傍晚即可輕鬆入住車站附近。D5–D9 連住琴平 5 晚，接下來不用再換飯店。",
-        place: kotohiraAirportBusStop,
+        title: `高松 → ${kotohiraHotelTbd.name}（入住）`,
+        m: "回到高松港後步行至 JR 高松站，搭 JR 土讚線（約 50–60 分鐘）直達 JR 琴平站，傍晚入住車站附近。12/27–1/1 連住琴平 5 晚。",
+        place: kotohiraHotelTbd,
+        attraction: true,
         links: [
           [
             "JR 四國時刻表",
@@ -1148,6 +1208,11 @@ export const days: Day[] = [
     h: "平日班表攻克粟島，順收觀音寺",
     sub: "從 JR 琴平出發至多度津轉車往 JR 詫間，接社區巴士與渡輪去粟島；回本島後搭 JR 到觀音寺，再回琴平。",
     stops: [
+      {
+        title: `${kotohiraHotelTbd.name}（出發）`,
+        place: kotohiraHotelTbd,
+        m: "從 JR 琴平站附近飯店出發前往搭車。",
+      },
       {
         title: "JR 琴平 → JR 詫間 → 須田港",
         m: "12/28（一）仍為平日班表，避開 12/30–31 年末減班。從 JR 琴平搭 JR 經多度津轉車到 JR 詫間，轉社區巴士至須田港；先確認去回船與巴士銜接。",
@@ -1216,6 +1281,12 @@ export const days: Day[] = [
         ],
         optional: true,
       },
+      {
+        title: `${kotohiraHotelTbd.name}（續住）`,
+        place: kotohiraHotelTbd,
+        attraction: true,
+        m: "搭 JR 經多度津返回 JR 琴平站附近飯店休息。",
+      },
     ],
     tip: "住琴平往返西讚車程比住高松省不少。排在 12/28 週一若遇停航，還有 12/29 可以微調補去。",
     field:
@@ -1229,6 +1300,11 @@ export const days: Day[] = [
     h: "順遊善通寺名店、多度津與丸龜城",
     sub: "從 JR 琴平搭 JR 一站到善通寺逛大寺與名店，下午順路收多度津與丸龜，最後回琴平。",
     stops: [
+      {
+        title: `${kotohiraHotelTbd.name}（出發）`,
+        place: kotohiraHotelTbd,
+        m: "從 JR 琴平站附近飯店出發前往搭車。",
+      },
       {
         title: "JR 琴平 → JR 善通寺",
         m: "從 JR 琴平搭車約 6 分鐘就到 JR 善通寺。井蓋從車站步行約 18 分鐘；原市民巴士已於 2024 年 3 月底廢止。",
@@ -1296,6 +1372,12 @@ export const days: Day[] = [
         ],
         optional: true,
       },
+      {
+        title: `${kotohiraHotelTbd.name}（續住）`,
+        place: kotohiraHotelTbd,
+        attraction: true,
+        m: "搭 JR 返回 JR 琴平站附近飯店休息。",
+      },
     ],
     tip: "善通寺、多度津、丸龜都在同一條鐵道軸線上且離琴平很近，節奏輕鬆。",
     route: D("JR琴平站", "JR丸龜站", "總本山善通寺|JR多度津站|丸龜城"),
@@ -1307,6 +1389,11 @@ export const days: Day[] = [
     h: "上午滿濃與綾川，下午白天先逛金刀比羅宮",
     sub: "從琴平往返滿濃後，搭琴電琴平線到綾川收兩面井蓋；下午回琴平收井蓋，趁白天先逛金刀比羅宮表參道與御本宮。",
     stops: [
+      {
+        title: `${kotohiraHotelTbd.name}（出發）`,
+        place: kotohiraHotelTbd,
+        m: "上午於琴平飯店會合預約計程車出發。",
+      },
       {
         lid: "manno",
         m: "上午從琴平搭事先預約的往返計程車到かりんの丘公園收井蓋，再回到琴平。",
@@ -1354,6 +1441,12 @@ export const days: Day[] = [
         ],
         optional: true,
       },
+      {
+        title: `${kotohiraHotelTbd.name}（續住）`,
+        place: kotohiraHotelTbd,
+        attraction: true,
+        m: "步行返回 JR 琴平站附近飯店休息。",
+      },
     ],
     tip: "白天先走過金刀比羅宮與表參道，除了能看清石階動線與白天開門的土產店、寶物館，12/31 跨年夜也更輕鬆。",
     route: D("琴電琴平站", "金刀比羅宮", "ヤドン公園|道の駅滝宮"),
@@ -1365,6 +1458,11 @@ export const days: Day[] = [
     h: "白天輕鬆逛水族館與坂出，晚上金刀比羅宮跨年",
     sub: "白天只排宇多津與坂出保留體力，下午回 JR 琴平住宿休息吃晚餐，跨年前輕裝步行上金刀比羅宮參拜。",
     stops: [
+      {
+        title: `${kotohiraHotelTbd.name}（出發）`,
+        place: kotohiraHotelTbd,
+        m: "從 JR 琴平站附近飯店出發，搭 JR 前往宇多津。",
+      },
       {
         lid: "utazu",
         m: "從 JR 琴平搭 JR 到 JR 宇多津站，由北口步行到臨海公園，先收井蓋再進水族館。海ホタル室內設施跨年休館。",
@@ -1423,7 +1521,7 @@ export const days: Day[] = [
       },
       {
         title: "金刀比羅宮跨年參拜",
-        m: "深夜從表參道輕裝走 785 階到御本宮，為人潮與排隊預留時間。神社已公告 12/31 除夜祭，跨夜開門時段請查本屆公告。初詣後步行回 JR 琴平站附近住宿。",
+        m: "深夜從表參道輕裝走 785 階到御本宮，為人潮與排隊預留時間。神社已公告 12/31 除夜祭，跨夜開門時段請查本屆公告。",
         place: kotohiragu,
         attraction: true,
         links: [
@@ -1434,6 +1532,12 @@ export const days: Day[] = [
           ],
           ["JR 四國初詣臨時列車", konpiraNewYearTrain],
         ],
+      },
+      {
+        title: `${kotohiraHotelTbd.name}（跨年後返回）`,
+        place: kotohiraHotelTbd,
+        attraction: true,
+        m: "初詣結束後步行返回 JR 琴平站附近飯店休息。",
       },
     ],
     tip: "收完坂出即達成 18 面全制霸！跨年夜氣溫偏低且石階易擁擠，務必穿防滑好走的鞋與保暖衣物。",
@@ -1451,8 +1555,13 @@ export const days: Day[] = [
     sub: `日本時間 ${bookedTrip.takeoffTime} 從高松機場起飛。主方案搭 09:45 琴空巴士，10:36 抵達航廈，預留約 2 小時 44 分辦理報到。`,
     stops: [
       {
-        title: "退房與提早至 JR 琴平站前排隊",
-        m: "建議 09:20–09:30 前完成退房並步行抵達 JR 琴平站前巴士站牌。琴空巴士個人搭乘不需預約、全席自由座，元旦初詣人潮較多建議提早排隊。",
+        title: `${kotohiraHotelTbd.name}（退房出發）`,
+        place: kotohiraHotelTbd,
+        m: "建議 09:20–09:30 前完成退房，步行抵達 JR 琴平站前巴士站牌排隊。",
+      },
+      {
+        title: "JR 琴平站前巴士站牌排隊",
+        m: "琴空巴士個人搭乘不需預約、全席自由座，元旦初詣人潮較多建議提早排隊。",
         place: kotohiraAirportBusStop,
       },
       {
