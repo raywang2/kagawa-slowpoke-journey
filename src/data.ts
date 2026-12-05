@@ -497,15 +497,42 @@ const shidoji: ItineraryPlace = {
   badge: spotBadge,
 };
 
+const takamatsuPort: ItineraryPlace = {
+  name: "高松港",
+  address: "香川県高松市サンポート1-1",
+  location: "直島・小豆島渡輪乘船處（JR 高松站步行約 5 分）",
+  coordinates: [34.3536, 134.0487],
+  website: "https://www.shikokuferry.com/route2",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Sunport-Takamatsu01s3200.jpg/500px-Sunport-Takamatsu01s3200.jpg",
+  description:
+    "【往直島・宮浦港 一般渡輪（50 分・單程 ¥680／來回 ¥1,360）】08:12、10:14、12:40、15:35、18:05\n【往小豆島・土庄港 一般渡輪（60 分・單程 ¥700／星宇贈券適用）】06:25、07:20、08:02、09:00、10:00、10:40、11:35、12:45、13:40、（15:10 平日危險品不可搭）、16:10、17:20、17:50、18:50、20:20",
+  badge: portBadge,
+};
+
+const miyanouraPort: ItineraryPlace = {
+  name: "宮浦港（直島）",
+  address: "香川県香川郡直島町宮ノ浦",
+  location: "直島玄關港・往返高松港渡輪碼頭",
+  coordinates: [34.4563, 133.9752],
+  website: "https://shikokukisen.com/takamatsu-miyanoura/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Naoshima_Pavilion_2.jpg/500px-Naoshima_Pavilion_2.jpg",
+  description:
+    "【回高松港 一般渡輪（60 分・單程 ¥680）】07:00、09:07、11:30、14:20、17:00（高速船僅 06:45、08:40、19:45）。出碼頭旁即直島 Pavilion 與人孔蓋。",
+  badge: portBadge,
+};
+
 const tonoshoPort: ItineraryPlace = {
-  name: "土庄港",
+  name: "土庄港（小豆島）",
   address: "香川県小豆郡土庄町甲6194-10",
-  location: "小豆島渡輪進出港・環島起終點",
+  location: "小豆島渡輪進出港・HELLO CYCLING 密集區",
   coordinates: [34.4892, 134.1719],
   website: "https://www.shikokuferry.com/route2",
   photo:
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Tonosho_port02s3200.jpg/330px-Tonosho_port02s3200.jpg",
-  description: "往返高松港的一般渡輪碼頭，單車可隨船上下。",
+  description:
+    "【回高松港 一般渡輪（60 分・單程 ¥700／星宇贈券適用）】06:36、07:35、08:35、09:25、10:20、11:25、12:20、13:55、14:45、15:45、16:30、17:30、18:40、19:30、20:10。可轉乘飯店預約免費接駁巴士或小豆島橄欖巴士。",
   badge: portBadge,
 };
 
@@ -561,12 +588,13 @@ const olivePark: ItineraryPlace = {
 const sudaPort: ItineraryPlace = {
   name: "須田港",
   address: "香川県三豊市詫間町須田",
-  location: "粟島汽船乘船處",
+  location: "粟島汽船乘船處（往返粟島約 15 分）",
   coordinates: [34.234, 133.652],
   website: "https://www.city.mitoyo.lg.jp/bunka/jikoku/5332.html",
   photo:
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Awashima_Kagawa.jpg/500px-Awashima_Kagawa.jpg",
-  description: "由 JR 詫間站搭社區巴士抵達，轉乘渡輪前往粟島。",
+  description:
+    "由 JR 詫間站搭三豐市社區巴士（詫間線）抵達，轉乘粟島汽船渡輪往返粟島（單程約 15 分，現金購票；出發前查官方當日時刻表）。",
   badge: portBadge,
 };
 
@@ -1012,8 +1040,17 @@ export const days: Day[] = [
         ],
       },
       {
-        title: "高松港寄放行李 → 宮浦港",
-        m: "退房後將行李寄放於高松港碼頭或 JR 高松站置物櫃（亦可隨身帶往直島）。搭 08:12 普通渡輪、09:02 到宮浦港（大人單程 ¥680、來回 ¥1,360；船票先到先得，提早到港）。高速船單程 ¥1,590 但班次極少，本行程全程搭一般渡輪。",
+        title: "高松港（寄放行李・08:12 往直島）",
+        place: takamatsuPort,
+        attraction: true,
+        m: "將大行李寄放於高松港碼頭或 JR 高松站置物櫃。搭 08:12 四國汽船一般渡輪（09:02 到宮浦港；大人單程 ¥680、來回 ¥1,360，船票先到先得提早到港）。高速船單程 ¥1,590 且班次極少，全程搭一般渡輪。",
+        links: [["四國汽船｜高松—宮浦時刻與票價", naoshimaFerry]],
+      },
+      {
+        title: miyanouraPort.name,
+        place: miyanouraPort,
+        attraction: true,
+        m: "09:02 抵達宮浦港；回程搭 14:20 一般渡輪（15:20 回高松港；其餘班次 11:30、17:00）。",
         links: [["四國汽船｜高松—宮浦時刻與票價", naoshimaFerry]],
       },
       {
@@ -1031,17 +1068,24 @@ export const days: Day[] = [
         links: [["直島交通", "https://naoshima.net/ja/planning/"]],
       },
       {
-        title: "宮浦港 → 高松港（領取寄放行李）",
-        m: "搭 14:20 一般渡輪，15:20 回到高松港（高速船回程僅 06:45、08:40、19:45 不適用）。下船後取回置物櫃行李，步行至小豆島渡輪乘船處，緩衝約 50 分鐘很充裕。",
-        links: [["四國汽船｜高松—宮浦時刻與票價", naoshimaFerry]],
+        title: "高松港（15:20 返抵領行李・16:10 往土庄）",
+        place: takamatsuPort,
+        m: "14:20 宮浦港開船 → 15:20 回到高松港。取回寄放行李後步行至小豆島渡輪碼頭，搭 16:10 一般渡輪往土庄港（17:10 到，使用星宇贈券；平日 15:10 為危險品班次不可搭，備案 17:20）。",
+        links: [["小豆島渡輪時刻與票價", tonoshoFerry]],
       },
       {
-        title: `高松港 → 土庄港 → ${bayResortShodoshima.name}`,
-        m: "搭 16:10 一般渡輪，17:10 抵達土庄港（大人單程原價 ¥700；本行程使用星宇贈券）。下船後搭飯店免費接駁巴士（須於 12/24 18:00 前預約）或小豆島橄欖巴士至「ベイリゾートホテル前」下車入住，12/25–27 連住兩晚。",
+        title: `${tonoshoPort.name}（17:10 抵達）`,
+        place: tonoshoPort,
+        attraction: true,
+        m: "17:10 抵達土庄港，轉乘事先預約的飯店免費接駁巴士（須於 12/24 18:00 前預約）或小豆島橄欖巴士（坂手線／南廻り福田線）往「ベイリゾートホテル前」。",
+        links: [["官方渡輪時刻與票價", tonoshoFerry]],
+      },
+      {
+        title: `${bayResortShodoshima.name}（入住）`,
+        m: "12/25–12/27 連住ベイリゾートホテル小豆島兩晚，隔天不需攜帶大行李即可輕裝環島。",
         place: bayResortShodoshima,
         attraction: true,
         links: [
-          ["官方渡輪時刻與票價", tonoshoFerry],
           ["飯店官網與接駁", bayResortShodoshima.website],
           ["導航", G(bayResortShodoshima.coordinates.join(","))],
         ],
@@ -1050,26 +1094,17 @@ export const days: Day[] = [
     tip: "平日高松 15:10 往土庄為危險品指定班次不可搭乘，16:10 是最順的銜接班次（備案 17:20）。不需在高松租車，轉船節奏輕鬆許多。",
   },
   {
-    t: "小豆島環島① 北岸與東岸",
-    bike: "使用 HELLO CYCLING App 租借島上電輔車（小豆島參考費率：¥200／15 分鐘、12 小時上限 ¥2,000，以 App 顯示為準）。沿線大坂城殘石、大部港、福田港與坂手皆有站點，可中途換電並於晚間還車。",
+    t: "小豆島環島① 東岸與北岸",
+    bike: "直接從飯店周邊站點借 HELLO CYCLING 逆時針輕裝出發（不帶大行李！12 小時上限 ¥2,000），沿線福田港、大部港、大坂城殘石與土庄港皆有站點可換電，騎到土庄港還車後搭飯店免費接駁車或公車回飯店。",
     night: "ベイリゾートホテル小豆島",
-    h: "土庄港 → 大坂城殘石 → 福田 → 坂手",
-    sub: `從土庄港借 HELLO CYCLING 沿 KG-2 北岸與東岸騎到坂手／古江，主線約 ${shodoshimaNorthAndEastKm} 公里，最高海拔約 ${shodoshimaNorthAndEastMaxElevation} 公尺。`,
+    h: "古江／坂手 → 福田港 → 大坂城殘石 → 土庄港（接駁回飯店）",
+    sub: `因連住ベイリゾートホテル小豆島兩晚，今天免扛行李直接從坂手／古江逆時針騎東岸與北岸到土庄港（KG-2 主線約 ${shodoshimaNorthAndEastKm} 公里，最高海拔約 ${shodoshimaNorthAndEastMaxElevation} 公尺），還車後搭接駁車或橄欖巴士輕鬆回飯店。`,
     cyclingTrack: shodoshimaNorthAndEast,
     stops: [
       {
-        title: `${bayResortShodoshima.name}（出發）`,
+        title: `${bayResortShodoshima.name}（輕裝出發）`,
         place: bayResortShodoshima,
-        m: "從ベイリゾートホテル小豆島出發，前往土庄港或周邊站點租借 HELLO CYCLING 展開環島。",
-        links: [
-          ["飯店官網與接駁", bayResortShodoshima.website],
-          ["導航", G(bayResortShodoshima.coordinates.join(","))],
-        ],
-      },
-      {
-        title: "土庄港借 HELLO CYCLING 出發",
-        m: "建議 08:30 左右在土庄港渡輪站入口或周邊站點以 HELLO CYCLING App 租借滿電電輔車（12 小時上限約 ¥2,000），沿 KG-2 北岸主線往大坂城殘石方向出發。",
-        place: tonoshoPort,
+        m: "大行李留置飯店，建議 08:30 於坂手港／苗羽周邊站點用 HELLO CYCLING 租滿電電輔車（12 小時上限約 ¥2,000），逆時針沿東岸往福田港出發。",
         links: [
           ["HELLO CYCLING 香川站點", helloCyclingKagawa],
           ["官方環島路線", shodoshimaCycling],
@@ -1077,21 +1112,31 @@ export const days: Day[] = [
         ],
       },
       {
-        title: "大坂城殘石記念公園",
-        m: "沿北岸騎到公園，看大阪城築城留下的採石遺跡，在此休息補水；園區亦有 HELLO CYCLING 站點可依電量調整。",
-        place: osakaCastleStonePark,
-        attraction: true,
-        links: [["導航", G("道の駅 大坂城残石記念公園")]],
-      },
-      {
         title: "福田海岸・福田港",
-        m: "經大部到福田，短停看海與午餐補給，再依官方 GPX 騎東岸到坂手。福田港與大部港皆有 HELLO CYCLING 站點，可確認電量必要時換車。",
+        m: "沿東岸騎抵東北岸福田港，短停看海與午餐補給；福田港與大部港皆有 HELLO CYCLING 站點，可依電量換車。",
         place: fukudaPort,
         attraction: "福田海岸・福田港",
         links: [
           ["導航", G("小豆島 福田港")],
           ["官方環島路線", shodoshimaCycling],
           ["下載完整 KG-2 GPX", shodoshimaGpx],
+        ],
+      },
+      {
+        title: "大坂城殘石記念公園",
+        m: "經大部沿北岸騎到公園，看大阪城築城留下的採石遺跡並休息補水；園區亦有 HELLO CYCLING 站點。",
+        place: osakaCastleStonePark,
+        attraction: true,
+        links: [["導航", G("道の駅 大坂城残石記念公園")]],
+      },
+      {
+        title: `${tonoshoPort.name}（還車搭接駁回飯店）`,
+        place: tonoshoPort,
+        attraction: true,
+        m: "目標 15:30–16:00 抵達土庄港站點歸還 HELLO CYCLING（確認 App 顯示返還完成），接著搭預約好的飯店免費接駁車或小豆島橄欖巴士（約 35 分）回ベイリゾートホテル小豆島。",
+        links: [
+          ["飯店官網與接駁", bayResortShodoshima.website],
+          ["HELLO CYCLING 香川站點", helloCyclingKagawa],
         ],
       },
       {
@@ -1106,8 +1151,8 @@ export const days: Day[] = [
         optional: true,
       },
       {
-        title: `${bayResortShodoshima.name}（還車並續住）`,
-        m: "目標 16:00 前抵達。於坂手港或苗羽周邊站點歸還 HELLO CYCLING（確認 App 顯示返還完成，免計隔夜費），返回飯店休息。",
+        title: `${bayResortShodoshima.name}（續住）`,
+        m: "返回ベイリゾートホテル小豆島泡湯吃晚餐。",
         place: bayResortShodoshima,
         attraction: true,
         links: [
@@ -1116,7 +1161,7 @@ export const days: Day[] = [
         ],
       },
     ],
-    tip: "使用 HELLO CYCLING 前請先在 App 確認目的地站點可還車空位；若預報強風或持續降雨，可隨時改搭島內巴士走南岸。",
+    tip: "逆時針從飯店出發免去早上搭車到土庄的時間，也不必背大行李騎 54.7 km；記得前一天預約下午土庄港回飯店的免費接駁車。",
   },
   {
     t: "小豆島環島② 南岸與西岸 → 琴平",
@@ -1177,9 +1222,10 @@ export const days: Day[] = [
         optional: true,
       },
       {
-        title: "土庄港 → 高松港（午餐後離島）",
-        m: "吃完午餐後搭 13:55（14:55 到高松）或 14:45（15:45 到高松）一般渡輪回高松港（大人單程原價 ¥700；本行程使用星宇贈券回程，無須再繞去還車）。",
+        title: `${tonoshoPort.name}（13:55 或 14:45 往高松）`,
+        m: "吃完午餐後搭 13:55（14:55 到高松）或 14:45（15:45 到高松）一般渡輪回高松港（大人單程原價 ¥700；本行程使用星宇贈券回程；備案 15:45→16:45）。",
         place: tonoshoPort,
+        attraction: true,
         links: [
           ["官方渡輪時刻與票價", tonoshoFerry],
           ["官方環島路線", shodoshimaCycling],
@@ -1187,16 +1233,22 @@ export const days: Day[] = [
         ],
       },
       {
-        title: `高松 → ${kotohiraHotelTbd.name}（入住）`,
-        m: "回到高松港後步行至 JR 高松站，搭 JR 土讚線（約 50–60 分鐘）直達 JR 琴平站，傍晚入住車站附近。12/27–1/1 連住琴平 5 晚。",
-        place: kotohiraHotelTbd,
+        title: `${takamatsuPort.name}（轉乘 JR 往琴平）`,
+        place: takamatsuPort,
         attraction: true,
+        m: "抵達高松港後步行約 5 分鐘至 JR 高松站，搭 JR 土讚線（快速 Sunport／普通約 55–65 分，¥970）直達 JR 琴平站。",
         links: [
           [
             "JR 四國時刻表",
             "https://www.jr-shikoku.co.jp/01_trainbus/jikoku/index.html",
           ],
         ],
+      },
+      {
+        title: `${kotohiraHotelTbd.name}（入住）`,
+        m: "抵達 JR 琴平站後入住車站附近，12/27–1/1 連住琴平 5 晚。",
+        place: kotohiraHotelTbd,
+        attraction: true,
       },
     ],
     tip: "午餐後離島時間非常充裕，不用趕租車店打烊；若想更早到琴平休息，也可搭 13:55 船班，16:30 前就能抵達琴平。",
@@ -1217,6 +1269,7 @@ export const days: Day[] = [
         title: "JR 琴平 → JR 詫間 → 須田港",
         m: "12/28（一）仍為平日班表，避開 12/30–31 年末減班。從 JR 琴平搭 JR 經多度津轉車到 JR 詫間，轉社區巴士至須田港；先確認去回船與巴士銜接。",
         place: sudaPort,
+        attraction: true,
         links: [
           [
             "社區巴士",
