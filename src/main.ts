@@ -116,6 +116,12 @@ function openAttractionDialog(day: number, date: string, stop: Stop) {
     lidPill.textContent = "人孔蓋";
     attractionDialogMeta.append(lidPill);
   }
+  if (place?.badge.className === "hotel-badge") {
+    const hotelPill = document.createElement("span");
+    hotelPill.className = "dialog-pill is-hotel";
+    hotelPill.textContent = "飯店";
+    attractionDialogMeta.append(hotelPill);
+  }
   if (stop.optional) {
     const backupPill = document.createElement("span");
     backupPill.className = "dialog-pill is-backup";
@@ -208,7 +214,8 @@ function addAttractionDay(day: number, date: string, stops: Stop[]) {
       location.textContent = lid.loc;
       label.append(location);
     }
-    if (lid || stop.optional) {
+    const isHotel = stop.place?.badge.className === "hotel-badge";
+    if (lid || isHotel || stop.optional) {
       const tags = document.createElement("span");
       tags.className = "overview-tags";
       if (lid) {
@@ -216,6 +223,12 @@ function addAttractionDay(day: number, date: string, stops: Stop[]) {
         badge.className = "overview-lid-badge";
         badge.textContent = "人孔蓋";
         tags.append(badge);
+      }
+      if (isHotel) {
+        const hotel = document.createElement("small");
+        hotel.className = "overview-hotel-badge";
+        hotel.textContent = "飯店";
+        tags.append(hotel);
       }
       if (stop.optional) {
         const optional = document.createElement("small");
@@ -272,10 +285,14 @@ days.forEach((d, idx) => {
         )
         .join("");
       const allLinks = mapBtn + links;
+      const hotelTag =
+        s.place?.badge.className === "hotel-badge"
+          ? `<span class="stop-hotel-badge">飯店</span>`
+          : "";
       const backupTag = s.optional
         ? `<span class="stop-backup-badge">備選</span>`
         : "";
-      const text = `<div class="stop-title">${s.title}${backupTag}</div><div class="meta">${s.m || ""}</div>${allLinks ? `<div class="links">${allLinks}</div>` : ""}`;
+      const text = `<div class="stop-title">${s.title}${hotelTag}${backupTag}</div><div class="meta">${s.m || ""}</div>${allLinks ? `<div class="links">${allLinks}</div>` : ""}`;
       body = s.place?.photo
         ? `<div class="stop-with-photo"><img class="stop-thumb" loading="lazy" src="${s.place.photo}" alt="${s.place.name}"><div>${text}</div></div>`
         : text;

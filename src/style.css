@@ -751,11 +751,18 @@ main {
   background: #e8eef9;
   color: var(--blue);
 }
+.overview-tags .overview-hotel-badge,
+.stop-hotel-badge,
+.dialog-pill.is-hotel {
+  background: #f3eaf9;
+  color: #6b3b8f;
+}
 .overview-tags .overview-backup-badge,
 .stop-backup-badge {
   background: #fff0e0;
   color: #9a4d12;
 }
+.stop-hotel-badge,
 .stop-backup-badge {
   display: inline-block;
   margin-left: 6px;

@@ -758,6 +758,7 @@ export const days: Day[] = [
       {
         title: hotelSunshineTakamatsu.name,
         place: hotelSunshineTakamatsu,
+        attraction: true,
         m: "先放行李入住（JR 栗林站步行約 1 分鐘、步行約 12 分鐘可達栗林公園）。",
         links: [
           ["飯店官網", hotelSunshineTakamatsu.website],
@@ -914,6 +915,7 @@ export const days: Day[] = [
       {
         title: `${hotelSunshineTakamatsu.name}（續住）`,
         place: hotelSunshineTakamatsu,
+        attraction: true,
         m: "返回ホテルサンシャイン高松休息。",
         links: [
           ["飯店官網", hotelSunshineTakamatsu.website],
@@ -996,6 +998,7 @@ export const days: Day[] = [
         title: `高松港 → 土庄港 → ${bayResortShodoshima.name}`,
         m: "搭 16:10 一般渡輪，17:10 抵達土庄港（大人單程原價 ¥700；本行程使用星宇贈券）。下船後搭飯店免費接駁巴士（須於 12/24 18:00 前預約）或小豆島橄欖巴士至「ベイリゾートホテル前」下車入住，12/25–27 連住兩晚。",
         place: bayResortShodoshima,
+        attraction: true,
         links: [
           ["官方渡輪時刻與票價", tonoshoFerry],
           ["飯店官網與接駁", bayResortShodoshima.website],
@@ -1045,6 +1048,7 @@ export const days: Day[] = [
         title: `${bayResortShodoshima.name}（還車並續住）`,
         m: "目標 16:00 前抵達。於坂手港或苗羽周邊站點歸還 HELLO CYCLING（確認 App 顯示返還完成，免計隔夜費），返回飯店休息。",
         place: bayResortShodoshima,
+        attraction: true,
         links: [
           ["飯店官網與接駁", bayResortShodoshima.website],
           ["導航", G(bayResortShodoshima.coordinates.join(","))],
