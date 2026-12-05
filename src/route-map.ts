@@ -18,6 +18,7 @@ import {
   slowpokePost,
   shodoshimaGpx,
   G,
+  getPhotoAttribution,
   type LidId,
   type ItineraryPlace,
   type PlaceBadge,
@@ -193,7 +194,10 @@ export function createRouteMap(
       photo.src = pokemonCenter.photo;
       photo.alt = pokemonCenter.name;
       photo.loading = "lazy";
-      popup.append(photo);
+      popup.append(
+        photo,
+        createPhotoCredit(pokemonCenter.photo, pokemonCenter.website),
+      );
     }
     const heading = document.createElement("strong");
     heading.textContent = pokemonCenter.name;
@@ -237,6 +241,14 @@ export function createRouteMap(
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     return link;
+  }
+
+  function createPhotoCredit(photoUrl: string, fallbackWebsite?: string) {
+    const credit = getPhotoAttribution(photoUrl, fallbackWebsite);
+    const p = document.createElement("p");
+    p.className = "photo-credit";
+    p.append("圖片來源：", externalLink(`${credit.label} ↗`, credit.url));
+    return p;
   }
 
   const bikeIcon = L.divIcon({
@@ -390,7 +402,7 @@ export function createRouteMap(
       photo.src = place.photo;
       photo.alt = place.name;
       photo.loading = "lazy";
-      popup.append(photo);
+      popup.append(photo, createPhotoCredit(place.photo, place.website));
     }
     const heading = document.createElement("strong");
     heading.textContent = place.name;
@@ -648,7 +660,15 @@ export function createRouteMap(
       const position = document.createElement("p");
       position.className = "map-popup-position";
       position.textContent = `人孔蓋座標：${lid.c}`;
-      popup.append(photo, heading, description, position, link, dayButton);
+      popup.append(
+        photo,
+        createPhotoCredit(imgBase + lid.img),
+        heading,
+        description,
+        position,
+        link,
+        dayButton,
+      );
       marker.bindPopup(popup);
       markerById.set(point.id, marker);
       return { marker, lid, done, label };

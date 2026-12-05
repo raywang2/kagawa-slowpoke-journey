@@ -7,6 +7,7 @@ import {
   lids,
   imgBase,
   G,
+  getPhotoAttribution,
   getStopAttractionName,
   prepItems,
   savedAttractions,
@@ -73,6 +74,9 @@ const attractionDialogPhoto = requiredElement(
   "#attractionDialogPhoto",
   HTMLImageElement,
 );
+const attractionDialogPhotoCredit = requiredElement(
+  "#attractionDialogPhotoCredit",
+);
 const attractionDialogMeta = requiredElement("#attractionDialogMeta");
 const attractionDialogTitle = requiredElement("#attractionDialogTitle");
 const attractionDialogAddress = requiredElement("#attractionDialogAddress");
@@ -100,9 +104,14 @@ function openAttractionDialog(day: number, date: string, stop: Stop) {
       !place?.photo && Boolean(lid),
     );
     attractionDialogPhoto.hidden = false;
+    const credit = getPhotoAttribution(photo, place?.website);
+    attractionDialogPhotoCredit.innerHTML = `圖片來源：<a href="${credit.url}" target="_blank" rel="noopener noreferrer">${credit.label} ↗</a>`;
+    attractionDialogPhotoCredit.hidden = false;
   } else {
     attractionDialogPhoto.hidden = true;
     attractionDialogPhoto.removeAttribute("src");
+    attractionDialogPhotoCredit.hidden = true;
+    attractionDialogPhotoCredit.replaceChildren();
   }
 
   attractionDialogMeta.replaceChildren();
@@ -310,9 +319,12 @@ days.forEach((d, idx) => {
         ? `<span class="stop-backup-badge">備選</span>`
         : "";
       const text = `<div class="stop-title">${s.title}${hotelTag}${portTag}${backupTag}</div><div class="meta">${s.m || ""}</div>${allLinks ? `<div class="links">${allLinks}</div>` : ""}`;
-      body = s.place?.photo
-        ? `<div class="stop-with-photo"><img class="stop-thumb" loading="lazy" src="${s.place.photo}" alt="${s.place.name}"><div>${text}</div></div>`
-        : text;
+      if (s.place?.photo) {
+        const credit = getPhotoAttribution(s.place.photo, s.place.website);
+        body = `<div class="stop-with-photo"><figure class="stop-thumb-figure"><img class="stop-thumb" loading="lazy" src="${s.place.photo}" alt="${s.place.name}"><figcaption class="photo-credit"><a href="${credit.url}" target="_blank" rel="noopener noreferrer" title="圖片來源：${credit.label}">圖源 ↗</a></figcaption></figure><div>${text}</div></div>`;
+      } else {
+        body = text;
+      }
     }
     const hasMarker = Boolean(s.lid || s.place);
     const stopAttrs = hasMarker

@@ -8,6 +8,33 @@ import {
 } from "./shodoshima-route";
 
 export const imgBase = "https://local.pokemon.jp/img/p/manhole/";
+export const manholeOfficialList =
+  "https://local.pokemon.jp/manhole/kagawa.html";
+
+export function getPhotoAttribution(
+  photoUrl: string,
+  fallbackWebsite?: string,
+): { label: string; url: string } {
+  const commonsMatch = photoUrl.match(
+    /\/wikipedia\/commons\/thumb\/[^/]+\/[^/]+\/([^/]+)\//,
+  );
+  if (commonsMatch) {
+    return {
+      label: "Wikimedia Commons",
+      url: `https://commons.wikimedia.org/wiki/File:${commonsMatch[1]}`,
+    };
+  }
+  if (photoUrl.startsWith(imgBase)) {
+    return {
+      label: "Pokémon Local Acts",
+      url: manholeOfficialList,
+    };
+  }
+  return {
+    label: "官方網站",
+    url: fallbackWebsite ?? photoUrl,
+  };
+}
 export const bookedTrip = {
   departure: "2026-12-23",
   arrivalTime: "12:20",
