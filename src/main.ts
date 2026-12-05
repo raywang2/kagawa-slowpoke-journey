@@ -61,6 +61,119 @@ const bookedReturn = formatFullDate(new Date(bookedTrip.returnDate));
 requiredElement("#bookedDates").textContent =
   `機票已訂｜${bookedDeparture} ${bookedTrip.arrivalTime} 抵達高松・${bookedReturn} ${bookedTrip.takeoffTime} 從高松起飛（日本時間）`;
 
+const attractionDialog = requiredElement(
+  "#attractionDialog",
+  HTMLDialogElement,
+);
+const attractionDialogClose = requiredElement(
+  "#attractionDialogClose",
+  HTMLButtonElement,
+);
+const attractionDialogPhoto = requiredElement(
+  "#attractionDialogPhoto",
+  HTMLImageElement,
+);
+const attractionDialogMeta = requiredElement("#attractionDialogMeta");
+const attractionDialogTitle = requiredElement("#attractionDialogTitle");
+const attractionDialogAddress = requiredElement("#attractionDialogAddress");
+const attractionDialogDesc = requiredElement("#attractionDialogDesc");
+const attractionDialogMapBtn = requiredElement(
+  "#attractionDialogMapBtn",
+  HTMLButtonElement,
+);
+const attractionDialogLinks = requiredElement("#attractionDialogLinks");
+let dialogTarget: { day: number; stop: Stop } | null = null;
+
+function openAttractionDialog(day: number, date: string, stop: Stop) {
+  const attractionName = getStopAttractionName(stop);
+  const lid = stop.lid ? lids[stop.lid] : undefined;
+  const place = stop.place;
+  const name = attractionName ?? lid?.n ?? stop.title ?? "";
+  const photo = place?.photo ?? (lid ? imgBase + lid.img : undefined);
+
+  dialogTarget = { day, stop };
+  if (photo) {
+    attractionDialogPhoto.src = photo;
+    attractionDialogPhoto.alt = name;
+    attractionDialogPhoto.classList.toggle(
+      "is-lid-photo",
+      !place?.photo && Boolean(lid),
+    );
+    attractionDialogPhoto.hidden = false;
+  } else {
+    attractionDialogPhoto.hidden = true;
+    attractionDialogPhoto.removeAttribute("src");
+  }
+
+  attractionDialogMeta.replaceChildren();
+  const dayPill = document.createElement("span");
+  dayPill.className = "dialog-pill";
+  dayPill.textContent = `D${day} · ${date}`;
+  attractionDialogMeta.append(dayPill);
+  if (lid) {
+    const lidPill = document.createElement("span");
+    lidPill.className = "dialog-pill is-lid";
+    lidPill.textContent = "人孔蓋";
+    attractionDialogMeta.append(lidPill);
+  }
+  if (stop.optional) {
+    const backupPill = document.createElement("span");
+    backupPill.className = "dialog-pill is-backup";
+    backupPill.textContent = "備選";
+    attractionDialogMeta.append(backupPill);
+  }
+
+  attractionDialogTitle.textContent = name;
+  const addressParts = [place?.location ?? lid?.loc, place?.address].filter(
+    Boolean,
+  );
+  attractionDialogAddress.textContent = addressParts.join("｜");
+  attractionDialogAddress.hidden = !addressParts.length;
+
+  const desc =
+    stop.m && place?.description && stop.m !== place.description
+      ? `${stop.m}\n${place.description}`
+      : stop.m || place?.description || "";
+  attractionDialogDesc.textContent = desc;
+  attractionDialogDesc.hidden = !desc;
+
+  attractionDialogLinks.replaceChildren();
+  const seenUrls = new Set<string>();
+  const addExtLink = (label: string, url: string) => {
+    if (seenUrls.has(url)) return;
+    seenUrls.add(url);
+    const a = document.createElement("a");
+    a.className = "mini";
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.textContent = `${label} ↗`;
+    attractionDialogLinks.append(a);
+  };
+  if (place?.website) addExtLink("官方資訊", place.website);
+  if (place?.ticket) addExtLink(place.ticket[0], place.ticket[1]);
+  for (const [label, url] of stop.links ?? []) addExtLink(label, url);
+  const navUrl =
+    place?.mapUrl ??
+    (place ? G(place.coordinates.join(",")) : lid ? G(lid.c) : undefined);
+  if (navUrl) addExtLink("Google Maps 導航", navUrl);
+
+  attractionDialog.showModal();
+}
+
+attractionDialogClose.addEventListener("click", () => attractionDialog.close());
+attractionDialog.addEventListener("click", (event) => {
+  if (event.target === attractionDialog) attractionDialog.close();
+});
+attractionDialogMapBtn.addEventListener("click", () => {
+  if (!dialogTarget) return;
+  const { day, stop } = dialogTarget;
+  attractionDialog.close();
+  showPage("route", { scroll: false });
+  routeMap.focusAttraction(day, stop);
+  scrollToRouteMap();
+});
+
 function lidHTML(k: LidId, i: number) {
   const x = lids[k];
   return `<div class="lid"><img loading="lazy" src="${imgBase + x.img}" alt="${x.n}寶可夢人孔蓋"><div><div class="lid-name">${x.n}<span class="pill">${i}/18</span></div><div class="meta">${x.loc}</div><div class="links"><button type="button" class="mini stop-map-focus" data-stop-lid="${k}">在地圖定位 📍</button><a class="mini" target="_blank" rel="noopener noreferrer" href="${G(x.c)}">開啟位置 ↗</a></div></div><input type="checkbox" id="lid-${k}" data-lid="${k}" aria-label="標記${x.n}已完成"></div>`;
@@ -114,9 +227,7 @@ function addAttractionDay(day: number, date: string, stops: Stop[]) {
     }
     button.append(label);
     button.addEventListener("click", () => {
-      showPage("route", { scroll: false });
-      routeMap.focusAttraction(day, stop);
-      scrollToRouteMap();
+      openAttractionDialog(day, date, stop);
     });
     item.append(button);
     list.append(item);

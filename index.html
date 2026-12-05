@@ -408,6 +408,50 @@
         <h2 class="section-title" id="attractionsHeading">景點總覽</h2>
         <div class="attraction-days" id="attractionDays"></div>
       </section>
+      <dialog
+        id="attractionDialog"
+        class="attraction-dialog"
+        aria-labelledby="attractionDialogTitle"
+      >
+        <div class="attraction-dialog-body">
+          <button
+            type="button"
+            id="attractionDialogClose"
+            class="attraction-dialog-close"
+            aria-label="關閉景點介紹"
+          >
+            ✕
+          </button>
+          <img
+            id="attractionDialogPhoto"
+            class="attraction-dialog-photo"
+            alt=""
+            hidden
+          />
+          <div class="attraction-dialog-content">
+            <div id="attractionDialogMeta" class="attraction-dialog-meta"></div>
+            <h3 id="attractionDialogTitle"></h3>
+            <p
+              id="attractionDialogAddress"
+              class="attraction-dialog-address"
+            ></p>
+            <p id="attractionDialogDesc" class="attraction-dialog-desc"></p>
+            <div class="attraction-dialog-actions">
+              <button
+                type="button"
+                id="attractionDialogMapBtn"
+                class="btn attraction-dialog-map-btn"
+              >
+                在地圖查看 📍
+              </button>
+              <div
+                id="attractionDialogLinks"
+                class="attraction-dialog-links"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </dialog>
       <section
         class="card noodle-section"
         id="noodles"
