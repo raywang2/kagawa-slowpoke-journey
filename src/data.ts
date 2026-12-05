@@ -49,6 +49,7 @@ export interface ItineraryPlace {
 }
 
 const spotBadge: PlaceBadge = { label: "景", className: "spot-badge" };
+const hotelBadge: PlaceBadge = { label: "宿", className: "hotel-badge" };
 const portBadge: PlaceBadge = { label: "港", className: "transit-badge" };
 const stationBadge: PlaceBadge = { label: "站", className: "transit-badge" };
 const airportBadge: PlaceBadge = { label: "機", className: "transit-badge" };
@@ -181,6 +182,26 @@ const ritsurinGarden: ItineraryPlace = {
   description:
     "國家特別名勝庭園，可用星宇贈券入園。D1 抵達栗林公園前放完行李即可就近散步，12 月開園至 17:00。",
   badge: spotBadge,
+};
+
+const hotelSunshineTakamatsu: ItineraryPlace = {
+  name: "ホテルサンシャイン高松",
+  address: "香川県高松市藤塚町3-17-15",
+  location: "JR 栗林站步行約 1 分鐘",
+  coordinates: [34.332702, 134.053054],
+  website: "https://www.t-palace.co.jp/sp/sunshine/",
+  description: "12/23–12/25 住宿。",
+  badge: hotelBadge,
+};
+
+const bayResortShodoshima: ItineraryPlace = {
+  name: "ベイリゾートホテル小豆島",
+  address: "香川県小豆郡小豆島町古江乙16-3",
+  location: "小豆島古江・坂手港周邊",
+  coordinates: [34.461711, 134.316035],
+  website: "https://bayresort-shodoshima.jp/access/",
+  description: "12/25–12/27 住宿。",
+  badge: hotelBadge,
 };
 
 const edionYoumeTown: ItineraryPlace = {
@@ -498,18 +519,6 @@ const fukudaPort: ItineraryPlace = {
   badge: portBadge,
 };
 
-const sakatePort: ItineraryPlace = {
-  name: "坂手港（坂手／古江住宿區）",
-  address: "香川県小豆郡小豆島町坂手",
-  location: "小豆島東南岸・D4 終點與 D5 起點",
-  coordinates: [34.4561, 134.3208],
-  website: "https://bayresort-shodoshima.jp/access/",
-  photo:
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/%E3%81%95%E3%81%8B%E3%81%A6%E3%82%89%E3%81%99%E5%A4%96%E8%A6%B3.jpg/330px-%E3%81%95%E3%81%8B%E3%81%A6%E3%82%89%E3%81%99%E5%A4%96%E8%A6%B3.jpg",
-  description: "環島第一天終點周邊，入住坂手／古江一帶。",
-  badge: portBadge,
-};
-
 const marukinMuseum: ItineraryPlace = {
   name: "馬爾金醬油紀念館",
   address: "香川県小豆郡小豆島町苗羽甲1850",
@@ -747,6 +756,15 @@ export const days: Day[] = [
         ],
       },
       {
+        title: hotelSunshineTakamatsu.name,
+        place: hotelSunshineTakamatsu,
+        m: "先放行李入住（JR 栗林站步行約 1 分鐘、步行約 12 分鐘可達栗林公園）。",
+        links: [
+          ["飯店官網", hotelSunshineTakamatsu.website],
+          ["導航", G(hotelSunshineTakamatsu.coordinates.join(","))],
+        ],
+      },
+      {
         title: ritsurinGarden.name,
         place: ritsurinGarden,
         attraction: true,
@@ -838,7 +856,7 @@ export const days: Day[] = [
         optional: true,
       },
     ],
-    tip: "12/23–25 連住ホテルサンシャイン高松（JR 栗林站步行 1 分鐘、附早餐），步行約 12 分鐘可達栗林公園，搭 JR 高德線或琴電都很方便。",
+    tip: "12/23–25 連住ホテルサンシャイン高松（JR 栗林站步行約 1 分鐘），步行約 12 分鐘可達栗林公園，搭 JR 高德線或琴電都很方便。",
     field:
       "PTT近年回報：高松市區名店多為早開早收；宵夜型店較少，別把所有烏龍麵都留到晚上。",
   },
@@ -884,13 +902,22 @@ export const days: Day[] = [
         title: busshozanOnsen.name,
         place: busshozanOnsen,
         attraction: true,
-        m: "收完三木町回瓦町後，搭琴電琴平線到佛生山站（步行約 10 分鐘）泡湯放鬆，為隔天直島與小豆島暖身。12/24 週四平日營業至 24:00（最終受付 23:00），泡完搭琴電回栗林公園站住宿。",
+        m: "收完三木町回瓦町後，搭琴電琴平線到佛生山站（步行約 10 分鐘）泡湯放鬆，為隔天直島與小豆島暖身。12/24 週四平日營業至 24:00（最終受付 23:00），泡完搭琴電回飯店。",
         links: [
           ["佛生山溫泉官網", busshozanOnsen.website],
           [
             "導航",
             busshozanOnsen.mapUrl ?? G(busshozanOnsen.coordinates.join(",")),
           ],
+        ],
+      },
+      {
+        title: `${hotelSunshineTakamatsu.name}（續住）`,
+        place: hotelSunshineTakamatsu,
+        m: "返回ホテルサンシャイン高松休息。",
+        links: [
+          ["飯店官網", hotelSunshineTakamatsu.website],
+          ["導航", G(hotelSunshineTakamatsu.coordinates.join(","))],
         ],
       },
       {
@@ -966,15 +993,13 @@ export const days: Day[] = [
         links: [["四國汽船｜高松—宮浦時刻與票價", naoshimaFerry]],
       },
       {
-        title: "高松港 → 土庄港 → ベイリゾートホテル小豆島入住",
-        m: "搭 16:10 一般渡輪，17:10 抵達土庄港（大人單程原價 ¥700；本行程使用星宇贈券）。下船後搭飯店免費接駁巴士（完全預約制，須於 12/24 18:00 前預約）或小豆島橄欖巴士至「ベイリゾートホテル前」下車入住，12/25–27 連住兩晚。",
-        place: sakatePort,
+        title: `高松港 → 土庄港 → ${bayResortShodoshima.name}`,
+        m: "搭 16:10 一般渡輪，17:10 抵達土庄港（大人單程原價 ¥700；本行程使用星宇贈券）。下船後搭飯店免費接駁巴士（須於 12/24 18:00 前預約）或小豆島橄欖巴士至「ベイリゾートホテル前」下車入住，12/25–27 連住兩晚。",
+        place: bayResortShodoshima,
         links: [
           ["官方渡輪時刻與票價", tonoshoFerry],
-          [
-            "ベイリゾートホテル小豆島交通與接駁",
-            "https://bayresort-shodoshima.jp/access/",
-          ],
+          ["飯店官網與接駁", bayResortShodoshima.website],
+          ["導航", G(bayResortShodoshima.coordinates.join(","))],
         ],
       },
     ],
@@ -1017,14 +1042,12 @@ export const days: Day[] = [
         ],
       },
       {
-        title: "坂手／古江還車並入住",
-        m: "目標 16:00 前抵達。於坂手港或苗羽周邊站點歸還 HELLO CYCLING（確認 App 顯示返還完成，免計隔夜費），再步行至飯店入住。",
-        place: sakatePort,
+        title: `${bayResortShodoshima.name}（還車並續住）`,
+        m: "目標 16:00 前抵達。於坂手港或苗羽周邊站點歸還 HELLO CYCLING（確認 App 顯示返還完成，免計隔夜費），返回飯店休息。",
+        place: bayResortShodoshima,
         links: [
-          [
-            "ベイリゾートホテル小豆島交通資訊",
-            "https://bayresort-shodoshima.jp/access/",
-          ],
+          ["飯店官網與接駁", bayResortShodoshima.website],
+          ["導航", G(bayResortShodoshima.coordinates.join(","))],
         ],
       },
       {
