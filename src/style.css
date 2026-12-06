@@ -1714,6 +1714,33 @@ body.nav-is-hidden .map-header {
   border-radius: 0 8px 8px 0;
   background: #eef0fa;
 }
+.transit-plan {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--pink2);
+  border-radius: 0 8px 8px 0;
+  background: #fdf4f6;
+  break-inside: avoid;
+}
+.transit-plan strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+.transit-plan ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 5px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.transit-plan li::marker {
+  color: var(--pink2);
+}
 .map-line-key {
   display: inline-block;
   width: 24px;

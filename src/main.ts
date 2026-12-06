@@ -335,7 +335,10 @@ days.forEach((d, idx) => {
   const p = document.createElement("section");
   p.className = "panel" + (n === 1 ? " active" : "");
   p.dataset.panel = String(n);
-  p.innerHTML = `<aside class="card day-aside"><div class="day-no">${String(n).padStart(2, "0")}</div><div><div class="day-label">${d.t}</div><time class="night" datetime="${dateTime}">${dateLabel}</time>${d.night ? `<div class="night">住宿｜${d.night}</div>` : ""}</div></aside><article class="card day-main"><h3>${d.h}</h3><p class="subtitle">${d.sub}</p><p class="bike-plan"><strong>單車｜</strong>${d.bike}</p><div class="timeline">${stops}</div>${d.tip ? `<div class="tip">${d.tip}</div>` : ""}${d.field ? `<div class="field-note"><b>PTT實旅補充：</b>${d.field}</div>` : ""}${d.route ? `<a class="btn route-btn" target="_blank" rel="noopener noreferrer" href="${d.route}">開啟整日大眾運輸路線 ↗</a>` : ""}</article>`;
+  const transitHtml = d.transit?.length
+    ? `<div class="transit-plan"><strong>建議交通與時間軸</strong><ul>${d.transit.map((line) => `<li>${line}</li>`).join("")}</ul></div>`
+    : "";
+  p.innerHTML = `<aside class="card day-aside"><div class="day-no">${String(n).padStart(2, "0")}</div><div><div class="day-label">${d.t}</div><time class="night" datetime="${dateTime}">${dateLabel}</time>${d.night ? `<div class="night">住宿｜${d.night}</div>` : ""}</div></aside><article class="card day-main"><h3>${d.h}</h3><p class="subtitle">${d.sub}</p><p class="bike-plan"><strong>單車｜</strong>${d.bike}</p>${transitHtml}<div class="timeline">${stops}</div>${d.tip ? `<div class="tip">${d.tip}</div>` : ""}${d.field ? `<div class="field-note"><b>PTT實旅補充：</b>${d.field}</div>` : ""}${d.route ? `<a class="btn route-btn" target="_blank" rel="noopener noreferrer" href="${d.route}">開啟整日大眾運輸路線 ↗</a>` : ""}</article>`;
   panelBox.appendChild(p);
   addAttractionDay(n, shortDateLabel, d.stops);
 });
