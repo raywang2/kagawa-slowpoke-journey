@@ -233,15 +233,14 @@ const bayResortShodoshima: ItineraryPlace = {
   badge: hotelBadge,
 };
 
-const kotohiraHotelTbd: ItineraryPlace = {
-  name: "琴平住宿（待訂）",
-  address: "香川県仲多度郡琴平町（JR 琴平站周邊）",
-  location: "JR 琴平站附近・尚未預訂",
-  coordinates: [34.191903, 133.821294],
-  website: "https://www.jr-shikoku.co.jp/renraku-bus/bus-sta-map/kotohira.html",
-  photo:
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Kotohira-station-building.jpg/500px-Kotohira-station-building.jpg",
-  description: "12/27–1/1 預計連住 5 晚於 JR 琴平站附近。",
+const kotoriKotohira: ItineraryPlace = {
+  name: "コトリ コワーキング＆ホステル琴平",
+  address: "香川県仲多度郡琴平町720-15",
+  location: "金刀比羅宮表參道旁・JR 琴平站步行約 6 分",
+  coordinates: [34.187539, 133.819254],
+  website: "https://www.kotori-japan.com/",
+  photo: "https://www.kotori-japan.com/assets/img/home/slider_1.webp",
+  description: "12/27–1/1 住宿。",
   badge: hotelBadge,
 };
 
@@ -1193,7 +1192,7 @@ export const days: Day[] = [
   {
     t: "小豆島環島② 南岸與西岸 → 琴平",
     bike: "於坂手／苗羽周邊站點重新租借滿電 HELLO CYCLING（12 小時上限約 ¥2,000），中午回土庄港還車後搭船。",
-    night: "琴平（待訂）・2面",
+    night: "コトリ コワーキング＆ホステル琴平・2面",
     h: "完成環島與午餐後離島，下午移宿 JR 琴平站附近",
     sub: `KG-2 主線約 ${shodoshimaSouthAndWestKm} 公里，最高海拔約 ${shodoshimaSouthAndWestMaxElevation} 公尺。沿南岸與西岸回土庄港還車、吃午餐，午後搭船回高松再搭 JR 往琴平。`,
     cyclingTrack: shodoshimaSouthAndWest,
@@ -1272,10 +1271,14 @@ export const days: Day[] = [
         ],
       },
       {
-        title: `${kotohiraHotelTbd.name}（入住）`,
-        m: "抵達 JR 琴平站後入住車站附近，12/27–1/1 連住琴平 5 晚。",
-        place: kotohiraHotelTbd,
+        title: `${kotoriKotohira.name}（入住）`,
+        m: "抵達 JR 琴平站後步行約 6 分鐘入住，12/27–1/1 連住 5 晚。",
+        place: kotoriKotohira,
         attraction: true,
+        links: [
+          ["飯店官網", kotoriKotohira.website],
+          ["導航", G(kotoriKotohira.coordinates.join(","))],
+        ],
       },
     ],
     tip: "午餐後離島時間非常充裕，不用趕租車店打烊；若想更早到琴平休息，也可搭 13:55 船班，16:30 前就能抵達琴平。",
@@ -1283,14 +1286,18 @@ export const days: Day[] = [
   {
     t: "粟島＋觀音寺",
     bike: "按原行程搭船、巴士和 JR。粟島海洋記念館與觀音寺井蓋都可從港口或車站步行到。",
-    night: "琴平（待訂）・2面",
+    night: "コトリ コワーキング＆ホステル琴平・2面",
     h: "平日班表攻克粟島，順收觀音寺",
     sub: "從 JR 琴平出發至多度津轉車往 JR 詫間，接社區巴士與渡輪去粟島；回本島後搭 JR 到觀音寺，再回琴平。",
     stops: [
       {
-        title: `${kotohiraHotelTbd.name}（出發）`,
-        place: kotohiraHotelTbd,
-        m: "從 JR 琴平站附近飯店出發前往搭車。",
+        title: `${kotoriKotohira.name}（出發）`,
+        place: kotoriKotohira,
+        m: "從コトリ コワーキング＆ホステル琴平出發前往搭車。",
+        links: [
+          ["飯店官網", kotoriKotohira.website],
+          ["導航", G(kotoriKotohira.coordinates.join(","))],
+        ],
       },
       {
         title: "JR 琴平 → JR 詫間 → 須田港",
@@ -1362,10 +1369,14 @@ export const days: Day[] = [
         optional: true,
       },
       {
-        title: `${kotohiraHotelTbd.name}（續住）`,
-        place: kotohiraHotelTbd,
+        title: `${kotoriKotohira.name}（續住）`,
+        place: kotoriKotohira,
         attraction: true,
-        m: "搭 JR 經多度津返回 JR 琴平站附近飯店休息。",
+        m: "搭 JR 經多度津返回コトリ コワーキング＆ホステル琴平休息。",
+        links: [
+          ["飯店官網", kotoriKotohira.website],
+          ["導航", G(kotoriKotohira.coordinates.join(","))],
+        ],
       },
     ],
     tip: "住琴平往返西讚車程比住高松省不少。排在 12/28 週一若遇停航，還有 12/29 可以微調補去。",
@@ -1376,14 +1387,18 @@ export const days: Day[] = [
   {
     t: "善通寺＋多度津＋丸龜",
     bike: "沿 JR 線由南向北串聯，車站出站後皆以步行即可。",
-    night: "琴平（待訂）・3面",
+    night: "コトリ コワーキング＆ホステル琴平・3面",
     h: "順遊善通寺名店、多度津與丸龜城",
     sub: "從 JR 琴平搭 JR 一站到善通寺逛大寺與名店，下午順路收多度津與丸龜，最後回琴平。",
     stops: [
       {
-        title: `${kotohiraHotelTbd.name}（出發）`,
-        place: kotohiraHotelTbd,
-        m: "從 JR 琴平站附近飯店出發前往搭車。",
+        title: `${kotoriKotohira.name}（出發）`,
+        place: kotoriKotohira,
+        m: "從コトリ コワーキング＆ホステル琴平出發前往搭車。",
+        links: [
+          ["飯店官網", kotoriKotohira.website],
+          ["導航", G(kotoriKotohira.coordinates.join(","))],
+        ],
       },
       {
         title: "JR 琴平 → JR 善通寺",
@@ -1453,10 +1468,14 @@ export const days: Day[] = [
         optional: true,
       },
       {
-        title: `${kotohiraHotelTbd.name}（續住）`,
-        place: kotohiraHotelTbd,
+        title: `${kotoriKotohira.name}（續住）`,
+        place: kotoriKotohira,
         attraction: true,
-        m: "搭 JR 返回 JR 琴平站附近飯店休息。",
+        m: "搭 JR 返回コトリ コワーキング＆ホステル琴平休息。",
+        links: [
+          ["飯店官網", kotoriKotohira.website],
+          ["導航", G(kotoriKotohira.coordinates.join(","))],
+        ],
       },
     ],
     tip: "善通寺、多度津、丸龜都在同一條鐵道軸線上且離琴平很近，節奏輕鬆。",
@@ -1465,14 +1484,18 @@ export const days: Day[] = [
   {
     t: "滿濃＋綾川＋金刀比羅宮（日間）",
     bike: "滿濃用預約計程車，綾川搭琴電並步行，下午回琴平步行上金刀比羅宮。",
-    night: "琴平（待訂）・4面",
+    night: "コトリ コワーキング＆ホステル琴平・4面",
     h: "上午滿濃與綾川，下午白天先逛金刀比羅宮",
     sub: "從琴平往返滿濃後，搭琴電琴平線到綾川收兩面井蓋；下午回琴平收井蓋，趁白天先逛金刀比羅宮表參道與御本宮。",
     stops: [
       {
-        title: `${kotohiraHotelTbd.name}（出發）`,
-        place: kotohiraHotelTbd,
-        m: "上午於琴平飯店會合預約計程車出發。",
+        title: `${kotoriKotohira.name}（出發）`,
+        place: kotoriKotohira,
+        m: "上午於コトリ コワーキング＆ホステル琴平會合預約計程車出發。",
+        links: [
+          ["飯店官網", kotoriKotohira.website],
+          ["導航", G(kotoriKotohira.coordinates.join(","))],
+        ],
       },
       {
         lid: "manno",
@@ -1522,10 +1545,14 @@ export const days: Day[] = [
         optional: true,
       },
       {
-        title: `${kotohiraHotelTbd.name}（續住）`,
-        place: kotohiraHotelTbd,
+        title: `${kotoriKotohira.name}（續住）`,
+        place: kotoriKotohira,
         attraction: true,
-        m: "步行返回 JR 琴平站附近飯店休息。",
+        m: "步行返回コトリ コワーキング＆ホステル琴平休息。",
+        links: [
+          ["飯店官網", kotoriKotohira.website],
+          ["導航", G(kotoriKotohira.coordinates.join(","))],
+        ],
       },
     ],
     tip: "白天先走過金刀比羅宮與表參道，除了能看清石階動線與白天開門的土產店、寶物館，12/31 跨年夜也更輕鬆。",
@@ -1534,14 +1561,18 @@ export const days: Day[] = [
   {
     t: "四國水族館＋坂出＋金刀比羅宮跨年",
     bike: "宇多津站到水族館步行約 12 分鐘，坂出站出站即達。下午早點回琴平休息，晚上步行上御本宮。",
-    night: "琴平（待訂）・2面",
+    night: "コトリ コワーキング＆ホステル琴平・2面",
     h: "白天輕鬆逛水族館與坂出，晚上金刀比羅宮跨年",
     sub: "白天只排宇多津與坂出保留體力，下午回 JR 琴平住宿休息吃晚餐，跨年前輕裝步行上金刀比羅宮參拜。",
     stops: [
       {
-        title: `${kotohiraHotelTbd.name}（出發）`,
-        place: kotohiraHotelTbd,
-        m: "從 JR 琴平站附近飯店出發，搭 JR 前往宇多津。",
+        title: `${kotoriKotohira.name}（出發）`,
+        place: kotoriKotohira,
+        m: "從コトリ コワーキング＆ホステル琴平出發，步行至 JR 琴平站搭 JR 前往宇多津。",
+        links: [
+          ["飯店官網", kotoriKotohira.website],
+          ["導航", G(kotoriKotohira.coordinates.join(","))],
+        ],
       },
       {
         lid: "utazu",
@@ -1614,10 +1645,14 @@ export const days: Day[] = [
         ],
       },
       {
-        title: `${kotohiraHotelTbd.name}（跨年後返回）`,
-        place: kotohiraHotelTbd,
+        title: `${kotoriKotohira.name}（跨年後返回）`,
+        place: kotoriKotohira,
         attraction: true,
-        m: "初詣結束後步行返回 JR 琴平站附近飯店休息。",
+        m: "初詣結束後步行返回コトリ コワーキング＆ホステル琴平休息。",
+        links: [
+          ["飯店官網", kotoriKotohira.website],
+          ["導航", G(kotoriKotohira.coordinates.join(","))],
+        ],
       },
     ],
     tip: "收完坂出即達成 18 面全制霸！跨年夜氣溫偏低且石階易擁擠，務必穿防滑好走的鞋與保暖衣物。",
@@ -1635,9 +1670,13 @@ export const days: Day[] = [
     sub: `日本時間 ${bookedTrip.takeoffTime} 從高松機場起飛。主方案搭 09:45 琴空巴士，10:36 抵達航廈，預留約 2 小時 44 分辦理報到。`,
     stops: [
       {
-        title: `${kotohiraHotelTbd.name}（退房出發）`,
-        place: kotohiraHotelTbd,
-        m: "建議 09:20–09:30 前完成退房，步行抵達 JR 琴平站前巴士站牌排隊。",
+        title: `${kotoriKotohira.name}（退房出發）`,
+        place: kotoriKotohira,
+        m: "建議 09:20–09:30 前完成退房，步行約 6 分鐘抵達 JR 琴平站前巴士站牌排隊。",
+        links: [
+          ["飯店官網", kotoriKotohira.website],
+          ["導航", G(kotoriKotohira.coordinates.join(","))],
+        ],
       },
       {
         title: "JR 琴平站前巴士站牌排隊",
@@ -1742,7 +1781,9 @@ export const prepItems: PrepPart[][] = [
     "，確認去回分搭琴電與琴空巴士的用法",
   ],
   [
-    "補訂 12/27–1/1 琴平 5 晚住宿（12/23–25 ホテルサンシャイン高松、12/25–27 ベイリゾートホテル小豆島已訂妥），並確認 ",
+    "確認 12/26 收到 ",
+    { text: "コトリ コワーキング＆ホステル琴平", url: kotoriKotohira.website },
+    " 入住通知，並確認 ",
     { text: "金刀比羅宮", url: "https://www.konpira.or.jp/" },
     " 跨夜參拜時段與 ",
     { text: "元旦琴空巴士", url: kotohiraAirportTimetable },
