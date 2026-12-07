@@ -8,6 +8,8 @@ export interface UIStrings {
   stampHtml: string;
   navAriaLabel: string;
   langSwitcherAriaLabel: string;
+  themeToDark: string;
+  themeToLight: string;
   nav: {
     overview: string;
     route: string;
@@ -199,6 +201,8 @@ export const uiStrings: Record<Lang, UIStrings> = {
     stampHtml: "<div><strong>18</strong>面全制霸</div>",
     navAriaLabel: "功能頁面",
     langSwitcherAriaLabel: "切換語言",
+    themeToDark: "切換深色模式",
+    themeToLight: "切換淺色模式",
     nav: {
       overview: "總覽＆票券",
       route: "地圖＆行程",
@@ -443,6 +447,8 @@ export const uiStrings: Record<Lang, UIStrings> = {
     stampHtml: "<div><strong>18</strong>枚コンプリート</div>",
     navAriaLabel: "ページメニュー",
     langSwitcherAriaLabel: "言語を切り替え",
+    themeToDark: "ダークモードに切り替え",
+    themeToLight: "ライトモードに切り替え",
     nav: {
       overview: "概要・きっぷ",
       route: "地図・日程",
@@ -692,6 +698,8 @@ export const uiStrings: Record<Lang, UIStrings> = {
     stampHtml: "<div><strong>18</strong> Poké Lids</div>",
     navAriaLabel: "Page navigation",
     langSwitcherAriaLabel: "Switch language",
+    themeToDark: "Switch to dark mode",
+    themeToLight: "Switch to light mode",
     nav: {
       overview: "Overview & Passes",
       route: "Map & Itinerary",

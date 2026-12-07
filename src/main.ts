@@ -204,7 +204,7 @@ function applyStaticI18n() {
   const s = t();
   const lang = getLang();
 
-  // Language switcher active states
+  // Language switcher & theme toggle labels
   const switcher = document.querySelector<HTMLElement>(".lang-switcher");
   if (switcher) switcher.setAttribute("aria-label", s.langSwitcherAriaLabel);
   document
@@ -214,6 +214,10 @@ function applyStaticI18n() {
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-pressed", String(active));
     });
+  const toDark = document.getElementById("themeToDarkLabel");
+  if (toDark) toDark.textContent = s.themeToDark;
+  const toLight = document.getElementById("themeToLightLabel");
+  if (toLight) toLight.textContent = s.themeToLight;
 
   // Hero
   const kicker = document.querySelector(".hero .kicker");
@@ -829,6 +833,52 @@ document
       if (next) setLang(next);
     });
   });
+
+// Two-state color-scheme toggle (System default + explicit opposite override)
+const colorSchemeMeta = document.querySelector<HTMLMetaElement>(
+  'meta[name="color-scheme"]',
+);
+const systemDarkQuery = matchMedia("(prefers-color-scheme: dark)");
+const THEME_STORAGE_KEY = "color-scheme";
+
+function getStoredColorScheme(): "light" | "dark" | null {
+  try {
+    const val = localStorage.getItem(THEME_STORAGE_KEY);
+    return val === "light" || val === "dark" ? val : null;
+  } catch {
+    return null;
+  }
+}
+
+function applyColorSchemeMeta(scheme: "light" | "dark" | null) {
+  if (colorSchemeMeta) {
+    colorSchemeMeta.content = scheme ?? "light dark";
+  }
+}
+
+const themeToggle = document.getElementById("themeToggle");
+themeToggle?.addEventListener("click", () => {
+  const systemScheme: "light" | "dark" = systemDarkQuery.matches
+    ? "dark"
+    : "light";
+  const currentRendered = getStoredColorScheme() ?? systemScheme;
+  const target: "light" | "dark" =
+    currentRendered === "dark" ? "light" : "dark";
+  const nextStored = target === systemScheme ? null : target;
+  try {
+    if (nextStored) localStorage.setItem(THEME_STORAGE_KEY, nextStored);
+    else localStorage.removeItem(THEME_STORAGE_KEY);
+  } catch {
+    // Still apply theme even when storage is blocked.
+  }
+  applyColorSchemeMeta(nextStored);
+});
+
+window.addEventListener("storage", (event) => {
+  if (event.key === THEME_STORAGE_KEY) {
+    applyColorSchemeMeta(getStoredColorScheme());
+  }
+});
 
 onLangChange(() => {
   applyStaticI18n();
