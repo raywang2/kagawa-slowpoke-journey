@@ -1,25 +1,25 @@
 :root {
   color-scheme: light dark;
   --pink-light: #f4a7b9;
-  --pink-dark: #e88da4;
+  --pink-dark: #f49bb4;
   --pink2-light: #d96c8a;
-  --pink2-dark: #f288a4;
+  --pink2-dark: #f07c9e;
   --blue-light: #244b83;
-  --blue-dark: #80b8ff;
+  --blue-dark: #7db7ff;
   --yellow-light: #ffd85a;
-  --yellow-dark: #f5c84c;
+  --yellow-dark: #f5cd5b;
   --cream-light: #fff9ed;
-  --cream-dark: #16141d;
+  --cream-dark: #0f1219;
   --ink-light: #252433;
-  --ink-dark: #f1edf7;
+  --ink-dark: #eef2f9;
   --muted-light: #696978;
-  --muted-dark: #b4aec2;
+  --muted-dark: #9aa5bc;
   --line-light: #e8dfd3;
-  --line-dark: #373247;
+  --line-dark: #2a3142;
   --white-light: #fff;
-  --white-dark: #211e2b;
+  --white-dark: #171b26;
   --green-light: #277b60;
-  --green-dark: #5ad0a4;
+  --green-dark: #5ad4a4;
 
   --pink: var(--pink-light);
   --pink2: var(--pink2-light);
@@ -36,6 +36,11 @@
   --shell-gutter: 14px;
   --shell-width: min(1120px, calc(100% - 2 * var(--shell-gutter)));
 
+  --btn-border: #252433;
+  --btn-shadow: #252433;
+  --nav-active-bg: #252433;
+  --nav-active-ink: #ffd85a;
+  --nav-active-shadow: 2px 3px 0 var(--pink2);
   --surface-soft: #f7f3ed;
   --surface-warm: #fffdf8;
   --nav-bg: rgba(255, 249, 237, 0.94);
@@ -45,6 +50,7 @@
   --pink-border: #efbec9;
   --blue-tint: #e8eef9;
   --bike-bg: #eef0fa;
+  --bike-border: #3a3f81;
   --transit-bg: #fdf4f6;
   --warn-bg: #fff5bf;
   --warn-border: #e6d367;
@@ -57,13 +63,25 @@
   --tip-bg: #f6f1ea;
   --track-bg: #eee5da;
   --kicker-ink: #653346;
+  --hero-span-ink: #fff;
   --hero-grad: linear-gradient(135deg, #f8bdca, #f3a5b7 58%, #f2d988);
   --noodle-grad: linear-gradient(115deg, #fff1ef, #fff8eb);
+  --noodle-accent-theme: #71384d;
+  --noodle-accent-hover-theme: #542639;
+  --noodle-btn-bg: #71384d;
+  --noodle-btn-hover: #542639;
+  --noodle-tint-theme: #f8e9ed;
   --map-canvas-bg: #e7eee7;
   --pill-bg: #ffdbe4;
+  --pill-ink: #773246;
+  --hotel-ink: #6b3b8f;
+  --port-ink: #166a63;
+  --backup-ink: #9a4d12;
+  --locate-ink: #154ea3;
   --center-btn-bg: #fff3c4;
   --center-btn-hover: #ffe79b;
   --center-btn-border: #c8a33a;
+  --center-btn-ink: #5c410d;
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
@@ -85,35 +103,59 @@
     --line: var(--line-dark);
     --white: var(--white-dark);
     --green: var(--green-dark);
-    --shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
-    --surface-soft: #2a2636;
-    --surface-warm: #1c1925;
-    --nav-bg: rgba(22, 20, 29, 0.92);
-    --overlay-bg: rgba(33, 30, 43, 0.92);
-    --pink-tint: #352330;
-    --pink-hover: #472c3f;
-    --pink-border: #6f4158;
-    --blue-tint: #212c42;
-    --bike-bg: #23263e;
-    --transit-bg: #2c202a;
-    --warn-bg: #3a321c;
-    --warn-border: #7a6829;
-    --green-tint: #1d332a;
-    --purple-tint: #2f243b;
-    --teal-tint: #1c3231;
-    --orange-tint: #3a2b1e;
-    --field-bg: #1e2a3b;
-    --field-border: #364d6d;
-    --tip-bg: #282433;
-    --track-bg: #312c40;
-    --kicker-ink: #f4b6c6;
-    --hero-grad: linear-gradient(135deg, #4b2535, #3a2234 58%, #473923);
-    --noodle-grad: linear-gradient(115deg, #2d2029, #29241e);
-    --map-canvas-bg: #1c2224;
-    --pill-bg: #51283b;
-    --center-btn-bg: #40361b;
-    --center-btn-hover: #524523;
-    --center-btn-border: #967b2f;
+    --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    --btn-border: #333c52;
+    --btn-shadow: #07090e;
+    --nav-active-bg: #f07c9e;
+    --nav-active-ink: #15101a;
+    --nav-active-shadow: 0 2px 12px rgba(240, 124, 158, 0.35);
+    --surface-soft: #1e2433;
+    --surface-warm: #141822;
+    --nav-bg: rgba(15, 18, 25, 0.9);
+    --overlay-bg: rgba(23, 27, 38, 0.92);
+    --pink-tint: #2a1d28;
+    --pink-hover: #3a2535;
+    --pink-border: #5c364c;
+    --blue-tint: #1b273b;
+    --bike-bg: #1c2236;
+    --bike-border: #7b88e8;
+    --transit-bg: #241b26;
+    --warn-bg: #2b2416;
+    --warn-border: #6e5924;
+    --green-tint: #162b24;
+    --purple-tint: #271f36;
+    --teal-tint: #152b2c;
+    --orange-tint: #2e2218;
+    --field-bg: #172334;
+    --field-border: #2c4363;
+    --tip-bg: #1d2230;
+    --track-bg: #252c3d;
+    --kicker-ink: #f4b6c9;
+    --hero-span-ink: #ffd4e1;
+    --hero-grad:
+      radial-gradient(
+        circle at 82% 18%,
+        rgba(240, 124, 158, 0.24),
+        transparent 52%
+      ),
+      linear-gradient(135deg, #151825, #221c2f 55%, #172030);
+    --noodle-grad: linear-gradient(115deg, #211b28, #1c1f2c);
+    --noodle-accent-theme: #f092ae;
+    --noodle-accent-hover-theme: #f6b0c5;
+    --noodle-btn-bg: #b84b6c;
+    --noodle-btn-hover: #cf5c7e;
+    --noodle-tint-theme: #231e2d;
+    --map-canvas-bg: #141923;
+    --pill-bg: #462336;
+    --pill-ink: #ffd2df;
+    --hotel-ink: #d9b8ff;
+    --port-ink: #8ae8dc;
+    --backup-ink: #ffc994;
+    --locate-ink: #9bc6ff;
+    --center-btn-bg: #2e2615;
+    --center-btn-hover: #3f341c;
+    --center-btn-border: #8c7029;
+    --center-btn-ink: #fbe194;
   }
 }
 
@@ -128,35 +170,59 @@
   --line: var(--line-dark);
   --white: var(--white-dark);
   --green: var(--green-dark);
-  --shadow: 0 18px 44px rgba(0, 0, 0, 0.42);
-  --surface-soft: #2a2636;
-  --surface-warm: #1c1925;
-  --nav-bg: rgba(22, 20, 29, 0.92);
-  --overlay-bg: rgba(33, 30, 43, 0.92);
-  --pink-tint: #352330;
-  --pink-hover: #472c3f;
-  --pink-border: #6f4158;
-  --blue-tint: #212c42;
-  --bike-bg: #23263e;
-  --transit-bg: #2c202a;
-  --warn-bg: #3a321c;
-  --warn-border: #7a6829;
-  --green-tint: #1d332a;
-  --purple-tint: #2f243b;
-  --teal-tint: #1c3231;
-  --orange-tint: #3a2b1e;
-  --field-bg: #1e2a3b;
-  --field-border: #364d6d;
-  --tip-bg: #282433;
-  --track-bg: #312c40;
-  --kicker-ink: #f4b6c6;
-  --hero-grad: linear-gradient(135deg, #4b2535, #3a2234 58%, #473923);
-  --noodle-grad: linear-gradient(115deg, #2d2029, #29241e);
-  --map-canvas-bg: #1c2224;
-  --pill-bg: #51283b;
-  --center-btn-bg: #40361b;
-  --center-btn-hover: #524523;
-  --center-btn-border: #967b2f;
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --btn-border: #333c52;
+  --btn-shadow: #07090e;
+  --nav-active-bg: #f07c9e;
+  --nav-active-ink: #15101a;
+  --nav-active-shadow: 0 2px 12px rgba(240, 124, 158, 0.35);
+  --surface-soft: #1e2433;
+  --surface-warm: #141822;
+  --nav-bg: rgba(15, 18, 25, 0.9);
+  --overlay-bg: rgba(23, 27, 38, 0.92);
+  --pink-tint: #2a1d28;
+  --pink-hover: #3a2535;
+  --pink-border: #5c364c;
+  --blue-tint: #1b273b;
+  --bike-bg: #1c2236;
+  --bike-border: #7b88e8;
+  --transit-bg: #241b26;
+  --warn-bg: #2b2416;
+  --warn-border: #6e5924;
+  --green-tint: #162b24;
+  --purple-tint: #271f36;
+  --teal-tint: #152b2c;
+  --orange-tint: #2e2218;
+  --field-bg: #172334;
+  --field-border: #2c4363;
+  --tip-bg: #1d2230;
+  --track-bg: #252c3d;
+  --kicker-ink: #f4b6c9;
+  --hero-span-ink: #ffd4e1;
+  --hero-grad:
+    radial-gradient(
+      circle at 82% 18%,
+      rgba(240, 124, 158, 0.24),
+      transparent 52%
+    ),
+    linear-gradient(135deg, #151825, #221c2f 55%, #172030);
+  --noodle-grad: linear-gradient(115deg, #211b28, #1c1f2c);
+  --noodle-accent-theme: #f092ae;
+  --noodle-accent-hover-theme: #f6b0c5;
+  --noodle-btn-bg: #b84b6c;
+  --noodle-btn-hover: #cf5c7e;
+  --noodle-tint-theme: #231e2d;
+  --map-canvas-bg: #141923;
+  --pill-bg: #462336;
+  --pill-ink: #ffd2df;
+  --hotel-ink: #d9b8ff;
+  --port-ink: #8ae8dc;
+  --backup-ink: #ffc994;
+  --locate-ink: #9bc6ff;
+  --center-btn-bg: #2e2615;
+  --center-btn-hover: #3f341c;
+  --center-btn-border: #8c7029;
+  --center-btn-ink: #fbe194;
 }
 
 @supports (color: light-dark(white, black)) {
@@ -171,32 +237,49 @@
     --line: light-dark(var(--line-light), var(--line-dark));
     --white: light-dark(var(--white-light), var(--white-dark));
     --green: light-dark(var(--green-light), var(--green-dark));
-    --surface-soft: light-dark(#f7f3ed, #2a2636);
-    --surface-warm: light-dark(#fffdf8, #1c1925);
-    --nav-bg: light-dark(rgba(255, 249, 237, 0.94), rgba(22, 20, 29, 0.92));
-    --overlay-bg: light-dark(rgba(255, 255, 255, 0.94), rgba(33, 30, 43, 0.92));
-    --pink-tint: light-dark(#fff0f4, #352330);
-    --pink-hover: light-dark(#ffe4ec, #472c3f);
-    --pink-border: light-dark(#efbec9, #6f4158);
-    --blue-tint: light-dark(#e8eef9, #212c42);
-    --bike-bg: light-dark(#eef0fa, #23263e);
-    --transit-bg: light-dark(#fdf4f6, #2c202a);
-    --warn-bg: light-dark(#fff5bf, #3a321c);
-    --warn-border: light-dark(#e6d367, #7a6829);
-    --green-tint: light-dark(#edf6f0, #1d332a);
-    --purple-tint: light-dark(#f3eaf9, #2f243b);
-    --teal-tint: light-dark(#e4f4f2, #1c3231);
-    --orange-tint: light-dark(#fff0e0, #3a2b1e);
-    --field-bg: light-dark(#f1f6fc, #1e2a3b);
-    --field-border: light-dark(#cbd9ec, #364d6d);
-    --tip-bg: light-dark(#f6f1ea, #282433);
-    --track-bg: light-dark(#eee5da, #312c40);
-    --kicker-ink: light-dark(#653346, #f4b6c6);
-    --map-canvas-bg: light-dark(#e7eee7, #1c2224);
-    --pill-bg: light-dark(#ffdbe4, #51283b);
-    --center-btn-bg: light-dark(#fff3c4, #40361b);
-    --center-btn-hover: light-dark(#ffe79b, #524523);
-    --center-btn-border: light-dark(#c8a33a, #967b2f);
+    --btn-border: light-dark(#252433, #333c52);
+    --btn-shadow: light-dark(#252433, #07090e);
+    --nav-active-bg: light-dark(#252433, #f07c9e);
+    --nav-active-ink: light-dark(#ffd85a, #15101a);
+    --surface-soft: light-dark(#f7f3ed, #1e2433);
+    --surface-warm: light-dark(#fffdf8, #141822);
+    --nav-bg: light-dark(rgba(255, 249, 237, 0.94), rgba(15, 18, 25, 0.9));
+    --overlay-bg: light-dark(rgba(255, 255, 255, 0.94), rgba(23, 27, 38, 0.92));
+    --pink-tint: light-dark(#fff0f4, #2a1d28);
+    --pink-hover: light-dark(#ffe4ec, #3a2535);
+    --pink-border: light-dark(#efbec9, #5c364c);
+    --blue-tint: light-dark(#e8eef9, #1b273b);
+    --bike-bg: light-dark(#eef0fa, #1c2236);
+    --bike-border: light-dark(#3a3f81, #7b88e8);
+    --transit-bg: light-dark(#fdf4f6, #241b26);
+    --warn-bg: light-dark(#fff5bf, #2b2416);
+    --warn-border: light-dark(#e6d367, #6e5924);
+    --green-tint: light-dark(#edf6f0, #162b24);
+    --purple-tint: light-dark(#f3eaf9, #271f36);
+    --teal-tint: light-dark(#e4f4f2, #152b2c);
+    --orange-tint: light-dark(#fff0e0, #2e2218);
+    --field-bg: light-dark(#f1f6fc, #172334);
+    --field-border: light-dark(#cbd9ec, #2c4363);
+    --tip-bg: light-dark(#f6f1ea, #1d2230);
+    --track-bg: light-dark(#eee5da, #252c3d);
+    --kicker-ink: light-dark(#653346, #f4b6c9);
+    --hero-span-ink: light-dark(#fff, #ffd4e1);
+    --noodle-accent-theme: light-dark(#71384d, #f092ae);
+    --noodle-accent-hover-theme: light-dark(#542639, #f6b0c5);
+    --noodle-btn-bg: light-dark(#71384d, #b84b6c);
+    --noodle-btn-hover: light-dark(#542639, #cf5c7e);
+    --noodle-tint-theme: light-dark(#f8e9ed, #231e2d);
+    --map-canvas-bg: light-dark(#e7eee7, #141923);
+    --pill-bg: light-dark(#ffdbe4, #462336);
+    --pill-ink: light-dark(#773246, #ffd2df);
+    --hotel-ink: light-dark(#6b3b8f, #d9b8ff);
+    --port-ink: light-dark(#166a63, #8ae8dc);
+    --backup-ink: light-dark(#9a4d12, #ffc994);
+    --locate-ink: light-dark(#154ea3, #9bc6ff);
+    --center-btn-bg: light-dark(#fff3c4, #2e2615);
+    --center-btn-hover: light-dark(#ffe79b, #3f341c);
+    --center-btn-border: light-dark(#c8a33a, #8c7029);
+    --center-btn-ink: light-dark(#5c410d, #fbe194);
   }
 }
 
@@ -285,7 +368,7 @@ a {
 }
 .hero h1 span {
   display: block;
-  color: #fff;
+  color: var(--hero-span-ink);
   text-shadow: 0 2px 0 rgba(70, 38, 48, 0.12);
 }
 .hero-grid {
@@ -2535,13 +2618,47 @@ body.nav-is-hidden .map-header {
 }
 
 /* Semantic surface bindings for automatic light/dark adaptation */
-.btn,
+.btn {
+  background: var(--white);
+  border-color: var(--btn-border);
+  box-shadow: 3px 4px 0 var(--btn-shadow);
+}
+.btn:hover {
+  box-shadow: 5px 6px 0 var(--btn-shadow);
+}
+.section-nav .btn {
+  box-shadow: 2px 3px 0 var(--btn-shadow);
+}
+.section-nav .btn:hover {
+  box-shadow: 3px 4px 0 var(--btn-shadow);
+}
+.section-nav .btn.is-active {
+  background: var(--nav-active-bg);
+  color: var(--nav-active-ink);
+  border-color: var(--nav-active-bg);
+  box-shadow: var(--nav-active-shadow);
+}
 .attraction-days button,
 .dot,
 .lid-card,
 .map-stop,
 .map-day {
   background: var(--white);
+}
+.noodle-section {
+  --noodle-accent: var(--noodle-accent-theme);
+  --noodle-accent-hover: var(--noodle-accent-hover-theme);
+  --noodle-tint: var(--noodle-tint-theme);
+}
+.noodle-switch input:checked + span,
+.noodle-locate {
+  background: var(--noodle-btn-bg);
+  border-color: var(--noodle-btn-bg);
+  color: #fff;
+}
+.noodle-locate:hover {
+  background: var(--noodle-btn-hover);
+  border-color: var(--noodle-btn-hover);
 }
 .progress-wrap {
   background: var(--nav-bg);
@@ -2575,34 +2692,42 @@ body.nav-is-hidden .map-header {
 }
 .attraction-days button:hover,
 .map-stop:hover,
-.map-day:hover,
+.map-day:hover {
+  background: var(--pink-tint);
+}
 .itinerary-hint {
   background: var(--pink-tint);
+  color: var(--pill-ink);
 }
 .overview-tags small,
 .dialog-pill {
   background: var(--surface-soft);
+  color: var(--ink);
 }
 .overview-tags .overview-lid-badge,
 .attraction-days .overview-lid-badge,
 .dialog-pill.is-lid,
 .map-layer-toggle:has(input:checked) {
   background: var(--blue-tint);
+  color: var(--blue);
 }
 .overview-tags .overview-hotel-badge,
 .stop-hotel-badge,
 .dialog-pill.is-hotel {
   background: var(--purple-tint);
+  color: var(--hotel-ink);
 }
 .overview-tags .overview-port-badge,
 .stop-port-badge,
 .dialog-pill.is-port {
   background: var(--teal-tint);
+  color: var(--port-ink);
 }
 .overview-tags .overview-backup-badge,
 .stop-backup-badge,
 .dialog-pill.is-backup {
   background: var(--orange-tint);
+  color: var(--backup-ink);
 }
 .attraction-dialog {
   color: var(--ink);
@@ -2630,6 +2755,7 @@ body.nav-is-hidden .map-header {
 }
 .pill {
   background: var(--pill-bg);
+  color: var(--pill-ink);
 }
 .tip {
   background: var(--tip-bg);
@@ -2640,6 +2766,7 @@ body.nav-is-hidden .map-header {
 }
 .bike-plan {
   background: var(--bike-bg);
+  border-left-color: var(--bike-border);
 }
 .transit-plan {
   background: var(--transit-bg);
@@ -2662,6 +2789,8 @@ body.nav-is-hidden .map-header {
 }
 #mapLocate[aria-pressed="true"] {
   background: var(--blue-tint);
+  border-color: var(--blue);
+  color: var(--locate-ink);
 }
 #routeMap {
   background: var(--map-canvas-bg);
@@ -2679,7 +2808,7 @@ body.nav-is-hidden .map-header {
 .map-center-focus {
   background: var(--center-btn-bg);
   border-color: var(--center-btn-border);
-  color: var(--ink);
+  color: var(--center-btn-ink);
 }
 .map-center-focus:hover {
   background: var(--center-btn-hover);
@@ -2706,19 +2835,19 @@ body.nav-is-hidden .map-header {
   color: var(--blue) !important;
 }
 
-/* Soft dark-mode map tiles (non-color filter branching) */
+/* Clean dark-mode map tiles (preserves blue ocean & green parks) */
 @media (prefers-color-scheme: dark) {
   :root:not(:has(> head > meta[name="color-scheme"][content="light"]))
     #routeMap
     .leaflet-tile-pane {
-    filter: brightness(0.84) invert(1) contrast(0.92) hue-rotate(195deg)
+    filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.92)
       saturate(0.75);
   }
 }
 :root:has(> head > meta[name="color-scheme"][content="dark"])
   #routeMap
   .leaflet-tile-pane {
-  filter: brightness(0.84) invert(1) contrast(0.92) hue-rotate(195deg)
+  filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.92)
     saturate(0.75);
 }
 
