@@ -66,17 +66,11 @@
           <a class="btn" href="#prep" data-page-link="prep">行前清單</a>
         </nav>
         <div class="nav-utils">
-          <div class="lang-switcher" role="group" aria-label="切換語言">
-            <button type="button" data-lang="zh" aria-pressed="true">
-              繁中
-            </button>
-            <button type="button" data-lang="ja" aria-pressed="false">
-              日本語
-            </button>
-            <button type="button" data-lang="en" aria-pressed="false">
-              EN
-            </button>
-          </div>
+          <select id="langSelect" class="lang-select" aria-label="切換語言">
+            <option value="zh">繁體中文</option>
+            <option value="ja">日本語</option>
+            <option value="en">English</option>
+          </select>
           <button type="button" id="themeToggle" class="theme-toggle">
             <span class="theme-opt theme-opt-to-dark">
               <svg

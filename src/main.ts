@@ -204,16 +204,12 @@ function applyStaticI18n() {
   const s = t();
   const lang = getLang();
 
-  // Language switcher & theme toggle labels
-  const switcher = document.querySelector<HTMLElement>(".lang-switcher");
-  if (switcher) switcher.setAttribute("aria-label", s.langSwitcherAriaLabel);
-  document
-    .querySelectorAll<HTMLButtonElement>(".lang-switcher [data-lang]")
-    .forEach((btn) => {
-      const active = btn.dataset.lang === lang;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-pressed", String(active));
-    });
+  // Language selector & theme toggle labels
+  const langSelect = document.querySelector<HTMLSelectElement>("#langSelect");
+  if (langSelect) {
+    langSelect.setAttribute("aria-label", s.langSwitcherAriaLabel);
+    langSelect.value = lang;
+  }
   const toDark = document.getElementById("themeToDarkLabel");
   if (toDark) toDark.textContent = s.themeToDark;
   const toLight = document.getElementById("themeToLightLabel");
@@ -824,15 +820,11 @@ function update() {
 }
 update();
 
-// Wire language switcher
-document
-  .querySelectorAll<HTMLButtonElement>(".lang-switcher [data-lang]")
-  .forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const next = btn.dataset.lang as Lang | undefined;
-      if (next) setLang(next);
-    });
-  });
+// Wire language selector
+const langSelectEl = document.querySelector<HTMLSelectElement>("#langSelect");
+langSelectEl?.addEventListener("change", () => {
+  setLang(langSelectEl.value as Lang);
+});
 
 // Two-state color-scheme toggle (System default + explicit opposite override)
 const colorSchemeMeta = document.querySelector<HTMLMetaElement>(
