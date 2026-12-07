@@ -32,18 +32,29 @@
       </div>
     </header>
     <div class="nav-wrap">
-      <nav class="shell section-nav" aria-label="功能頁面">
-        <a class="btn" href="#overview" data-page-link="overview">總覽＆票券</a>
-        <a class="btn" href="#route" data-page-link="route">地圖＆行程</a>
-        <a class="btn" href="#attractions" data-page-link="attractions"
-          >景點總覽</a
-        >
-        <a class="btn" href="#noodles" data-page-link="noodles">麵店地圖</a>
-        <a class="btn" href="#collection" data-page-link="collection"
-          >人孔蓋圖鑑</a
-        >
-        <a class="btn" href="#prep" data-page-link="prep">行前清單</a>
-      </nav>
+      <div class="shell nav-bar">
+        <nav class="section-nav" aria-label="功能頁面">
+          <a class="btn" href="#overview" data-page-link="overview"
+            >總覽＆票券</a
+          >
+          <a class="btn" href="#route" data-page-link="route">地圖＆行程</a>
+          <a class="btn" href="#attractions" data-page-link="attractions"
+            >景點總覽</a
+          >
+          <a class="btn" href="#noodles" data-page-link="noodles">麵店地圖</a>
+          <a class="btn" href="#collection" data-page-link="collection"
+            >人孔蓋圖鑑</a
+          >
+          <a class="btn" href="#prep" data-page-link="prep">行前清單</a>
+        </nav>
+        <div class="lang-switcher" role="group" aria-label="切換語言">
+          <button type="button" data-lang="zh" aria-pressed="true">繁中</button>
+          <button type="button" data-lang="ja" aria-pressed="false">
+            日本語
+          </button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
     </div>
     <main class="plan-layout" id="plan">
       <section class="grid2" data-page="overview">
@@ -51,8 +62,10 @@
           <h2>住宿安排</h2>
           <p class="overview-lead">
             <strong id="bookedDates"></strong><br />
-            10 天 9 夜、全程不自駕，用鐵道、巴士、渡輪與單車分區收集香川全部 18
-            面「ポケふた」。
+            <span id="overviewLeadRest"
+              >10 天 9 夜、全程不自駕，用鐵道、巴士、渡輪與單車分區收集香川全部
+              18 面「ポケふた」。</span
+            >
           </p>
           <div class="route-strip">
             <span class="route-pill">高松 2 晚（已訂）</span
@@ -330,7 +343,7 @@
                   id="mapShopLayer"
                   aria-controls="routeMap mapShopList"
                 />
-                娃娃販售點
+                <span id="layerShopLabel">娃娃販售點</span>
               </label>
               <label class="map-layer-toggle">
                 <input
@@ -339,17 +352,14 @@
                   aria-controls="routeMap"
                   checked
                 />
-                麵店
+                <span id="layerNoodleLabel">麵店</span>
               </label>
             </div>
             <p class="map-touch-hint" id="mapTouchHint">雙指移動或縮放地圖</p>
             <div id="mapStatus" class="map-status" role="status" hidden>
-              底圖暫時無法載入；仍可使用地點清單與導航連結。<button
-                type="button"
-                id="mapRetry"
-              >
-                重試底圖
-              </button>
+              <span id="mapStatusText"
+                >底圖暫時無法載入；仍可使用地點清單與導航連結。</span
+              ><button type="button" id="mapRetry">重試底圖</button>
             </div>
           </div>
           <aside class="map-details">
@@ -486,11 +496,11 @@
               </div>
             </fieldset>
             <label>
-              地區
+              <span id="noodleRegionLabel">地區</span>
               <select id="noodleRegion"></select>
             </label>
             <label class="noodle-search">
-              搜尋
+              <span id="noodleSearchLabel">搜尋</span>
               <input id="noodleSearch" type="search" placeholder="店名或地址" />
             </label>
           </div>
@@ -516,7 +526,8 @@
       >
         <h2 class="section-title" id="collectionHeading">18面收集圖鑑</h2>
         <p class="photo-credit">
-          圖片來源：<a
+          <span id="collectionCreditPrefix">圖片來源：</span
+          ><a
             href="https://local.pokemon.jp/manhole/kagawa.html"
             target="_blank"
             rel="noopener noreferrer"

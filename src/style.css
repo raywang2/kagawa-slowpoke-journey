@@ -138,8 +138,15 @@ a {
   transform: translateY(0);
   pointer-events: auto;
 }
+.nav-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 .section-nav {
   display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
   flex-wrap: nowrap;
   gap: 8px;
   padding: 10px 0;
@@ -149,6 +156,52 @@ a {
 }
 .section-nav::-webkit-scrollbar {
   display: none;
+}
+.lang-switcher {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.85);
+}
+.lang-switcher button {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 8px 10px;
+  min-height: 34px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+.lang-switcher button:hover {
+  color: var(--ink);
+  background: rgba(244, 167, 185, 0.18);
+}
+.lang-switcher button.is-active,
+.lang-switcher button[aria-pressed="true"] {
+  background: var(--pink2);
+  color: #fff;
+}
+@media (max-width: 640px) {
+  .nav-bar {
+    gap: 6px;
+  }
+  .lang-switcher button {
+    font-size: 12px;
+    padding: 7px 8px;
+    min-height: 32px;
+  }
 }
 .btn {
   min-height: 46px;

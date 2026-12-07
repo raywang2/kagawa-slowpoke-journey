@@ -3,17 +3,24 @@ import { installNoodleList } from "./noodle-list";
 import "./style.css";
 import {
   bookedTrip,
-  days,
-  lids,
   imgBase,
   G,
-  getPhotoAttribution,
   getStopAttractionName,
-  prepItems,
-  savedAttractions,
   type LidId,
   type Stop,
 } from "./data";
+import {
+  formatFullDate,
+  formatShortDate,
+  getLang,
+  getLocalizedData,
+  getLocalizedPhotoAttribution,
+  onLangChange,
+  setLang,
+  syncDocumentLang,
+  t,
+  type Lang,
+} from "./i18n";
 
 function requiredElement<T extends HTMLElement>(
   selector: string,
@@ -49,18 +56,9 @@ function loadChecks(): Record<string, boolean> {
 
 const daySelect = requiredElement("#daySelect", HTMLSelectElement),
   panelBox = requiredElement("#panels"),
-  attractionDays = requiredElement("#attractionDays");
-const weekdays = ["日", "一", "二", "三", "四", "五", "六"] as const;
-function formatFullDate(date: Date) {
-  return `${date.getUTCFullYear()}/${date.getUTCMonth() + 1}/${date.getUTCDate()}（${weekdays[date.getUTCDay()]}）`;
-}
-function formatShortDate(date: Date) {
-  return `${date.getUTCMonth() + 1}/${date.getUTCDate()}（${weekdays[date.getUTCDay()]}）`;
-}
-const bookedDeparture = formatFullDate(new Date(bookedTrip.departure));
-const bookedReturn = formatFullDate(new Date(bookedTrip.returnDate));
-requiredElement("#bookedDates").textContent =
-  `機票已訂｜${bookedDeparture} ${bookedTrip.arrivalTime} 抵達高松・${bookedReturn} ${bookedTrip.takeoffTime} 從高松起飛（日本時間）`;
+  attractionDays = requiredElement("#attractionDays"),
+  gallery = requiredElement("#gallery"),
+  prep = requiredElement("#prep");
 
 const attractionDialog = requiredElement(
   "#attractionDialog",
@@ -89,6 +87,8 @@ const attractionDialogLinks = requiredElement("#attractionDialogLinks");
 let dialogTarget: { day: number; stop: Stop } | null = null;
 
 function openAttractionDialog(day: number, date: string, stop: Stop) {
+  const { lids } = getLocalizedData();
+  const text = t();
   const attractionName = getStopAttractionName(stop);
   const lid = stop.lid ? lids[stop.lid] : undefined;
   const place = stop.place;
@@ -104,8 +104,8 @@ function openAttractionDialog(day: number, date: string, stop: Stop) {
       !place?.photo && Boolean(lid),
     );
     attractionDialogPhoto.hidden = false;
-    const credit = getPhotoAttribution(photo, place?.website);
-    attractionDialogPhotoCredit.innerHTML = `圖片來源：<a href="${credit.url}" target="_blank" rel="noopener noreferrer">${credit.label} ↗</a>`;
+    const credit = getLocalizedPhotoAttribution(photo, place?.website);
+    attractionDialogPhotoCredit.innerHTML = `${text.itinerary.photoSource}<a href="${credit.url}" target="_blank" rel="noopener noreferrer">${credit.label} ↗</a>`;
     attractionDialogPhotoCredit.hidden = false;
   } else {
     attractionDialogPhoto.hidden = true;
@@ -122,25 +122,28 @@ function openAttractionDialog(day: number, date: string, stop: Stop) {
   if (lid) {
     const lidPill = document.createElement("span");
     lidPill.className = "dialog-pill is-lid";
-    lidPill.textContent = "人孔蓋";
+    lidPill.textContent = text.badges.lid;
     attractionDialogMeta.append(lidPill);
   }
   if (place?.badge.className === "hotel-badge") {
     const hotelPill = document.createElement("span");
     hotelPill.className = "dialog-pill is-hotel";
-    hotelPill.textContent = "飯店";
+    hotelPill.textContent = text.badges.hotel;
     attractionDialogMeta.append(hotelPill);
   }
-  if (place?.badge.label === "港") {
+  if (
+    place?.badge.className === "transit-badge" &&
+    (place.badge.label === "港" || place.badge.label === "Port")
+  ) {
     const portPill = document.createElement("span");
     portPill.className = "dialog-pill is-port";
-    portPill.textContent = "港口";
+    portPill.textContent = text.badges.port;
     attractionDialogMeta.append(portPill);
   }
   if (stop.optional) {
     const backupPill = document.createElement("span");
     backupPill.className = "dialog-pill is-backup";
-    backupPill.textContent = "備選";
+    backupPill.textContent = text.badges.backup;
     attractionDialogMeta.append(backupPill);
   }
 
@@ -171,13 +174,14 @@ function openAttractionDialog(day: number, date: string, stop: Stop) {
     a.textContent = `${label} ↗`;
     attractionDialogLinks.append(a);
   };
-  if (place?.website) addExtLink("官方資訊", place.website);
+  if (place?.website)
+    addExtLink(text.map.officialInfo.replace(/\s*↗$/, ""), place.website);
   if (place?.ticket) addExtLink(place.ticket[0], place.ticket[1]);
   for (const [label, url] of stop.links ?? []) addExtLink(label, url);
   const navUrl =
     place?.mapUrl ??
     (place ? G(place.coordinates.join(",")) : lid ? G(lid.c) : undefined);
-  if (navUrl) addExtLink("Google Maps 導航", navUrl);
+  if (navUrl) addExtLink(text.attractions.googleMapsNav, navUrl);
 
   attractionDialog.showModal();
 }
@@ -195,11 +199,243 @@ attractionDialogMapBtn.addEventListener("click", () => {
   scrollToRouteMap();
 });
 
-function lidHTML(k: LidId, i: number) {
-  const x = lids[k];
-  return `<div class="lid"><img loading="lazy" src="${imgBase + x.img}" alt="${x.n}寶可夢人孔蓋"><div><div class="lid-name">${x.n}<span class="pill">${i}/18</span></div><div class="meta">${x.loc}</div><div class="links"><button type="button" class="mini stop-map-focus" data-stop-lid="${k}">在地圖定位 📍</button><a class="mini" target="_blank" rel="noopener noreferrer" href="${G(x.c)}">開啟位置 ↗</a></div></div><input type="checkbox" id="lid-${k}" data-lid="${k}" aria-label="標記${x.n}已完成"></div>`;
+function applyStaticI18n() {
+  syncDocumentLang();
+  const s = t();
+  const lang = getLang();
+
+  // Language switcher active states
+  const switcher = document.querySelector<HTMLElement>(".lang-switcher");
+  if (switcher) switcher.setAttribute("aria-label", s.langSwitcherAriaLabel);
+  document
+    .querySelectorAll<HTMLButtonElement>(".lang-switcher [data-lang]")
+    .forEach((btn) => {
+      const active = btn.dataset.lang === lang;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+
+  // Hero
+  const kicker = document.querySelector(".hero .kicker");
+  if (kicker) kicker.textContent = s.kicker;
+  const h1 = document.querySelector(".hero h1");
+  if (h1) h1.innerHTML = s.heroTitleHtml;
+  const stamp = document.querySelector(".hero .stamp");
+  if (stamp) stamp.innerHTML = s.stampHtml;
+
+  // Nav
+  const nav = document.querySelector(".section-nav");
+  if (nav) nav.setAttribute("aria-label", s.navAriaLabel);
+  const navMap: Record<string, string> = s.nav;
+  document
+    .querySelectorAll<HTMLAnchorElement>(".section-nav [data-page-link]")
+    .forEach((link) => {
+      const key = link.dataset.pageLink;
+      if (key && navMap[key]) link.textContent = navMap[key];
+    });
+
+  // Overview: Booked dates & Accommodation
+  const bookedDeparture = formatFullDate(new Date(bookedTrip.departure));
+  const bookedReturn = formatFullDate(new Date(bookedTrip.returnDate));
+  requiredElement("#bookedDates").textContent = s.bookedDates(
+    bookedDeparture,
+    bookedTrip.arrivalTime,
+    bookedReturn,
+    bookedTrip.takeoffTime,
+  );
+  requiredElement("#overviewLeadRest").textContent = s.overview.leadRest;
+
+  const overviewGrid = document.querySelector<HTMLElement>(
+    'section.grid2[data-page="overview"]',
+  );
+  if (overviewGrid) {
+    const lodgingCard = overviewGrid.querySelector("article.card");
+    if (lodgingCard) {
+      const h2 = lodgingCard.querySelector("h2");
+      if (h2) h2.textContent = s.overview.lodgingHeading;
+      const pills = lodgingCard.querySelectorAll(".route-pill");
+      s.overview.routePills.forEach((label, i) => {
+        if (pills[i]) pills[i].textContent = label;
+      });
+      const lodgingBold = lodgingCard.querySelectorAll("ul li b");
+      s.overview.lodgingList.forEach((label, i) => {
+        if (lodgingBold[i]) lodgingBold[i].textContent = label;
+      });
+      const metrics = lodgingCard.querySelectorAll(".metric");
+      s.overview.metrics.forEach((m, i) => {
+        const el = metrics[i];
+        if (!el) return;
+        const b = el.querySelector("b");
+        const span = el.querySelector("span");
+        if (b) b.textContent = m.value;
+        if (span) span.textContent = m.label;
+      });
+    }
+    const warningCard = overviewGrid.querySelector("aside.warning");
+    if (warningCard) {
+      const h2 = warningCard.querySelector("h2");
+      if (h2) h2.textContent = s.overview.warningHeading;
+      const lis = warningCard.querySelectorAll("ul li");
+      s.overview.warningItemsHtml.forEach((html, i) => {
+        if (lis[i]) lis[i].innerHTML = html;
+      });
+    }
+  }
+
+  // Airline Vouchers
+  const vouchers = document.querySelector<HTMLElement>("#airlineVouchers");
+  if (vouchers) {
+    const h2 = vouchers.querySelector("h2");
+    if (h2) h2.textContent = s.vouchers.heading;
+    const p = vouchers.querySelector("p");
+    if (p) p.textContent = s.vouchers.intro;
+    const lis = vouchers.querySelectorAll("ul li");
+    s.vouchers.itemsHtml.forEach((html, i) => {
+      if (lis[i]) lis[i].innerHTML = html;
+    });
+    const links = vouchers.querySelectorAll(".links a");
+    s.vouchers.links.forEach((label, i) => {
+      if (links[i]) links[i].textContent = label;
+    });
+  }
+
+  // Pass Guide
+  const passGuide = document.querySelector<HTMLElement>("#passGuide");
+  if (passGuide) {
+    const h2 = passGuide.querySelector("h2");
+    if (h2) h2.textContent = s.passGuide.heading;
+    const ps = passGuide.querySelectorAll(":scope > p");
+    if (ps[0]) ps[0].innerHTML = s.passGuide.summaryHtml;
+    if (ps[1]) ps[1].textContent = s.passGuide.aquariumNote;
+    const caption = passGuide.querySelector("caption");
+    if (caption) caption.textContent = s.passGuide.tableCaption;
+    const ths = passGuide.querySelectorAll("thead th");
+    if (ths[0]) ths[0].textContent = s.passGuide.colPass;
+    if (ths[1]) ths[1].textContent = s.passGuide.colUsage;
+    const rows = passGuide.querySelectorAll("tbody tr");
+    s.passGuide.rows.forEach((row, i) => {
+      const tr = rows[i];
+      if (!tr) return;
+      const th = tr.querySelector("th");
+      const td = tr.querySelector("td");
+      if (th) th.textContent = row.pass;
+      if (td) td.innerHTML = row.bodyHtml;
+    });
+    const links = passGuide.querySelectorAll(".links a");
+    s.passGuide.links.forEach((label, i) => {
+      if (links[i]) links[i].textContent = label;
+    });
+  }
+
+  // Route Map static UI
+  const mapCard = requiredElement("#routeMapCard");
+  mapCard.setAttribute("aria-label", s.map.cardAriaLabel);
+  requiredElement("#routeMap").setAttribute(
+    "aria-label",
+    s.map.canvasAriaLabel,
+  );
+  const dayLabel = document.querySelector('label[for="daySelect"]');
+  if (dayLabel) dayLabel.textContent = s.map.dayLabel;
+  requiredElement("#mapFit").textContent = s.map.resetView;
+  const layersGroup = document.querySelector(".map-overlay-layers");
+  if (layersGroup)
+    layersGroup.setAttribute("aria-label", s.map.layersAriaLabel);
+  requiredElement("#layerShopLabel").textContent = s.map.layerShop;
+  requiredElement("#layerNoodleLabel").textContent = s.map.layerNoodle;
+  requiredElement("#mapTouchHint").textContent = s.map.touchHint;
+  requiredElement("#mapStatusText").textContent = s.map.offlineStatus;
+  requiredElement("#mapRetry").textContent = s.map.retryTiles;
+  requiredElement("#mapCenterFocus").textContent = s.map.focusPokemonCenter;
+  requiredElement("#mapStops").setAttribute("aria-label", s.map.stopsAriaLabel);
+  const shopSummary = document.querySelector("#mapShopList summary");
+  if (shopSummary) shopSummary.textContent = s.map.shopListSummary;
+  requiredElement("#mapHint").innerHTML = s.map.hintHtml;
+
+  // Itinerary header
+  requiredElement("#itineraryHeading").textContent = s.itinerary.heading;
+  const itineraryLead = document.querySelector("#itinerary .day-head p");
+  if (itineraryLead) itineraryLead.innerHTML = s.itinerary.leadHtml;
+  const jumpAttractions = document.querySelector(
+    '#itinerary [data-page-link="attractions"]',
+  );
+  if (jumpAttractions)
+    jumpAttractions.textContent = s.itinerary.jumpAttractions;
+  const jumpNoodles = document.querySelector(
+    '#itinerary [data-page-link="noodles"]',
+  );
+  if (jumpNoodles) jumpNoodles.textContent = s.itinerary.jumpNoodles;
+  requiredElement("#itineraryHint").textContent = s.itinerary.selectHint;
+
+  // Attractions & Dialog
+  requiredElement("#attractionsHeading").textContent = s.attractions.heading;
+  attractionDialogClose.setAttribute(
+    "aria-label",
+    s.attractions.dialogCloseAria,
+  );
+  attractionDialogMapBtn.textContent = s.attractions.viewOnMap;
+
+  // Noodles
+  requiredElement("#noodleHeading").textContent = s.noodles.heading;
+  const noodleLegend = document.querySelector("#noodleType legend");
+  if (noodleLegend) noodleLegend.textContent = s.noodles.typeLegend;
+  const udonSpan = document.querySelector(
+    '#noodleType input[value="udon"] + span',
+  );
+  if (udonSpan) udonSpan.textContent = s.noodles.udon;
+  const ramenSpan = document.querySelector(
+    '#noodleType input[value="ramen"] + span',
+  );
+  if (ramenSpan) ramenSpan.textContent = s.noodles.ramen;
+  requiredElement("#noodleRegionLabel").textContent = s.noodles.regionLabel;
+  requiredElement("#noodleSearchLabel").textContent = s.noodles.searchLabel;
+  requiredElement("#noodleSearch", HTMLInputElement).placeholder =
+    s.noodles.searchPlaceholder;
+  requiredElement("#noodleSource").textContent = s.noodles.sourceLink;
+  const noodleNote = document.querySelector(".noodle-source-note");
+  if (noodleNote) noodleNote.textContent = s.noodles.yearEndNote;
+
+  // Collection
+  requiredElement("#collectionHeading").textContent = s.collection.heading;
+  requiredElement("#collectionCreditPrefix").textContent =
+    s.collection.photoCreditPrefix;
+
+  // Prep & Sources
+  const prepHeading = document.querySelector("#prepSection .section-title");
+  if (prepHeading) prepHeading.textContent = s.prep.heading;
+  const sourcesCard = document.querySelector("article.sources");
+  if (sourcesCard) {
+    const h2 = sourcesCard.querySelector(".section-title");
+    if (h2) h2.textContent = s.prep.sourcesHeading;
+    const pttB = sourcesCard.querySelector("b");
+    if (pttB) pttB.textContent = s.prep.pttHeading;
+    const allLinks = [...sourcesCard.querySelectorAll<HTMLAnchorElement>("a")];
+    const sourceCount = s.prep.sourcesLinks.length;
+    s.prep.sourcesLinks.forEach((label, i) => {
+      if (allLinks[i]) allLinks[i].textContent = label;
+    });
+    s.prep.pttLinks.forEach((label, i) => {
+      const a = allLinks[sourceCount + i];
+      if (a) a.textContent = label;
+    });
+  }
+
+  // Footer & Progress
+  const footer = document.querySelector("footer.footer");
+  if (footer) footer.textContent = s.footer;
+  const progressBold = document.querySelector(".progress b");
+  if (progressBold) progressBold.textContent = s.progressLabel;
 }
+
+function lidHTML(k: LidId, i: number) {
+  const { lids } = getLocalizedData();
+  const it = t().itinerary;
+  const x = lids[k];
+  return `<div class="lid"><img loading="lazy" src="${imgBase + x.img}" alt="${it.lidAlt(x.n)}"><div><div class="lid-name">${x.n}<span class="pill">${i}/18</span></div><div class="meta">${x.loc}</div><div class="links"><button type="button" class="mini stop-map-focus" data-stop-lid="${k}">${it.locateOnMap}</button><a class="mini" target="_blank" rel="noopener noreferrer" href="${G(x.c)}">${it.openLocation}</a></div></div><input type="checkbox" id="lid-${k}" data-lid="${k}" aria-label="${it.markCollectedAria(x.n)}"></div>`;
+}
+
 function addAttractionDay(day: number, date: string, stops: Stop[]) {
+  const { lids } = getLocalizedData();
+  const badges = t().badges;
   const list = document.createElement("ul");
   for (const stop of stops) {
     const attractionName = getStopAttractionName(stop);
@@ -230,32 +466,34 @@ function addAttractionDay(day: number, date: string, stops: Stop[]) {
       label.append(location);
     }
     const isHotel = stop.place?.badge.className === "hotel-badge";
-    const isPort = stop.place?.badge.label === "港";
+    const isPort =
+      stop.place?.badge.className === "transit-badge" &&
+      (stop.place.badge.label === "港" || stop.place.badge.label === "Port");
     if (lid || isHotel || isPort || stop.optional) {
       const tags = document.createElement("span");
       tags.className = "overview-tags";
       if (lid) {
         const badge = document.createElement("small");
         badge.className = "overview-lid-badge";
-        badge.textContent = "人孔蓋";
+        badge.textContent = badges.lid;
         tags.append(badge);
       }
       if (isHotel) {
         const hotel = document.createElement("small");
         hotel.className = "overview-hotel-badge";
-        hotel.textContent = "飯店";
+        hotel.textContent = badges.hotel;
         tags.append(hotel);
       }
       if (isPort) {
         const port = document.createElement("small");
         port.className = "overview-port-badge";
-        port.textContent = "港口";
+        port.textContent = badges.port;
         tags.append(port);
       }
       if (stop.optional) {
         const optional = document.createElement("small");
         optional.className = "overview-backup-badge";
-        optional.textContent = "備選";
+        optional.textContent = badges.backup;
         tags.append(optional);
       }
       label.append(tags);
@@ -274,75 +512,173 @@ function addAttractionDay(day: number, date: string, stops: Stop[]) {
   group.append(heading, list);
   attractionDays.append(group);
 }
-let sequence = 0;
-days.forEach((d, idx) => {
-  const n = idx + 1;
-  const dayDate = new Date(bookedTrip.departure);
-  dayDate.setUTCDate(dayDate.getUTCDate() + idx);
-  const dateLabel = formatFullDate(dayDate);
-  const dateTime = dayDate.toISOString().split("T")[0];
-  const shortDateLabel = formatShortDate(dayDate);
-  const option = new Option(`D${n} · ${shortDateLabel}`, String(n));
-  option.title = `${dateLabel}｜${d.t}`;
-  daySelect.add(option);
-  let stops = "";
-  d.stops.forEach((s, stopIdx) => {
-    let body;
-    if (s.lid) {
-      sequence++;
-      body =
-        lidHTML(s.lid, sequence) +
-        (s.m ? `<div class="meta">${s.m}</div>` : "");
-    } else {
-      const mapBtn = s.place
-        ? `<button type="button" class="mini stop-map-focus" data-stop-day="${n}" data-stop-index="${stopIdx}">在地圖定位 📍</button>`
-        : "";
-      const links = [
-        ...(s.place?.ticket ? [s.place.ticket] : []),
-        ...(s.links ?? []),
-      ]
-        .map(
-          ([a, u]) =>
-            `<a class="mini" target="_blank" rel="noopener noreferrer" href="${u}">${a} ↗</a>`,
-        )
-        .join("");
-      const allLinks = mapBtn + links;
-      const hotelTag =
-        s.place?.badge.className === "hotel-badge"
-          ? `<span class="stop-hotel-badge">飯店</span>`
-          : "";
-      const portTag =
-        s.place?.badge.label === "港"
-          ? `<span class="stop-port-badge">港口</span>`
-          : "";
-      const backupTag = s.optional
-        ? `<span class="stop-backup-badge">備選</span>`
-        : "";
-      const text = `<div class="stop-title">${s.title}${hotelTag}${portTag}${backupTag}</div><div class="meta">${s.m || ""}</div>${allLinks ? `<div class="links">${allLinks}</div>` : ""}`;
-      if (s.place?.photo) {
-        const credit = getPhotoAttribution(s.place.photo, s.place.website);
-        body = `<div class="stop-with-photo"><figure class="stop-thumb-figure"><img class="stop-thumb" loading="lazy" src="${s.place.photo}" alt="${s.place.name}"><figcaption class="photo-credit"><a href="${credit.url}" target="_blank" rel="noopener noreferrer" title="圖片來源：${credit.label}">圖源 ↗</a></figcaption></figure><div>${text}</div></div>`;
+
+const saved = loadChecks();
+function checkStorageKey(check: HTMLInputElement) {
+  return check.dataset.lid ? `lid-${check.dataset.lid}` : check.id;
+}
+
+function renderDynamicContent() {
+  const { days, lids, prepItems, savedAttractions } = getLocalizedData();
+  const s = t();
+  const it = s.itinerary;
+  const badges = s.badges;
+  const prevDay = daySelect.value || "all";
+
+  daySelect.replaceChildren(new Option(s.map.allLidsOption, "all"));
+  panelBox.replaceChildren();
+  attractionDays.replaceChildren();
+
+  let sequence = 0;
+  days.forEach((d, idx) => {
+    const n = idx + 1;
+    const dayDate = new Date(bookedTrip.departure);
+    dayDate.setUTCDate(dayDate.getUTCDate() + idx);
+    const dateLabel = formatFullDate(dayDate);
+    const dateTime = dayDate.toISOString().split("T")[0];
+    const shortDateLabel = formatShortDate(dayDate);
+    const option = new Option(`D${n} · ${shortDateLabel}`, String(n));
+    option.title = `${dateLabel}｜${d.t}`;
+    daySelect.add(option);
+    let stops = "";
+    d.stops.forEach((stop, stopIdx) => {
+      let body;
+      if (stop.lid) {
+        sequence++;
+        body =
+          lidHTML(stop.lid, sequence) +
+          (stop.m ? `<div class="meta">${stop.m}</div>` : "");
       } else {
-        body = text;
+        const mapBtn = stop.place
+          ? `<button type="button" class="mini stop-map-focus" data-stop-day="${n}" data-stop-index="${stopIdx}">${it.locateOnMap}</button>`
+          : "";
+        const links = [
+          ...(stop.place?.ticket ? [stop.place.ticket] : []),
+          ...(stop.links ?? []),
+        ]
+          .map(
+            ([a, u]) =>
+              `<a class="mini" target="_blank" rel="noopener noreferrer" href="${u}">${a} ↗</a>`,
+          )
+          .join("");
+        const allLinks = mapBtn + links;
+        const hotelTag =
+          stop.place?.badge.className === "hotel-badge"
+            ? `<span class="stop-hotel-badge">${badges.hotel}</span>`
+            : "";
+        const portTag =
+          stop.place?.badge.className === "transit-badge" &&
+          (stop.place.badge.label === "港" || stop.place.badge.label === "Port")
+            ? `<span class="stop-port-badge">${badges.port}</span>`
+            : "";
+        const backupTag = stop.optional
+          ? `<span class="stop-backup-badge">${badges.backup}</span>`
+          : "";
+        const text = `<div class="stop-title">${stop.title}${hotelTag}${portTag}${backupTag}</div><div class="meta">${stop.m || ""}</div>${allLinks ? `<div class="links">${allLinks}</div>` : ""}`;
+        if (stop.place?.photo) {
+          const credit = getLocalizedPhotoAttribution(
+            stop.place.photo,
+            stop.place.website,
+          );
+          body = `<div class="stop-with-photo"><figure class="stop-thumb-figure"><img class="stop-thumb" loading="lazy" src="${stop.place.photo}" alt="${stop.place.name}"><figcaption class="photo-credit"><a href="${credit.url}" target="_blank" rel="noopener noreferrer" title="${it.photoSource}${credit.label}">${it.photoSourceShort}</a></figcaption></figure><div>${text}</div></div>`;
+        } else {
+          body = text;
+        }
+      }
+      const hasMarker = Boolean(stop.lid || stop.place);
+      const stopAttrs = hasMarker
+        ? ` data-stop-day="${n}" data-stop-index="${stopIdx}"`
+        : "";
+      stops += `<div class="stop${stop.optional ? " optional" : ""}"${stopAttrs}><div class="dot"></div><div>${body}</div></div>`;
+    });
+    const p = document.createElement("section");
+    p.className = "panel" + (String(n) === prevDay ? " active" : "");
+    p.dataset.panel = String(n);
+    const transitHtml = d.transit?.length
+      ? `<div class="transit-plan"><strong>${it.transitHeading}</strong><ul>${d.transit.map((line) => `<li>${line}</li>`).join("")}</ul></div>`
+      : "";
+    p.innerHTML = `<aside class="card day-aside"><div class="day-no">${String(n).padStart(2, "0")}</div><div><div class="day-label">${d.t}</div><time class="night" datetime="${dateTime}">${dateLabel}</time>${d.night ? `<div class="night">${it.lodgingPrefix}${d.night}</div>` : ""}</div></aside><article class="card day-main"><h3>${d.h}</h3><p class="subtitle">${d.sub}</p><p class="bike-plan"><strong>${it.bikePrefix}</strong>${d.bike}</p>${transitHtml}<div class="timeline">${stops}</div>${d.tip ? `<div class="tip">${d.tip}</div>` : ""}${d.field ? `<div class="field-note"><b>${it.fieldNotePrefix}</b>${d.field}</div>` : ""}${d.route ? `<a class="btn route-btn" target="_blank" rel="noopener noreferrer" href="${d.route}">${it.openDayTransit}</a>` : ""}</article>`;
+    panelBox.appendChild(p);
+    addAttractionDay(n, shortDateLabel, d.stops);
+  });
+  if (sequence !== 18) console.error("Poké Lid count mismatch", sequence);
+  daySelect.value = prevDay;
+
+  // Saved attractions (if present)
+  const savedAttractionList =
+    document.querySelector<HTMLElement>("#savedAttractions");
+  if (savedAttractionList) {
+    savedAttractionList.replaceChildren();
+    for (const place of savedAttractions) {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-controls", "routeMap");
+      if (place.photo) {
+        const thumb = document.createElement("img");
+        thumb.className = "overview-thumb";
+        thumb.src = place.photo;
+        thumb.alt = "";
+        thumb.loading = "lazy";
+        thumb.width = 44;
+        thumb.height = 44;
+        button.append(thumb);
+      }
+      const label = document.createElement("span");
+      label.textContent = place.name;
+      const location = document.createElement("small");
+      location.className = "overview-location";
+      location.textContent = place.location;
+      label.append(location);
+      button.append(label);
+      button.addEventListener("click", () => {
+        showPage("route", { scroll: false });
+        routeMap.focusSavedAttraction(place);
+        scrollToRouteMap();
+      });
+      item.append(button);
+      savedAttractionList.append(item);
+    }
+  }
+
+  // Gallery
+  gallery.replaceChildren();
+  Object.entries(lids).forEach(([id, x]) =>
+    gallery.insertAdjacentHTML(
+      "beforeend",
+      `<article class="lid-card"><img loading="lazy" src="${imgBase + x.img}" alt="${it.lidAlt(x.n)}"><div class="lid-card-details"><b>${x.n}</b><span>${x.loc}</span><div class="links"><button type="button" class="mini gallery-map" data-map-lid="${id}">${it.locateOnMap}</button><a class="mini" target="_blank" rel="noopener noreferrer" href="${G(x.c)}">${it.navigate}</a></div></div><label class="lid-card-check" for="gallery-lid-${id}"><input type="checkbox" id="gallery-lid-${id}" data-lid="${id}" aria-label="${it.galleryMarkCollectedAria(x.n)}"><span>${it.collected}</span></label></article>`,
+    ),
+  );
+
+  // Prep checklist
+  prep.replaceChildren();
+  prepItems.forEach((parts, i) => {
+    const label = document.createElement("label");
+    label.className = "checkrow";
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.id = `prep-${i}`;
+    const text = document.createElement("span");
+    for (const part of parts) {
+      if (typeof part === "string") text.append(part);
+      else {
+        const link = document.createElement("a");
+        link.textContent = `${part.text} ↗`;
+        link.href = part.url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.title = s.prep.officialLinkTitle(part.text);
+        text.append(link);
       }
     }
-    const hasMarker = Boolean(s.lid || s.place);
-    const stopAttrs = hasMarker
-      ? ` data-stop-day="${n}" data-stop-index="${stopIdx}"`
-      : "";
-    stops += `<div class="stop${s.optional ? " optional" : ""}"${stopAttrs}><div class="dot"></div><div>${body}</div></div>`;
+    label.append(input, text);
+    prep.append(label);
   });
-  const p = document.createElement("section");
-  p.className = "panel" + (n === 1 ? " active" : "");
-  p.dataset.panel = String(n);
-  const transitHtml = d.transit?.length
-    ? `<div class="transit-plan"><strong>建議交通與時間軸</strong><ul>${d.transit.map((line) => `<li>${line}</li>`).join("")}</ul></div>`
-    : "";
-  p.innerHTML = `<aside class="card day-aside"><div class="day-no">${String(n).padStart(2, "0")}</div><div><div class="day-label">${d.t}</div><time class="night" datetime="${dateTime}">${dateLabel}</time>${d.night ? `<div class="night">住宿｜${d.night}</div>` : ""}</div></aside><article class="card day-main"><h3>${d.h}</h3><p class="subtitle">${d.sub}</p><p class="bike-plan"><strong>單車｜</strong>${d.bike}</p>${transitHtml}<div class="timeline">${stops}</div>${d.tip ? `<div class="tip">${d.tip}</div>` : ""}${d.field ? `<div class="field-note"><b>PTT實旅補充：</b>${d.field}</div>` : ""}${d.route ? `<a class="btn route-btn" target="_blank" rel="noopener noreferrer" href="${d.route}">開啟整日大眾運輸路線 ↗</a>` : ""}</article>`;
-  panelBox.appendChild(p);
-  addAttractionDay(n, shortDateLabel, d.stops);
-});
-if (sequence !== 18) console.error("Poké Lid count mismatch", sequence);
+}
+
+applyStaticI18n();
+renderDynamicContent();
+
 const initialDay = localStorage.getItem("kagawa-day");
 // Move an old shop-only selection to the overlay on the overview.
 if (
@@ -359,6 +695,7 @@ panelBox.addEventListener("click", (event) => {
       ? event.target.closest<HTMLButtonElement>(".stop-map-focus")
       : null;
   if (!button) return;
+  const { lids, days } = getLocalizedData();
   const lidId = button.dataset.stopLid;
   if (lidId && Object.hasOwn(lids, lidId)) {
     routeMap.focusLid(lidId as LidId);
@@ -385,7 +722,7 @@ function syncStopHover(target: EventTarget | null) {
   }
   const dayNum = Number(stopEl.dataset.stopDay);
   const stopIdx = Number(stopEl.dataset.stopIndex);
-  const stop = days[dayNum - 1]?.stops[stopIdx];
+  const stop = getLocalizedData().days[dayNum - 1]?.stops[stopIdx];
   routeMap.setHighlight(stop ? { lid: stop.lid, place: stop.place } : null);
 }
 panelBox.addEventListener("pointerover", (event) =>
@@ -397,6 +734,7 @@ panelBox.addEventListener("focusout", (event) =>
   syncStopHover(event.relatedTarget),
 );
 function showDay(value: string | number) {
+  const { days } = getLocalizedData();
   const parsed = Number(value);
   const n =
     Number.isInteger(parsed) && parsed >= 1 && parsed <= days.length
@@ -427,53 +765,13 @@ installNoodleList((entry) => {
   routeMap.focusNoodle(entry.id);
   scrollToRouteMap();
 });
-const savedAttractionList =
-  document.querySelector<HTMLElement>("#savedAttractions");
-if (savedAttractionList) {
-  for (const place of savedAttractions) {
-    const item = document.createElement("li");
-    const button = document.createElement("button");
-    button.type = "button";
-    button.setAttribute("aria-controls", "routeMap");
-    if (place.photo) {
-      const thumb = document.createElement("img");
-      thumb.className = "overview-thumb";
-      thumb.src = place.photo;
-      thumb.alt = "";
-      thumb.loading = "lazy";
-      thumb.width = 44;
-      thumb.height = 44;
-      button.append(thumb);
-    }
-    const label = document.createElement("span");
-    label.textContent = place.name;
-    const location = document.createElement("small");
-    location.className = "overview-location";
-    location.textContent = place.location;
-    label.append(location);
-    button.append(label);
-    button.addEventListener("click", () => {
-      showPage("route", { scroll: false });
-      routeMap.focusSavedAttraction(place);
-      scrollToRouteMap();
-    });
-    item.append(button);
-    savedAttractionList.append(item);
-  }
-}
-const gallery = requiredElement("#gallery");
-Object.entries(lids).forEach(([id, x]) =>
-  gallery.insertAdjacentHTML(
-    "beforeend",
-    `<article class="lid-card"><img loading="lazy" src="${imgBase + x.img}" alt="${x.n}寶可夢人孔蓋"><div class="lid-card-details"><b>${x.n}</b><span>${x.loc}</span><div class="links"><button type="button" class="mini gallery-map" data-map-lid="${id}">在地圖定位 📍</button><a class="mini" target="_blank" rel="noopener noreferrer" href="${G(x.c)}">導航 ↗</a></div></div><label class="lid-card-check" for="gallery-lid-${id}"><input type="checkbox" id="gallery-lid-${id}" data-lid="${id}" aria-label="圖鑑：標記${x.n}已完成"><span>已收集</span></label></article>`,
-  ),
-);
 gallery.addEventListener("click", (event) => {
   const button =
     event.target instanceof Element
       ? event.target.closest<HTMLButtonElement>("[data-map-lid]")
       : null;
   const id = button?.dataset.mapLid;
+  const { lids } = getLocalizedData();
   if (!id || !Object.hasOwn(lids, id)) return;
   showPage("route", { scroll: false });
   routeMap.focusLid(id as LidId);
@@ -487,51 +785,31 @@ function scrollToRouteMap() {
     block: "start",
   });
 }
-const prep = requiredElement("#prep");
-prepItems.forEach((parts, i) => {
-  const label = document.createElement("label");
-  label.className = "checkrow";
-  const input = document.createElement("input");
-  input.type = "checkbox";
-  input.id = `prep-${i}`;
-  const text = document.createElement("span");
-  for (const part of parts) {
-    if (typeof part === "string") text.append(part);
-    else {
-      const link = document.createElement("a");
-      link.textContent = `${part.text} ↗`;
-      link.href = part.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.title = `${part.text}官方交通資訊（另開分頁）`;
-      text.append(link);
-    }
-  }
-  label.append(input, text);
-  prep.append(label);
-});
-const checks = [
+
+function getAllChecks() {
+  return [
     ...document.querySelectorAll<HTMLInputElement>(
       "input[data-lid], #prep input[type=checkbox]",
     ),
-  ],
-  saved = loadChecks();
-function checkStorageKey(check: HTMLInputElement) {
-  return check.dataset.lid ? `lid-${check.dataset.lid}` : check.id;
+  ];
 }
-checks.forEach((c) => {
-  c.addEventListener("change", () => {
-    saved[checkStorageKey(c)] = c.checked;
-    localStorage.setItem("kagawa-checks-v2", JSON.stringify(saved));
-    update();
-  });
+
+document.addEventListener("change", (event) => {
+  const target = event.target;
+  if (!(target instanceof HTMLInputElement)) return;
+  if (!target.matches("input[data-lid], #prep input[type=checkbox]")) return;
+  saved[checkStorageKey(target)] = target.checked;
+  localStorage.setItem("kagawa-checks-v2", JSON.stringify(saved));
+  update();
 });
+
 function update() {
+  const { lids } = getLocalizedData();
   const collected = Object.keys(lids).filter(
     (id): id is LidId => Object.hasOwn(lids, id) && saved[`lid-${id}`] === true,
   );
   const n = collected.length;
-  checks.forEach((check) => {
+  getAllChecks().forEach((check) => {
     check.checked = saved[checkStorageKey(check)] === true;
     check.closest(".lid, .lid-card")?.classList.toggle("done", check.checked);
   });
@@ -541,6 +819,23 @@ function update() {
   routeMap.setCompleted(collected);
 }
 update();
+
+// Wire language switcher
+document
+  .querySelectorAll<HTMLButtonElement>(".lang-switcher [data-lang]")
+  .forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next = btn.dataset.lang as Lang | undefined;
+      if (next) setLang(next);
+    });
+  });
+
+onLangChange(() => {
+  applyStaticI18n();
+  renderDynamicContent();
+  update();
+  routeMap.refreshLanguage();
+});
 
 const pageAliases: Record<string, PageId> = {
   overview: "overview",

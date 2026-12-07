@@ -1,4 +1,5 @@
 import { G } from "./data";
+import { localizeNoodleShop, localizeRegion, onLangChange, t } from "./i18n";
 import { noodleShops, type NoodleShop } from "./noodle-shops";
 
 const sources = {
@@ -21,16 +22,18 @@ function link(label: string, href: string) {
 }
 
 function createNoodleCard(
-  entry: NoodleShop,
+  rawEntry: NoodleShop,
   onLocate: (entry: NoodleShop) => void,
 ) {
+  const entry = localizeNoodleShop(rawEntry);
+  const text = t().noodles;
   const card = document.createElement("article");
   card.className = "noodle-card";
   const content = document.createElement("div");
   content.className = "noodle-content";
   const region = document.createElement("p");
   region.className = "noodle-region";
-  region.textContent = entry.region;
+  region.textContent = localizeRegion(entry.region);
   const heading = document.createElement("h3");
   heading.textContent = entry.name;
   const address = document.createElement("p");
@@ -39,8 +42,8 @@ function createNoodleCard(
   const locate = document.createElement("button");
   locate.type = "button";
   locate.className = "noodle-locate";
-  locate.textContent = "在地圖定位 📍";
-  locate.addEventListener("click", () => onLocate(entry));
+  locate.textContent = t().itinerary.locateOnMap;
+  locate.addEventListener("click", () => onLocate(rawEntry));
   const quickActions = document.createElement("div");
   quickActions.className = "noodle-card-actions";
   quickActions.append(address, locate);
@@ -48,24 +51,24 @@ function createNoodleCard(
   const details = document.createElement("details");
   details.className = "noodle-details";
   const summary = document.createElement("summary");
-  summary.textContent = "營業資訊與導航";
+  summary.textContent = text.hoursSummary;
   const info = document.createElement("div");
   info.className = "noodle-info";
   const hours = document.createElement("p");
   hours.textContent = entry.hours
-    ? `營業時間 ${entry.hours}`
-    : "營業時間請查看店家資料。";
+    ? `${text.hoursPrefix}${entry.hours}`
+    : text.hoursFallback;
   info.append(hours);
   if (entry.closed) {
     const closed = document.createElement("p");
-    closed.textContent = `公休 ${entry.closed}`;
+    closed.textContent = `${text.closedPrefix}${entry.closed}`;
     info.append(closed);
   }
   const actions = document.createElement("div");
   actions.className = "noodle-info-links";
   actions.append(
     link("Google Maps ↗", G(entry.coordinates.join(","))),
-    link("店家資料 ↗", entry.source),
+    link(text.shopInfoLink, entry.source),
   );
   info.append(actions);
   details.append(summary, info);
@@ -91,7 +94,7 @@ export function installNoodleList(onLocate: (entry: NoodleShop) => void) {
       (entry) =>
         entry.kind === kind &&
         (!region.value || region.value === entry.region) &&
-        `${entry.name} ${entry.address}`
+        `${entry.name} ${entry.address} ${localizeRegion(entry.region)}`
           .normalize("NFKC")
           .toLowerCase()
           .includes(query),
@@ -99,9 +102,10 @@ export function installNoodleList(onLocate: (entry: NoodleShop) => void) {
     list.replaceChildren(
       ...matching.map((entry) => createNoodleCard(entry, onLocate)),
     );
+    const text = t().noodles;
     summary.textContent = matching.length
-      ? `${matching.length} 家店`
-      : "找不到符合條件的店家。";
+      ? text.shopCount(matching.length)
+      : text.noResults;
   }
 
   function selectCategory() {
@@ -115,8 +119,8 @@ export function installNoodleList(onLocate: (entry: NoodleShop) => void) {
       ),
     ];
     region.replaceChildren(
-      new Option("全部地區", ""),
-      ...regions.map((name) => new Option(name, name)),
+      new Option(t().noodles.allRegions, ""),
+      ...regions.map((name) => new Option(localizeRegion(name), name)),
     );
     if (regions.includes(previous)) region.value = previous;
     source.href = sources[kind];
@@ -126,5 +130,6 @@ export function installNoodleList(onLocate: (entry: NoodleShop) => void) {
   type.addEventListener("change", selectCategory);
   region.addEventListener("change", applyFilters);
   search.addEventListener("input", applyFilters);
+  onLangChange(selectCategory);
   selectCategory();
 }

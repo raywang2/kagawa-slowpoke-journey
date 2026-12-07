@@ -1,3 +1,5 @@
+import { onLangChange, t } from "./i18n";
+
 /** Native fullscreen with a viewport fallback for browsers that cannot enter it. */
 export function installFullscreen(
   card: HTMLElement,
@@ -8,13 +10,18 @@ export function installFullscreen(
   let active = false;
   const originalRole = card.getAttribute("role");
 
+  function syncLabel() {
+    const mapText = t().map;
+    button.textContent = active ? mapText.exitFullscreen : mapText.fullscreen;
+  }
+
   function sync() {
     const next = fallback || document.fullscreenElement === card;
     if (next === active) return;
     active = next;
     card.classList.toggle("is-fullscreen", active);
     document.body.classList.toggle("map-fullscreen-open", active);
-    button.textContent = active ? "離開全螢幕" : "全螢幕";
+    syncLabel();
     button.setAttribute("aria-pressed", String(active));
     if (active) {
       card.setAttribute("role", "dialog");
@@ -94,8 +101,10 @@ export function installFullscreen(
   button.addEventListener("click", toggle);
   document.addEventListener("fullscreenchange", sync);
   document.addEventListener("keydown", keydown);
+  const offLang = onLangChange(syncLabel);
 
   return () => {
+    offLang();
     button.removeEventListener("click", toggle);
     document.removeEventListener("fullscreenchange", sync);
     document.removeEventListener("keydown", keydown);
