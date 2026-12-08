@@ -443,7 +443,7 @@ const mannoNationalPark: ItineraryPlace = {
   photo:
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Manoukpark_Open_space_with_grass201505.jpg/500px-Manoukpark_Open_space_with_grass201505.jpg",
   description:
-    "四國唯一的國營公園，設 2026 呆呆獸集章圓形章點（週二及 12/29–1/1 休園，若想去須提前改排 12/28 前）。",
+    "約 16:30 點燈。成人接駁單程 ¥500，門票 ¥450，來回合計 ¥1,450。接駁抵達時間可能因塞車延後。12/29–1/1 休園。中央案內所有呆呆獸集章圓形章，晚間能否蓋章請在入園時詢問。",
   badge: spotBadge,
 };
 
@@ -1308,23 +1308,30 @@ export const days: Day[] = [
         links: [
           ["飯店官網", kotoriKotohira.website],
           ["導航", G(kotoriKotohira.coordinates.join(","))],
+          [
+            "12/27 琴參巴士接駁時刻表",
+            "https://www.kotosan.co.jp/archives/002/202611/e1059e022f0a4ce49de2c091e7fca3f6eea609e81c31315e90efec2fd40ef8b6.pdf#page=1",
+          ],
         ],
       },
     ],
-    tip: "午餐後離島時間非常充裕，不用趕租車店打烊；若想更早到琴平休息，也可搭 13:55 船班，16:30 前就能抵達琴平。",
+    tip: "午餐後離島時間非常充裕，不用趕租車店打烊；若想更早到琴平休息，也可搭 13:55 船班，16:30 前就能抵達琴平。若要提前看燈海，入住後可從 JR 琴平站搭 17:35 或 18:10 接駁，回程可搭公園 20:00 班次（20:27 抵達 JR 琴平站）。",
   },
   {
-    t: "粟島＋觀音寺",
+    t: "粟島＋觀音寺＋滿濃公園燈海",
     bike: "按原行程搭船、巴士和 JR。粟島海洋記念館與觀音寺井蓋都可從港口或車站步行到。",
     night: "コトリ コワーキング＆ホステル琴平・2面",
-    h: "平日班表攻克粟島，順收觀音寺",
-    sub: "從 JR 琴平出發至多度津轉車往 JR 詫間，接社區巴士與渡輪去粟島；回本島後搭 JR 到觀音寺，再回琴平。",
+    h: "白天走訪粟島與觀音寺，傍晚到滿濃公園看燈海",
+    sub: "從琴平搭 JR、社區巴士與渡輪前往粟島，回本島後順訪觀音寺。傍晚從 JR 琴平站搭接駁去滿濃公園。",
     transit: [
       "08:00–08:45｜JR 琴平 → JR 多度津（土讚線 15 分）→ 轉 JR 予讚線至 JR 詫間（15 分）",
       "09:00–09:20｜JR 詫間 → 三豐市社區巴士（詫間線，約 15–20 分・現金）→ 須田港",
       "09:30–11:30｜須田港 ↔ 粟島汽船渡輪（單程 15 分・現金）→ 步行 5 分收井蓋＆海洋記念館",
       "11:45–12:30｜須田港搭社區巴士（或計程車 10 分）回 JR 詫間 → JR 予讚線至 JR 觀音寺（12 分）",
       "15:00–15:50｜JR 觀音寺 → JR 多度津 → JR 琴平（約 45–50 分）",
+      "16:40–17:07｜JR 琴平站 → 國營讚岐滿濃公園（備用班次 17:15 → 17:42）",
+      "17:10–18:45｜逛滿濃公園冬季燈海",
+      "18:55–19:22｜滿濃公園 → JR 琴平站（較晚班次 19:40 → 20:07）",
     ],
     stops: [
       {
@@ -1406,17 +1413,34 @@ export const days: Day[] = [
         optional: true,
       },
       {
+        title: `${mannoNationalPark.name}｜冬季燈海`,
+        place: mannoNationalPark,
+        attraction: true,
+        m: mannoNationalPark.description,
+        links: [
+          [
+            "滿濃公園冬季燈海官方資訊",
+            "https://sanukimannopark.jp/event/season",
+          ],
+          [
+            "12/28 琴參巴士接駁時刻表",
+            "https://www.kotosan.co.jp/archives/002/202611/01a3f8976cd4485eef914ab24a9660799639d1dcbb051d7cc92bf134256d3375.pdf#page=1",
+          ],
+          ["導航", G(mannoNationalPark.coordinates.join(","))],
+        ],
+      },
+      {
         title: `${kotoriKotohira.name}（續住）`,
         place: kotoriKotohira,
         attraction: true,
-        m: "搭 JR 經多度津返回コトリ コワーキング＆ホステル琴平休息。",
+        m: "看完燈海搭接駁回 JR 琴平站，再步行回住宿。",
         links: [
           ["飯店官網", kotoriKotohira.website],
           ["導航", G(kotoriKotohira.coordinates.join(","))],
         ],
       },
     ],
-    tip: "住琴平往返西讚車程比住高松省不少。排在 12/28 週一若遇停航，還有 12/29 可以微調補去。",
+    tip: "先以 16:40 從 JR 琴平站搭接駁為目標。若白天行程延誤，可略過選配景點或搭 17:15 班次。粟島若遇停航，可另評估 12/29 補去。",
     field:
       "PTT實旅提醒：高屋神社天空鳥居接駁有人數限制，熱門日可能提早售罄，且道路施工或季節會停駛；本方案不把它當成必達點。父母濱則需潮汐與預約回程交通，另列為替代行程。",
     route: D("JR琴平站", "JR觀音寺站", "JR多度津站|JR詫間站|須田港"),
@@ -1570,17 +1594,6 @@ export const days: Day[] = [
         attraction: true,
         m: "趁白天先逛表參道老街、看白日山景與寶物館，或先試走 785 階到御本宮；12/31 晚上跨年時就能輕裝專心體驗除夜祭與初詣氣氛。",
         links: [["金刀比羅宮參拜指南", kotohiragu.website]],
-      },
-      {
-        title: mannoNationalPark.name,
-        place: mannoNationalPark,
-        attraction: true,
-        m: mannoNationalPark.description,
-        links: [
-          ["國營讚岐滿濃公園官網", mannoNationalPark.website],
-          ["導航", G(mannoNationalPark.coordinates.join(","))],
-        ],
-        optional: true,
       },
       {
         title: kotosankaku.name,

@@ -235,7 +235,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       warningHeading: "先知道",
       warningItemsHtml: [
         "<b>12/25 直島＋小豆島：</b>先確認地中美術館上午餘票，搭 14:20 船回高松再轉 16:10 船上土庄；記得於 12/24 18:00 前預約ベイリゾートホテル小豆島免費接駁車。",
-        "<b>12/28 粟島：</b>避開年末減班，仍須逐段銜接 JR、社區巴士與船班。",
+        "<b>12/28 粟島＋滿濃公園燈海：</b>白天確認 JR、社區巴士與船班銜接；傍晚 16:40 從 JR 琴平站搭接駁。",
         "<b>12/30 滿濃町：</b>預約琴平往返計程車；下午白天先逛金刀比羅宮。",
         "<b>12/27–31 連住 JR 琴平站附近：</b>元旦從 JR 琴平站前搭琴空巴士直達高松機場。",
       ],
@@ -481,7 +481,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       warningHeading: "事前チェック",
       warningItemsHtml: [
         "<b>12/25 直島＋小豆島：</b>地中美術館の午前枠の空きを先に確認し、14:20発フェリーで高松へ戻り16:10発で土庄港へ。ベイリゾートホテル小豆島の無料送迎バスは12/24 18:00までに要予約。",
-        "<b>12/28 粟島：</b>年末年始の減便を避けた日程ですが、JR・コミュニティバス・定期船の乗継確認は必須。",
+        "<b>12/28 粟島＋まんのう公園イルミネーション：</b>日中はJR・コミュニティバス・定期船の乗継を確認。夕方はJR琴平駅16:40発のシャトルバスへ。",
         "<b>12/30 まんのう町：</b>琴平往復タクシーを事前予約。午後の明るい時間帯に金刀比羅宮へ参拝。",
         "<b>12/27–31 JR琴平駅周辺連泊：</b>元日はJR琴平駅前から琴空バスで高松空港へ直行。",
       ],
@@ -732,7 +732,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       warningHeading: "Good to Know",
       warningItemsHtml: [
         "<b>Dec 25 Naoshima + Shodoshima:</b> Check morning tickets for Chichu Art Museum first, catch the 14:20 ferry back to Takamatsu, then transfer to the 16:10 ferry to Tonosho. Book Bay Resort Hotel Shodoshima's free shuttle by 18:00 on Dec 24.",
-        "<b>Dec 28 Awashima:</b> Scheduled before year-end service reductions, but JR, community bus, and ferry connections still need tight timing.",
+        "<b>Dec 28 Awashima and Manno Park lights:</b> Check daytime JR, bus and ferry connections, then take the 16:40 shuttle from JR Kotohira Station.",
         "<b>Dec 30 Manno:</b> Pre-book a round-trip taxi from Kotohira; visit Kotohira-gu Shrine in the afternoon daylight.",
         "<b>Dec 27–31 Based near JR Kotohira:</b> On New Year's Day, take the Kinku Bus directly from JR Kotohira Station to Takamatsu Airport.",
       ],
