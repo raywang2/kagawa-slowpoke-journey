@@ -243,7 +243,7 @@ const mannoNationalParkEn: PlaceTranslation = {
   name: "Sanuki Manno National Park",
   location: "Manno Town",
   description:
-    "Lights come on around 16:30. The adult shuttle costs ¥500 each way and admission is ¥450, for a total of ¥1,450. Traffic may delay shuttles. The park is closed Dec 29–Jan 1. The round Slowpoke Rally stamp is at the Central Information Center. Ask on arrival if stamping is available after dark.",
+    "Lights come on around 16:30. The adult shuttle costs ¥500 one way and admission is ¥450. Taxi fares are separate. Traffic may delay shuttles. The park is closed Dec 29–Jan 1. The round Slowpoke Rally stamp is at the Central Information Center. Ask on arrival if stamping is available after dark.",
   badgeLabel: "Spot",
 };
 
@@ -679,14 +679,14 @@ export const dataEn: DataTranslationBundle = {
       bike: "Use island buses and shuttles on Naoshima in the morning; rent HELLO CYCLING on Shodoshima instead—no need to pick up a bike in Takamatsu or bring one on the ferry today.",
       night: "Bay Resort Hotel Shodoshima · 1 lid",
       h: "Explore Naoshima in the morning, then ferry from Takamatsu to Bay Resort Hotel Shodoshima",
-      sub: "Take the Takamatsu ↔ Miyanoura standard ferry (adult ¥680 one-way / ¥1,360 round-trip) for the Naoshima lid and Chichu Art Museum; back in Takamatsu, catch the 16:10 ferry to Tonosho Port and transfer via the hotel's reserved free shuttle or Olive Bus.",
+      sub: "Tentative plan: collect the Naoshima lid and visit Chichu Art Museum, then transfer in Takamatsu for Tonosho. Confirm the museum slot and 17:15 hotel shuttle first.",
       transit: [
         "07:20–07:50｜Check out → 1 stop from JR Ritsurin to JR Takamatsu (~5 min) → 5 min walk to Takamatsu Port to store luggage (or courier to Kotohira)",
         "08:12–09:02｜Takamatsu Port → Miyanoura Port (Shikoku Kisen standard ferry, 50 min · ¥1,360 round-trip cash)",
-        "09:40–13:30｜Naoshima Town Bus (¥100 cash, ~15 min) ↔ Tsutsuji-so → Free shuttle to/from Chichu Art Museum",
+        "10:30–11:00 entry (tentative)｜Chichu Art Museum; return on the 13:15 shuttle and 13:26 town bus to arrive at Miyanoura at 13:41",
         "14:20–15:20｜Miyanoura Port → Takamatsu Port (standard ferry 60 min) → Retrieve stored luggage",
         "16:10–17:10｜Takamatsu Port → Tonosho Port (Shikoku Ferry standard ferry 60 min · STARLUX voucher; backup 17:20)",
-        "17:20–18:00｜Tonosho Port → Reserved hotel free shuttle bus (book by 12/24 18:00) or Olive Bus to 'Bay Resort Hotel-mae'",
+        "17:15–17:50｜Tentative hotel shuttle (ferry arrives at 17:10; confirm the five-minute transfer with the hotel)",
       ],
       stops: [
         {
@@ -718,8 +718,12 @@ export const dataEn: DataTranslationBundle = {
         {
           title: "Chichu Art Museum",
           place: chichuMuseumEn,
-          m: "With the 08:12 ferry, reserve an entry slot between 10:00 and 11:30 to comfortably make the 14:20 ferry back to Takamatsu. Ride the town bus to Tsutsuji-so, then transfer to the museum shuttle.",
-          linkLabels: ["Naoshima Transport Guide"],
+          m: "Aim for a 10:30–11:00 entry slot. Take the town bus to Tsutsuji-so and transfer to the free museum shuttle. For the return, aim for the 13:15 museum shuttle and the 13:26 town bus to reach Miyanoura Port at 13:41.",
+          linkLabels: [
+            "Chichu Art Museum Booking",
+            "Naoshima Town Bus Timetable",
+            "Benesse Museum Shuttle Timetable",
+          ],
         },
         {
           title:
@@ -731,7 +735,7 @@ export const dataEn: DataTranslationBundle = {
         {
           title: "Tonosho Port (Shodoshima) (17:10 Arrival)",
           place: tonoshoPortEn,
-          m: "Arrive at Tonosho Port at 17:10 and transfer to the pre-booked hotel free shuttle bus (must reserve by 12/24 18:00) or Shodoshima Olive Bus (Sakate / Minami-mawari Fukuda Line) to 'Bay Resort Hotel-mae'.",
+          m: "The 16:10 ferry arrives at 17:10, five minutes before the 17:15 hotel shuttle. Before 18:00 on Dec 24, give the hotel your sailing and arrival time and confirm the transfer. If arriving later or missing the shuttle, confirm an Olive Bus departure or book a taxi.",
           linkLabels: ["Official Ferry Schedule & Fares"],
         },
         {
@@ -741,7 +745,7 @@ export const dataEn: DataTranslationBundle = {
           linkLabels: ["Hotel Website & Shuttle", "Directions"],
         },
       ],
-      tip: "The weekday 15:10 Takamatsu–Tonosho sailing is a hazmat-only boat (no passengers), making 16:10 the cleanest connection (backup 17:20). Skipping a Takamatsu bike rental keeps ferry transfers stress-free.",
+      tip: "If you miss the 16:10 ferry, the 17:20 sailing reaches Tonosho at 18:20. Arrange an onward bus or taxi first. The weekday 15:10 sailing carries hazardous cargo and is closed to passengers.",
     },
     // D04
     {
@@ -886,18 +890,18 @@ export const dataEn: DataTranslationBundle = {
     // D06
     {
       t: "Awashima + Kanonji + Manno Park Lights",
-      bike: "Use ferry, bus, and JR as planned. Both Awashima Maritime Museum and the Kanonji lid are an easy walk from the port or station.",
-      night: "Kotori Coworking & Hostel Kotohira · 2 lids",
-      h: "Visit Awashima and Kanonji, then see Manno Park’s winter lights",
-      sub: "Take JR, the community bus and ferry to Awashima. Stop in Kanonji on the way back, then take the evening shuttle from JR Kotohira Station to Manno Park.",
+      bike: "Travel by JR, community bus and ferry during the day. Take a pre-booked taxi to both Manno parks and the shuttle back to Kotohira.",
+      night: "Kotori Coworking & Hostel Kotohira · 3 lids",
+      h: "Take the early ferry to Awashima, then collect the Manno lid and see the lights",
+      sub: "Take the early ferry to Awashima. Stop in Kanonji if connections allow, then take a taxi from Kotohira to Karin-no-Oka Park and Sanuki Manno National Park.",
       transit: [
-        "08:00–08:45｜JR Kotohira → JR Tadotsu (Dosan Line 15 min) → JR Yosan Line to JR Takuma (15 min)",
-        "09:00–09:20｜JR Takuma → Mitoyo City Community Bus (Takuma Line, ~15–20 min · cash) → Suda Port",
-        "09:30–11:30｜Suda Port ↔ Awashima Kisen Ferry (15 min each way · cash) → 5 min walk to lid & Maritime Museum",
-        "11:45–12:30｜Suda Port via community bus (or 10 min taxi) back to JR Takuma → JR Yosan Line to JR Kanonji (12 min)",
-        "15:00–15:50｜JR Kanonji → JR Tadotsu → JR Kotohira (~45–50 min)",
-        "16:40–17:07｜JR Kotohira Station → Sanuki Manno National Park (backup shuttle: 17:15 → 17:42)",
-        "17:10–18:45｜Walk through the Manno Park winter illuminations",
+        "Morning｜JR Kotohira via Tadotsu to JR Takuma; pick a train that connects to the 07:59 bus",
+        "07:59–08:16｜Takuma Line: JR Takuma Station → Suda bus stop, then walk to the port",
+        "09:10–09:25 / 11:15–11:30｜Suda Port → Awashima / Awashima → Suda Port",
+        "11:40–11:59｜Takuma Line: Suda bus stop → JR Takuma Station, then take JR to Kanonji",
+        "Afternoon｜Collect the Kanonji lid and take JR back to Kotohira to meet the taxi",
+        "Around 16:00｜Pre-booked taxi from JR Kotohira Station via Karin-no-Oka Park for the lid, then on to Sanuki Manno National Park",
+        "Evening｜Walk through the Manno Park winter illuminations",
         "18:55–19:22｜Manno Park → JR Kotohira Station (later shuttle: 19:40 → 20:07)",
       ],
       stops: [
@@ -910,8 +914,12 @@ export const dataEn: DataTranslationBundle = {
         {
           title: "JR Kotohira → JR Takuma → Suda Port",
           place: sudaPortEn,
-          m: "Monday 12/28 still runs on the weekday timetable, avoiding 12/30–31 year-end service reductions. Ride JR from Kotohira via Tadotsu to Takuma and take the community bus to Suda Port; double-check outbound and return bus-ferry connections.",
-          linkLabels: ["Community Bus", "Awashima Kisen Ferry"],
+          m: "Pick a JR train that connects to the 07:59 bus at Takuma. If that connection does not work, book a taxi from JR Takuma Station to Suda Port and leave time to buy tickets and board.",
+          linkLabels: [
+            "Mitoyo Takuma Line Timetable",
+            "Awashima Kisen Ferry",
+            "JR Shikoku Timetables",
+          ],
         },
         {
           attraction: "Awashima Maritime Museum",
@@ -948,6 +956,9 @@ export const dataEn: DataTranslationBundle = {
           linkLabels: ["Unpenji Ropeway Website", "Directions"],
         },
         {
+          m: "Move this stop to Dec 28 because the park closes Dec 29–Jan 3. Check which entrance to use, and ask the taxi to wait while you photograph the lid before continuing to Sanuki Manno National Park.",
+        },
+        {
           title: "Sanuki Manno National Park | Winter Fantasy",
           place: mannoNationalParkEn,
           m: mannoNationalParkEn.description,
@@ -964,7 +975,7 @@ export const dataEn: DataTranslationBundle = {
           linkLabels: ["Hotel Website", "Directions"],
         },
       ],
-      tip: "Aim for the 16:40 shuttle from JR Kotohira Station. If daytime plans run late, skip an optional stop or take the 17:15 departure. If the Awashima ferry is canceled, consider moving the island visit to Dec 29.",
+      tip: "If you miss the 09:10 ferry, take the 10:50 outbound and 14:30 return, and move the Kanonji lid to Dec 29. If running late, prioritize the Manno lid and park lights.",
       field:
         "Traveler note: Takaya Shrine's Torii-in-the-Sky shuttle has strict capacity limits, sells out early on peak days, and may close for roadwork or seasonal schedules—treated as optional here. Chichibugahama also requires tide alignment and booked return transport, so it's listed as an alternative.",
     },
@@ -1037,17 +1048,16 @@ export const dataEn: DataTranslationBundle = {
           linkLabels: ["Hotel Website", "Directions"],
         },
       ],
-      tip: "Zentsuji, Tadotsu, and Marugame sit along one rail corridor close to Kotohira, making for an easy, unhurried day.",
+      tip: "Zentsuji, Tadotsu and Marugame share the same rail corridor. If you missed the Kanonji lid on Dec 28, make a JR round trip from Tadotsu and shorten the Marugame stop.",
     },
     // D08
     {
-      t: "Manno + Ayagawa + Kotohira-gu (Daytime)",
-      bike: "Pre-booked taxi for Manno, Kotoden plus walking for Ayagawa, and walking up Kotohira-gu in the afternoon.",
-      night: "Kotori Coworking & Hostel Kotohira · 4 lids",
-      h: "Manno & Ayagawa in the morning, daytime Kotohira-gu visit in the afternoon",
-      sub: "Take a round-trip taxi from Kotohira to Manno, ride the Kotoden Kotohira Line to Ayagawa for two lids, then return to Kotohira for the town lid and a daytime walk up the Kotohira-gu approach and Main Shrine.",
+      t: "Ayagawa + Kotohira-gu (Daytime)",
+      bike: "Take Kotoden and walk in Ayagawa. Back in Kotohira, walk to the shrine.",
+      night: "Kotori Coworking & Hostel Kotohira · 3 lids",
+      h: "Visit Ayagawa and Takinomiya, then see Kotohira-gu in daylight",
+      sub: "Take Kotoden to Ayagawa and Takinomiya for two lids. Return to Kotohira for the town lid and a daytime walk up to the main shrine.",
       transit: [
-        "09:00–10:15｜Meet pre-booked round-trip taxi in Kotohira for Karin-no-Oka Park (~15 min each way)",
         "10:30–11:05｜3 min walk to Kotoden Kotohira Station → Kotoden Kotohira Line to Ayagawa (~25 min) → 5 min walk to Slowpoke Park",
         "12:30–14:15｜1.5 km walk (or 1 Kotoden stop) to Michi-no-Eki Takinomiya → Kotoden Takinomiya back to Kotoden Kotohira (~22 min)",
         "14:30–17:00｜Walk to Kotohira lid (60 m from hostel) + daytime stroll along Kotohira-gu approach and Main Shrine",
@@ -1056,11 +1066,8 @@ export const dataEn: DataTranslationBundle = {
         {
           title: "Kotori Coworking & Hostel Kotohira (Departure)",
           place: kotoriKotohiraEn,
-          m: "Meet your pre-booked taxi at Kotori Coworking & Hostel Kotohira in the morning.",
+          m: "Walk from the hostel to Kotoden Kotohira Station and take the Kotohira Line to Ayagawa.",
           linkLabels: ["Hotel Website", "Directions"],
-        },
-        {
-          m: "Take a pre-booked round-trip taxi from Kotohira to Karin-no-Oka Park to collect the lid and return to Kotohira.",
         },
         {
           attraction: "Slowpoke Park (Yadon Park)",
@@ -1245,7 +1252,9 @@ export const dataEn: DataTranslationBundle = {
       { text: "Naoshima", url: "https://shikokukisen.com/routes/" },
       ")",
     ],
-    ["Book a round-trip taxi from Kotohira to Karin-no-Oka Park for 12/30"],
+    [
+      "Check the Karin-no-Oka Park entrance and book a Dec 28 taxi from JR Kotohira Station via Karin-no-Oka Park to Sanuki Manno National Park",
+    ],
     [
       "Claim the ",
       { text: "STARLUX Taichung–Takamatsu Vouchers", url: airlineVouchers },
@@ -1260,12 +1269,12 @@ export const dataEn: DataTranslationBundle = {
       { text: "New Year's Day Kinku Bus", url: kotohiraAirportTimetable },
     ],
     [
-      "Book the Tonosho Port ↔ hotel free shuttle bus with ",
+      "Book the hotel shuttle with ",
       {
         text: "Bay Resort Hotel Shodoshima",
-        url: "https://bayresort-shodoshima.jp/access/",
+        url: "https://bayresort-shodoshima.jp/access/bus.php",
       },
-      " by 12/24 18:00",
+      " by Dec 24, 18:00. Confirm the 17:15 shuttle can connect with the 16:10 ferry arriving at 17:10",
     ],
     [
       "Verify full outbound and return ",
@@ -1277,7 +1286,7 @@ export const dataEn: DataTranslationBundle = {
       " on Mon 12/28",
     ],
     [
-      "Confirm 12/25 Chichu Art Museum opening and morning timed-entry availability (must catch 14:20 ferry back to Takamatsu)",
+      "Check and reserve a 10:30–11:00 entry at Chichu Art Museum on Dec 25, leaving time for the 14:20 ferry",
     ],
     ["Download offline maps and screenshot all 18 manhole lid coordinates"],
     [
@@ -1338,9 +1347,9 @@ export const dataEn: DataTranslationBundle = {
     "Takamatsu Port ↔ Miyanoura Port Standard Ferry (¥1,360 round-trip) → 16:10 Takamatsu–Tonosho Ferry",
     `HELLO CYCLING counterclockwise from Sakate/Furue via East & North Coasts to Tonosho Port (main route ~${shodoshimaNorthAndEastKm} km) → Hotel Shuttle`,
     `HELLO CYCLING via South & West Coasts back to Tonosho (~${shodoshimaSouthAndWestKm} km) → Ferry to Takamatsu after lunch → JR Kotohira`,
-    "JR Kotohira → JR Takuma → Community Bus → Awashima Ferry → JR Kanonji → JR Kotohira → Kotosan Bus round trip from JR Kotohira Station to Manno Park",
+    "JR Kotohira → JR Takuma → Community Bus → Awashima Ferry → JR Kanonji → JR Kotohira → Taxi via Karin-no-Oka Park to Manno Park → shuttle to Kotohira",
     "JR Kotohira → JR Zentsuji → JR Tadotsu → JR Marugame → JR Kotohira",
-    "Kotohira ↔ Manno Taxi → Kotoden Kotohira Line (Ayagawa) → Kotohira-gu (Daytime)",
+    "Kotoden Kotohira Line (Ayagawa and Takinomiya) → Kotohira-gu (Daytime)",
     "JR Kotohira → JR Utazu (Shikoku Aquarium) → JR Sakaide → Kotohira-gu New Year's Eve",
     "JR Kotohira Station → Kinku Bus (09:45–10:36) → Takamatsu Airport",
   ],
