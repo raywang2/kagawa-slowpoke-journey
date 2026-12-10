@@ -496,7 +496,7 @@ export const dataEn: DataTranslationBundle = {
       h: "Stroll Ritsurin Garden first, then collect the Slowpoke icons & merch",
       sub: `Arrive at Takamatsu Airport at ${bookedTrip.arrivalTime} JST. Take the airport bus to drop bags near Ritsurin Garden, explore the garden before dusk with the STARLUX voucher, and head downtown in the evening for the Slowpoke Postbox, Pokémon Center, and Minami-Shinmachi manhole lid.`,
       transit: [
-        "13:20–13:45｜Takamatsu Airport Stop 2 → Kotoden Limousine Bus to 'Ritsurin-Koen-mae' (STARLUX voucher) → ~10–12 min walk to drop bags",
+        "13:20–13:48｜Takamatsu Airport Stop 2 → Kotoden Limousine Bus to 'Ritsurin-Koen-mae' (STARLUX voucher) → ~10–12 min walk to drop bags",
         "14:15–16:00｜~12 min walk to Ritsurin Garden (STARLUX voucher · closes 17:00)",
         "16:00–18:00｜Kotoden Kotohira Line (Ritsurin-Koen → Kawaramachi, ~5 min) → Walk to Slowpoke Postbox, Pokémon Center (20:00), and Minami-Shinmachi lid",
         "18:15–20:30｜Bus from JR Takamatsu Station Stop 9 (~20 min) round-trip to AEON MALL Takamatsu (21:00) → Kotoden / JR back to hotel",
@@ -510,7 +510,7 @@ export const dataEn: DataTranslationBundle = {
         {
           title: "Takamatsu Airport → Near Ritsurin Garden",
           place: takamatsuAirportArrivalEn,
-          m: "On 12/23, board the Kotoden Limousine Bus at Airport Stop 2 (e.g., 13:20 departure). It stops at 'Ritsurin-Koen-mae' (~25 min) before continuing to Kawaramachi (13:55) and JR Takamatsu Station (14:10). Eligible for the STARLUX outbound airport bus voucher; if immigration or baggage takes longer, just catch the next bus.",
+          m: "On 12/23, board the Kotoden Limousine Bus at Airport Stop 2 (e.g., 13:20 departure). It stops at 'Ritsurin-Koen-mae' (~28 min) before continuing to Kawaramachi (13:55) and JR Takamatsu Station (14:10). Eligible for the STARLUX outbound airport bus voucher; if immigration or baggage takes longer, just catch the next bus.",
           linkLabels: ["Kotoden Bus｜Timetable to Takamatsu Station"],
         },
         {
@@ -597,8 +597,8 @@ export const dataEn: DataTranslationBundle = {
       h: "Ride JR east for Eastern Sanuki lids, then soak at an onsen before Shodoshima",
       sub: "Take JR to Sanbonmatsu and Shido in the morning, switch to Kotoden for Miki Town in the afternoon, soak at Busshozan Onsen along the Kotoden Kotohira Line in the evening, and return to the hotel near Ritsurin Garden.",
       transit: [
-        "08:30–09:30｜1 min walk to JR Ritsurin Station → JR Kotoku Line to JR Sanbonmatsu (Local ~55 min / Ltd. Express ~35 min)",
-        "10:30–11:00｜JR Sanbonmatsu → JR Shido (~25 min) → 10 min walk to Shido-ji Temple",
+        "08:42–09:50｜JR Ritsurin → JR Kotoku Line local train to Sanbonmatsu",
+        "10:35–11:21｜JR Sanbonmatsu → JR Shido → 10 min walk to Shido-ji Temple",
         "12:30–13:40｜Kotoden Shido → Kawaramachi (~30 min) → Kotoden Nagao Line to Gakuen-dori (~25 min) → 10 min walk to Miki Town Hall (Kotoden 1-Day Pass ¥1,400 optional)",
         "14:30–18:30｜Gakuen-dori → Kawaramachi → Kotoden Kotohira Line to Sanjo Station (10 min walk) for youme Town Takamatsu (EDION + UNIQLO)",
         "18:30–21:20｜Sanjo Station → Busshozan Station (~5 min), 10 min walk to Busshozan Onsen → Kotoden back to Ritsurin-Koen Station & hotel",
@@ -756,7 +756,7 @@ export const dataEn: DataTranslationBundle = {
       sub: `Staying two nights at Bay Resort Hotel Shodoshima lets you leave bags behind and ride counterclockwise up the east and north coasts to Tonosho Port (KG-2 main route ~${shodoshimaNorthAndEastKm} km, max elevation ~${shodoshimaNorthAndEastMaxElevation} m), then take the shuttle or Olive Bus back.`,
       transit: [
         "08:30–15:45｜Leave bags at hotel → Rent HELLO CYCLING at Sakate/Nouma and ride counterclockwise along East & North Coasts: Fukuda Port → Obe → Osaka Castle Stone Park → Return at Tonosho Port (12-hr cap ¥2,000)",
-        "16:00–16:40｜Tonosho Port → Reserved hotel free shuttle bus or Shodoshima Olive Bus (~35 min) back to hotel",
+        "16:25–17:15｜Tonosho Port → Olive Bus to Bay Resort Hotel-mae",
       ],
       stops: [
         {
@@ -820,7 +820,7 @@ export const dataEn: DataTranslationBundle = {
       transit: [
         "08:45–13:30｜Check out (ship big bags to Kotohira in advance or send ahead to Tonosho Port) → Ride HELLO CYCLING along South & West Coasts to Tonosho Port + lunch",
         "13:55–14:55 (or 14:45–15:45)｜Tonosho Port → Takamatsu Port (Shikoku Ferry standard ferry 60 min · STARLUX voucher; backup 15:45→16:45)",
-        "15:15–16:30｜5 min walk from Takamatsu Port to JR Takamatsu Station → JR Dosan Line direct to JR Kotohira (~55–65 min, ¥970) → 6 min walk to check in",
+        "15:13–16:12｜JR Takamatsu → transfer at Tadotsu → JR Kotohira → 6 min walk to check in",
       ],
       stops: [
         {
@@ -871,7 +871,7 @@ export const dataEn: DataTranslationBundle = {
         {
           title: "Takamatsu Port (Transfer to JR for Kotohira)",
           place: takamatsuPortEn,
-          m: "Walk ~5 min from Takamatsu Port to JR Takamatsu Station and ride the JR Dosan Line (Rapid Sunport / Local ~55–65 min, ¥970) direct to JR Kotohira Station.",
+          m: "Walk ~5 min from Takamatsu Port to JR Takamatsu Station and take the 15:13 Rapid Sunport and transfer at Tadotsu for Kotohira. Direct trains leave at 16:25 and 17:25.",
           linkLabels: ["JR Shikoku Timetables"],
         },
         {
@@ -1109,7 +1109,7 @@ export const dataEn: DataTranslationBundle = {
       h: "Relaxed daytime aquarium & Sakaide finale, then New Year's Eve at Kotohira-gu",
       sub: "Keep daytime light with just Utazu and Sakaide to save energy, return to Kotohira for a nap and dinner, then walk up lightly to Kotohira-gu for New Year's Eve.",
       transit: [
-        "08:40–09:15｜JR Kotohira → JR Utazu (~30–35 min) → 12 min walk from North Exit for lid + Shikoku Aquarium (09:30–11:30)",
+        "08:06–09:03｜JR Kotohira → transfer at Tadotsu → JR Utazu → 12 min walk from North Exit for lid + Shikoku Aquarium (09:30–11:30)",
         "12:30–13:00｜JR Utazu → JR Sakaide (5 min) → South Exit for Lid #18",
         "13:30–14:10｜JR Sakaide → JR Kotohira (~35–40 min) → Rest & dinner at hostel",
         "22:30–Past Midnight｜Walk from hostel up to Kotohira-gu for New Year's Eve Hatsumode → Walk back to hostel",

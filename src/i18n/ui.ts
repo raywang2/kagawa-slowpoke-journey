@@ -132,6 +132,9 @@ export interface UIStrings {
     lodgingPrefix: string;
     bikePrefix: string;
     transitHeading: string;
+    scheduleHeading: string;
+    schedulePreferred: string;
+    scheduleSource: string;
     fieldNotePrefix: string;
     openDayTransit: string;
     locateOnMap: string;
@@ -359,6 +362,9 @@ export const uiStrings: Record<Lang, UIStrings> = {
       selectHint: "選擇 D1–D10，即可查看詳細行程。",
       lodgingPrefix: "住宿｜",
       bikePrefix: "單車｜",
+      scheduleHeading: "交通班次（日本時間）",
+      schedulePreferred: "首選",
+      scheduleSource: "時刻表",
       transitHeading: "建議交通與時間軸",
       fieldNotePrefix: "PTT實旅補充：",
       openDayTransit: "開啟整日大眾運輸路線 ↗",
@@ -608,6 +614,9 @@ export const uiStrings: Record<Lang, UIStrings> = {
       selectHint: "D1〜D10を選ぶと詳細スケジュールが表示されます。",
       lodgingPrefix: "宿泊｜",
       bikePrefix: "自転車｜",
+      scheduleHeading: "交通時刻（日本時間）",
+      schedulePreferred: "第1候補",
+      scheduleSource: "時刻表",
       transitHeading: "おすすめ移動＆タイムライン",
       fieldNotePrefix: "現地メモ：",
       openDayTransit: "1日の公共交通ルートを開く ↗",
@@ -859,6 +868,9 @@ export const uiStrings: Record<Lang, UIStrings> = {
       selectHint: "Choose D1–D10 to view the detailed schedule.",
       lodgingPrefix: "Stay | ",
       bikePrefix: "Cycling | ",
+      scheduleHeading: "Departure options (Japan time)",
+      schedulePreferred: "First choice",
+      scheduleSource: "Timetable",
       transitHeading: "Suggested Transit & Timeline",
       fieldNotePrefix: "Traveler Notes: ",
       openDayTransit: "Open Full-Day Transit Route ↗",

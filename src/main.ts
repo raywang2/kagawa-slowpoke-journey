@@ -1,5 +1,6 @@
 import { createRouteMap } from "./route-map";
 import { installNoodleList } from "./noodle-list";
+import { getTransitSchedule } from "./transit-schedule";
 import "./style.css";
 import {
   bookedTrip,
@@ -518,6 +519,33 @@ function checkStorageKey(check: HTMLInputElement) {
   return check.dataset.lid ? `lid-${check.dataset.lid}` : check.id;
 }
 
+function transitScheduleHTML(date: string) {
+  const schedule = getTransitSchedule(date);
+  if (!schedule) return "";
+  const lang = getLang();
+  const { scheduleHeading, schedulePreferred, scheduleSource } = t().itinerary;
+  const legs = schedule.legs
+    .map(({ label, options, sources }) => {
+      const [preferred, ...alternatives] = options;
+      const times = alternatives.map((time) => `<li>${time}</li>`).join("");
+      const links = sources
+        .map((url, index) => {
+          const linkText =
+            sources.length > 1
+              ? `${scheduleSource} ${index + 1}`
+              : scheduleSource;
+          return `<a class="mini" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${label[lang]} · ${linkText}">${linkText} ↗</a>`;
+        })
+        .join("");
+      return `<li class="schedule-leg"><h4>${label[lang]}</h4><ul class="schedule-options"><li><strong>${schedulePreferred} · ${preferred}</strong></li>${times}</ul><div class="schedule-sources">${links}</div></li>`;
+    })
+    .join("");
+  const note = schedule.note
+    ? `<p class="schedule-note">${schedule.note[lang]}</p>`
+    : "";
+  return `<details class="day-schedule"><summary>${scheduleHeading}</summary><ul class="schedule-legs">${legs}</ul>${note}</details>`;
+}
+
 function renderDynamicContent() {
   const { days, lids, prepItems, savedAttractions } = getLocalizedData();
   const s = t();
@@ -597,7 +625,7 @@ function renderDynamicContent() {
     const transitHtml = d.transit?.length
       ? `<div class="transit-plan"><strong>${it.transitHeading}</strong><ul>${d.transit.map((line) => `<li>${line}</li>`).join("")}</ul></div>`
       : "";
-    p.innerHTML = `<aside class="card day-aside"><div class="day-no">${String(n).padStart(2, "0")}</div><div><div class="day-label">${d.t}</div><time class="night" datetime="${dateTime}">${dateLabel}</time>${d.night ? `<div class="night">${it.lodgingPrefix}${d.night}</div>` : ""}</div></aside><article class="card day-main"><h3>${d.h}</h3><p class="subtitle">${d.sub}</p><p class="bike-plan"><strong>${it.bikePrefix}</strong>${d.bike}</p>${transitHtml}<div class="timeline">${stops}</div>${d.tip ? `<div class="tip">${d.tip}</div>` : ""}${d.field ? `<div class="field-note"><b>${it.fieldNotePrefix}</b>${d.field}</div>` : ""}${d.route ? `<a class="btn route-btn" target="_blank" rel="noopener noreferrer" href="${d.route}">${it.openDayTransit}</a>` : ""}</article>`;
+    p.innerHTML = `<aside class="card day-aside"><div class="day-no">${String(n).padStart(2, "0")}</div><div><div class="day-label">${d.t}</div><time class="night" datetime="${dateTime}">${dateLabel}</time>${d.night ? `<div class="night">${it.lodgingPrefix}${d.night}</div>` : ""}</div></aside><article class="card day-main"><h3>${d.h}</h3><p class="subtitle">${d.sub}</p><p class="bike-plan"><strong>${it.bikePrefix}</strong>${d.bike}</p>${transitHtml}${transitScheduleHTML(dateTime)}<div class="timeline">${stops}</div>${d.tip ? `<div class="tip">${d.tip}</div>` : ""}${d.field ? `<div class="field-note"><b>${it.fieldNotePrefix}</b>${d.field}</div>` : ""}${d.route ? `<a class="btn route-btn" target="_blank" rel="noopener noreferrer" href="${d.route}">${it.openDayTransit}</a>` : ""}</article>`;
     panelBox.appendChild(p);
     addAttractionDay(n, shortDateLabel, d.stops);
   });
