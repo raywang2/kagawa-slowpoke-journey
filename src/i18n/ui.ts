@@ -134,6 +134,7 @@ export interface UIStrings {
     transitHeading: string;
     scheduleHeading: string;
     schedulePreferred: string;
+    scheduleAlternatives: string;
     scheduleSource: string;
     fieldNotePrefix: string;
     openDayTransit: string;
@@ -364,6 +365,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       bikePrefix: "單車｜",
       scheduleHeading: "交通班次（日本時間）",
       schedulePreferred: "首選",
+      scheduleAlternatives: "備班",
       scheduleSource: "時刻表",
       transitHeading: "建議交通與時間軸",
       fieldNotePrefix: "PTT實旅補充：",
@@ -616,6 +618,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       bikePrefix: "自転車｜",
       scheduleHeading: "交通時刻（日本時間）",
       schedulePreferred: "第1候補",
+      scheduleAlternatives: "ほかの便",
       scheduleSource: "時刻表",
       transitHeading: "おすすめ移動＆タイムライン",
       fieldNotePrefix: "現地メモ：",
@@ -870,6 +873,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       bikePrefix: "Cycling | ",
       scheduleHeading: "Departure options (Japan time)",
       schedulePreferred: "First choice",
+      scheduleAlternatives: "Other departures",
       scheduleSource: "Timetable",
       transitHeading: "Suggested Transit & Timeline",
       fieldNotePrefix: "Traveler Notes: ",

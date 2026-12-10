@@ -2863,19 +2863,57 @@ body.nav-is-hidden .map-header {
   }
 }
 
+.schedule-timezone {
+  margin: 0 0 12px 37px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.timeline-transfer {
+  position: relative;
+  display: grid;
+  min-inline-size: 0;
+  gap: 8px;
+  padding: 0 0 16px 37px;
+}
+
+.timeline-transfer::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto -8px 10px;
+  inline-size: 2px;
+  background: var(--line);
+}
+
 .day-schedule {
   min-inline-size: 0;
-  margin-block: 0 22px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--transit-bg);
 }
 
 .day-schedule summary {
   min-block-size: 44px;
-  padding: 10px 14px;
-  font-weight: 800;
+  padding: 8px 12px;
   cursor: pointer;
+}
+
+.schedule-label {
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.schedule-overview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  margin-block-start: 3px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.schedule-overview > span {
+  color: var(--muted);
 }
 
 .day-schedule :is(summary, a):focus-visible {
@@ -2884,26 +2922,16 @@ body.nav-is-hidden .map-header {
   border-radius: 4px;
 }
 
-.schedule-legs,
+.schedule-details {
+  margin: 0 12px;
+  padding-block-start: 8px;
+  border-block-start: 1px solid var(--line);
+}
+
 .schedule-options {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.schedule-legs {
-  margin-inline: 14px;
-}
-
-.schedule-leg {
-  padding-block: 12px;
-  border-block-start: 1px solid var(--line);
-}
-
-.schedule-leg h4 {
-  margin: 0 0 6px;
-  font-size: 1rem;
-  overflow-wrap: anywhere;
 }
 
 .schedule-options,
@@ -2932,7 +2960,7 @@ body.nav-is-hidden .map-header {
 }
 
 .schedule-note {
-  margin: 0 14px 14px;
+  margin: 0;
   padding: 10px 12px;
   border-radius: 8px;
   background: var(--tip-bg);

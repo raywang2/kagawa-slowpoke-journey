@@ -4,6 +4,7 @@ type Localized = Record<Lang, string>;
 type Options = readonly [string, string, string, ...string[]];
 
 interface Leg {
+  before: string;
   label: Localized;
   options: Options;
   sources: readonly string[];
@@ -11,7 +12,7 @@ interface Leg {
 
 interface Schedule {
   legs: Leg[];
-  note?: Localized;
+  note?: { before: string; text: Localized };
 }
 
 const words = (zh: string, ja: string, en: string): Localized => ({
@@ -20,10 +21,12 @@ const words = (zh: string, ja: string, en: string): Localized => ({
   en,
 });
 const leg = (
+  before: string,
   label: Localized,
   sources: string | readonly string[],
   ...options: Options
 ): Leg => ({
+  before,
   label,
   options,
   sources: typeof sources === "string" ? [sources] : sources,
@@ -56,6 +59,7 @@ const schedule: Partial<Record<string, Schedule>> = {
   "2026-12-23": {
     legs: [
       leg(
+        "airport-limousine",
         words(
           "高松機場 2 號站牌 → 栗林公園前",
           "高松空港2番のりば → 栗林公園前",
@@ -67,6 +71,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "14:55 → 15:23",
       ),
       leg(
+        "ritsurin-to-town",
         words(
           "琴電栗林公園 → 瓦町",
           "栗林公園 → 瓦町",
@@ -78,6 +83,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "16:20 → 16:23",
       ),
       leg(
+        "aeon-outbound",
         words(
           "JR 高松 → AEON MALL 高松北口（18:14 在 2 號站牌，其餘在 9 號）",
           "JR高松 → イオンモール高松北口（18:14は2番、ほかは9番）",
@@ -89,6 +95,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "18:57 → 19:23",
       ),
       leg(
+        "aeon-return",
         words(
           "AEON MALL 高松北口 → JR 高松",
           "イオンモール高松北口 → JR高松",
@@ -100,6 +107,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "21:28 → 21:51",
       ),
       leg(
+        "city-to-hotel",
         words(
           "高松築港 → 琴電栗林公園（約 7 分）",
           "高松築港 → 栗林公園（約7分）",
@@ -115,6 +123,7 @@ const schedule: Partial<Record<string, Schedule>> = {
   "2026-12-24": {
     legs: [
       leg(
+        "arrive-sanbonmatsu",
         words(
           "JR 栗林 → 三本松",
           "JR栗林 → 三本松",
@@ -126,6 +135,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "10:51 → 11:50",
       ),
       leg(
+        "arrive-shido",
         words("JR 三本松 → 志度", "JR三本松 → 志度", "JR Sanbonmatsu → Shido"),
         jr,
         "10:35 → 11:21",
@@ -133,6 +143,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "12:35 → 13:21",
       ),
       leg(
+        "shido-to-gakuen",
         words(
           "琴電志度 → 瓦町轉車 → 學園通",
           "琴電志度 → 瓦町で乗換 → 学園通り",
@@ -144,6 +155,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "13:10 → 14:42",
       ),
       leg(
+        "arrive-sanjo",
         words(
           "學園通 → 瓦町轉車 → 三條",
           "学園通り → 瓦町で乗換 → 三条",
@@ -155,6 +167,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "14:38 → 15:24",
       ),
       leg(
+        "arrive-busshozan",
         words("三條 → 佛生山", "三条 → 仏生山", "Sanjo → Busshozan"),
         kotoden("k04"),
         "18:09 → 18:17",
@@ -162,6 +175,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "18:24 → 18:32",
       ),
       leg(
+        "onsen-to-hotel",
         words(
           "佛生山 → 琴電栗林公園",
           "仏生山 → 栗林公園",
@@ -177,6 +191,7 @@ const schedule: Partial<Record<string, Schedule>> = {
   "2026-12-25": {
     legs: [
       leg(
+        "arrive-takamatsu-port",
         words(
           "琴電栗林公園 → 高松築港",
           "栗林公園 → 高松築港",
@@ -188,6 +203,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "07:05 → 07:13",
       ),
       leg(
+        "arrive-miyanoura",
         words(
           "高松港 → 直島宮浦港",
           "高松港 → 直島・宮浦港",
@@ -199,6 +215,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "12:40 → 13:30",
       ),
       leg(
+        "arrive-chichu",
         words(
           "宮浦港 → つつじ荘 → 地中美術館",
           "宮浦港 → つつじ荘 → 地中美術館",
@@ -210,6 +227,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "10:00 → 10:13 / 10:30 → 10:37",
       ),
       leg(
+        "naoshima-to-takamatsu",
         words(
           "地中美術館 → つつじ荘 → 宮浦港",
           "地中美術館 → つつじ荘 → 宮浦港",
@@ -221,6 +239,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "13:40 → 13:47 / 13:54 → 14:07",
       ),
       leg(
+        "naoshima-to-takamatsu",
         words(
           "宮浦港 → 高松港",
           "宮浦港 → 高松港",
@@ -232,6 +251,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "17:00 → 18:00",
       ),
       leg(
+        "arrive-tonosho",
         words(
           "高松港 → 土庄港",
           "高松港 → 土庄港",
@@ -243,6 +263,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "18:50 → 19:50",
       ),
       leg(
+        "tonosho-to-hotel",
         words(
           "土庄港 → 小豆島灣度假飯店（首選為預約接駁，其餘為橄欖巴士）",
           "土庄港 → ベイリゾートホテル小豆島（第1候補は予約送迎、ほかは路線バス）",
@@ -255,15 +276,19 @@ const schedule: Partial<Record<string, Schedule>> = {
         "20:15 → 21:02",
       ),
     ],
-    note: words(
-      "08:12 去直島、14:20 回高松、16:10 去土庄可串接。17:10 抵港只剩 5 分鐘轉飯店接駁，12/24 18:00 前向飯店預約並確認。改搭較晚的去程船，地中美術館也要改時段。",
-      "08:12の直島行き、14:20の高松行き、16:10の土庄行きが接続します。土庄到着から送迎までは5分です。12/24 18:00までにホテルへ予約・確認を。直島行きを遅らせる場合は美術館の予約も変更します。",
-      "Connect the 08:12 to Naoshima, 14:20 to Takamatsu and 16:10 to Tonosho. Allow for a tight five-minute hotel shuttle connection. Reserve and confirm by 18:00 on Dec 24. Rebook the museum if you take a later ferry to Naoshima.",
-    ),
+    note: {
+      before: "tonosho-to-hotel",
+      text: words(
+        "08:12 去直島、14:20 回高松、16:10 去土庄可串接。17:10 抵港只剩 5 分鐘轉飯店接駁，12/24 18:00 前向飯店預約並確認。改搭較晚的去程船，地中美術館也要改時段。",
+        "08:12の直島行き、14:20の高松行き、16:10の土庄行きが接続します。土庄到着から送迎までは5分です。12/24 18:00までにホテルへ予約・確認を。直島行きを遅らせる場合は美術館の予約も変更します。",
+        "Connect the 08:12 to Naoshima, 14:20 to Takamatsu and 16:10 to Tonosho. Allow for a tight five-minute hotel shuttle connection. Reserve and confirm by 18:00 on Dec 24. Rebook the museum if you take a later ferry to Naoshima.",
+      ),
+    },
   },
   "2026-12-26": {
     legs: [
       leg(
+        "tonosho-to-hotel",
         words(
           "土庄港 → ベイリゾートホテル前（橄欖巴士）",
           "土庄港 → ベイリゾートホテル前（オリーブバス）",
@@ -275,35 +300,55 @@ const schedule: Partial<Record<string, Schedule>> = {
         "18:35 → 19:22",
       ),
     ],
-    note: words(
-      "若想搭 17:15 → 17:50 的飯店接駁，請先確認續住當晚能否預約。",
-      "17:15 → 17:50のホテル送迎を利用する場合は、連泊中も予約できるかご確認ください。",
-      "For the 17:15 → 17:50 hotel shuttle, confirm whether it can be booked during your stay.",
-    ),
+    note: {
+      before: "tonosho-to-hotel",
+      text: words(
+        "若想搭 17:15 → 17:50 的飯店接駁，請先確認續住當晚能否預約。",
+        "17:15 → 17:50のホテル送迎を利用する場合は、連泊中も予約できるかご確認ください。",
+        "For the 17:15 → 17:50 hotel shuttle, confirm whether it can be booked during your stay.",
+      ),
+    },
   },
   "2026-12-27": {
     legs: [
       leg(
+        "tonosho-to-takamatsu",
         words(
-          "土庄港 → 高松港，再從 JR 高松 → 琴平（15:13 班次在多度津轉車）",
-          "土庄港 → 高松港、徒歩でJR高松 → 琴平（15:13発は多度津で乗換）",
-          "Tonosho → Takamatsu Port, then JR Takamatsu → Kotohira (15:13 via Tadotsu)",
+          "土庄港 → 高松港",
+          "土庄港 → 高松港",
+          "Tonosho Port → Takamatsu Port",
         ),
-        [shodoshimaFerry, jr],
-        "13:55 → 14:55 / 15:13 → 16:12",
-        "14:45 → 15:45 / 16:25 → 17:19",
-        "15:45 → 16:45 / 17:25 → 18:18",
+        shodoshimaFerry,
+        "13:55 → 14:55",
+        "14:45 → 15:45",
+        "15:45 → 16:45",
+      ),
+      leg(
+        "takamatsu-to-kotohira",
+        words(
+          "JR 高松 → 琴平（15:13 班次在多度津轉車）",
+          "JR高松 → 琴平（15:13発は多度津で乗換）",
+          "JR Takamatsu → Kotohira (15:13 via Tadotsu)",
+        ),
+        jr,
+        "15:13 → 16:12",
+        "16:25 → 17:19",
+        "17:25 → 18:18",
       ),
     ],
-    note: words(
-      "第一組在高松有 18 分鐘轉乘。若船班延誤，改搭 16:25 的直達列車。",
-      "最初の案は高松で乗り継ぎ18分。船が遅れたら16:25発の直通列車へ。",
-      "The first option leaves 18 minutes at Takamatsu. If the ferry runs late, take the 16:25 direct train.",
-    ),
+    note: {
+      before: "takamatsu-to-kotohira",
+      text: words(
+        "第一組在高松有 18 分鐘轉乘。若船班延誤，改搭 16:25 的直達列車。",
+        "最初の案は高松で乗り継ぎ18分。船が遅れたら16:25発の直通列車へ。",
+        "The first option leaves 18 minutes at Takamatsu. If the ferry runs late, take the 16:25 direct train.",
+      ),
+    },
   },
   "2026-12-28": {
     legs: [
       leg(
+        "kotohira-to-suda",
         words(
           "JR 琴平 → 詫間（多度津轉車）",
           "JR琴平 → 詫間（多度津で乗換）",
@@ -315,6 +360,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "08:06 → 08:41",
       ),
       leg(
+        "kotohira-to-suda",
         words(
           "JR 詫間站 → 須田站，再步行約 5 分鐘到港",
           "詫間駅 → 須田、港まで徒歩約5分",
@@ -326,17 +372,23 @@ const schedule: Partial<Record<string, Schedule>> = {
         "09:35 → 09:55",
       ),
       leg(
-        words(
-          "須田港 ↔ 粟島（去程／回程）",
-          "須田港 ↔ 粟島（往路／復路）",
-          "Suda Port ↔ Awashima (outbound / return)",
-        ),
+        "arrive-awashima",
+        words("須田港 → 粟島", "須田港 → 粟島", "Suda Port → Awashima"),
         awashimaFerry,
-        "09:10 → 09:25 / 11:15 → 11:30",
-        "07:25 → 07:40 / 09:35 → 09:50",
-        "10:50 → 11:05 / 14:30 → 14:45",
+        "09:10 → 09:25",
+        "07:25 → 07:40",
+        "10:50 → 11:05",
       ),
       leg(
+        "awashima-to-suda",
+        words("粟島 → 須田港", "粟島 → 須田港", "Awashima → Suda Port"),
+        awashimaFerry,
+        "11:15 → 11:30",
+        "09:35 → 09:50",
+        "14:30 → 14:45",
+      ),
+      leg(
+        "awashima-to-suda",
         words("須田站 → JR 詫間站", "須田 → 詫間駅", "Suda stop → JR Takuma"),
         takumaBus,
         "11:40 → 11:59",
@@ -346,6 +398,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "16:15 → 16:34",
       ),
       leg(
+        "arrive-kanonji",
         words("JR 詫間 → 觀音寺", "JR詫間 → 観音寺", "JR Takuma → Kanonji"),
         jr,
         "12:54 → 13:16",
@@ -353,6 +406,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "15:18 → 15:35",
       ),
       leg(
+        "kanonji-to-kotohira",
         words(
           "JR 觀音寺 → 琴平（多度津轉車）",
           "JR観音寺 → 琴平（多度津で乗換）",
@@ -364,6 +418,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "15:12 → 16:12",
       ),
       leg(
+        "arrive-manno-park",
         words(
           "JR 琴平 → 滿濃公園直達接駁",
           "JR琴平 → まんのう公園直通シャトル",
@@ -375,6 +430,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "17:15 → 17:42",
       ),
       leg(
+        "manno-to-kotohira",
         words(
           "滿濃公園 → JR 琴平",
           "まんのう公園 → JR琴平",
@@ -386,15 +442,19 @@ const schedule: Partial<Record<string, Schedule>> = {
         "20:00 → 20:27",
       ),
     ],
-    note: words(
-      "搭 07:25 的船須提早從琴平預約計程車。08:49 巴士到站後步行約 5 分鐘，請接 10:50 的船。若 14:45 才回到須田，轉 15:00 或 16:15 巴士並將觀音寺移到隔天。要先收滿濃町井蓋，從琴平搭預約計程車經 かりんの丘公園。",
-      "07:25の船には琴平から予約タクシーで早めに移動。08:49発のバスからは10:50の船へ。14:45に須田へ戻ったら15:00または16:15のバスに乗り、観音寺を翌日へ。かりんの丘公園に寄るなら琴平から予約タクシーを利用。",
-      "Book a taxi from Kotohira for the 07:25 sailing. If taking the 08:49 bus, use the 10:50 ferry. With a 14:45 return to Suda, catch the 15:00 or 16:15 bus and move Kanonji to the next day. Take a reserved taxi via Karin-no-Oka Park if visiting the Manno cover first.",
-    ),
+    note: {
+      before: "awashima-to-suda",
+      text: words(
+        "搭 07:25 的船須提早從琴平預約計程車。08:49 巴士到站後步行約 5 分鐘，請接 10:50 的船。若 14:45 才回到須田，轉 15:00 或 16:15 巴士並將觀音寺移到隔天。要先收滿濃町井蓋，從琴平搭預約計程車經 かりんの丘公園。",
+        "07:25の船には琴平から予約タクシーで早めに移動。08:49発のバスからは10:50の船へ。14:45に須田へ戻ったら15:00または16:15のバスに乗り、観音寺を翌日へ。かりんの丘公園に寄るなら琴平から予約タクシーを利用。",
+        "Book a taxi from Kotohira for the 07:25 sailing. If taking the 08:49 bus, use the 10:50 ferry. With a 14:45 return to Suda, catch the 15:00 or 16:15 bus and move Kanonji to the next day. Take a reserved taxi via Karin-no-Oka Park if visiting the Manno cover first.",
+      ),
+    },
   },
   "2026-12-29": {
     legs: [
       leg(
+        "arrive-zentsuji",
         words("JR 琴平 → 善通寺", "JR琴平 → 善通寺", "JR Kotohira → Zentsuji"),
         jr,
         "09:05 → 09:10",
@@ -402,6 +462,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "09:42 → 09:47",
       ),
       leg(
+        "arrive-tadotsu",
         words(
           "JR 善通寺 → 多度津",
           "JR善通寺 → 多度津",
@@ -413,6 +474,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "14:19 → 14:27",
       ),
       leg(
+        "arrive-marugame",
         words("JR 多度津 → 丸龜", "JR多度津 → 丸亀", "JR Tadotsu → Marugame"),
         jr,
         "14:02 → 14:07",
@@ -420,6 +482,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "14:09 → 14:14",
       ),
       leg(
+        "marugame-to-kotohira",
         words(
           "JR 丸龜 → 琴平（15:38 班次在多度津轉車）",
           "JR丸亀 → 琴平（15:38発は多度津で乗換）",
@@ -431,15 +494,19 @@ const schedule: Partial<Record<string, Schedule>> = {
         "16:59 → 17:19",
       ),
     ],
-    note: words(
-      "若 14:27 才到多度津，請選更晚的丸龜方向列車。",
-      "14:27に多度津着の場合は、後続の丸亀方面の列車をご利用ください。",
-      "If you arrive in Tadotsu at 14:27, take a later train towards Marugame.",
-    ),
+    note: {
+      before: "arrive-marugame",
+      text: words(
+        "若 14:27 才到多度津，請選更晚的丸龜方向列車。",
+        "14:27に多度津着の場合は、後続の丸亀方面の列車をご利用ください。",
+        "If you arrive in Tadotsu at 14:27, take a later train towards Marugame.",
+      ),
+    },
   },
   "2026-12-30": {
     legs: [
       leg(
+        "arrive-ayagawa",
         words(
           "琴電琴平 → 綾川",
           "琴電琴平 → 綾川",
@@ -451,6 +518,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "11:12 → 11:33",
       ),
       leg(
+        "takinomiya-to-kotohira",
         words(
           "琴電瀧宮 → 琴電琴平",
           "滝宮 → 琴電琴平",
@@ -466,6 +534,7 @@ const schedule: Partial<Record<string, Schedule>> = {
   "2026-12-31": {
     legs: [
       leg(
+        "arrive-utazu",
         words(
           "JR 琴平 → 宇多津（08:06 班次在多度津轉車）",
           "JR琴平 → 宇多津（08:06発は多度津で乗換）",
@@ -477,6 +546,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "10:05 → 10:33",
       ),
       leg(
+        "arrive-sakaide",
         words("JR 宇多津 → 坂出", "JR宇多津 → 坂出", "JR Utazu → Sakaide"),
         jr,
         "12:40 → 12:45",
@@ -484,6 +554,7 @@ const schedule: Partial<Record<string, Schedule>> = {
         "12:18 → 12:23",
       ),
       leg(
+        "sakaide-to-kotohira",
         words(
           "JR 坂出 → 琴平（13:30 班次在多度津轉車）",
           "JR坂出 → 琴平（13:30発は多度津で乗換）",
@@ -495,15 +566,19 @@ const schedule: Partial<Record<string, Schedule>> = {
         "14:00 → 14:32",
       ),
     ],
-    note: words(
-      "JR 採休日班表。想趕上水族館 11:00 的海豚場，優先選 08:06 出發。",
-      "JRは休日ダイヤ。水族館の11:00のイルカプログラムに合わせるなら08:06発がおすすめです。",
-      "JR runs the holiday timetable. Take the 08:06 train for the aquarium’s 11:00 dolphin program.",
-    ),
+    note: {
+      before: "arrive-utazu",
+      text: words(
+        "JR 採休日班表。想趕上水族館 11:00 的海豚場，優先選 08:06 出發。",
+        "JRは休日ダイヤ。水族館の11:00のイルカプログラムに合わせるなら08:06発がおすすめです。",
+        "JR runs the holiday timetable. Take the 08:06 train for the aquarium’s 11:00 dolphin program.",
+      ),
+    },
   },
   "2027-01-01": {
     legs: [
       leg(
+        "arrive-airport",
         words(
           "琴平 → 高松機場（07:17 為 JR 經坂出到高松，再轉 3 號站牌利木津巴士）",
           "琴平 → 高松空港（07:17は坂出経由でJR高松、3番のりばでリムジンバスに乗換）",
@@ -515,11 +590,14 @@ const schedule: Partial<Record<string, Schedule>> = {
         "07:17 → 08:07 / 08:43 → 09:28",
       ),
     ],
-    note: words(
-      "13:20 起飛。11:45 直達車要到 12:36 才到。若 09:45 當場客滿，優先搭計程車。",
-      "13:20出発。11:45の直行バスは12:36着です。09:45便が満席の場合はタクシーを利用してください。",
-      "Flight departs at 13:20. The 11:45 direct bus arrives at 12:36. If the 09:45 bus is full, take a taxi.",
-    ),
+    note: {
+      before: "arrive-airport",
+      text: words(
+        "13:20 起飛。11:45 直達車要到 12:36 才到。若 09:45 當場客滿，優先搭計程車。",
+        "13:20出発。11:45の直行バスは12:36着です。09:45便が満席の場合はタクシーを利用してください。",
+        "Flight departs at 13:20. The 11:45 direct bus arrives at 12:36. If the 09:45 bus is full, take a taxi.",
+      ),
+    },
   },
 };
 

@@ -819,6 +819,7 @@ export const days: Day[] = [
         links: [["星宇台中—高松贈券活動辦法", airlineVouchers]],
       },
       {
+        transitAnchor: "airport-limousine",
         title: "高松機場 → 栗林公園附近",
         place: takamatsuAirportArrival,
         m: "12/23 搭機場 2 號站牌的琴電利木津巴士（如 13:20 發車），往市區沿途會停靠「栗林公園前」（車程約 28 分鐘）再往瓦町（13:55）與 JR 高松站（14:10）。這段可用星宇贈券的機場巴士去程；入境或提領行李較久就搭下一班。",
@@ -860,6 +861,7 @@ export const days: Day[] = [
         optional: true,
       },
       {
+        transitAnchor: "ritsurin-to-town",
         title: "玉藻公園（高松城跡）",
         place: tamamoPark,
         attraction: true,
@@ -889,6 +891,7 @@ export const days: Day[] = [
       },
       { lid: "takamatsu", m: "井蓋在南新町商店街，鄰近瓦町站。" },
       {
+        transitAnchor: "aeon-outbound",
         title: montbellTakamatsu.name,
         place: montbellTakamatsu,
         attraction: true,
@@ -903,6 +906,7 @@ export const days: Day[] = [
         ],
       },
       {
+        transitAnchor: "aeon-return",
         title: "市區烏龍麵",
         m: "白天可選松下製麵所／うどんバカ一代；晚歸可查鶴丸或しんぺいうどん，仍以當日營業為準。晚上若想逛聖誕市集，高松港場地開放至 21:00。",
         optional: true,
@@ -930,6 +934,7 @@ export const days: Day[] = [
         optional: true,
       },
       {
+        transitAnchor: "city-to-hotel",
         title: `${hotelSunshineTakamatsu.name}（入住）`,
         place: hotelSunshineTakamatsu,
         attraction: true,
@@ -967,8 +972,16 @@ export const days: Day[] = [
           ["導航", G(hotelSunshineTakamatsu.coordinates.join(","))],
         ],
       },
-      { lid: "higashi", m: "JR 三本松站步行前往。" },
-      { lid: "sanuki", m: "就在 JR 志度站南口。" },
+      {
+        transitAnchor: "arrive-sanbonmatsu",
+        lid: "higashi",
+        m: "JR 三本松站步行前往。",
+      },
+      {
+        transitAnchor: "arrive-shido",
+        lid: "sanuki",
+        m: "就在 JR 志度站南口。",
+      },
       {
         title: "志度寺",
         m: "從 JR 志度站步行約 10 分鐘。看五重塔與仁王門後，從琴電志度站搭車回瓦町。",
@@ -980,11 +993,13 @@ export const days: Day[] = [
         ],
       },
       {
+        transitAnchor: "shido-to-gakuen",
         title: "志度 → 瓦町 → 學園通",
         m: "從琴電志度線回瓦町，轉長尾線；轉乘時預留緩衝。",
       },
       { lid: "miki", m: "學園通站步行至三木町役場。" },
       {
+        transitAnchor: "arrive-sanjo",
         title: edionYoumeTown.name,
         place: edionYoumeTown,
         attraction: true,
@@ -999,6 +1014,7 @@ export const days: Day[] = [
         ],
       },
       {
+        transitAnchor: "arrive-busshozan",
         title: busshozanOnsen.name,
         place: busshozanOnsen,
         attraction: true,
@@ -1045,6 +1061,7 @@ export const days: Day[] = [
         optional: true,
       },
       {
+        transitAnchor: "onsen-to-hotel",
         title: `${hotelSunshineTakamatsu.name}（續住）`,
         place: hotelSunshineTakamatsu,
         attraction: true,
@@ -1087,6 +1104,7 @@ export const days: Day[] = [
         ],
       },
       {
+        transitAnchor: "arrive-takamatsu-port",
         title: "高松港（寄放行李・08:12 往直島）",
         place: takamatsuPort,
         attraction: true,
@@ -1094,6 +1112,7 @@ export const days: Day[] = [
         links: [["四國汽船｜高松—宮浦時刻與票價", naoshimaFerry]],
       },
       {
+        transitAnchor: "arrive-miyanoura",
         title: miyanouraPort.name,
         place: miyanouraPort,
         attraction: true,
@@ -1108,6 +1127,7 @@ export const days: Day[] = [
       },
       { lid: "naoshima", m: "在直島 Pavilion 旁收井蓋。" },
       {
+        transitAnchor: "arrive-chichu",
         title: "地中美術館",
         m: "暫定預約 10:30～11:00 的場次。搭町營巴士至つつじ荘再轉免費接駁；回程以地中美術館 13:15 接駁、つつじ荘 13:26 町營巴士、13:41 抵達宮浦港為目標。",
         place: chichuMuseum,
@@ -1125,12 +1145,14 @@ export const days: Day[] = [
         ],
       },
       {
+        transitAnchor: "naoshima-to-takamatsu",
         title: "高松港（15:20 返抵領行李・16:10 往土庄）",
         place: takamatsuPort,
         m: "14:20 宮浦港開船 → 15:20 回到高松港。取回寄放行李後步行至小豆島渡輪碼頭，搭 16:10 一般渡輪往土庄港（17:10 到，使用星宇贈券；平日 15:10 為危險品班次不可搭，備案 17:20）。",
         links: [["小豆島渡輪時刻與票價", tonoshoFerry]],
       },
       {
+        transitAnchor: "arrive-tonosho",
         title: `${tonoshoPort.name}（17:10 抵達）`,
         place: tonoshoPort,
         attraction: true,
@@ -1138,6 +1160,7 @@ export const days: Day[] = [
         links: [["官方渡輪時刻與票價", tonoshoFerry]],
       },
       {
+        transitAnchor: "tonosho-to-hotel",
         title: `${bayResortShodoshima.name}（入住）`,
         m: "12/25–12/27 連住ベイリゾートホテル小豆島兩晚，隔天不需攜帶大行李即可輕裝環島。",
         place: bayResortShodoshima,
@@ -1212,6 +1235,7 @@ export const days: Day[] = [
         optional: true,
       },
       {
+        transitAnchor: "tonosho-to-hotel",
         title: `${bayResortShodoshima.name}（續住）`,
         m: "返回ベイリゾートホテル小豆島泡湯吃晚餐。",
         place: bayResortShodoshima,
@@ -1299,6 +1323,7 @@ export const days: Day[] = [
         ],
       },
       {
+        transitAnchor: "tonosho-to-takamatsu",
         title: `${takamatsuPort.name}（轉乘 JR 往琴平）`,
         place: takamatsuPort,
         attraction: true,
@@ -1311,6 +1336,7 @@ export const days: Day[] = [
         ],
       },
       {
+        transitAnchor: "takamatsu-to-kotohira",
         title: `${kotoriKotohira.name}（入住）`,
         m: "抵達 JR 琴平站後步行約 6 分鐘入住，12/27–1/1 連住 5 晚。",
         place: kotoriKotohira,
@@ -1354,6 +1380,7 @@ export const days: Day[] = [
         ],
       },
       {
+        transitAnchor: "kotohira-to-suda",
         title: "JR 琴平 → JR 詫間 → 須田港",
         m: "優先選能接 07:59 詫間站巴士的 JR 班次。若接不上，可預約從詫間站搭計程車到須田港，並預留購票與登船時間。",
         place: sudaPort,
@@ -1371,15 +1398,21 @@ export const days: Day[] = [
         ],
       },
       {
+        transitAnchor: "arrive-awashima",
         lid: "mitoyo",
         attraction: "粟島海洋記念館",
         m: "從粟島港步行約 5 分鐘到粟島海洋記念館。收井蓋後看舊海員學校的木造校舍外觀，再回港搭船。",
       },
       {
+        transitAnchor: "awashima-to-suda",
         title: "須田港 → JR 詫間 → JR 觀音寺",
         m: "回程巴士若無法銜接，可在須田港預約計程車到詫間站。",
       },
-      { lid: "kanonji", m: "大正橋Plaza前，JR 觀音寺站步行約 1 分鐘。" },
+      {
+        transitAnchor: "arrive-kanonji",
+        lid: "kanonji",
+        m: "大正橋Plaza前，JR 觀音寺站步行約 1 分鐘。",
+      },
       {
         title: "琴彈公園／錢形砂繪",
         place: zenigataLookout,
@@ -1427,10 +1460,12 @@ export const days: Day[] = [
         optional: true,
       },
       {
+        transitAnchor: "kanonji-to-kotohira",
         lid: "manno",
         m: "12/29～1/3 休園，提前到 12/28 收井蓋。先確認入口，再請計程車等候拍照，接著載往國營讚岐滿濃公園。",
       },
       {
+        transitAnchor: "arrive-manno-park",
         title: `${mannoNationalPark.name}｜冬季燈海`,
         place: mannoNationalPark,
         attraction: true,
@@ -1448,6 +1483,7 @@ export const days: Day[] = [
         ],
       },
       {
+        transitAnchor: "manno-to-kotohira",
         title: `${kotoriKotohira.name}（續住）`,
         place: kotoriKotohira,
         attraction: true,
@@ -1486,6 +1522,7 @@ export const days: Day[] = [
         ],
       },
       {
+        transitAnchor: "arrive-zentsuji",
         title: "JR 琴平 → JR 善通寺",
         m: "從 JR 琴平搭車約 6 分鐘就到 JR 善通寺。井蓋從車站步行約 18 分鐘；原市民巴士已於 2024 年 3 月底廢止。",
       },
@@ -1512,10 +1549,15 @@ export const days: Day[] = [
         optional: true,
       },
       {
+        transitAnchor: "arrive-tadotsu",
         lid: "tadotsu",
         m: "在 JR 多度津站旁收井蓋，轉車空檔可看車站北側展示的蒸汽機車。",
       },
-      { lid: "marugame", m: "JR 丸龜站巴士總站旁。" },
+      {
+        transitAnchor: "arrive-marugame",
+        lid: "marugame",
+        m: "JR 丸龜站巴士總站旁。",
+      },
       {
         title: "丸龜城",
         place: marugameCastle,
@@ -1553,6 +1595,7 @@ export const days: Day[] = [
         optional: true,
       },
       {
+        transitAnchor: "marugame-to-kotohira",
         title: `${kotoriKotohira.name}（續住）`,
         place: kotoriKotohira,
         attraction: true,
@@ -1588,6 +1631,7 @@ export const days: Day[] = [
         ],
       },
       {
+        transitAnchor: "arrive-ayagawa",
         lid: "ayagawaNew",
         attraction: "呆呆獸公園",
         m: "從琴電琴平站搭琴電琴平線約 25 分鐘到綾川站，在呆呆獸公園看造型遊具、收井蓋，再步行約 1.5 公里到瀧宮道之驛。",
@@ -1598,6 +1642,7 @@ export const days: Day[] = [
         m: "在道の駅滝宮收第二面井蓋，再從瀧宮站搭琴電琴平線回琴平。",
       },
       {
+        transitAnchor: "takinomiya-to-kotohira",
         lid: "kotohira",
         m: "回到琴平在金刀比羅宮參道旁先收井蓋。",
       },
@@ -1656,6 +1701,7 @@ export const days: Day[] = [
         ],
       },
       {
+        transitAnchor: "arrive-utazu",
         lid: "utazu",
         m: "從 JR 琴平搭 JR 到 JR 宇多津站，由北口步行到臨海公園，先收井蓋再進水族館。海ホタル室內設施跨年休館。",
       },
@@ -1678,6 +1724,7 @@ export const days: Day[] = [
         optional: true,
       },
       {
+        transitAnchor: "arrive-sakaide",
         lid: "sakaide",
         m: "從宇多津搭一站到 JR 坂出站，出南口即達，完成第 18 面井蓋！接著搭 JR 回琴平。",
       },
@@ -1707,6 +1754,7 @@ export const days: Day[] = [
         optional: true,
       },
       {
+        transitAnchor: "sakaide-to-kotohira",
         title: "回琴平休息與晚餐",
         m: "下午提早回到 JR 琴平站附近住宿補眠、吃晚餐並多穿保暖衣物，為深夜參拜保留體力。",
         place: kotohiraAirportBusStop,
@@ -1770,6 +1818,7 @@ export const days: Day[] = [
         place: kotohiraAirportBusStop,
       },
       {
+        transitAnchor: "arrive-airport",
         title: "主方案｜琴空巴士直達高松機場（09:45 → 10:36）",
         m: "在 JR 琴平站前搭 09:45 琴空巴士琴平線，車程約 51 分鐘，10:36 抵達高松機場。單程大人 ¥2,000（琴平側上車於車內付現）；琴空巴士琴平線列在星宇贈券適用路線內，出發日領券時先確認同一張券能否去回分搭琴電與琴空兩家業者。",
         links: [
@@ -1807,6 +1856,7 @@ export const days: Day[] = [
 export type LidId = keyof typeof lids;
 
 export interface Stop {
+  transitAnchor?: string;
   lid?: LidId;
   title?: string;
   m: string;
