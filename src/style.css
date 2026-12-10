@@ -1489,9 +1489,6 @@ main {
   color: var(--blue);
   font-weight: 850;
 }
-.route-btn {
-  margin-top: 4px;
-}
 .summary {
   margin-top: 34px;
 }
@@ -1652,7 +1649,7 @@ main {
   .nav-wrap,
   .section-nav,
   .progress-wrap,
-  .route-btn {
+  .schedule-directions {
     display: none !important;
   }
   .hero {
@@ -2953,10 +2950,17 @@ body.nav-is-hidden .map-header {
   margin-block-start: 6px;
 }
 
-.schedule-sources a {
+.schedule-sources a,
+.schedule-directions {
   min-block-size: 44px;
   display: inline-flex;
   align-items: center;
+}
+
+.schedule-directions {
+  margin: 0 12px 6px;
+  max-inline-size: calc(100% - 24px);
+  white-space: normal;
 }
 
 .schedule-note {

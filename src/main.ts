@@ -7,6 +7,7 @@ import {
   imgBase,
   G,
   getStopAttractionName,
+  transitDirections,
   type LidId,
   type Stop,
 } from "./data";
@@ -525,11 +526,15 @@ function transitScheduleHTML(
 ) {
   if (!schedule) return "";
   const lang = getLang();
-  const { schedulePreferred, scheduleAlternatives, scheduleSource } =
-    t().itinerary;
+  const {
+    schedulePreferred,
+    scheduleAlternatives,
+    scheduleSource,
+    scheduleDirections,
+  } = t().itinerary;
   const legs = schedule.legs
     .filter((leg) => leg.before === anchor)
-    .map(({ label, options, sources }) => {
+    .map(({ label, endpoints, options, sources }) => {
       const [preferred, ...alternatives] = options;
       const times = alternatives.map((time) => `<li>${time}</li>`).join("");
       const links = sources
@@ -541,10 +546,10 @@ function transitScheduleHTML(
           return `<a class="mini" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${label[lang]} · ${linkText}">${linkText} ↗</a>`;
         })
         .join("");
-      return `<details class="day-schedule">
+      return `<div class="day-schedule"><details>
         <summary><span class="schedule-label">${label[lang]}</span><span class="schedule-overview"><strong>${schedulePreferred} · ${preferred}</strong><span>${scheduleAlternatives} (${alternatives.length})</span></span></summary>
         <div class="schedule-details"><ul class="schedule-options" aria-label="${scheduleAlternatives}">${times}</ul><div class="schedule-sources">${links}</div></div>
-      </details>`;
+      </details><a class="mini schedule-directions" href="${transitDirections(...endpoints)}" target="_blank" rel="noopener noreferrer" aria-label="${scheduleDirections} · ${label[lang]}">${scheduleDirections} ↗</a></div>`;
     })
     .join("");
   const note =
@@ -639,7 +644,7 @@ function renderDynamicContent() {
     const transitHtml = d.transit?.length
       ? `<div class="transit-plan"><strong>${it.transitHeading}</strong><ul>${d.transit.map((line) => `<li>${line}</li>`).join("")}</ul></div>`
       : "";
-    p.innerHTML = `<aside class="card day-aside"><div class="day-no">${String(n).padStart(2, "0")}</div><div><div class="day-label">${d.t}</div><time class="night" datetime="${dateTime}">${dateLabel}</time>${d.night ? `<div class="night">${it.lodgingPrefix}${d.night}</div>` : ""}</div></aside><article class="card day-main"><h3>${d.h}</h3><p class="subtitle">${d.sub}</p><p class="bike-plan"><strong>${it.bikePrefix}</strong>${d.bike}</p>${transitHtml}${schedule ? `<p class="schedule-timezone">${it.scheduleHeading}</p>` : ""}<div class="timeline">${stops}</div>${d.tip ? `<div class="tip">${d.tip}</div>` : ""}${d.field ? `<div class="field-note"><b>${it.fieldNotePrefix}</b>${d.field}</div>` : ""}${d.route ? `<a class="btn route-btn" target="_blank" rel="noopener noreferrer" href="${d.route}">${it.openDayTransit}</a>` : ""}</article>`;
+    p.innerHTML = `<aside class="card day-aside"><div class="day-no">${String(n).padStart(2, "0")}</div><div><div class="day-label">${d.t}</div><time class="night" datetime="${dateTime}">${dateLabel}</time>${d.night ? `<div class="night">${it.lodgingPrefix}${d.night}</div>` : ""}</div></aside><article class="card day-main"><h3>${d.h}</h3><p class="subtitle">${d.sub}</p><p class="bike-plan"><strong>${it.bikePrefix}</strong>${d.bike}</p>${transitHtml}${schedule ? `<p class="schedule-timezone">${it.scheduleHeading}</p>` : ""}<div class="timeline">${stops}</div>${d.tip ? `<div class="tip">${d.tip}</div>` : ""}${d.field ? `<div class="field-note"><b>${it.fieldNotePrefix}</b>${d.field}</div>` : ""}</article>`;
     panelBox.appendChild(p);
     addAttractionDay(n, shortDateLabel, d.stops);
   });

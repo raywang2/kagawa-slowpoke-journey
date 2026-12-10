@@ -137,7 +137,7 @@ export interface UIStrings {
     scheduleAlternatives: string;
     scheduleSource: string;
     fieldNotePrefix: string;
-    openDayTransit: string;
+    scheduleDirections: string;
     locateOnMap: string;
     openLocation: string;
     navigate: string;
@@ -369,7 +369,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       scheduleSource: "時刻表",
       transitHeading: "建議交通與時間軸",
       fieldNotePrefix: "PTT實旅補充：",
-      openDayTransit: "開啟整日大眾運輸路線 ↗",
+      scheduleDirections: "Google 地圖大眾運輸",
       locateOnMap: "在地圖定位 📍",
       openLocation: "開啟位置 ↗",
       navigate: "導航 ↗",
@@ -622,7 +622,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       scheduleSource: "時刻表",
       transitHeading: "おすすめ移動＆タイムライン",
       fieldNotePrefix: "現地メモ：",
-      openDayTransit: "1日の公共交通ルートを開く ↗",
+      scheduleDirections: "Google マップで公共交通",
       locateOnMap: "地図で表示 📍",
       openLocation: "場所を開く ↗",
       navigate: "ナビ ↗",
@@ -877,7 +877,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       scheduleSource: "Timetable",
       transitHeading: "Suggested Transit & Timeline",
       fieldNotePrefix: "Traveler Notes: ",
-      openDayTransit: "Open Full-Day Transit Route ↗",
+      scheduleDirections: "Google Maps transit directions",
       locateOnMap: "Show on Map 📍",
       openLocation: "Open Map ↗",
       navigate: "Navigate ↗",

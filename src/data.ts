@@ -785,8 +785,8 @@ export const lids = {
   },
 };
 export const G = (c: string) => `https://maps.google.com/?q=${c}`;
-const D = (o: string, d: string, w = "") =>
-  `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(o)}&destination=${encodeURIComponent(d)}&travelmode=transit${w ? `&waypoints=${encodeURIComponent(w)}` : ""}`;
+export const transitDirections = (origin: string, destination: string) =>
+  `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=transit`;
 export const shodoshimaCycling = "https://setouchivelo.jp/route/route-291/";
 export const shodoshimaGpx =
   "https://setouchivelo.jp/wp/wp-content/uploads/2024/02/" +
@@ -1073,11 +1073,6 @@ export const days: Day[] = [
       },
     ],
     tip: "佛生山溫泉固定週二公休，12/24（四）正常營業。從瓦町搭琴電琴平線會經過栗林公園站再到佛生山站，若想先回飯店放東西再去泡湯也很順路。",
-    route: D(
-      "JR高松站",
-      "仏生山温泉",
-      "ひとの駅さんぼんまつ|JR志度站|志度寺|三木町役場",
-    ),
   },
   {
     t: "直島＋往小豆島",
@@ -1497,7 +1492,6 @@ export const days: Day[] = [
     tip: "若錯過 09:10 早船，可改搭 10:50 去、14:30 回，並把觀音寺井蓋移到 12/29。若白天延誤，優先保留滿濃町井蓋與燈海。",
     field:
       "PTT實旅提醒：高屋神社天空鳥居接駁有人數限制，熱門日可能提早售罄，且道路施工或季節會停駛；本方案不把它當成必達點。父母濱則需潮汐與預約回程交通，另列為替代行程。",
-    route: D("JR琴平站", "JR觀音寺站", "JR多度津站|JR詫間站|須田港"),
   },
   {
     t: "善通寺＋多度津＋丸龜",
@@ -1607,7 +1601,6 @@ export const days: Day[] = [
       },
     ],
     tip: "善通寺、多度津、丸龜都在同一條鐵道軸線上。若 12/28 未收觀音寺井蓋，可在多度津接 JR 往返觀音寺，並縮短丸龜停留時間。",
-    route: D("JR琴平站", "JR丸龜站", "總本山善通寺|JR多度津站|丸龜城"),
   },
   {
     t: "綾川＋金刀比羅宮（日間）",
@@ -1676,7 +1669,6 @@ export const days: Day[] = [
       },
     ],
     tip: "白天先走過金刀比羅宮與表參道，除了能看清石階動線與白天開門的土產店、寶物館，12/31 跨年夜也更輕鬆。",
-    route: D("琴電琴平站", "金刀比羅宮", "ヤドン公園|道の駅滝宮"),
   },
   {
     t: "四國水族館＋坂出＋金刀比羅宮跨年",
@@ -1785,11 +1777,6 @@ export const days: Day[] = [
       },
     ],
     tip: "收完坂出即達成 18 面全制霸！跨年夜氣溫偏低且石階易擁擠，務必穿防滑好走的鞋與保暖衣物。",
-    route: D(
-      "JR琴平站",
-      "金刀比羅宮",
-      "宇多津臨海公園|四国水族館|JR坂出站|JR琴平站",
-    ),
   },
   {
     t: "JR 琴平 → 高松機場",
@@ -1880,7 +1867,6 @@ export interface Day {
   stops: Stop[];
   tip?: string;
   field?: string;
-  route?: string;
   cyclingTrack?: [number, number][];
 }
 
