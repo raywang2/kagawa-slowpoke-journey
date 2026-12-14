@@ -149,6 +149,17 @@ export interface UIStrings {
     galleryMarkCollectedAria: (name: string) => string;
     collected: string;
   };
+  weather: {
+    heading: string;
+    loading: string;
+    unavailable: string;
+    error: string;
+    refresh: string;
+    rain: (pct: number) => string;
+    wind: (ms: number) => string;
+    highWind: string;
+    jmaLink: string;
+  };
   badges: {
     lid: string;
     hotel: string;
@@ -381,6 +392,17 @@ export const uiStrings: Record<Lang, UIStrings> = {
       markCollectedAria: (name) => `標記${name}已完成`,
       galleryMarkCollectedAria: (name) => `圖鑑：標記${name}已完成`,
       collected: "已收集",
+    },
+    weather: {
+      heading: "當日天氣預報",
+      loading: "載入天氣預報中…",
+      unavailable: "尚未進入 16 天預報區間（出發前兩週內將自動顯示）",
+      error: "暫時無法取得即時天氣，請重試或查看日本氣象廳。",
+      refresh: "更新",
+      rain: (pct) => `降雨 ${pct}%`,
+      wind: (ms) => `風速 ${ms} m/s`,
+      highWind: "強風留意船班／纜車",
+      jmaLink: "日本氣象廳 ↗",
     },
     badges: {
       lid: "人孔蓋",
@@ -635,6 +657,18 @@ export const uiStrings: Record<Lang, UIStrings> = {
       markCollectedAria: (name) => `${name}を収集済みにする`,
       galleryMarkCollectedAria: (name) => `図鑑：${name}を収集済みにする`,
       collected: "収集済",
+    },
+    weather: {
+      heading: "当日の天気予報",
+      loading: "天気予報を読み込み中…",
+      unavailable: "16日予報の対象期間外です（出発2週間前から自動表示）",
+      error:
+        "天気予報を取得できませんでした。再試行するか気象庁をご確認ください。",
+      refresh: "更新",
+      rain: (pct) => `降水 ${pct}%`,
+      wind: (ms) => `最大風速 ${ms} m/s`,
+      highWind: "強風注意（船・ロープウェイ）",
+      jmaLink: "気象庁 ↗",
     },
     badges: {
       lid: "ポケふた",
@@ -891,6 +925,18 @@ export const uiStrings: Record<Lang, UIStrings> = {
       markCollectedAria: (name) => `Mark ${name} as collected`,
       galleryMarkCollectedAria: (name) => `Dex: Mark ${name} as collected`,
       collected: "Collected",
+    },
+    weather: {
+      heading: "Daily Forecast",
+      loading: "Loading forecast…",
+      unavailable:
+        "Outside the 16-day forecast window (updates automatically closer to the trip)",
+      error: "Could not load live weather. Retry or check JMA.",
+      refresh: "Refresh",
+      rain: (pct) => `Rain ${pct}%`,
+      wind: (ms) => `Wind ${ms} m/s`,
+      highWind: "High wind — check ferries & ropeway",
+      jmaLink: "JMA ↗",
     },
     badges: {
       lid: "Poké Lid",

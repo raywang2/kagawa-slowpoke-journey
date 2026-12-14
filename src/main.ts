@@ -1,6 +1,13 @@
 import { createRouteMap } from "./route-map";
 import { installNoodleList } from "./noodle-list";
 import { getTransitSchedule } from "./transit-schedule";
+import {
+  describeWmoCode,
+  fetchTripWeather,
+  getDayWeatherLocation,
+  JMA_KAGAWA_URL,
+  type WeatherSnapshot,
+} from "./weather";
 import "./style.css";
 import {
   bookedTrip,
@@ -561,6 +568,67 @@ function transitScheduleHTML(
     : "";
 }
 
+let weatherSnapshot: WeatherSnapshot | null = null;
+let weatherStatus: "loading" | "ready" | "error" = "loading";
+
+function renderDayWeatherBlocks() {
+  const lang = getLang();
+  const wText = t().weather;
+  document
+    .querySelectorAll<HTMLElement>(".day-weather[data-weather-day]")
+    .forEach((el) => {
+      const dayIdx = Number(el.dataset.weatherDay);
+      const dateTime = el.dataset.weatherDate ?? "";
+      const loc = getDayWeatherLocation(dayIdx);
+      const locName = loc.name[lang];
+      const jmaLink = `<a class="mini" href="${JMA_KAGAWA_URL}" target="_blank" rel="noopener noreferrer">${wText.jmaLink}</a>`;
+      const refreshBtn = `<button type="button" class="mini weather-refresh">${wText.refresh}</button>`;
+
+      if (weatherStatus === "loading") {
+        el.innerHTML = `<div class="weather-row"><span class="weather-title"><strong>${wText.heading}</strong> · ${locName}</span><span class="weather-meta">${wText.loading}</span></div>`;
+        return;
+      }
+      if (weatherStatus === "error" || !weatherSnapshot) {
+        el.innerHTML = `<div class="weather-row"><span class="weather-title"><strong>${wText.heading}</strong> · ${locName}</span><span class="weather-meta">${wText.error}</span><span class="weather-actions">${refreshBtn}${jmaLink}</span></div>`;
+        return;
+      }
+
+      const forecast = weatherSnapshot.byLocation[loc.id]?.[dateTime];
+      if (!forecast) {
+        el.innerHTML = `<div class="weather-row"><span class="weather-title"><strong>${wText.heading}</strong> · ${locName}</span><span class="weather-meta">${wText.unavailable}</span><span class="weather-actions">${jmaLink}</span></div>`;
+        return;
+      }
+
+      const cond = describeWmoCode(forecast.weatherCode, lang);
+      const metrics = [
+        `<span class="weather-temp">${forecast.tempMin}° / ${forecast.tempMax}°C</span>`,
+      ];
+      if (forecast.precipProb !== null) {
+        metrics.push(`<span>${wText.rain(forecast.precipProb)}</span>`);
+      }
+      if (forecast.windMaxMs !== null) {
+        metrics.push(`<span>${wText.wind(forecast.windMaxMs)}</span>`);
+      }
+      const windWarn =
+        forecast.windMaxMs !== null && forecast.windMaxMs >= 10
+          ? `<span class="weather-wind-warn">⚠️ ${wText.highWind}</span>`
+          : "";
+      el.innerHTML = `<div class="weather-row"><span class="weather-main"><span class="weather-icon" aria-hidden="true">${cond.icon}</span><strong>${locName}</strong><span>${cond.label}</span></span><span class="weather-metrics">${metrics.join('<span aria-hidden="true">·</span>')}${windWarn}</span><span class="weather-actions">${refreshBtn}${jmaLink}</span></div>`;
+    });
+}
+
+async function loadTripWeather(force = false) {
+  weatherStatus = "loading";
+  renderDayWeatherBlocks();
+  try {
+    weatherSnapshot = await fetchTripWeather(force);
+    weatherStatus = "ready";
+  } catch {
+    weatherStatus = "error";
+  }
+  renderDayWeatherBlocks();
+}
+
 function renderDynamicContent() {
   const { days, lids, prepItems, savedAttractions } = getLocalizedData();
   const s = t();
@@ -644,7 +712,7 @@ function renderDynamicContent() {
     const transitHtml = d.transit?.length
       ? `<div class="transit-plan"><strong>${it.transitHeading}</strong><ul>${d.transit.map((line) => `<li>${line}</li>`).join("")}</ul></div>`
       : "";
-    p.innerHTML = `<aside class="card day-aside"><div class="day-no">${String(n).padStart(2, "0")}</div><div><div class="day-label">${d.t}</div><time class="night" datetime="${dateTime}">${dateLabel}</time>${d.night ? `<div class="night">${it.lodgingPrefix}${d.night}</div>` : ""}</div></aside><article class="card day-main"><h3>${d.h}</h3><p class="subtitle">${d.sub}</p><p class="bike-plan"><strong>${it.bikePrefix}</strong>${d.bike}</p>${transitHtml}${schedule ? `<p class="schedule-timezone">${it.scheduleHeading}</p>` : ""}<div class="timeline">${stops}</div>${d.tip ? `<div class="tip">${d.tip}</div>` : ""}${d.field ? `<div class="field-note"><b>${it.fieldNotePrefix}</b>${d.field}</div>` : ""}</article>`;
+    p.innerHTML = `<aside class="card day-aside"><div class="day-no">${String(n).padStart(2, "0")}</div><div><div class="day-label">${d.t}</div><time class="night" datetime="${dateTime}">${dateLabel}</time>${d.night ? `<div class="night">${it.lodgingPrefix}${d.night}</div>` : ""}</div></aside><article class="card day-main"><h3>${d.h}</h3><p class="subtitle">${d.sub}</p><div class="day-weather" data-weather-day="${idx}" data-weather-date="${dateTime}" aria-live="polite"></div><p class="bike-plan"><strong>${it.bikePrefix}</strong>${d.bike}</p>${transitHtml}${schedule ? `<p class="schedule-timezone">${it.scheduleHeading}</p>` : ""}<div class="timeline">${stops}</div>${d.tip ? `<div class="tip">${d.tip}</div>` : ""}${d.field ? `<div class="field-note"><b>${it.fieldNotePrefix}</b>${d.field}</div>` : ""}</article>`;
     panelBox.appendChild(p);
     addAttractionDay(n, shortDateLabel, d.stops);
   });
@@ -721,10 +789,12 @@ function renderDynamicContent() {
     label.append(input, text);
     prep.append(label);
   });
+  renderDayWeatherBlocks();
 }
 
 applyStaticI18n();
 renderDynamicContent();
+void loadTripWeather();
 
 const initialDay = localStorage.getItem("kagawa-day");
 // Move an old shop-only selection to the overlay on the overview.
@@ -737,6 +807,14 @@ const routeMap = createRouteMap(showDay, scrollToRouteMap);
 
 const splitLayoutMedia = matchMedia("(min-width: 980px)");
 panelBox.addEventListener("click", (event) => {
+  const refreshBtn =
+    event.target instanceof Element
+      ? event.target.closest<HTMLButtonElement>(".weather-refresh")
+      : null;
+  if (refreshBtn) {
+    void loadTripWeather(true);
+    return;
+  }
   const button =
     event.target instanceof Element
       ? event.target.closest<HTMLButtonElement>(".stop-map-focus")

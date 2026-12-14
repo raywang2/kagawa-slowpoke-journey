@@ -2082,6 +2082,54 @@ body.nav-is-hidden .map-header {
 .map-layer-hint {
   padding-top: 0;
 }
+.day-weather {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 10px 10px 0;
+  background: var(--surface-soft);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.weather-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+.weather-main,
+.weather-metrics,
+.weather-actions,
+.weather-title {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.weather-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+.weather-temp {
+  font-weight: 800;
+  color: var(--ink);
+}
+.weather-meta {
+  color: var(--muted);
+}
+.weather-wind-warn {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--pink-tint);
+  border: 1px solid var(--pink-border);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
 .bike-plan {
   margin: 0 0 18px;
   padding: 10px 14px;
