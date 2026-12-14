@@ -37,6 +37,40 @@ const yokaiMuseumEn: PlaceTranslation = {
   badgeLabel: "Spot",
 };
 
+const tamuraShrineEn: PlaceTranslation = {
+  name: "Tamura Shrine (Sanuki Ichinomiya)",
+  location:
+    "10 min walk from Kotoden Ichinomiya Station (next stop from Busshozan)",
+  description:
+    "Sanuki Province's first shrine and a Hotokami favorite in Kagawa for colorful and seasonal goshuin. The stamp office typically closes around 16:30–17:00—visit before Busshozan Onsen.",
+  badgeLabel: "Spot",
+};
+
+const saikojiTempleEn: PlaceTranslation = {
+  name: "Saiko-ji Temple (Shodoshima No. 58)",
+  location: "Tonosho Honmachi · Maze Town (1–2 min walk from Yokai Art Museum)",
+  description:
+    "Temple No. 58 of the Shodoshima 88 Pilgrimage, famed for its vermilion three-story pagoda right next to the Yokai Art Museum. Offers handwritten goshuin and intricate paper-cut (kirie) goshuin.",
+  badgeLabel: "Spot",
+};
+
+const jinneinKanonjiEn: PlaceTranslation = {
+  name: "Jinnein & Kannon-ji Temple (Shikoku No. 68 & 69)",
+  location: "Next to Kotohiki Park (~5 min by taxi from JR Kanonji Station)",
+  description:
+    "A rare dual-pilgrimage precinct on the Shikoku 88 route where one temple office issues goshuin for both Temple No. 68 (Jinnein) and No. 69 (Kannon-ji), right beside Kotohiki Park.",
+  badgeLabel: "Spot",
+};
+
+const takinomiyaTenmanguEn: PlaceTranslation = {
+  name: "Takinomiya Tenmangu Shrine",
+  location:
+    "5 min walk from Kotoden Takinomiya Station (near Michi-no-Eki Takinomiya)",
+  description:
+    "Historic site of Sugawara no Michizane's residence as Governor of Sanuki, a 5 min walk from Michi-no-Eki Takinomiya (Ayagawa Lid ②); offers pre-written (kakioki) goshuin.",
+  badgeLabel: "Spot",
+};
+
 const zenigataLookoutEn: PlaceTranslation = {
   name: "Kotohiki Park / Zenigata Sand Coin",
   location: "Zogahana Zenigata Observatory",
@@ -653,6 +687,12 @@ export const dataEn: DataTranslationBundle = {
           linkLabels: ["Busshozan Onsen Website", "Directions"],
         },
         {
+          title: "Tamura Shrine (Sanuki Ichinomiya)",
+          place: tamuraShrineEn,
+          m: tamuraShrineEn.description,
+          linkLabels: ["Tamura Shrine Website", "Directions"],
+        },
+        {
           title: "Sansyu Idutsu Yashiki",
           place: sansyuIdutsuEn,
           m: sansyuIdutsuEn.description,
@@ -873,6 +913,12 @@ export const dataEn: DataTranslationBundle = {
           linkLabels: ["Tonosho Town Guide"],
         },
         {
+          title: saikojiTempleEn.name,
+          place: saikojiTempleEn,
+          m: saikojiTempleEn.description,
+          linkLabels: ["Shodoshima 88 Pilgrimage Official Site", "Directions"],
+        },
+        {
           title: "Angel Road",
           place: angelRoadEn,
           m: angelRoadEn.description,
@@ -952,6 +998,12 @@ export const dataEn: DataTranslationBundle = {
           title: "Kotohiki Park / Zenigata Sand Coin",
           place: zenigataLookoutEn,
           m: "If return connections allow, take a taxi from Kanonji Station up to the observatory, then ride JR via Tadotsu back to Kotohira.",
+        },
+        {
+          title: jinneinKanonjiEn.name,
+          place: jinneinKanonjiEn,
+          m: jinneinKanonjiEn.description,
+          linkLabels: ["Kagawa Tourism Guide", "Directions"],
         },
         {
           title: "Chichibugahama Beach",
@@ -1101,6 +1153,12 @@ export const dataEn: DataTranslationBundle = {
           place: kotohiraguEn,
           m: "Explore the approach shops, mountain views, and Treasure Hall in daylight—or test-climb the 785 steps to the Main Shrine—so you can travel light and enjoy the New Year's Eve festival and Hatsumode atmosphere on 12/31 night.",
           linkLabels: ["Kotohira-gu Visitor Guide"],
+        },
+        {
+          title: takinomiyaTenmanguEn.name,
+          place: takinomiyaTenmanguEn,
+          m: takinomiyaTenmanguEn.description,
+          linkLabels: ["Takinomiya Tenmangu Website", "Directions"],
         },
         {
           title: "Kotohira Onsen Kotosankaku (Slowpoke Room)",

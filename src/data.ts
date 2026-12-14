@@ -113,6 +113,58 @@ const yokaiMuseum: ItineraryPlace = {
   badge: spotBadge,
 };
 
+const tamuraShrine: ItineraryPlace = {
+  name: "田村神社（讚岐國一宮）",
+  address: "香川県高松市一宮町286-1",
+  location: "琴電一宮站步行約 10 分（佛生山站下一站）",
+  coordinates: [34.286528, 134.027278],
+  website: "https://tamurajinja.com/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Tamura_shrine20220820_1.jpg/500px-Tamura_shrine20220820_1.jpg",
+  description:
+    "讚岐國一宮，ホトカミ香川人氣御朱印神社，限定與彩色御朱印種類豐富。授與所多開至 16:30–17:00，若想順遊建議排在去佛生山溫泉前。",
+  badge: spotBadge,
+};
+
+const saikojiTemple: ItineraryPlace = {
+  name: "西光寺（小豆島第 58 番）",
+  address: "香川県小豆郡土庄町甲200",
+  location: "土庄本町・迷路之町（妖怪美術館步行 1–2 分）",
+  coordinates: [34.483056, 134.187278],
+  website: "https://shodoshima88.com/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Saikoji_Tonosho_Kagawa_pref_Japan01s3.jpg/500px-Saikoji_Tonosho_Kagawa_pref_Japan01s3.jpg",
+  description:
+    "小豆島八十八所第 58 番靈場，朱紅三重塔為迷路之町地標，就在妖怪美術館與土庄町井蓋旁。本堂納經所提供手寫御朱印與精緻剪紙御朱印。",
+  badge: spotBadge,
+};
+
+const jinneinKanonji: ItineraryPlace = {
+  name: "神惠院・觀音寺（四國第 68・69 番）",
+  address: "香川県観音寺市八幡町1-2-7",
+  location: "琴彈公園旁（JR 觀音寺站車程約 5 分）",
+  coordinates: [34.1345, 133.647528],
+  website: "https://www.my-kagawa.jp/point/256/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Kannonzi_01.jpg/500px-Kannonzi_01.jpg",
+  description:
+    "四國八十八所罕見的「一寺二靈場」，同境內納經所可一次領取第 68 番神惠院與第 69 番觀音寺兩座御朱印，就位在錢形砂繪琴彈公園旁。",
+  badge: spotBadge,
+};
+
+const takinomiyaTenmangu: ItineraryPlace = {
+  name: "瀧宮天滿宮",
+  address: "香川県綾歌郡綾川町滝宮1314",
+  location: "琴電瀧宮站步行約 5 分（道の駅滝宮旁）",
+  coordinates: [34.249642, 133.919111],
+  website: "https://takinomiyatenmangu.com/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Takinomiya_tenmangu.jpg/500px-Takinomiya_tenmangu.jpg",
+  description:
+    "菅原道真曾任讚岐國司時的官舍遺跡，距琴電瀧宮站與道の駅滝宮（綾川②井蓋）步行約 5 分，可順遊參拜並領取書置御朱印。",
+  badge: spotBadge,
+};
+
 const zenigataLookout: ItineraryPlace = {
   name: "琴彈公園／錢形砂繪",
   address: "香川県観音寺市有明町",
@@ -1040,6 +1092,17 @@ export const days: Day[] = [
         ],
       },
       {
+        title: tamuraShrine.name,
+        place: tamuraShrine,
+        attraction: true,
+        m: tamuraShrine.description,
+        links: [
+          ["田村神社官網", tamuraShrine.website],
+          ["導航", G(tamuraShrine.coordinates.join(","))],
+        ],
+        optional: true,
+      },
+      {
         title: sansyuIdutsu.name,
         place: sansyuIdutsu,
         attraction: true,
@@ -1334,6 +1397,17 @@ export const days: Day[] = [
         ],
       },
       {
+        title: saikojiTemple.name,
+        place: saikojiTemple,
+        attraction: true,
+        m: saikojiTemple.description,
+        links: [
+          ["小豆島靈場會官網", saikojiTemple.website],
+          ["導航", G(saikojiTemple.coordinates.join(","))],
+        ],
+        optional: true,
+      },
+      {
         title: angelRoad.name,
         place: angelRoad,
         attraction: true,
@@ -1447,6 +1521,17 @@ export const days: Day[] = [
         place: zenigataLookout,
         attraction: true,
         m: "回程銜接充裕時從觀音寺站搭計程車上展望台；結束後搭 JR 經多度津回琴平。",
+        optional: true,
+      },
+      {
+        title: jinneinKanonji.name,
+        place: jinneinKanonji,
+        attraction: true,
+        m: jinneinKanonji.description,
+        links: [
+          ["香川縣觀光介紹", jinneinKanonji.website],
+          ["導航", G(jinneinKanonji.coordinates.join(","))],
+        ],
         optional: true,
       },
       {
@@ -1679,6 +1764,17 @@ export const days: Day[] = [
         attraction: true,
         m: "趁白天先逛表參道老街、看白日山景與寶物館，或先試走 785 階到御本宮；12/31 晚上跨年時就能輕裝專心體驗除夜祭與初詣氣氛。",
         links: [["金刀比羅宮參拜指南", kotohiragu.website]],
+      },
+      {
+        title: takinomiyaTenmangu.name,
+        place: takinomiyaTenmangu,
+        attraction: true,
+        m: takinomiyaTenmangu.description,
+        links: [
+          ["瀧宮天滿宮官網", takinomiyaTenmangu.website],
+          ["導航", G(takinomiyaTenmangu.coordinates.join(","))],
+        ],
+        optional: true,
       },
       {
         title: kotosankaku.name,

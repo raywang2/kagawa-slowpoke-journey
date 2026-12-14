@@ -257,6 +257,38 @@ const yokaiMuseumJa: PlaceTranslation = {
   badgeLabel: spotBadge,
 };
 
+const tamuraShrineJa: PlaceTranslation = {
+  name: "田村神社（讃岐國一宮）",
+  location: "ことでん一宮駅から徒歩約10分（仏生山駅の隣）",
+  description:
+    "讃岐國一宮で、ホトカミでも香川屈指の人気を誇る御朱印スポット。季節限定やカラフルな御朱印が豊富で、仏生山温泉の前に立ち寄るのがおすすめです（授与所は16:30〜17:00頃まで）。",
+  badgeLabel: spotBadge,
+};
+
+const saikojiTempleJa: PlaceTranslation = {
+  name: "西光寺（小豆島第58番）",
+  location: "土庄本町・迷路のまち（妖怪美術館から徒歩1〜2分）",
+  description:
+    "小豆島八十八ヶ所霊場第58番札所。朱色の三重塔が迷路のまちのシンボルで、妖怪美術館のすぐそば。本堂納経所では直書き御朱印や繊細な切り絵御朱印をいただけます。",
+  badgeLabel: spotBadge,
+};
+
+const jinneinKanonjiJa: PlaceTranslation = {
+  name: "神恵院・観音寺（四国第68・69番）",
+  location: "琴弾公園そば（JR観音寺駅から車で約5分）",
+  description:
+    "四国八十八ヶ所でも珍しい「一寺二霊場」。同じ境内の納経所で第68番神恵院と第69番観音寺の2ヶ寺分の御朱印を一度に拝受できます。",
+  badgeLabel: spotBadge,
+};
+
+const takinomiyaTenmanguJa: PlaceTranslation = {
+  name: "滝宮天満宮",
+  location: "ことでん滝宮駅から徒歩約5分（道の駅滝宮そば）",
+  description:
+    "菅原道真が讃岐国司を務めた官舎跡に建つ神社。道の駅滝宮（綾川ポケふた②）から徒歩約5分で立ち寄れ、書置き御朱印をいただけます。",
+  badgeLabel: spotBadge,
+};
+
 const angelRoadJa: PlaceTranslation = {
   name: "エンジェルロード",
   location: "小豆島土庄町",
@@ -589,6 +621,12 @@ export const dataJa: DataTranslationBundle = {
           linkLabels: ["仏生山温泉 公式サイト", "経路案内"],
         },
         {
+          title: tamuraShrineJa.name,
+          place: tamuraShrineJa,
+          m: tamuraShrineJa.description,
+          linkLabels: ["田村神社 公式サイト", "経路案内"],
+        },
+        {
           title: sansyuIdutsuJa.name,
           place: sansyuIdutsuJa,
           m: sansyuIdutsuJa.description,
@@ -806,6 +844,12 @@ export const dataJa: DataTranslationBundle = {
           linkLabels: ["土庄町観光ガイド"],
         },
         {
+          title: saikojiTempleJa.name,
+          place: saikojiTempleJa,
+          m: saikojiTempleJa.description,
+          linkLabels: ["小豆島霊場会公式サイト", "経路案内"],
+        },
+        {
           title: angelRoadJa.name,
           place: angelRoadJa,
           m: angelRoadJa.description,
@@ -876,6 +920,12 @@ export const dataJa: DataTranslationBundle = {
           title: "琴弾公園／銭形砂絵",
           place: zenigataLookoutJa,
           m: "帰りの乗り継ぎに余裕があれば、観音寺駅からタクシーで展望台へ。見学後はJRで多度津経由にて琴平へ戻ります。",
+        },
+        {
+          title: jinneinKanonjiJa.name,
+          place: jinneinKanonjiJa,
+          m: jinneinKanonjiJa.description,
+          linkLabels: ["香川県観光案内", "経路案内"],
         },
         {
           title: chichibugahamaJa.name,
@@ -1021,6 +1071,12 @@ export const dataJa: DataTranslationBundle = {
           place: kotohiraguJa,
           m: "明るい時間帯に表参道の店や山の景色、宝物館を見て回り、785段の御本宮まで歩いておきます。そうしておけば12/31の年越しは身軽に除夜祭と初詣の雰囲気に集中できます。",
           linkLabels: ["金刀比羅宮 参拝ガイド"],
+        },
+        {
+          title: takinomiyaTenmanguJa.name,
+          place: takinomiyaTenmanguJa,
+          m: takinomiyaTenmanguJa.description,
+          linkLabels: ["滝宮天満宮 公式サイト", "経路案内"],
         },
         {
           title: kotosankakuJa.name,
