@@ -1,14 +1,9 @@
-import { bookedTrip, shodoshimaGpx } from "../data";
-import {
-  shodoshimaNorthAndEastKm,
-  shodoshimaNorthAndEastMaxElevation,
-  shodoshimaSouthAndWestKm,
-  shodoshimaSouthAndWestMaxElevation,
-} from "../shodoshima-route";
+import { bookedTrip } from "../data";
 import type { DataTranslationBundle, PlaceTranslation } from "./types";
 
 const tonoshoFerry = "https://www.shikokuferry.com/route2";
-const helloCyclingKagawa = "https://www.hellocycling.jp/station/kagawa/";
+const shodoshimaOliveBus = "https://www.shodoshima-olive-bus.com/dia/";
+const kankakeiWebsite = "https://www.kankakei.co.jp/";
 const airlineVouchers =
   "https://media.starlux-airlines.com/takamatsu/index.html";
 const kotohiraAirportTimetable = "https://kinkuubus.com/R5-12/";
@@ -201,9 +196,19 @@ const angelRoadEn: PlaceTranslation = {
 
 const kankakeiEn: PlaceTranslation = {
   name: "Kankakei Gorge (Ropeway Summit Station)",
-  location: "Shodoshima",
+  location: "Shodoshima · Winter 08:30–16:30 (every 12 min)",
   description:
-    "One of Japan's three most scenic gorges, open year-round. The summit station has a 2026 Slowpoke Stamp Rally round stamp spot (may suspend in severe weather).",
+    "One of Japan's three most scenic gorges. Winter hours (Dec 21–Mar 20): 08:30–16:30, adult ¥2,160 round-trip / ¥1,200 one-way. The summit station has a 2026 Slowpoke Stamp Rally round stamp spot (may suspend in high winds).",
+  ticketLabel: "Kankakei Ropeway Winter Hours & Fares",
+  badgeLabel: "Spot",
+};
+
+const twentyFourEyesEn: PlaceTranslation = {
+  name: "Twenty-Four Eyes Movie Studio",
+  location: "Shodoshima South Coast · 09:00–17:00 (Winter adult ¥850)",
+  description:
+    "Retro film-set village featuring a wooden Showa schoolhouse and indoor galleries, open daily in December. Great indoor-friendly bus backup if Kankakei Ropeway suspends due to high winds.",
+  ticketLabel: "Official Hours & Admission",
   badgeLabel: "Spot",
 };
 
@@ -323,25 +328,9 @@ const miyanouraPortEn: PlaceTranslation = {
 
 const tonoshoPortEn: PlaceTranslation = {
   name: "Tonosho Port (Shodoshima)",
-  location: "Shodoshima Ferry Gateway · Dense HELLO CYCLING Area",
+  location: "Shodoshima Ferry Gateway · Olive Bus Hub",
   description:
     "[Return to Takamatsu Port Standard Ferry (60 min · ¥700 one-way / STARLUX voucher eligible)] 06:36, 07:35, 08:35, 09:25, 10:20, 11:25, 12:20, 13:55, 14:45, 15:45, 16:30, 17:30, 18:40, 19:30, 20:10. Transfer to the hotel's reserved free shuttle bus or Shodoshima Olive Bus.",
-  badgeLabel: "Port",
-};
-
-const osakaCastleStoneParkEn: PlaceTranslation = {
-  name: "Osaka Castle Remnant Stone Memorial Park",
-  location: "Shodoshima North Coast · Roadside Station",
-  description:
-    "Preserved quarry stones left over from the construction of Osaka Castle; a great rest and water stop along the north coast.",
-  badgeLabel: "Spot",
-};
-
-const fukudaPortEn: PlaceTranslation = {
-  name: "Fukuda Port",
-  location: "Shodoshima Northeast Coast · Lunch & Refuel Stop",
-  description:
-    "Northeast coastal port via Obe; make a quick stop for ocean views and lunch before continuing along the east coast.",
   badgeLabel: "Port",
 };
 
@@ -555,7 +544,7 @@ export const dataEn: DataTranslationBundle = {
         {
           title: "AEON MALL Takamatsu (mont-bell + Workman Colors)",
           place: montbellTakamatsuEn,
-          m: "After downtown, take the bus to AEON MALL Takamatsu (open until 21:00) to hit both mont-bell (1F, with Factory Outlet & tax-free) and Workman Colors—ideal for picking up warm windproof layers before cycling Shodoshima.",
+          m: "After downtown, take the bus to AEON MALL Takamatsu (open until 21:00) to hit both mont-bell (1F, with Factory Outlet & tax-free) and Workman Colors—ideal for picking up warm windproof layers before Shodoshima and the year-end cold front.",
           linkLabels: [
             "mont-bell Takamatsu Official Page",
             "Workman Kagawa Store Locator",
@@ -676,7 +665,7 @@ export const dataEn: DataTranslationBundle = {
     // D03
     {
       t: "Naoshima + Ferry to Shodoshima",
-      bike: "Use island buses and shuttles on Naoshima in the morning; rent HELLO CYCLING on Shodoshima instead—no need to pick up a bike in Takamatsu or bring one on the ferry today.",
+      bike: "Use island buses and shuttles on Naoshima in the morning, then ferry to Shodoshima and transfer by hotel shuttle or Olive Bus—100% public transit.",
       night: "Bay Resort Hotel Shodoshima · 1 lid",
       h: "Explore Naoshima in the morning, then ferry from Takamatsu to Bay Resort Hotel Shodoshima",
       sub: "Tentative plan: collect the Naoshima lid and visit Chichu Art Museum, then transfer in Takamatsu for Tonosho. Confirm the museum slot and 17:15 hotel shuttle first.",
@@ -741,7 +730,7 @@ export const dataEn: DataTranslationBundle = {
         {
           title: "Bay Resort Hotel Shodoshima (Check-in)",
           place: bayResortShodoshimaEn,
-          m: "Stay two nights (12/25–12/27) at Bay Resort Hotel Shodoshima so you can cycle the island light without hauling big suitcases tomorrow.",
+          m: "Stay two nights (12/25–12/27) at Bay Resort Hotel Shodoshima. The Olive Bus 'Bay Resort Hotel-mae' stop is right outside, so you can explore the island light by bus tomorrow.",
           linkLabels: ["Hotel Website & Shuttle", "Directions"],
         },
       ],
@@ -749,107 +738,109 @@ export const dataEn: DataTranslationBundle = {
     },
     // D04
     {
-      t: "Shodoshima Loop ① East & North Coasts",
-      bike: "Rent a HELLO CYCLING e-bike near the hotel and ride counterclockwise light (no big bags! ¥2,000 cap per 12 hrs). Stations at Fukuda Port, Obe Port, Osaka Castle Stone Park, and Tonosho Port allow battery swaps; drop the bike at Tonosho Port and ride the hotel shuttle or bus back.",
-      night: "Bay Resort Hotel Shodoshima",
-      h: "Furue / Sakate → Fukuda Port → Osaka Castle Stone Park → Tonosho Port (Shuttle Back)",
-      sub: `Staying two nights at Bay Resort Hotel Shodoshima lets you leave bags behind and ride counterclockwise up the east and north coasts to Tonosho Port (KG-2 main route ~${shodoshimaNorthAndEastKm} km, max elevation ~${shodoshimaNorthAndEastMaxElevation} m), then take the shuttle or Olive Bus back.`,
+      t: "Shodoshima Bus ① Kankakei + Olive Park + Shodoshima Lid",
+      bike: "Switched from cycling to public transit due to the late-December cold front. Use the Shodoshima Olive Bus 1-Day Pass (¥1,600, includes Town Bus Mito-Nishi Line); Kusakabe Port ↔ Kountei uses the Town Bus Kankakei Line (cash) or a short taxi.",
+      night: "Bay Resort Hotel Shodoshima · 1 lid",
+      h: "Kankakei Ropeway → Olive Park → Furusato Village for Shodoshima Lid",
+      sub: "Staying two nights lets you travel light from the 'Bay Resort Hotel-mae' bus stop right outside: ride the Kankakei Ropeway in the morning, warm up with indoor lunch at Olive Park, and transfer at Ikeda Port to collect the Shodoshima Town lid.",
       transit: [
-        "08:30–15:45｜Leave bags at hotel → Rent HELLO CYCLING at Sakate/Nouma and ride counterclockwise along East & North Coasts: Fukuda Port → Obe → Osaka Castle Stone Park → Return at Tonosho Port (12-hr cap ¥2,000)",
-        "16:25–17:15｜Tonosho Port → Olive Bus to Bay Resort Hotel-mae",
+        "09:00–10:15｜'Bay Resort Hotel-mae' Sakate Line (~15 min) → Kusakabe Port → Town Bus Kankakei Line (~12 min, cash—not covered by 1-Day Pass; or taxi 10–15 min ~¥1,200–1,500) → Kountei",
+        "10:15–12:00｜Kankakei Ropeway round-trip to summit (winter 08:30–16:30, every 12 min, adult ¥2,160) → Town Bus back to Kusakabe Port",
+        "12:15–13:45｜Kusakabe Port → Sakate Line (~5 min) → Shodoshima Olive Park (windmill plaza + indoor lunch to warm up)",
+        "14:00–15:30｜Olive Park → Sakate Line (~10 min) → Ikeda Port → Town Bus Mito-Nishi Line (~15–20 min, 1–2 hr headways, covered by 1-Day Pass; or ~5 min taxi) → Furusato Village lid",
+        "15:30–17:00｜Return to Ikeda Port → Sakate Line back to 'Bay Resort Hotel-mae' (optional stop at nearby Marukin Soy Sauce Museum before 16:00)",
       ],
       stops: [
         {
           title: "Bay Resort Hotel Shodoshima (Light Departure)",
           place: bayResortShodoshimaEn,
-          m: "Leave large bags at the hotel. Around 08:30, pick up a fully charged HELLO CYCLING e-bike near Sakate Port / Nouma (12-hr cap ~¥2,000) and head counterclockwise up the east coast toward Fukuda Port.",
-          linkLabels: [
-            "HELLO CYCLING Kagawa Stations",
-            "Official Loop Route",
-            "Download Full KG-2 GPX",
-          ],
-        },
-        {
-          title: "Fukuda Coast & Fukuda Port",
-          place: fukudaPortEn,
-          attraction: "Fukuda Coast & Fukuda Port",
-          m: "Ride along the east coast to Fukuda Port on the northeast shore for a quick ocean break and lunch; both Fukuda Port and Obe Port have HELLO CYCLING stations for bike/battery swaps if needed.",
-          linkLabels: [
-            "Directions",
-            "Official Loop Route",
-            "Download Full KG-2 GPX",
-          ],
-        },
-        {
-          title: "Osaka Castle Remnant Stone Memorial Park",
-          place: osakaCastleStoneParkEn,
-          m: "Continue via Obe along the north coast to see the historic quarry stones from Osaka Castle's construction and refuel on water; there is also a HELLO CYCLING station on site.",
-          linkLabels: ["Directions"],
-        },
-        {
-          title: "Tonosho Port (Shodoshima) (Bike Return & Shuttle Back)",
-          place: tonoshoPortEn,
-          m: "Aim to arrive at Tonosho Port around 15:30–16:00 to return your HELLO CYCLING bike (verify return completion in the app), then board your reserved free hotel shuttle or Shodoshima Olive Bus (~35 min) back to Bay Resort Hotel Shodoshima.",
+          m: "Leave big bags at the hotel and board the Shodoshima Olive Bus Sakate Line right outside at 'Bay Resort Hotel-mae' (~15 min to Kusakabe Port). Buy the Olive Bus 1-Day Pass (¥1,600; covers Olive Bus routes + Town Bus Mito-Nishi Line).",
           linkLabels: [
             "Hotel Website & Shuttle",
-            "HELLO CYCLING Kagawa Stations",
+            "Shodoshima Olive Bus Timetables",
+            "Directions",
           ],
         },
         {
           title: "Kankakei Gorge (Ropeway Summit Station)",
           place: kankakeiEn,
-          m: kankakeiEn.description,
-          linkLabels: ["Kankakei Ropeway Website", "Directions"],
+          m: "From Kusakabe Port, transfer to the Town Bus Kankakei Line (~12 min, daily Dec–Mar, not covered by the 1-Day Pass; fallback taxi ~10–15 min, ¥1,200–1,500) to Kountei, then ride the winter ropeway (08:30–16:30, every 12 min, adult ¥2,160 round-trip) for gorge views and the 2026 Slowpoke stamp before heading back down to Kusakabe Port.",
+          linkLabels: [
+            "Kankakei Ropeway Website",
+            "Olive Bus / Town Bus Timetables",
+            "Directions",
+          ],
+        },
+        {
+          title: "Shodoshima Olive Park",
+          place: oliveParkEn,
+          m: "Ride the Sakate Line ~5 min from Kusakabe Port to visit the Greek windmill plaza and warm up over indoor lunch out of the winter wind.",
+          linkLabels: ["Directions"],
+        },
+        {
+          m: "Take the Sakate Line from Olive Park to Ikeda Port (~10 min), then transfer to the Town Bus Mito-Nishi Line (~15–20 min, 1–2 hr headways, covered by the Olive Bus 1-Day Pass; or take a ~5 min taxi from Ikeda Port) to Michi-no-Eki Shodoshima Furusato Village for Lid #6. Note: the Sakate Line does not stop at Furusato Village directly.",
+        },
+        {
+          title: "Hishio-no-Sato · Marukin Soy Sauce Historical Museum",
+          place: marukinMuseumEn,
+          m: "Located near the hotel along the Sakate Line (open 09:00–16:00; open normally on 12/26, closed for New Year from 12/29). Easy afternoon add-on or indoor stop if Kankakei Ropeway is suspended.",
+        },
+        {
+          title: "Twenty-Four Eyes Movie Studio",
+          place: twentyFourEyesEn,
+          m: "High-wind backup: if strong winter winds suspend the Kankakei Ropeway, take the bus to this indoor-friendly wooden schoolhouse & gallery complex (09:00–17:00, winter adult ¥850) paired with Marukin Museum and the Furusato Village lid.",
+          linkLabels: ["Twenty-Four Eyes Movie Studio Website", "Directions"],
         },
         {
           title: "Bay Resort Hotel Shodoshima (Staying Over)",
           place: bayResortShodoshimaEn,
-          m: "Return to Bay Resort Hotel Shodoshima for an onsen soak and dinner.",
+          m: "Return via Ikeda Port on the Sakate Line to 'Bay Resort Hotel-mae' for an onsen soak and dinner.",
           linkLabels: ["Hotel Website & Shuttle", "Directions"],
         },
       ],
-      tip: "Starting counterclockwise from the hotel saves a morning bus ride to Tonosho and avoids hauling luggage over 54.7 km. Remember to book the afternoon free shuttle from Tonosho Port back to the hotel the day before.",
+      tip: "The ¥1,600 Olive Bus 1-Day Pass covers the Sakate Line and Town Bus Mito-Nishi Line, but NOT the Town Bus Kankakei Line (bring cash or take a taxi from Kusakabe Port). Check Kankakei Ropeway wind notices in the morning; if suspended, switch to Marukin Museum + Twenty-Four Eyes Movie Studio + Furusato Village lid.",
     },
     // D05
     {
-      t: "Shodoshima Loop ② South & West Coasts → Kotohira",
-      bike: "Rent a fresh fully charged HELLO CYCLING e-bike near Sakate/Nouma (12-hr cap ~¥2,000), return it at Tonosho Port around midday, and board the ferry.",
-      night: "Kotori Coworking & Hostel Kotohira · 2 lids",
-      h: "Finish the loop & lunch on Shodoshima, then relocate to JR Kotohira",
-      sub: `KG-2 main route ~${shodoshimaSouthAndWestKm} km, max elevation ~${shodoshimaSouthAndWestMaxElevation} m. Ride the south and west coasts back to Tonosho Port for bike return and lunch, then ferry to Takamatsu and ride JR to Kotohira.`,
+      t: "Shodoshima Bus ② Tonosho Lid → Kotohira",
+      bike: "Check out and take the hotel's reserved free shuttle (or Sakate Line) to Tonosho Port to store bags, then ride the Sakate Line ~8 min to Tonosho Honmachi for the lid and Maze Town—zero cycling needed.",
+      night: "Kotori Coworking & Hostel Kotohira · 1 lid",
+      h: "Check out, collect Tonosho lid & Maze Town, then ferry to Takamatsu & JR Kotohira",
+      sub: "After check-out, store bags at Tonosho Port and ride the bus light to Tonosho Honmachi for Shodoshima's second Poké Lid, Maze Town, and Dofuchi Strait. Have lunch by the port, then ferry to Takamatsu and ride JR to Kotohira for 5 nights.",
       transit: [
-        "08:45–13:30｜Check out (ship big bags to Kotohira in advance or send ahead to Tonosho Port) → Ride HELLO CYCLING along South & West Coasts to Tonosho Port + lunch",
+        "09:00–09:45｜Check out → Reserved free hotel shuttle (or Sakate Line ~35–40 min) to Tonosho Port to store luggage",
+        "10:00–12:15｜Tonosho Port → Sakate Line (~8 min) → Tonosho Honmachi lid → Walk Maze Town & Dofuchi Strait (optional Angel Road if tide/weather permits)",
+        "12:15–13:30｜Sakate Line back to Tonosho Port (~8 min) → Pick up luggage & lunch near the port",
         "13:55–14:55 (or 14:45–15:45)｜Tonosho Port → Takamatsu Port (Shikoku Ferry standard ferry 60 min · STARLUX voucher; backup 15:45→16:45)",
-        "15:13–16:12｜JR Takamatsu → transfer at Tadotsu → JR Kotohira → 6 min walk to check in",
+        "15:13–16:12｜JR Takamatsu → transfer at Tadotsu → JR Kotohira (direct train at 16:25) → 6 min walk to check in",
       ],
       stops: [
         {
           title: "Bay Resort Hotel Shodoshima (Check-out)",
           place: bayResortShodoshimaEn,
-          m: "Check out in the morning and rent a fully charged HELLO CYCLING e-bike near Sakate/Nouma for the south and west coast leg.",
-          linkLabels: ["Hotel Website & Shuttle", "Directions"],
+          m: "Check out in the morning and board the reserved free hotel drop-off shuttle, or take the Sakate Line (~35–40 min) from 'Bay Resort Hotel-mae' outside to Tonosho Port.",
+          linkLabels: [
+            "Hotel Website & Shuttle",
+            "Shodoshima Olive Bus Timetables",
+            "Directions",
+          ],
         },
         {
-          title: "Hishio-no-Sato · Marukin Soy Sauce Historical Museum",
-          place: marukinMuseumEn,
-          m: "Start from Sakate/Nouma on a fresh HELLO CYCLING e-bike and stop by the historic soy sauce brewery along the bay toward Kusakabe. Opens at 09:00; closed for New Year from 12/29, so open normally on 12/27.",
+          title: "Tonosho Port (Shodoshima) (Luggage Storage)",
+          place: tonoshoPortEn,
+          m: "Store bags in lockers at Tonosho Port terminal (even lighter if large suitcases were couriered ahead to Kotohira), then ride the Sakate Line ~8 min to Tonosho Honmachi.",
+          linkLabels: [
+            "Shodoshima Olive Bus Timetables",
+            "Official Ferry Schedule & Fares",
+          ],
         },
         {
-          title: "Shodoshima Olive Park",
-          place: oliveParkEn,
-          m: "Climb the short hill to the windmill plaza for photos (~30 min stop), then continue toward Furusato Village.",
-          linkLabels: ["Directions"],
-        },
-        {
-          m: "Park at Michi-no-Eki Shodoshima Furusato Village to collect the first lid.",
-        },
-        {
-          m: "Head to Tonosho Honmachi for the second lid. Park the bike and walk into Maze Town.",
+          m: "The Sakate Line stops directly at 'Tonosho Honmachi'—walk right into Maze Town for Shodoshima's second lid (7/18 total).",
         },
         {
           title: "Maze Town, Dofuchi Strait & Lunch in Tonosho",
           place: dofuchiStraitEn,
-          m: "After the lid, take a short walk through the old alleys and strait, grab lunch around Tonosho Honmachi or Tonosho Port, and return your HELLO CYCLING bike at the port station.",
+          m: "Stroll through the historic alleys and the world's narrowest strait, then ride the bus (~8 min) back to Tonosho Port and enjoy lunch around Tonosho Honmachi or the port.",
           linkLabels: ["Tonosho Town Guide"],
         },
         {
@@ -861,12 +852,8 @@ export const dataEn: DataTranslationBundle = {
         {
           title: "Tonosho Port (Shodoshima) (13:55 or 14:45 to Takamatsu)",
           place: tonoshoPortEn,
-          m: "After lunch, take the 13:55 (arrives 14:55) or 14:45 (arrives 15:45) standard ferry back to Takamatsu Port (regular adult fare ¥700; using STARLUX return voucher; backup 15:45→16:45).",
-          linkLabels: [
-            "Official Ferry Schedule & Fares",
-            "Official Loop Route",
-            "Download Full KG-2 GPX",
-          ],
+          m: "Retrieve your bags and board the 13:55 (arrives 14:55) or 14:45 (arrives 15:45) standard ferry back to Takamatsu Port (regular adult fare ¥700; using STARLUX return voucher; backup 15:45→16:45).",
+          linkLabels: ["Official Ferry Schedule & Fares"],
         },
         {
           title: "Takamatsu Port (Transfer to JR for Kotohira)",
@@ -885,7 +872,7 @@ export const dataEn: DataTranslationBundle = {
           ],
         },
       ],
-      tip: "Leaving after lunch gives plenty of breathing room with no rental-shop closing deadline; take the 13:55 ferry if you want to reach Kotohira before 16:30. For an earlier visit to the winter lights, take the 17:35 or 18:10 shuttle from JR Kotohira Station after check-in and return on the 20:00 shuttle (arrives at JR Kotohira at 20:27).",
+      tip: "Confirm the 12/27 morning hotel drop-off shuttle time at check-in; if times don't match, the Sakate Line right outside also serves Tonosho Honmachi and Tonosho Port directly. Take the 13:55 ferry for a relaxed arrival in Kotohira—or catch the 17:35/18:10 shuttle from JR Kotohira Station for an early visit to Manno Park lights (20:00 return shuttle arrives 20:27).",
     },
     // D06
     {
@@ -1274,7 +1261,7 @@ export const dataEn: DataTranslationBundle = {
         text: "Bay Resort Hotel Shodoshima",
         url: "https://bayresort-shodoshima.jp/access/bus.php",
       },
-      " by Dec 24, 18:00. Confirm the 17:15 shuttle can connect with the 16:10 ferry arriving at 17:10",
+      " by Dec 24, 18:00 (confirm both the Dec 25 17:15 pickup and Dec 27 check-out drop-off to Tonosho Port)",
     ],
     [
       "Verify full outbound and return ",
@@ -1293,20 +1280,15 @@ export const dataEn: DataTranslationBundle = {
       "Carry cash: some buses, ferries, Kinku Bus, and high-speed boats do not accept IC cards",
     ],
     [
-      "Download and set up the ",
-      { text: "HELLO CYCLING App", url: helloCyclingKagawa },
-      ", and check Shodoshima stations (Tonosho Port, Fukuda Port, Sakate) and the ¥2,000 / 12-hour cap",
+      "Check Sat 12/26 weekend timetables for ",
+      { text: "Shodoshima Olive Bus & Town Buses", url: shodoshimaOliveBus },
+      " (Sakate, Kankakei, Mito-Nishi lines); plan for the ¥1,600 Olive Bus 1-Day Pass plus cash for the Kankakei Line",
     ],
     [
-      "Download the ",
-      { text: "Shodoshima Loop GPX", url: shodoshimaGpx },
-      ", and check ",
+      "Check ",
+      { text: "Kankakei Ropeway", url: kankakeiWebsite },
+      " winter operations and high-wind notices, plus ",
       { text: "Takamatsu–Tonosho ferries", url: tonoshoFerry },
-      " and ",
-      {
-        text: "road closures",
-        url: "https://www.pref.kagawa.lg.jp/douro/tuukoukisei/tuukoukisei.html",
-      },
       " before departure",
     ],
   ],
@@ -1345,8 +1327,8 @@ export const dataEn: DataTranslationBundle = {
     "Airport Bus (Ritsurin-Koen-mae) → Downtown Walking",
     "JR Kotoku Line → Kotoden Shido / Nagao Line → Kotoden Kotohira Line (Busshozan Onsen)",
     "Takamatsu Port ↔ Miyanoura Port Standard Ferry (¥1,360 round-trip) → 16:10 Takamatsu–Tonosho Ferry",
-    `HELLO CYCLING counterclockwise from Sakate/Furue via East & North Coasts to Tonosho Port (main route ~${shodoshimaNorthAndEastKm} km) → Hotel Shuttle`,
-    `HELLO CYCLING via South & West Coasts back to Tonosho (~${shodoshimaSouthAndWestKm} km) → Ferry to Takamatsu after lunch → JR Kotohira`,
+    "Olive Bus Sakate Line → Kusakabe Port → Town Bus Kankakei Line (Ropeway) → Olive Park → Ikeda Port → Mito-Nishi Line (Furusato Village) → Hotel",
+    "Hotel Shuttle / Sakate Line to Tonosho Port (luggage drop) → Sakate Line to Tonosho Honmachi → Ferry to Takamatsu after lunch → JR Kotohira",
     "JR Kotohira → JR Takuma → Community Bus → Awashima Ferry → JR Kanonji → JR Kotohira → Taxi via Karin-no-Oka Park to Manno Park → shuttle to Kotohira",
     "JR Kotohira → JR Zentsuji → JR Tadotsu → JR Marugame → JR Kotohira",
     "Kotoden Kotohira Line (Ayagawa and Takinomiya) → Kotohira-gu (Daytime)",

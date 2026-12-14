@@ -220,7 +220,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
     overview: {
       lodgingHeading: "住宿安排",
       leadRest:
-        "10 天 9 夜、全程不自駕，用鐵道、巴士、渡輪與單車分區收集香川全部 18 面「ポケふた」。",
+        "10 天 9 夜、全程不自駕，用鐵道、巴士、渡輪與纜車分區收集香川全部 18 面「ポケふた」。",
       routePills: [
         "高松 2 晚（已訂）",
         "小豆島 2 晚（已訂）",
@@ -233,12 +233,13 @@ export const uiStrings: Record<Lang, UIStrings> = {
       ],
       metrics: [
         { value: "18面", label: "17市町全收集" },
-        { value: "2天", label: "小豆島單車環島" },
+        { value: "2天", label: "小豆島公車＆寒霞溪" },
         { value: "1段", label: "建議搭計程車" },
       ],
       warningHeading: "先知道",
       warningItemsHtml: [
         "<b>12/25 直島＋小豆島（暫定）：</b>地中美術館以 10:30～11:00 為目標；12/24 18:00 前向飯店確認 17:10 抵土庄能否接上 17:15 接駁。",
+        "<b>12/26–27 小豆島冬季改搭公車：</b>寒霞溪纜車冬季 08:30–16:30（強風停駛改走室內備案）；坂手線不直達ふるさと村，須於池田港轉三都西線或短程計程車。",
         "<b>12/28 粟島＋滿濃町：</b>搭 09:10 早船；傍晚搭計程車先收かりんの丘公園井蓋，再到國營公園看燈海。",
         "<b>12/30 綾川＋琴平：</b>上午走綾川與瀧宮，下午趁天亮參拜金刀比羅宮。",
         "<b>12/27–31 連住 JR 琴平站附近：</b>元旦從 JR 琴平站前搭琴空巴士直達高松機場。",
@@ -250,7 +251,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
         "持台灣護照及台中—高松來回個人機票的旅客，可在 JX300 出發前 3 小時於台中國際機場星宇報到櫃檯用手機領取。使用期限至 2027/3/31，使用時出示手機上的電子票券。",
       itemsHtml: [
         "<b>機場巴士來回票：</b>可用在 12/23 的琴電巴士（可於栗林公園前下車）與 1/1 的琴空巴士適用路線。領券時先確認同一張券能否去回分搭這兩家業者。",
-        "<b>小豆島渡輪來回票：</b>用於 12/25 高松到土庄、12/27 土庄回高松的一般渡輪（原價單程 ¥700）。因改在島上租用 HELLO CYCLING，不需加購自行車船票。",
+        "<b>小豆島渡輪來回票：</b>用於 12/25 高松到土庄、12/27 土庄回高松的一般渡輪（原價單程 ¥700）。小豆島段全程搭公車與接駁巴士，直接搭一般渡輪即可。",
         "<b>栗林公園入園券：</b>安排在 12/23（D1）抵達栗林公園附近放行李後就近入園（若入境較晚可改 12/24 一早）。",
       ],
       links: [
@@ -317,7 +318,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       stopsAriaLabel: "地圖路線與收集順序",
       shopListSummary: "娃娃販售點清單",
       hintHtml:
-        '<span class="map-line-key" aria-hidden="true"></span>虛線表示井蓋收集順序，D4 與 D5 的實線是小豆島單車路線預覽。導航請使用各日的官方 GPX。點選井蓋縮圖可查看位置，✓ 表示已收集。單日檢視會一併標出當日主要景點、備選景點、飯店與港口／機場（「郵」呆呆獸郵筒、「水」四國水族館、「景」景點、「宿」飯店、「港／站／機」交通節點）。金色精靈球是香川寶可夢中心，可在全覽或 D1 查看。',
+        '<span class="map-line-key" aria-hidden="true"></span>虛線表示井蓋與單日主要行程順序。點選井蓋縮圖可查看位置，✓ 表示已收集。單日檢視會一併標出當日主要景點、備選景點、飯店與港口／機場（「郵」呆呆獸郵筒、「水」四國水族館、「景」景點、「宿」飯店、「港／站／機」交通節點）。金色精靈球是香川寶可夢中心，可在全覽或 D1 查看；右上角仍保留 HELLO CYCLING 站點圖層供備用參考。',
       zoomIn: "放大地圖",
       zoomOut: "縮小地圖",
       overviewTitle: "18 面井蓋，一張地圖看懂",
@@ -362,7 +363,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       jumpNoodles: "麵店地圖 →",
       selectHint: "選擇 D1–D10，即可查看詳細行程。",
       lodgingPrefix: "住宿｜",
-      bikePrefix: "單車｜",
+      bikePrefix: "移動｜",
       scheduleHeading: "交通班次（日本時間）",
       schedulePreferred: "首選",
       scheduleAlternatives: "備班",
@@ -470,7 +471,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
     overview: {
       lodgingHeading: "宿泊スケジュール",
       leadRest:
-        "9泊10日・完全車なしで、鉄道・バス・フェリー・レンタサイクルを組み合わせて香川県全18枚の「ポケふた」を巡ります。",
+        "9泊10日・完全車なしで、鉄道・バス・フェリー・ロープウェイを組み合わせて香川県全18枚の「ポケふた」を巡ります。",
       routePills: [
         "高松 2泊（予約済）",
         "小豆島 2泊（予約済）",
@@ -483,12 +484,13 @@ export const uiStrings: Record<Lang, UIStrings> = {
       ],
       metrics: [
         { value: "18枚", label: "全17市町コンプリート" },
-        { value: "2日間", label: "小豆島サイクリング" },
+        { value: "2日間", label: "小豆島バス＆寒霞渓" },
         { value: "1区間", label: "タクシー利用推奨" },
       ],
       warningHeading: "事前チェック",
       warningItemsHtml: [
         "<b>12/25 直島＋小豆島（仮予定）：</b>地中美術館は10:30～11:00が目安。12/24 18:00までに、土庄17:10着から17:15発のホテル送迎に接続できるか確認。",
+        "<b>12/26–27 小豆島は冬季バス移動に変更：</b>寒霞渓ロープウェイは冬季08:30–16:30運行（強風運休時は屋内中心の予備案へ）。坂手線はふるさと村へ直通しないため、池田港で町営三都西線へ乗換または短距離タクシーを利用。",
         "<b>12/28 粟島＋まんのう町：</b>09:10の船で粟島へ。夕方はタクシーでかりんの丘公園のポケふたを回収し、国営公園のイルミネーションへ。",
         "<b>12/30 綾川＋琴平：</b>午前は綾川と滝宮、午後は明るいうちに金刀比羅宮へ。",
         "<b>12/27–31 JR琴平駅周辺連泊：</b>元日はJR琴平駅前から琴空バスで高松空港へ直行。",
@@ -500,7 +502,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
         "台湾パスポートと台中—高松往復個人航空券をお持ちの方は、JX300出発3時間前に台中国際空港のスターラックスチェックインカウンターでスマホにて受取可能。有効期限は2027/3/31まで、利用時はスマホ画面を提示します。",
       itemsHtml: [
         "<b>空港リムジンバス往復券：</b>12/23のことでんバス（栗林公園前下車可）および1/1の琴空バス対象路線に利用可能。受取時に往路・復路で別事業者の利用可否を確認してください。",
-        "<b>小豆島フェリー往復券：</b>12/25 高松→土庄、12/27 土庄→高松の通常フェリー（通常片道¥700）に利用。島内でHELLO CYCLINGを借りるため自転車乗船券は不要です。",
+        "<b>小豆島フェリー往復券：</b>12/25 高松→土庄、12/27 土庄→高松の通常フェリー（通常片道¥700）に利用。島内はバスとホテル送迎で移動するため、そのまま通常フェリーに乗船できます。",
         "<b>栗林公園入園券：</b>12/23（D1）に栗林公園付近へ荷物を預けた後に入園予定（入国が遅れた場合は12/24朝へ変更）。",
       ],
       links: [
@@ -568,7 +570,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       stopsAriaLabel: "ルートと訪問順",
       shopListSummary: "ぬいぐるみ取扱店リスト",
       hintHtml:
-        '<span class="map-line-key" aria-hidden="true"></span>破線はポケふた巡りの順序、D4・D5の実線は小豆島サイクリングルートのプレビューです。ナビには各日の公式GPXをご利用ください。ポケふたのサムネイルをクリックすると場所を表示し、✓は収集済を示します。単日表示では主要スポット・予備スポット・ホテル・港／駅／空港（「郵」ヤドンポスト、「水」四国水族館、「景」観光地、「宿」宿泊先、「港／駅／空」交通拠点）も併せて表示します。金色のモンスターボールはポケモンセンターカガワ（全体表示またはD1）です。',
+        '<span class="map-line-key" aria-hidden="true"></span>破線はポケふた巡りおよび単日の主要ルート順を示します。ポケふたのサムネイルをクリックすると場所を表示し、✓は収集済を示します。単日表示では主要スポット・予備スポット・ホテル・港／駅／空港（「郵」ヤドンポスト、「水」四国水族館、「景」観光地、「宿」宿泊先、「港／駅／空」交通拠点）も併せて表示します。金色のモンスターボールはポケモンセンターカガワ（全体表示またはD1）です。右上のHELLO CYCLINGレイヤーも参考用として残しています。',
       zoomIn: "拡大",
       zoomOut: "縮小",
       overviewTitle: "全18枚のポケふたを1枚の地図で",
@@ -615,7 +617,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       jumpNoodles: "麺マップ →",
       selectHint: "D1〜D10を選ぶと詳細スケジュールが表示されます。",
       lodgingPrefix: "宿泊｜",
-      bikePrefix: "自転車｜",
+      bikePrefix: "移動｜",
       scheduleHeading: "交通時刻（日本時間）",
       schedulePreferred: "第1候補",
       scheduleAlternatives: "ほかの便",
@@ -725,7 +727,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
     overview: {
       lodgingHeading: "Accommodation",
       leadRest:
-        "10 days, 9 nights, completely car-free — collecting all 18 Kagawa Slowpoke Poké Lids by train, bus, ferry, and e-bike.",
+        "10 days, 9 nights, completely car-free — collecting all 18 Kagawa Slowpoke Poké Lids by train, bus, ferry, and ropeway.",
       routePills: [
         "Takamatsu · 2N (Booked)",
         "Shodoshima · 2N (Booked)",
@@ -738,12 +740,13 @@ export const uiStrings: Record<Lang, UIStrings> = {
       ],
       metrics: [
         { value: "18 Lids", label: "All 17 Municipalities" },
-        { value: "2 Days", label: "Shodoshima Cycling" },
+        { value: "2 Days", label: "Shodoshima Bus & Gorge" },
         { value: "1 Leg", label: "Taxi Recommended" },
       ],
       warningHeading: "Good to Know",
       warningItemsHtml: [
         "<b>Dec 25 Naoshima + Shodoshima (tentative):</b> Aim for 10:30–11:00 at Chichu. Before 18:00 on Dec 24, ask the hotel if the 17:10 ferry arrival can connect to the 17:15 shuttle.",
+        "<b>Dec 26–27 Shodoshima by Winter Bus:</b> Kankakei Ropeway runs 08:30–16:30 in winter (indoor backup if suspended for high winds). Sakate Line bypasses Furusato Village—transfer at Ikeda Port to the Mito-Nishi Line or take a 5-min taxi.",
         "<b>Dec 28 Awashima + Manno:</b> Take the 09:10 ferry. In the evening, take a taxi to the Karin-no-Oka Park lid, then continue to the national park lights.",
         "<b>Dec 30 Ayagawa + Kotohira:</b> Visit Ayagawa and Takinomiya in the morning, then Kotohira-gu Shrine in daylight.",
         "<b>Dec 27–31 Based near JR Kotohira:</b> On New Year's Day, take the Kinku Bus directly from JR Kotohira Station to Takamatsu Airport.",
@@ -755,7 +758,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
         "Travelers with a Taiwan passport and round-trip Taichung–Takamatsu individual ticket can claim digital vouchers on their phone at the STARLUX check-in counter at Taichung Airport 3 hours before JX300 departure. Valid through Mar 31, 2027; show the mobile voucher when boarding.",
       itemsHtml: [
         "<b>Round-Trip Airport Bus Voucher:</b> Covers the Dec 23 Kotoden Bus (stop at Ritsurin Garden) and Jan 1 Kinku Bus eligible routes. Confirm at pickup whether one voucher can be split across both operators.",
-        "<b>Round-Trip Shodoshima Ferry Voucher:</b> Covers Dec 25 Takamatsu→Tonosho and Dec 27 Tonosho→Takamatsu conventional ferries (regular fare ¥700 each way). Since bikes are rented via HELLO CYCLING on the island, no bicycle ferry ticket is needed.",
+        "<b>Round-Trip Shodoshima Ferry Voucher:</b> Covers Dec 25 Takamatsu→Tonosho and Dec 27 Tonosho→Takamatsu conventional ferries (regular fare ¥700 each way). Shodoshima sightseeing uses buses and the hotel shuttle, so standard passenger ferry boarding is all you need.",
         "<b>Ritsurin Garden Admission:</b> Planned for Dec 23 (D1) right after dropping bags near Ritsurin Park (or move to Dec 24 morning if arrival is delayed).",
       ],
       links: [
@@ -823,7 +826,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       stopsAriaLabel: "Map route and collection order",
       shopListSummary: "Slowpoke Plush Shops",
       hintHtml:
-        '<span class="map-line-key" aria-hidden="true"></span>Dashed lines show Poké Lid collection order; solid lines on D4 & D5 preview the Shodoshima cycling loop (use official GPX files for navigation). Tap a lid thumbnail for details; ✓ marks collected. Single-day view also pins main sights, backup spots, hotels, and ports/stations/airport. The gold Poké Ball marks Pokémon Center KAGAWA (visible in All or D1).',
+        '<span class="map-line-key" aria-hidden="true"></span>Dashed lines show Poké Lid collection order and single-day main stop sequences. Tap a lid thumbnail for details; ✓ marks collected. Single-day view also pins main sights, backup spots, hotels, and ports/stations/airport. The gold Poké Ball marks Pokémon Center KAGAWA (visible in All or D1); the HELLO CYCLING station overlay remains available in the top-right toggles for reference.',
       zoomIn: "Zoom in",
       zoomOut: "Zoom out",
       overviewTitle: "All 18 Poké Lids on One Map",
@@ -870,7 +873,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       jumpNoodles: "Noodle Map →",
       selectHint: "Choose D1–D10 to view the detailed schedule.",
       lodgingPrefix: "Stay | ",
-      bikePrefix: "Cycling | ",
+      bikePrefix: "Transit | ",
       scheduleHeading: "Departure options (Japan time)",
       schedulePreferred: "First choice",
       scheduleAlternatives: "Other departures",

@@ -630,9 +630,11 @@ export function createRouteMap(
           item.ids.length >= 2
             ? item.ids.map(coordinates)
             : selected === item.number
-              ? item.day.stops.flatMap((stop) =>
-                  stop.place ? [stop.place.coordinates] : [],
-                )
+              ? item.day.stops.flatMap((stop) => {
+                  if (stop.optional) return [];
+                  if (stop.lid) return [coordinates(stop.lid)];
+                  return stop.place ? [stop.place.coordinates] : [];
+                })
               : [];
         if (linePoints.length < 2) continue;
         L.polyline(linePoints, {

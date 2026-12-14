@@ -14,10 +14,6 @@ import {
 } from "../data";
 import { mascotShops as zhMascotShops } from "../mascot-shops";
 import type { NoodleShop } from "../noodle-shops";
-import {
-  shodoshimaNorthAndEastKm,
-  shodoshimaSouthAndWestKm,
-} from "../shodoshima-route";
 import { dataEn } from "./data-en";
 import { dataJa } from "./data-ja";
 import type { DataTranslationBundle, Lang, PlaceTranslation } from "./types";
@@ -136,8 +132,8 @@ const zhTransport = [
   "機場巴士（栗林公園前） → 市區步行",
   "JR 高德線 → 琴電志度線／長尾線 → 琴電琴平線（佛生山溫泉）",
   "高松港 ↔ 宮浦港一般渡輪（來回 ¥1,360） → 16:10 高松至土庄渡輪",
-  `HELLO CYCLING 從坂手／古江逆時針經東岸與北岸到土庄港（主線約 ${shodoshimaNorthAndEastKm} 公里） → 接駁回飯店`,
-  `HELLO CYCLING 經南岸與西岸回土庄（約 ${shodoshimaSouthAndWestKm} 公里） → 午餐後渡輪回高松 → JR 琴平`,
+  "橄欖巴士坂手線 → 草壁港轉町營寒霞溪線（寒霞溪纜車） → 橄欖公園 → 池田港轉三都西線（ふるさと村） → 回飯店",
+  "飯店接駁／坂手線至土庄港寄行李 → 坂手線至土庄本町 → 午餐後渡輪返高松 → JR 琴平",
   "JR 琴平 → JR 詫間 → 社區巴士 → 粟島渡輪 → JR 觀音寺 → JR 琴平 → 計程車經かりんの丘公園至國營公園 → 接駁回琴平",
   "JR 琴平 → JR 善通寺 → JR 多度津 → JR 丸龜 → JR 琴平",
   "琴電琴平線（綾川、瀧宮） → 金刀比羅宮（日間）",

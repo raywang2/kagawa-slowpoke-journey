@@ -345,31 +345,6 @@ const schedule: Partial<Record<string, Schedule>> = {
       ),
     },
   },
-  "2026-12-26": {
-    legs: [
-      leg(
-        "tonosho-to-hotel",
-        [stops.tonosho, stops.hotelBus],
-        words(
-          "土庄港 → ベイリゾートホテル前（橄欖巴士）",
-          "土庄港 → ベイリゾートホテル前（オリーブバス）",
-          "Tonosho Port → Bay Resort Hotel-mae (Olive Bus)",
-        ),
-        oliveBus,
-        "16:25 → 17:15",
-        "17:50 → 18:35",
-        "18:35 → 19:22",
-      ),
-    ],
-    note: {
-      before: "tonosho-to-hotel",
-      text: words(
-        "若想搭 17:15 → 17:50 的飯店接駁，請先確認續住當晚能否預約。",
-        "17:15 → 17:50のホテル送迎を利用する場合は、連泊中も予約できるかご確認ください。",
-        "For the 17:15 → 17:50 hotel shuttle, confirm whether it can be booked during your stay.",
-      ),
-    },
-  },
   "2026-12-27": {
     legs: [
       leg(

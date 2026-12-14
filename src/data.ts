@@ -1,12 +1,3 @@
-import {
-  shodoshimaNorthAndEast,
-  shodoshimaNorthAndEastKm,
-  shodoshimaNorthAndEastMaxElevation,
-  shodoshimaSouthAndWest,
-  shodoshimaSouthAndWestKm,
-  shodoshimaSouthAndWestMaxElevation,
-} from "./shodoshima-route";
-
 export const imgBase = "https://local.pokemon.jp/img/p/manhole/";
 export const manholeOfficialList =
   "https://local.pokemon.jp/manhole/kagawa.html";
@@ -373,13 +364,26 @@ const angelRoad: ItineraryPlace = {
 const kankakei: ItineraryPlace = {
   name: "寒霞渓（寒霞溪纜車山頂站）",
   address: "香川県小豆郡小豆島町神懸通乙168",
-  location: "小豆島",
+  location: "小豆島・冬季 08:30–16:30（每 12 分一班）",
   coordinates: [34.515639, 134.300639],
   website: "https://www.kankakei.co.jp/",
   photo:
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/201211Kankakei_Shodoshima_Kagawa_pref_Japan08s3.jpg/500px-201211Kankakei_Shodoshima_Kagawa_pref_Japan08s3.jpg",
+  ticket: ["寒霞溪纜車冬季營運與票價", "https://www.kankakei.co.jp/"],
   description:
-    "日本三大溪谷之一，全年無休，纜車山頂站設 2026 呆呆獸集章圓形章點（惡劣天候可能停駛）。",
+    "日本三大溪谷之一，冬季（12/21–3/20）營運 08:30–16:30、大人往返 ¥2,160／單程 ¥1,200。纜車山頂站設 2026 呆呆獸集章圓形章點（強風惡劣天候可能停駛）。",
+  badge: spotBadge,
+};
+
+const twentyFourEyes: ItineraryPlace = {
+  name: "二十四の瞳映画村（二十四之瞳映畫村）",
+  address: "香川県小豆郡小豆島町田浦甲931",
+  location: "小豆島南岸・09:00–17:00（冬季大人 ¥850）",
+  coordinates: [34.445778, 134.285417],
+  website: "https://24hitomi.or.jp/",
+  ticket: ["官方開園時間與門票", "https://24hitomi.or.jp/"],
+  description:
+    "保留昭和木造校舍與室內展館的電影主題園區，12 月正常營業，可作為寒霞溪遇強風停駛時的室內友善公車備案。",
   badge: spotBadge,
 };
 
@@ -552,37 +556,13 @@ const miyanouraPort: ItineraryPlace = {
 const tonoshoPort: ItineraryPlace = {
   name: "土庄港（小豆島）",
   address: "香川県小豆郡土庄町甲6194-10",
-  location: "小豆島渡輪進出港・HELLO CYCLING 密集區",
+  location: "小豆島渡輪進出港・橄欖巴士樞紐",
   coordinates: [34.4892, 134.1719],
   website: "https://www.shikokuferry.com/route2",
   photo:
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Tonosho_port02s3200.jpg/330px-Tonosho_port02s3200.jpg",
   description:
     "【回高松港 一般渡輪（60 分・單程 ¥700／星宇贈券適用）】06:36、07:35、08:35、09:25、10:20、11:25、12:20、13:55、14:45、15:45、16:30、17:30、18:40、19:30、20:10。可轉乘飯店預約免費接駁巴士或小豆島橄欖巴士。",
-  badge: portBadge,
-};
-
-const osakaCastleStonePark: ItineraryPlace = {
-  name: "大坂城殘石記念公園",
-  address: "香川県小豆郡土庄町小海甲909-1",
-  location: "小豆島北岸・道之驛",
-  coordinates: [34.5339, 134.2421],
-  website: "https://setouchivelo.jp/route/route-291/",
-  photo:
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Stones_of_Osaka_Castle_Commemorative_Park31s3.jpg/330px-Stones_of_Osaka_Castle_Commemorative_Park31s3.jpg",
-  description: "保留大阪城築城時期的採石遺跡，適合北岸途中休息補水。",
-  badge: spotBadge,
-};
-
-const fukudaPort: ItineraryPlace = {
-  name: "福田港",
-  address: "香川県小豆郡小豆島町福田",
-  location: "小豆島東北岸・午餐補給點",
-  coordinates: [34.5428, 134.3444],
-  website: "https://setouchivelo.jp/route/route-291/",
-  photo:
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Fukuda_port.jpg/330px-Fukuda_port.jpg",
-  description: "經大部抵達東北岸港口，短停看海與用餐後轉往東岸。",
   badge: portBadge,
 };
 
@@ -793,7 +773,7 @@ export const shodoshimaGpx =
   encodeURIComponent("香川県【KG-2】小豆島一周ルート.gpx");
 const tonoshoFerry = "https://www.shikokuferry.com/route2";
 const naoshimaFerry = "https://shikokukisen.com/takamatsu-miyanoura/";
-const helloCyclingKagawa = "https://www.hellocycling.jp/station/kagawa/";
+const shodoshimaOliveBus = "https://www.shodoshima-olive-bus.com/dia/";
 const airlineVouchers =
   "https://media.starlux-airlines.com/takamatsu/index.html";
 const kotohiraAirportTimetable = "https://kinkuubus.com/R5-12/";
@@ -895,7 +875,7 @@ export const days: Day[] = [
         title: montbellTakamatsu.name,
         place: montbellTakamatsu,
         attraction: true,
-        m: "逛完市區後搭公車前往 AEON MALL 高松（營業至 21:00），一次逛完 mont-bell（1F，含 Outlet 與免稅）與 Workman Colors，剛好在去小豆島騎車前補齊保暖防風裝備。",
+        m: "逛完市區後搭公車前往 AEON MALL 高松（營業至 21:00），一次逛完 mont-bell（1F，含 Outlet 與免稅）與 Workman Colors，剛好在前往小豆島與跨年寒流前補齊保暖防風裝備。",
         links: [
           ["mont-bell 高松店官網", montbellTakamatsu.website],
           [
@@ -1076,7 +1056,7 @@ export const days: Day[] = [
   },
   {
     t: "直島＋往小豆島",
-    bike: "上午在直島搭島內巴士與接駁車；小豆島改用 HELLO CYCLING 島上租車，今天不需在高松取車或帶車上船。",
+    bike: "上午在直島搭島內巴士與接駁車；下午搭渡輪前往小豆島後轉乘飯店接駁或橄欖巴士，全程大眾運輸。",
     night: "ベイリゾートホテル小豆島・1面",
     h: "上午逛直島，下午從高松港搭渡輪前往ベイリゾートホテル小豆島",
     sub: "暫定先到直島收井蓋、參觀地中美術館，再經高松轉船前往土庄。美術館場次與 17:15 飯店接駁須先確認。",
@@ -1157,7 +1137,7 @@ export const days: Day[] = [
       {
         transitAnchor: "tonosho-to-hotel",
         title: `${bayResortShodoshima.name}（入住）`,
-        m: "12/25–12/27 連住ベイリゾートホテル小豆島兩晚，隔天不需攜帶大行李即可輕裝環島。",
+        m: "12/25–12/27 連住ベイリゾートホテル小豆島兩晚，門口即有橄欖巴士「ベイリゾートホテル前」站牌，隔天免扛行李即可輕裝搭公車遊島。",
         place: bayResortShodoshima,
         attraction: true,
         links: [
@@ -1169,125 +1149,125 @@ export const days: Day[] = [
     tip: "若錯過 16:10 船班，17:20 的船 18:20 才抵土庄，請先安排路線巴士或計程車；平日 15:10 是危險品班次，一般旅客不可搭乘。",
   },
   {
-    t: "小豆島環島① 東岸與北岸",
-    bike: "直接從飯店周邊站點借 HELLO CYCLING 逆時針輕裝出發（不帶大行李！12 小時上限 ¥2,000），沿線福田港、大部港、大坂城殘石與土庄港皆有站點可換電，騎到土庄港還車後搭飯店免費接駁車或公車回飯店。",
-    night: "ベイリゾートホテル小豆島",
-    h: "古江／坂手 → 福田港 → 大坂城殘石 → 土庄港（接駁回飯店）",
-    sub: `因連住ベイリゾートホテル小豆島兩晚，今天免扛行李直接從坂手／古江逆時針騎東岸與北岸到土庄港（KG-2 主線約 ${shodoshimaNorthAndEastKm} 公里，最高海拔約 ${shodoshimaNorthAndEastMaxElevation} 公尺），還車後搭接駁車或橄欖巴士輕鬆回飯店。`,
+    t: "小豆島公車① 寒霞溪＋橄欖公園＋小豆島町井蓋",
+    bike: "因應冬季寒流改搭公車與纜車（停用單車環島）。買小豆島橄欖巴士一日券（¥1,600，含三都西線），草壁港↔紅雲亭另搭町營寒霞溪線或短程計程車。",
+    night: "ベイリゾートホテル小豆島・1面",
+    h: "寒霞溪纜車 → 橄欖公園 → ふるさと村收小豆島町井蓋",
+    sub: "連住兩晚免扛行李，從飯店門口「ベイリゾートホテル前」搭坂手線出發：上午搭寒霞溪纜車賞溪谷、中午橄欖公園室內午餐暖身、下午於池田港轉三都西線收小豆島町井蓋。",
     transit: [
-      "08:30–15:45｜大行李放飯店 → 坂手／苗羽借 HELLO CYCLING 逆時針騎東岸＆北岸：福田港 → 大部 → 大坂城殘石 → 土庄港還車（12 小時上限 ¥2,000）",
-      "16:25–17:15｜土庄港搭橄欖巴士到「ベイリゾートホテル前」",
+      "09:00–10:15｜「ベイリゾートホテル前」搭坂手線（約 15 分）→ 草壁港轉町營寒霞溪線（約 12 分，不適用一日券、另付現金；或計程車 10–15 分約 ¥1,200–1,500）→ 紅雲亭",
+      "10:15–12:00｜寒霞溪纜車往返山頂展望台（冬季 08:30–16:30，每 12 分一班，大人往返 ¥2,160）→ 搭町營巴士回草壁港",
+      "12:15–13:45｜草壁港搭坂手線（約 5 分）→ 小豆島橄欖公園（風車廣場＋室內午餐暖身）",
+      "14:00–15:30｜橄欖公園搭坂手線（約 10 分）→ 池田港轉町營三都西線（約 15–20 分，班距約 1–2 小時，適用一日券；或計程車約 5 分）→ 道の駅小豆島ふるさと村收井蓋",
+      "15:30–17:00｜返回池田港搭坂手線回「ベイリゾートホテル前」（時間充裕可於 16:00 前順遊飯店附近的馬爾金醬油紀念館）",
     ],
-    cyclingTrack: shodoshimaNorthAndEast,
     stops: [
       {
         title: `${bayResortShodoshima.name}（輕裝出發）`,
         place: bayResortShodoshima,
-        m: "大行李留置飯店，建議 08:30 於坂手港／苗羽周邊站點用 HELLO CYCLING 租滿電電輔車（12 小時上限約 ¥2,000），逆時針沿東岸往福田港出發。",
-        links: [
-          ["HELLO CYCLING 香川站點", helloCyclingKagawa],
-          ["官方環島路線", shodoshimaCycling],
-          ["下載完整 KG-2 GPX", shodoshimaGpx],
-        ],
-      },
-      {
-        title: "福田海岸・福田港",
-        m: "沿東岸騎抵東北岸福田港，短停看海與午餐補給；福田港與大部港皆有 HELLO CYCLING 站點，可依電量換車。",
-        place: fukudaPort,
-        attraction: "福田海岸・福田港",
-        links: [
-          ["導航", G("小豆島 福田港")],
-          ["官方環島路線", shodoshimaCycling],
-          ["下載完整 KG-2 GPX", shodoshimaGpx],
-        ],
-      },
-      {
-        title: "大坂城殘石記念公園",
-        m: "經大部沿北岸騎到公園，看大阪城築城留下的採石遺跡並休息補水；園區亦有 HELLO CYCLING 站點。",
-        place: osakaCastleStonePark,
-        attraction: true,
-        links: [["導航", G("道の駅 大坂城残石記念公園")]],
-      },
-      {
-        title: `${tonoshoPort.name}（還車搭接駁回飯店）`,
-        place: tonoshoPort,
-        attraction: true,
-        m: "目標 15:30–16:00 抵達土庄港站點歸還 HELLO CYCLING（確認 App 顯示返還完成），接著搭預約好的飯店免費接駁車或小豆島橄欖巴士（約 35 分）回ベイリゾートホテル小豆島。",
+        m: "大行李留置飯店，於飯店門口「ベイリゾートホテル前」站牌搭小豆島橄欖巴士坂手線（車程約 15 分至草壁港），建議購買橄欖巴士一日券（¥1,600，涵蓋橄欖巴士各線與町營三都西線）。",
         links: [
           ["飯店官網與接駁", bayResortShodoshima.website],
-          ["HELLO CYCLING 香川站點", helloCyclingKagawa],
+          ["小豆島橄欖巴士時刻表", shodoshimaOliveBus],
+          ["導航", G(bayResortShodoshima.coordinates.join(","))],
         ],
       },
       {
         title: kankakei.name,
         place: kankakei,
         attraction: true,
-        m: kankakei.description,
+        m: "從草壁港轉乘小豆島町營巴士寒霞溪線（約 12 分，12–3 月每日運行、不適用橄欖巴士一日券；備案計程車約 10–15 分 ¥1,200–1,500）抵紅雲亭，搭冬季寒霞溪纜車（08:30–16:30，每 12 分一班，大人往返 ¥2,160）登頂賞景與蓋 2026 呆呆獸集章，下山回草壁港。",
         links: [
           ["寒霞溪纜車官網", kankakei.website],
+          ["小豆島橄欖巴士／町營時刻表", shodoshimaOliveBus],
           ["導航", G(kankakei.coordinates.join(","))],
         ],
-        optional: true,
-      },
-      {
-        transitAnchor: "tonosho-to-hotel",
-        title: `${bayResortShodoshima.name}（續住）`,
-        m: "返回ベイリゾートホテル小豆島泡湯吃晚餐。",
-        place: bayResortShodoshima,
-        attraction: true,
-        links: [
-          ["飯店官網與接駁", bayResortShodoshima.website],
-          ["導航", G(bayResortShodoshima.coordinates.join(","))],
-        ],
-      },
-    ],
-    tip: "逆時針從飯店出發免去早上搭車到土庄的時間，也不必背大行李騎 54.7 km；記得前一天預約下午土庄港回飯店的免費接駁車。",
-  },
-  {
-    t: "小豆島環島② 南岸與西岸 → 琴平",
-    bike: "於坂手／苗羽周邊站點重新租借滿電 HELLO CYCLING（12 小時上限約 ¥2,000），中午回土庄港還車後搭船。",
-    night: "コトリ コワーキング＆ホステル琴平・2面",
-    h: "完成環島與午餐後離島，下午移宿 JR 琴平站附近",
-    sub: `KG-2 主線約 ${shodoshimaSouthAndWestKm} 公里，最高海拔約 ${shodoshimaSouthAndWestMaxElevation} 公尺。沿南岸與西岸回土庄港還車、吃午餐，午後搭船回高松再搭 JR 往琴平。`,
-    transit: [
-      "08:45–13:30｜退房（大行李建議提前寄琴平或搭早班車送至土庄港寄放）→ 借 HELLO CYCLING 騎南岸＆西岸至土庄港還車＋午餐",
-      "13:55–14:55（或 14:45–15:45）｜土庄港 → 高松港（四國渡輪一般渡輪 60 分・星宇贈券；備案 15:45→16:45）",
-      "15:13–16:12｜JR 高松 → 多度津轉車 → JR 琴平→ 步行 6 分入住",
-    ],
-    cyclingTrack: shodoshimaSouthAndWest,
-    stops: [
-      {
-        title: `${bayResortShodoshima.name}（退房出發）`,
-        place: bayResortShodoshima,
-        m: "早上退房出發，於坂手／苗羽站點租借滿電 HELLO CYCLING 展開南岸與西岸行程。",
-        links: [
-          ["飯店官網與接駁", bayResortShodoshima.website],
-          ["導航", G(bayResortShodoshima.coordinates.join(","))],
-        ],
-      },
-      {
-        title: "醬油之鄉・馬爾金醬油紀念館",
-        m: "早上從坂手／苗羽站點借滿電 HELLO CYCLING，沿灣岸往草壁途中參觀醬油工廠舊倉庫。紀念館 09:00 開館，已公告 12/29 起跨年休館，12/27 正常開館。",
-        place: marukinMuseum,
-        attraction: true,
       },
       {
         title: "小豆島橄欖公園",
-        m: "上坡進風車廣場拍照，在公園停約 30 分鐘，再往ふるさと村。",
+        m: "從草壁港搭坂手線約 5 分鐘抵達，逛希臘風車廣場並於園區室內餐廳用午餐暖身，避開冬季海風。",
         place: olivePark,
         attraction: true,
         links: [["導航", G("道の駅 小豆島オリーブ公園")]],
       },
       {
         lid: "shodoshima",
-        m: "在道の駅小豆島ふるさと村停車收第一面井蓋。",
+        m: "由橄欖公園搭坂手線至池田港（約 10 分），再轉乘町營三都西線（約 15–20 分，班距約 1–2 小時，適用橄欖巴士一日券；若接不上可由池田港搭計程車約 5 分）前往道の駅小豆島ふるさと村收第 6 面井蓋。坂手線不直達ふるさと村，請留意轉乘。",
       },
-      { lid: "tonosho", m: "到土庄本町收第二面。停好車，步行進迷路之町。" },
+      {
+        title: "醬油之鄉・馬爾金醬油紀念館",
+        m: "就在飯店附近（坂手線沿線），09:00–16:00 開館（12/29 起跨年休館，12/26 正常營業）。下午返程若時間充裕，或寒霞溪因強風停駛時，很適合順路入館避寒參觀。",
+        place: marukinMuseum,
+        attraction: true,
+        optional: true,
+      },
+      {
+        title: twentyFourEyes.name,
+        place: twentyFourEyes,
+        attraction: true,
+        m: "強風停駛備案：若寒霞溪纜車因冬季強風停駛，可改搭公車造訪木造校舍與室內展館避風（09:00–17:00，冬季大人 ¥850），再搭配馬爾金醬油紀念館與ふるさと村井蓋。",
+        links: [
+          ["二十四之瞳映畫村官網", twentyFourEyes.website],
+          ["導航", G(twentyFourEyes.coordinates.join(","))],
+        ],
+        optional: true,
+      },
+      {
+        title: `${bayResortShodoshima.name}（續住）`,
+        m: "由池田港搭坂手線回到「ベイリゾートホテル前」，進飯店泡湯吃晚餐。",
+        place: bayResortShodoshima,
+        attraction: true,
+        links: [
+          ["飯店官網與接駁", bayResortShodoshima.website],
+          ["導航", G(bayResortShodoshima.coordinates.join(","))],
+        ],
+      },
+    ],
+    tip: "小豆島橄欖巴士一日券 ¥1,600 可涵蓋坂手線與町營三都西線，但不含町營寒霞溪線（草壁港↔紅雲亭，請備現金或搭計程車）。寒霞溪遇強風可能停駛，建議一早查官網，若停駛改走馬爾金醬油紀念館＋二十四之瞳映畫村＋ふるさと村井蓋。",
+  },
+  {
+    t: "小豆島公車② 土庄町井蓋 → 琴平",
+    bike: "退房後搭飯店免費預約接駁車（或門口坂手線）到土庄港寄行李，再搭坂手線約 8 分鐘到土庄本町收井蓋並步行逛迷路之町，全程免騎車。",
+    night: "コトリ コワーキング＆ホステル琴平・1面",
+    h: "退房寄行李、收土庄町井蓋與迷路之町，午後搭船返高松轉 JR 琴平",
+    sub: "上午退房前往土庄港寄放行李，輕裝搭公車到土庄本町收小豆島第 2 面井蓋並逛迷路之町與土淵海峽；回港午餐後搭渡輪回高松、轉 JR 前往琴平連住 5 晚。",
+    transit: [
+      "09:00–09:45｜飯店退房 → 搭飯店預約免費接駁巴士（或坂手線約 35–40 分）至土庄港寄放行李",
+      "10:00–12:15｜土庄港搭坂手線（約 8 分）→ 土庄本町收井蓋 → 步行逛迷路之町・土淵海峽（視潮汐與天氣選去天使之路）",
+      "12:15–13:30｜搭坂手線回土庄港（約 8 分）→ 領行李並於港邊用午餐",
+      "13:55–14:55（或 14:45–15:45）｜土庄港 → 高松港（四國渡輪一般渡輪 60 分・星宇贈券；備案 15:45→16:45）",
+      "15:13–16:12｜JR 高松 → 多度津轉車 → JR 琴平（16:25 有直達車）→ 步行 6 分入住",
+    ],
+    stops: [
+      {
+        title: `${bayResortShodoshima.name}（退房出發）`,
+        place: bayResortShodoshima,
+        m: "早上退房，搭預約好的飯店免費送客接駁巴士，或於門口「ベイリゾートホテル前」搭坂手線（約 35–40 分）前往土庄港。",
+        links: [
+          ["飯店官網與接駁", bayResortShodoshima.website],
+          ["小豆島橄欖巴士時刻表", shodoshimaOliveBus],
+          ["導航", G(bayResortShodoshima.coordinates.join(","))],
+        ],
+      },
+      {
+        title: `${tonoshoPort.name}（寄放行李）`,
+        place: tonoshoPort,
+        attraction: true,
+        m: "先於土庄港碼頭置物櫃寄放行李（若大行李已提前宅急便寄琴平則更輕便），再搭坂手線約 8 分鐘前往土庄本町。",
+        links: [
+          ["小豆島橄欖巴士時刻表", shodoshimaOliveBus],
+          ["官方渡輪時刻與票價", tonoshoFerry],
+        ],
+      },
+      {
+        lid: "tonosho",
+        m: "坂手線直達「土庄本町」站，下車步行即達迷路之町收小豆島第 2 面井蓋（累計 7/18）。",
+      },
       {
         title: "迷路之町・土淵海峽與土庄午餐",
         place: dofuchiStrait,
         attraction: true,
-        m: "收完井蓋後短走老街與海峽，於土庄本町或土庄港周邊吃午餐，並在土庄港站點歸還 HELLO CYCLING。",
+        m: "收完井蓋後散步老街與世界最窄的土淵海峽，接著搭公車回土庄港（約 8 分），於土庄本町或土庄港周邊用午餐。",
         links: [
           [
             "土庄町導覽",
@@ -1308,14 +1288,10 @@ export const days: Day[] = [
       },
       {
         title: `${tonoshoPort.name}（13:55 或 14:45 往高松）`,
-        m: "吃完午餐後搭 13:55（14:55 到高松）或 14:45（15:45 到高松）一般渡輪回高松港（大人單程原價 ¥700；本行程使用星宇贈券回程；備案 15:45→16:45）。",
+        m: "領取行李後搭 13:55（14:55 到高松）或 14:45（15:45 到高松）一般渡輪回高松港（大人單程原價 ¥700；本行程使用星宇贈券回程；備案 15:45→16:45）。",
         place: tonoshoPort,
         attraction: true,
-        links: [
-          ["官方渡輪時刻與票價", tonoshoFerry],
-          ["官方環島路線", shodoshimaCycling],
-          ["下載完整 KG-2 GPX", shodoshimaGpx],
-        ],
+        links: [["官方渡輪時刻與票價", tonoshoFerry]],
       },
       {
         transitAnchor: "tonosho-to-takamatsu",
@@ -1346,7 +1322,7 @@ export const days: Day[] = [
         ],
       },
     ],
-    tip: "午餐後離島時間非常充裕，不用趕租車店打烊；若想更早到琴平休息，也可搭 13:55 船班，16:30 前就能抵達琴平。若要提前看燈海，入住後可從 JR 琴平站搭 17:35 或 18:10 接駁，回程可搭公園 20:00 班次（20:27 抵達 JR 琴平站）。",
+    tip: "入住飯店時記得先向櫃檯確認 12/27 早上往土庄港的免費送客接駁時刻；若時間不合，門口「ベイリゾートホテル前」搭坂手線同樣直達土庄本町與土庄港。若要提早到琴平或提前看滿濃公園燈海，搭 13:55 船班最充裕，入住後可從 JR 琴平站搭 17:35 或 18:10 接駁（回程 20:00 班次 20:27 抵 JR 琴平站）。",
   },
   {
     t: "粟島＋觀音寺＋滿濃公園燈海",
@@ -1919,7 +1895,7 @@ export const prepItems: PrepPart[][] = [
       text: "ベイリゾートホテル小豆島",
       url: "https://bayresort-shodoshima.jp/access/bus.php",
     },
-    " 預約 17:15 接駁，告知 16:10 渡輪、17:10 抵土庄並確認可轉乘",
+    " 預約接駁（確認 12/25 17:15 接船與 12/27 退房送往土庄港班次）",
   ],
   [
     "確認 12/28（一）",
@@ -1934,19 +1910,15 @@ export const prepItems: PrepPart[][] = [
   ["下載離線地圖並截圖18面座標"],
   ["準備現金：部分巴士、渡輪、琴空巴士或高速船未必支援IC卡"],
   [
-    "先下載並綁定 ",
-    { text: "HELLO CYCLING App", url: helloCyclingKagawa },
-    "，確認小豆島土庄港、福田港、坂手周邊站點與 12 小時上限 ¥2,000 計費規則",
+    "確認 12/26（六）",
+    { text: "小豆島橄欖巴士／町營巴士", url: shodoshimaOliveBus },
+    " 假日時刻表（坂手線、寒霞溪線、三都西線），準備購買橄欖巴士一日券 ¥1,600 與寒霞溪線現金",
   ],
   [
-    "下載 ",
-    { text: "小豆島環島 GPX", url: shodoshimaGpx },
-    "，出發前確認 ",
+    "出發前確認 ",
+    { text: "寒霞溪纜車", url: kankakei.website },
+    " 冬季營運與強風停駛公告，以及 ",
     { text: "高松—土庄渡輪", url: tonoshoFerry },
-    " 和 ",
-    {
-      text: "道路通行規制",
-      url: "https://www.pref.kagawa.lg.jp/douro/tuukoukisei/tuukoukisei.html",
-    },
+    " 航況",
   ],
 ];
