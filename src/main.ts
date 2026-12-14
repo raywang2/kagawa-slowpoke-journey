@@ -662,6 +662,10 @@ function renderDayWeatherBlocks() {
       const cond = describeWmoCode(forecast.weatherCode, lang);
       const iconSvg = renderWeatherIconSvg(forecast.weatherCode, 28);
       const tempVisual = `<span class="weather-metric-item"><span class="weather-temp">${forecast.tempMin}°</span>${renderTempBarHtml(forecast.tempMin, forecast.tempMax, tempBounds)}<span class="weather-temp">${forecast.tempMax}°C</span></span>`;
+      const feelsVisual =
+        forecast.apparentMin !== null && forecast.apparentMax !== null
+          ? `<span class="weather-feels">${wText.feelsLike(forecast.apparentMin, forecast.apparentMax)}</span>`
+          : "";
       const rainVisual =
         forecast.precipProb !== null
           ? `<span class="weather-metric-item"><span>${wText.rain(forecast.precipProb)}</span>${renderRainBarHtml(forecast.precipProb)}</span>`
@@ -674,7 +678,7 @@ function renderDayWeatherBlocks() {
         forecast.windMaxMs !== null && forecast.windMaxMs >= 10
           ? `<span class="weather-wind-warn">⚠️ ${wText.highWind}</span>`
           : "";
-      el.innerHTML = `<div class="weather-row"><span class="weather-main">${iconSvg}<span><strong>${locName}</strong> <span class="weather-cond-label">${cond.label}</span></span></span><span class="weather-metrics">${tempVisual}${rainVisual}${windVisual}${windWarn}</span><span class="weather-actions">${refreshBtn}${jmaLink}</span></div>`;
+      el.innerHTML = `<div class="weather-row"><span class="weather-main">${iconSvg}<span><strong>${locName}</strong> <span class="weather-cond-label">${cond.label}</span></span></span><span class="weather-metrics">${tempVisual}${feelsVisual}${rainVisual}${windVisual}${windWarn}</span><span class="weather-actions">${refreshBtn}${jmaLink}</span></div>`;
     });
 
   document
@@ -704,6 +708,11 @@ function renderDayWeatherBlocks() {
       const iconSvg = renderWeatherIconSvg(forecast.weatherCode, 22);
       const tempVisual = `<span class="weather-metric-item"><span class="weather-temp">${forecast.tempMin}°</span>${renderTempBarHtml(forecast.tempMin, forecast.tempMax, tempBounds)}<span class="weather-temp">${forecast.tempMax}°C</span></span>`;
       const extraParts: string[] = [];
+      if (forecast.apparentMin !== null && forecast.apparentMax !== null) {
+        extraParts.push(
+          `<span class="weather-feels">${wText.feelsLike(forecast.apparentMin, forecast.apparentMax)}</span>`,
+        );
+      }
       if (forecast.precipProb !== null) {
         extraParts.push(
           `<span class="weather-metric-item"><span>${wText.rain(forecast.precipProb)}</span>${renderRainBarHtml(forecast.precipProb)}</span>`,
@@ -760,6 +769,10 @@ function renderDayWeatherBlocks() {
       const cond = describeWmoCode(f.weatherCode, lang);
       const iconSvg = renderWeatherIconSvg(f.weatherCode, 28);
       const tempRow = `<div class="weather-card-range"><span class="weather-temp">${f.tempMin}°</span>${renderTempBarHtml(f.tempMin, f.tempMax, tempBounds)}<span class="weather-temp">${f.tempMax}°C</span></div>`;
+      const feelsRow =
+        f.apparentMin !== null && f.apparentMax !== null
+          ? `<div class="weather-feels">${wText.feelsLike(f.apparentMin, f.apparentMax)}</div>`
+          : "";
       const rainRow =
         f.precipProb !== null
           ? `<div class="weather-card-bar-row"><span>${wText.rain(f.precipProb)}</span>${renderRainBarHtml(f.precipProb)}</div>`
@@ -770,7 +783,7 @@ function renderDayWeatherBlocks() {
         f.windMaxMs !== null && f.windMaxMs >= 10
           ? `<span class="weather-wind-warn">⚠️ ${wText.highWindShort}</span>`
           : "";
-      bodyHtml = `<div class="weather-card-cond">${iconSvg}<span class="weather-card-label">${cond.label}</span></div>${tempRow}${rainRow}<div class="weather-card-sub">${windText}${windBadge}</div>`;
+      bodyHtml = `<div class="weather-card-cond">${iconSvg}<span class="weather-card-label">${cond.label}</span></div>${tempRow}${feelsRow}${rainRow}<div class="weather-card-sub">${windText}${windBadge}</div>`;
     }
 
     card.innerHTML = `<div class="weather-card-head"><strong>D${n} · ${point.shortDate}</strong><span class="weather-card-loc">${locName}</span></div>${bodyHtml}`;

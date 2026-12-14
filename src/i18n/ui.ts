@@ -158,6 +158,7 @@ export interface UIStrings {
     unavailableShort: string;
     error: string;
     refresh: string;
+    feelsLike: (min: number, max: number) => string;
     rain: (pct: number) => string;
     wind: (ms: number) => string;
     highWind: string;
@@ -411,6 +412,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       unavailableShort: "未進入 16 天預報",
       error: "暫時無法取得即時天氣，請重試或查看日本氣象廳。",
       refresh: "更新",
+      feelsLike: (min, max) => `體感 ${min}° / ${max}°C`,
       rain: (pct) => `降雨 ${pct}%`,
       wind: (ms) => `風速 ${ms} m/s`,
       highWind: "強風留意船班／纜車",
@@ -686,6 +688,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       error:
         "天気予報を取得できませんでした。再試行するか気象庁をご確認ください。",
       refresh: "更新",
+      feelsLike: (min, max) => `体感 ${min}° / ${max}°C`,
       rain: (pct) => `降水 ${pct}%`,
       wind: (ms) => `最大風速 ${ms} m/s`,
       highWind: "強風注意（船・ロープウェイ）",
@@ -963,6 +966,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       unavailableShort: "Outside 16-day window",
       error: "Could not load live weather. Retry or check JMA.",
       refresh: "Refresh",
+      feelsLike: (min, max) => `Feels ${min}° / ${max}°C`,
       rain: (pct) => `Rain ${pct}%`,
       wind: (ms) => `Wind ${ms} m/s`,
       highWind: "High wind — check ferries & ropeway",

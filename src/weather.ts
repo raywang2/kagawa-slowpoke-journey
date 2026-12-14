@@ -66,6 +66,8 @@ export interface DailyForecast {
   weatherCode: number;
   tempMin: number;
   tempMax: number;
+  apparentMin: number | null;
+  apparentMax: number | null;
   precipProb: number | null;
   windMaxMs: number | null;
 }
@@ -80,6 +82,8 @@ interface OpenMeteoDailyBlock {
   weather_code: (number | null)[];
   temperature_2m_max: (number | null)[];
   temperature_2m_min: (number | null)[];
+  apparent_temperature_max?: (number | null)[];
+  apparent_temperature_min?: (number | null)[];
   precipitation_probability_max?: (number | null)[];
   wind_speed_10m_max?: (number | null)[];
 }
@@ -88,7 +92,7 @@ interface OpenMeteoLocationResponse {
   daily?: OpenMeteoDailyBlock;
 }
 
-const CACHE_KEY = "kagawa-weather-v1";
+const CACHE_KEY = "kagawa-weather-v2";
 const CACHE_TTL_MS = 30 * 60 * 1000;
 
 let memoryCache: WeatherSnapshot | null = null;
@@ -365,7 +369,7 @@ export async function fetchTripWeather(
   const url =
     `https://api.open-meteo.com/v1/forecast` +
     `?latitude=${lats}&longitude=${lons}` +
-    `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max` +
+    `&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max,wind_speed_10m_max` +
     `&wind_speed_unit=ms&forecast_days=16&timezone=Asia%2FTokyo`;
 
   const request = (async () => {
@@ -400,6 +404,8 @@ export async function fetchTripWeather(
             ) {
               continue;
             }
+            const appMax = daily.apparent_temperature_max?.[i];
+            const appMin = daily.apparent_temperature_min?.[i];
             const precip = daily.precipitation_probability_max?.[i];
             const wind = daily.wind_speed_10m_max?.[i];
             map[date] = {
@@ -408,6 +414,10 @@ export async function fetchTripWeather(
               weatherCode: code,
               tempMin: Math.round(tMin),
               tempMax: Math.round(tMax),
+              apparentMin:
+                typeof appMin === "number" ? Math.round(appMin) : null,
+              apparentMax:
+                typeof appMax === "number" ? Math.round(appMax) : null,
               precipProb:
                 typeof precip === "number" ? Math.round(precip) : null,
               windMaxMs:
