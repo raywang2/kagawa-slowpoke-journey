@@ -134,6 +134,191 @@ export function describeWmoCode(
   return { icon: "🌡️", label: pick("天氣變化", "天気変化", "Mixed") };
 }
 
+type WeatherVisualKind =
+  "clear" | "partly" | "cloudy" | "fog" | "rain" | "snow" | "storm";
+
+function getWeatherKind(code: number): WeatherVisualKind {
+  if (code === 0) return "clear";
+  if (code === 1 || code === 2) return "partly";
+  if (code === 45 || code === 48) return "fog";
+  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) {
+    return "rain";
+  }
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return "snow";
+  if (code >= 95) return "storm";
+  return "cloudy";
+}
+
+export function renderWeatherIconSvg(code: number, size = 24): string {
+  const kind = getWeatherKind(code);
+  const cloud =
+    '<path d="M7.5 18.5h9.2a3.3 3.3 0 0 0 .4-6.58A4.8 4.8 0 0 0 7.7 10.6a3.5 3.5 0 0 0-.2 7.9Z" fill="var(--w-cloud, #dce5f2)" stroke="var(--w-cloud-stroke, #6b7d99)" stroke-width="1.4" stroke-linejoin="round"/>';
+  const sunRays =
+    '<circle cx="12" cy="12" r="4.2" fill="#f59e0b"/><g stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round"><path d="M12 3.2v2.1M12 18.7v2.1M3.2 12h2.1M18.7 12h2.1M5.8 5.8l1.5 1.5M16.7 16.7l1.5 1.5M18.2 5.8l-1.5 1.5M7.3 16.7l-1.5 1.5"/></g>';
+  let inner: string;
+  switch (kind) {
+    case "clear":
+      inner = sunRays;
+      break;
+    case "partly":
+      inner = `<g transform="translate(-2,-2) scale(0.76)">${sunRays}</g>${cloud}`;
+      break;
+    case "fog":
+      inner = `<g transform="translate(0,-2)">${cloud}</g><g stroke="#8a99ad" stroke-width="1.6" stroke-linecap="round"><path d="M5.5 18.5h13M7 21h10"/></g>`;
+      break;
+    case "rain":
+      inner = `<g transform="translate(0,-2.5)">${cloud}</g><g stroke="#2b7fff" stroke-width="1.7" stroke-linecap="round"><path d="M8.5 18l-1 3M12.5 18l-1 3M16.5 18l-1 3"/></g>`;
+      break;
+    case "snow":
+      inner = `<g transform="translate(0,-2.5)">${cloud}</g><g fill="#38bdf8"><circle cx="8.5" cy="19.5" r="1.3"/><circle cx="12.5" cy="20.5" r="1.3"/><circle cx="16.5" cy="19.5" r="1.3"/></g>`;
+      break;
+    case "storm":
+      inner = `<g transform="translate(0,-2.5)">${cloud}</g><path d="M13 15.2 9.8 19.3h2.7l-1 3.3 3.7-4.5h-2.7l.5-2.9Z" fill="#f59e0b"/>`;
+      break;
+    default:
+      inner = cloud;
+      break;
+  }
+  return `<svg class="weather-svg" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true">${inner}</svg>`;
+}
+
+export interface ChartDayPoint {
+  dayNum: number;
+  shortDate: string;
+  locationName: string;
+  forecast?: DailyForecast;
+}
+
+export function getTempRangeBounds(points: readonly ChartDayPoint[]): {
+  min: number;
+  max: number;
+} {
+  let min = Infinity;
+  let max = -Infinity;
+  for (const p of points) {
+    if (!p.forecast) continue;
+    if (p.forecast.tempMin < min) min = p.forecast.tempMin;
+    if (p.forecast.tempMax > max) max = p.forecast.tempMax;
+  }
+  if (!Number.isFinite(min) || !Number.isFinite(max))
+    return { min: 0, max: 15 };
+  if (min === max) return { min: min - 2, max: max + 2 };
+  return { min, max };
+}
+
+export function renderOverviewWeatherChartSvg(
+  points: readonly ChartDayPoint[],
+  labels: { high: string; low: string; rain: string; ariaLabel: string },
+): string {
+  const valid = points.filter((p) => p.forecast);
+  if (!valid.length) return "";
+
+  const W = 760;
+  const H = 204;
+  const padL = 38;
+  const padR = 20;
+  const padT = 36;
+  const padB = 46;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  const { min: rawMin, max: rawMax } = getTempRangeBounds(points);
+  const tMin = Math.floor(rawMin - 2);
+  const tMax = Math.ceil(rawMax + 2);
+  const tSpan = Math.max(4, tMax - tMin);
+
+  const stepX = plotW / Math.max(1, points.length);
+  const xAt = (i: number) => padL + stepX * (i + 0.5);
+  const yTemp = (t: number) => padT + ((tMax - t) / tSpan) * plotH;
+
+  const midTemp = Math.round((tMin + tMax) / 2);
+  const gridTemps = [tMax, midTemp, tMin];
+  const gridLines = gridTemps
+    .map((t) => {
+      const y = yTemp(t).toFixed(1);
+      return `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" class="wchart-grid"/><text x="${padL - 8}" y="${(Number(y) + 4).toFixed(1)}" text-anchor="end" class="wchart-axis">${t}°</text>`;
+    })
+    .join("");
+
+  const rainBars = points
+    .map((p, i) => {
+      const prob = p.forecast?.precipProb;
+      if (prob == null || prob <= 0) return "";
+      const barH = Math.max(3, (prob / 100) * (plotH * 0.45));
+      const barW = Math.min(26, stepX * 0.42);
+      const x = (xAt(i) - barW / 2).toFixed(1);
+      const y = (padT + plotH - barH).toFixed(1);
+      return `<rect x="${x}" y="${y}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="3" class="wchart-rain-bar"/>`;
+    })
+    .join("");
+
+  const highPts: { x: number; y: number; val: number }[] = [];
+  const lowPts: { x: number; y: number; val: number }[] = [];
+  points.forEach((p, i) => {
+    if (!p.forecast) return;
+    highPts.push({
+      x: xAt(i),
+      y: yTemp(p.forecast.tempMax),
+      val: p.forecast.tempMax,
+    });
+    lowPts.push({
+      x: xAt(i),
+      y: yTemp(p.forecast.tempMin),
+      val: p.forecast.tempMin,
+    });
+  });
+
+  const toPolyline = (pts: { x: number; y: number }[]) =>
+    pts.map((pt) => `${pt.x.toFixed(1)},${pt.y.toFixed(1)}`).join(" ");
+
+  const areaPath =
+    highPts.length >= 2
+      ? `<polygon points="${toPolyline(highPts)} ${toPolyline([...lowPts].reverse())}" class="wchart-band"/>`
+      : "";
+  const highLine =
+    highPts.length >= 2
+      ? `<polyline points="${toPolyline(highPts)}" class="wchart-line-high"/>`
+      : "";
+  const lowLine =
+    lowPts.length >= 2
+      ? `<polyline points="${toPolyline(lowPts)}" class="wchart-line-low"/>`
+      : "";
+
+  const dots = highPts
+    .map((hp, k) => {
+      const lp = lowPts[k];
+      return (
+        `<circle cx="${hp.x.toFixed(1)}" cy="${hp.y.toFixed(1)}" r="4" class="wchart-dot-high"/>` +
+        `<text x="${hp.x.toFixed(1)}" y="${(hp.y - 8).toFixed(1)}" text-anchor="middle" class="wchart-val-high">${hp.val}°</text>` +
+        `<circle cx="${lp.x.toFixed(1)}" cy="${lp.y.toFixed(1)}" r="3.6" class="wchart-dot-low"/>` +
+        `<text x="${lp.x.toFixed(1)}" y="${(lp.y + 14).toFixed(1)}" text-anchor="middle" class="wchart-val-low">${lp.val}°</text>`
+      );
+    })
+    .join("");
+
+  const xLabels = points
+    .map((p, i) => {
+      const cx = xAt(i);
+      const topIcon = p.forecast
+        ? `<g transform="translate(${(cx - 10).toFixed(1)}, 4)">${renderWeatherIconSvg(p.forecast.weatherCode, 20)}</g>`
+        : `<text x="${cx.toFixed(1)}" y="18" text-anchor="middle" class="wchart-na">—</text>`;
+      const shortDay = p.shortDate.replace(/（.*）|\s*\(.*\)/, "");
+      const rainLabel =
+        p.forecast?.precipProb != null ? `${p.forecast.precipProb}%` : "";
+      return (
+        topIcon +
+        `<text x="${cx.toFixed(1)}" y="${H - 24}" text-anchor="middle" class="wchart-day">D${p.dayNum}</text>` +
+        `<text x="${cx.toFixed(1)}" y="${H - 11}" text-anchor="middle" class="wchart-date">${shortDay}</text>` +
+        (rainLabel
+          ? `<text x="${cx.toFixed(1)}" y="${(padT + plotH - 4).toFixed(1)}" text-anchor="middle" class="wchart-rain-txt">${rainLabel}</text>`
+          : "")
+      );
+    })
+    .join("");
+
+  return `<div class="weather-chart-wrap"><div class="weather-chart-legend"><span><i class="wlegend-high"></i>${labels.high}</span><span><i class="wlegend-low"></i>${labels.low}</span><span><i class="wlegend-rain"></i>${labels.rain}</span></div><svg class="weather-chart-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${labels.ariaLabel}">${gridLines}${rainBars}${areaPath}${highLine}${lowLine}${dots}${xLabels}</svg></div>`;
+}
+
 function readStoredCache(): WeatherSnapshot | null {
   try {
     const raw = sessionStorage.getItem(CACHE_KEY);

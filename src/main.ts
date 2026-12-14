@@ -5,7 +5,11 @@ import {
   describeWmoCode,
   fetchTripWeather,
   getDayWeatherLocation,
+  getTempRangeBounds,
   JMA_KAGAWA_URL,
+  renderOverviewWeatherChartSvg,
+  renderWeatherIconSvg,
+  type ChartDayPoint,
   type WeatherSnapshot,
 } from "./weather";
 import "./style.css";
@@ -66,6 +70,7 @@ function loadChecks(): Record<string, boolean> {
 const daySelect = requiredElement("#daySelect", HTMLSelectElement),
   panelBox = requiredElement("#panels"),
   attractionDays = requiredElement("#attractionDays"),
+  overviewWeatherChart = requiredElement("#overviewWeatherChart"),
   overviewWeatherGrid = requiredElement("#overviewWeatherGrid"),
   gallery = requiredElement("#gallery"),
   prep = requiredElement("#prep");
@@ -589,9 +594,46 @@ function transitScheduleHTML(
 let weatherSnapshot: WeatherSnapshot | null = null;
 let weatherStatus: "loading" | "ready" | "error" = "loading";
 
+function renderTempBarHtml(
+  tempMin: number,
+  tempMax: number,
+  bounds: { min: number; max: number },
+) {
+  const span = Math.max(1, bounds.max - bounds.min);
+  const left = Math.max(
+    0,
+    Math.min(100, ((tempMin - bounds.min) / span) * 100),
+  );
+  const width = Math.max(
+    12,
+    Math.min(100 - left, ((tempMax - tempMin) / span) * 100),
+  );
+  return `<span class="wmeter-temp" aria-hidden="true"><span class="wmeter-temp-fill" style="left:${left.toFixed(1)}%;width:${width.toFixed(1)}%"></span></span>`;
+}
+
+function renderRainBarHtml(prob: number) {
+  const clamped = Math.max(0, Math.min(100, prob));
+  return `<span class="wmeter-rain" aria-hidden="true"><span class="wmeter-rain-fill" style="width:${clamped}%"></span></span>`;
+}
+
 function renderDayWeatherBlocks() {
   const lang = getLang();
   const wText = t().weather;
+  const { days } = getLocalizedData();
+  const chartPoints: ChartDayPoint[] = days.map((_, idx) => {
+    const dayDate = new Date(bookedTrip.departure);
+    dayDate.setUTCDate(dayDate.getUTCDate() + idx);
+    const dateTime = dayDate.toISOString().split("T")[0];
+    const loc = getDayWeatherLocation(idx);
+    return {
+      dayNum: idx + 1,
+      shortDate: formatShortDate(dayDate),
+      locationName: loc.name[lang],
+      forecast: weatherSnapshot?.byLocation[loc.id]?.[dateTime],
+    };
+  });
+  const tempBounds = getTempRangeBounds(chartPoints);
+
   document
     .querySelectorAll<HTMLElement>(".day-weather[data-weather-day]")
     .forEach((el) => {
@@ -618,20 +660,21 @@ function renderDayWeatherBlocks() {
       }
 
       const cond = describeWmoCode(forecast.weatherCode, lang);
-      const metrics = [
-        `<span class="weather-temp">${forecast.tempMin}° / ${forecast.tempMax}°C</span>`,
-      ];
-      if (forecast.precipProb !== null) {
-        metrics.push(`<span>${wText.rain(forecast.precipProb)}</span>`);
-      }
-      if (forecast.windMaxMs !== null) {
-        metrics.push(`<span>${wText.wind(forecast.windMaxMs)}</span>`);
-      }
+      const iconSvg = renderWeatherIconSvg(forecast.weatherCode, 28);
+      const tempVisual = `<span class="weather-metric-item"><span class="weather-temp">${forecast.tempMin}°</span>${renderTempBarHtml(forecast.tempMin, forecast.tempMax, tempBounds)}<span class="weather-temp">${forecast.tempMax}°C</span></span>`;
+      const rainVisual =
+        forecast.precipProb !== null
+          ? `<span class="weather-metric-item"><span>${wText.rain(forecast.precipProb)}</span>${renderRainBarHtml(forecast.precipProb)}</span>`
+          : "";
+      const windVisual =
+        forecast.windMaxMs !== null
+          ? `<span class="weather-metric-item"><span>${wText.wind(forecast.windMaxMs)}</span></span>`
+          : "";
       const windWarn =
         forecast.windMaxMs !== null && forecast.windMaxMs >= 10
           ? `<span class="weather-wind-warn">⚠️ ${wText.highWind}</span>`
           : "";
-      el.innerHTML = `<div class="weather-row"><span class="weather-main"><span class="weather-icon" aria-hidden="true">${cond.icon}</span><strong>${locName}</strong><span>${cond.label}</span></span><span class="weather-metrics">${metrics.join('<span aria-hidden="true">·</span>')}${windWarn}</span><span class="weather-actions">${refreshBtn}${jmaLink}</span></div>`;
+      el.innerHTML = `<div class="weather-row"><span class="weather-main">${iconSvg}<span><strong>${locName}</strong> <span class="weather-cond-label">${cond.label}</span></span></span><span class="weather-metrics">${tempVisual}${rainVisual}${windVisual}${windWarn}</span><span class="weather-actions">${refreshBtn}${jmaLink}</span></div>`;
     });
 
   document
@@ -658,33 +701,46 @@ function renderDayWeatherBlocks() {
       }
 
       const cond = describeWmoCode(forecast.weatherCode, lang);
-      const parts = [
-        `<span class="weather-temp">${forecast.tempMin}° / ${forecast.tempMax}°C</span>`,
-      ];
+      const iconSvg = renderWeatherIconSvg(forecast.weatherCode, 22);
+      const tempVisual = `<span class="weather-metric-item"><span class="weather-temp">${forecast.tempMin}°</span>${renderTempBarHtml(forecast.tempMin, forecast.tempMax, tempBounds)}<span class="weather-temp">${forecast.tempMax}°C</span></span>`;
+      const extraParts: string[] = [];
       if (forecast.precipProb !== null) {
-        parts.push(`<span>${wText.rain(forecast.precipProb)}</span>`);
+        extraParts.push(
+          `<span class="weather-metric-item"><span>${wText.rain(forecast.precipProb)}</span>${renderRainBarHtml(forecast.precipProb)}</span>`,
+        );
       }
       if (forecast.windMaxMs !== null) {
-        parts.push(`<span>${wText.wind(forecast.windMaxMs)}</span>`);
+        extraParts.push(`<span>${wText.wind(forecast.windMaxMs)}</span>`);
       }
       const windWarn =
         forecast.windMaxMs !== null && forecast.windMaxMs >= 10
-          ? `<span class="weather-wind-warn">⚠️ ${wText.highWind}</span>`
+          ? `<span class="weather-wind-warn">⚠️ ${wText.highWindShort}</span>`
           : "";
-      el.innerHTML = `<div class="attraction-weather-top"><span class="weather-icon" aria-hidden="true">${cond.icon}</span><strong>${locName}</strong><span>${cond.label}</span></div><div class="attraction-weather-metrics">${parts.join('<span aria-hidden="true">·</span>')}${windWarn}</div>`;
+      el.innerHTML = `<div class="attraction-weather-top">${iconSvg}<strong>${locName}</strong><span>${cond.label}</span></div><div class="attraction-weather-metrics">${tempVisual}${extraParts.join("")}${windWarn}</div>`;
     });
 
-  // Overview 10-day weather grid
-  const { days } = getLocalizedData();
+  // Overview 10-day visual chart + grid
+  if (weatherStatus === "ready" && weatherSnapshot) {
+    overviewWeatherChart.innerHTML = renderOverviewWeatherChartSvg(
+      chartPoints,
+      {
+        high: wText.chartHigh,
+        low: wText.chartLow,
+        rain: wText.chartRain,
+        ariaLabel: wText.chartAria,
+      },
+    );
+    overviewWeatherChart.hidden = !overviewWeatherChart.innerHTML;
+  } else {
+    overviewWeatherChart.replaceChildren();
+    overviewWeatherChart.hidden = true;
+  }
+
   overviewWeatherGrid.replaceChildren();
   days.forEach((d, idx) => {
+    const point = chartPoints[idx];
     const n = idx + 1;
-    const dayDate = new Date(bookedTrip.departure);
-    dayDate.setUTCDate(dayDate.getUTCDate() + idx);
-    const dateTime = dayDate.toISOString().split("T")[0];
-    const shortDateLabel = formatShortDate(dayDate);
-    const loc = getDayWeatherLocation(idx);
-    const locName = loc.name[lang];
+    const locName = point.locationName;
 
     const card = document.createElement("button");
     card.type = "button";
@@ -697,28 +753,27 @@ function renderDayWeatherBlocks() {
       bodyHtml = `<span class="weather-meta">${wText.loading}</span>`;
     } else if (weatherStatus === "error" || !weatherSnapshot) {
       bodyHtml = `<span class="weather-meta">${wText.error}</span>`;
+    } else if (!point.forecast) {
+      bodyHtml = `<span class="weather-meta">${wText.unavailableShort}</span>`;
     } else {
-      const forecast = weatherSnapshot.byLocation[loc.id]?.[dateTime];
-      if (!forecast) {
-        bodyHtml = `<span class="weather-meta">${wText.unavailableShort}</span>`;
-      } else {
-        const cond = describeWmoCode(forecast.weatherCode, lang);
-        const subParts: string[] = [];
-        if (forecast.precipProb !== null) {
-          subParts.push(wText.rain(forecast.precipProb));
-        }
-        if (forecast.windMaxMs !== null) {
-          subParts.push(wText.wind(forecast.windMaxMs));
-        }
-        const windBadge =
-          forecast.windMaxMs !== null && forecast.windMaxMs >= 10
-            ? `<span class="weather-wind-warn">⚠️ ${wText.highWindShort}</span>`
-            : "";
-        bodyHtml = `<div class="weather-card-cond"><span class="weather-icon" aria-hidden="true">${cond.icon}</span><span class="weather-temp">${forecast.tempMin}° / ${forecast.tempMax}°C</span></div><div class="weather-card-label">${cond.label}</div><div class="weather-card-sub">${subParts.join(" · ")}${windBadge}</div>`;
-      }
+      const f = point.forecast;
+      const cond = describeWmoCode(f.weatherCode, lang);
+      const iconSvg = renderWeatherIconSvg(f.weatherCode, 28);
+      const tempRow = `<div class="weather-card-range"><span class="weather-temp">${f.tempMin}°</span>${renderTempBarHtml(f.tempMin, f.tempMax, tempBounds)}<span class="weather-temp">${f.tempMax}°C</span></div>`;
+      const rainRow =
+        f.precipProb !== null
+          ? `<div class="weather-card-bar-row"><span>${wText.rain(f.precipProb)}</span>${renderRainBarHtml(f.precipProb)}</div>`
+          : "";
+      const windText =
+        f.windMaxMs !== null ? `<span>${wText.wind(f.windMaxMs)}</span>` : "";
+      const windBadge =
+        f.windMaxMs !== null && f.windMaxMs >= 10
+          ? `<span class="weather-wind-warn">⚠️ ${wText.highWindShort}</span>`
+          : "";
+      bodyHtml = `<div class="weather-card-cond">${iconSvg}<span class="weather-card-label">${cond.label}</span></div>${tempRow}${rainRow}<div class="weather-card-sub">${windText}${windBadge}</div>`;
     }
 
-    card.innerHTML = `<div class="weather-card-head"><strong>D${n} · ${shortDateLabel}</strong><span class="weather-card-loc">${locName}</span></div>${bodyHtml}`;
+    card.innerHTML = `<div class="weather-card-head"><strong>D${n} · ${point.shortDate}</strong><span class="weather-card-loc">${locName}</span></div>${bodyHtml}`;
     overviewWeatherGrid.append(card);
   });
 }

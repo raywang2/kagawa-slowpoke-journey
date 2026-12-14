@@ -162,6 +162,10 @@ export interface UIStrings {
     wind: (ms: number) => string;
     highWind: string;
     highWindShort: string;
+    chartHigh: string;
+    chartLow: string;
+    chartRain: string;
+    chartAria: string;
     jmaLink: string;
   };
   badges: {
@@ -411,6 +415,10 @@ export const uiStrings: Record<Lang, UIStrings> = {
       wind: (ms) => `風速 ${ms} m/s`,
       highWind: "強風留意船班／纜車",
       highWindShort: "強風注意",
+      chartHigh: "最高溫",
+      chartLow: "最低溫",
+      chartRain: "降雨機率",
+      chartAria: "10 天最高溫、最低溫與降雨機率趨勢圖",
       jmaLink: "日本氣象廳 ↗",
     },
     badges: {
@@ -682,6 +690,10 @@ export const uiStrings: Record<Lang, UIStrings> = {
       wind: (ms) => `最大風速 ${ms} m/s`,
       highWind: "強風注意（船・ロープウェイ）",
       highWindShort: "強風注意",
+      chartHigh: "最高気温",
+      chartLow: "最低気温",
+      chartRain: "降水確率",
+      chartAria: "10日間の最高気温・最低気温・降水確率グラフ",
       jmaLink: "気象庁 ↗",
     },
     badges: {
@@ -955,6 +967,10 @@ export const uiStrings: Record<Lang, UIStrings> = {
       wind: (ms) => `Wind ${ms} m/s`,
       highWind: "High wind — check ferries & ropeway",
       highWindShort: "High wind",
+      chartHigh: "High",
+      chartLow: "Low",
+      chartRain: "Rain %",
+      chartAria: "10-day high/low temperature and rain probability chart",
       jmaLink: "JMA ↗",
     },
     badges: {

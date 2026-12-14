@@ -2132,6 +2132,180 @@ body.nav-is-hidden .map-header {
   font-size: 13.5px;
   color: var(--muted);
 }
+.weather-overview-chart {
+  margin-bottom: 14px;
+}
+.weather-chart-wrap {
+  padding: 12px 14px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  overflow-x: auto;
+}
+.weather-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.weather-chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.weather-chart-legend i {
+  display: inline-block;
+  width: 14px;
+  height: 4px;
+  border-radius: 999px;
+}
+.wlegend-high {
+  background: #e05d7b;
+}
+.wlegend-low {
+  background: #3b82f6;
+}
+.wlegend-rain {
+  height: 8px !important;
+  background: rgba(59, 130, 246, 0.32);
+  border: 1px solid rgba(59, 130, 246, 0.6);
+}
+.weather-chart-svg {
+  display: block;
+  width: 100%;
+  min-width: 540px;
+  height: auto;
+}
+.wchart-grid {
+  stroke: var(--line);
+  stroke-dasharray: 3 4;
+  stroke-width: 1;
+}
+.wchart-axis {
+  fill: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+.wchart-band {
+  fill: rgba(224, 93, 123, 0.14);
+}
+.wchart-line-high {
+  fill: none;
+  stroke: #e05d7b;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wchart-line-low {
+  fill: none;
+  stroke: #3b82f6;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wchart-dot-high {
+  fill: #e05d7b;
+  stroke: var(--surface-soft);
+  stroke-width: 1.5;
+}
+.wchart-dot-low {
+  fill: #3b82f6;
+  stroke: var(--surface-soft);
+  stroke-width: 1.5;
+}
+.wchart-val-high {
+  fill: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+}
+.wchart-val-low {
+  fill: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.wchart-rain-bar {
+  fill: rgba(59, 130, 246, 0.28);
+}
+.wchart-rain-txt {
+  fill: var(--blue);
+  font-size: 9.5px;
+  font-weight: 700;
+}
+.wchart-day {
+  fill: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+}
+.wchart-date,
+.wchart-na {
+  fill: var(--muted);
+  font-size: 10px;
+}
+.weather-svg {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.weather-metric-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.weather-card-range {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+}
+.weather-card-bar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.wmeter-temp {
+  position: relative;
+  display: inline-block;
+  width: 56px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.weather-card-range .wmeter-temp {
+  flex: 1;
+  width: auto;
+  min-width: 36px;
+}
+.wmeter-temp-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3b82f6, #f472b6, #f59e0b);
+}
+.wmeter-rain {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.wmeter-rain-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #3b82f6;
+}
 .weather-overview-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
