@@ -28,6 +28,15 @@ const dofuchiStraitEn: PlaceTranslation = {
   badgeLabel: "Spot",
 };
 
+const yokaiMuseumEn: PlaceTranslation = {
+  name: "Yokai Art Museum (Maze Town)",
+  location: "Tonosho Honmachi · 09:00–18:00 (last entry 17:30, closed Wed)",
+  ticketLabel: "Official Calendar & Advance Web Tickets (Save ¥400)",
+  description:
+    "Four renovated historic buildings (01–04) tucked inside Maze Town, explored with a smartphone audio guide (~60–90 min). Adult ¥2,900 at the door or ¥2,500 advance online (hosts winter 'Yokai-mode' event in Dec; open Sun Dec 27, confirm calendar before going).",
+  badgeLabel: "Spot",
+};
+
 const zenigataLookoutEn: PlaceTranslation = {
   name: "Kotohiki Park / Zenigata Sand Coin",
   location: "Zogahana Zenigata Observatory",
@@ -802,15 +811,15 @@ export const dataEn: DataTranslationBundle = {
     },
     // D05
     {
-      t: "Shodoshima Bus ② Tonosho Lid → Kotohira",
-      bike: "Check out and take the hotel's reserved free shuttle (or Sakate Line) to Tonosho Port to store bags, then ride the Sakate Line ~8 min to Tonosho Honmachi for the lid and Maze Town—zero cycling needed.",
+      t: "Shodoshima Bus ② Tonosho Lid + Yokai Art Museum → Kotohira",
+      bike: "Check out and take the hotel's reserved free shuttle (or Sakate Line) to Tonosho Port to store bags, then ride the Sakate Line ~8 min to Tonosho Honmachi for the lid, Yokai Art Museum, and Maze Town—zero cycling needed.",
       night: "Kotori Coworking & Hostel Kotohira · 1 lid",
-      h: "Check out, collect Tonosho lid & Maze Town, then ferry to Takamatsu & JR Kotohira",
-      sub: "After check-out, store bags at Tonosho Port and ride the bus light to Tonosho Honmachi for Shodoshima's second Poké Lid, Maze Town, and Dofuchi Strait. Have lunch by the port, then ferry to Takamatsu and ride JR to Kotohira for 5 nights.",
+      h: "Check out, collect Tonosho lid & visit Yokai Art Museum, then ferry to Takamatsu & JR Kotohira",
+      sub: "After check-out, store bags at Tonosho Port and ride the bus light to Tonosho Honmachi for Shodoshima's second Poké Lid, the Yokai Art Museum (Buildings 01–04) in Maze Town, and Dofuchi Strait. Have lunch by the port, then ferry to Takamatsu and ride JR to Kotohira for 5 nights.",
       transit: [
         "08:30–09:05｜Check out → Reserved free hotel shuttle #1 (08:30 → 09:05; backup 08:43 Sakate Line) to Tonosho Port to store luggage",
-        "09:30–12:15｜Tonosho Port → Sakate Line (~5–8 min) → Tonosho Honmachi lid → Walk Maze Town & Dofuchi Strait (optional Angel Road if tide/weather permits)",
-        "12:15–13:30｜Sakate Line back to Tonosho Port (~8 min) → Pick up luggage & lunch near the port",
+        "09:30–12:15｜Tonosho Port → Sakate Line (~5–8 min) → Tonosho Honmachi lid → Visit Yokai Art Museum (Buildings 01–04, ~60–90 min) & walk Maze Town / Dofuchi Strait",
+        "12:15–13:30｜Sakate Line back to Tonosho Port (~8 min) → Pick up luggage & lunch near the port (or take the 14:45 ferry for a more relaxed pace)",
         "13:55–14:55 (or 14:45–15:45)｜Tonosho Port → Takamatsu Port (Shikoku Ferry standard ferry 60 min · STARLUX voucher; backup 15:45→16:45)",
         "15:13–16:12｜JR Takamatsu → transfer at Tadotsu → JR Kotohira (direct train at 16:25) → 6 min walk to check in",
       ],
@@ -838,9 +847,15 @@ export const dataEn: DataTranslationBundle = {
           m: "The Sakate Line stops directly at 'Tonosho Honmachi'—walk right into Maze Town for Shodoshima's second lid (7/18 total).",
         },
         {
+          title: yokaiMuseumEn.name,
+          place: yokaiMuseumEn,
+          m: "Right inside Maze Town (~2 min walk from the lid), spanning 4 historic buildings (01–04) with smartphone audio guide (~60–90 min) — ideal warm indoor galleries for winter. Open 09:00–18:00 (closed Wed; open Sun Dec 27). Advance web tickets save ¥400 (¥2,500 vs ¥2,900 at the door).",
+          linkLabels: ["Yokai Art Museum Official Site (MeiPAM)", "Directions"],
+        },
+        {
           title: "Maze Town, Dofuchi Strait & Lunch in Tonosho",
           place: dofuchiStraitEn,
-          m: "Stroll through the historic alleys and the world's narrowest strait, then ride the bus (~8 min) back to Tonosho Port and enjoy lunch around Tonosho Honmachi or the port.",
+          m: "After the Yokai Art Museum, stroll past the world's narrowest strait, then ride the bus (~8 min) back to Tonosho Port and enjoy lunch around Tonosho Honmachi or the port.",
           linkLabels: ["Tonosho Town Guide"],
         },
         {
