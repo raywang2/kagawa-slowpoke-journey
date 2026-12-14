@@ -7,7 +7,7 @@
   <style>
     @page {
       size: A4 portrait;
-      margin: 11mm 12mm 12mm;
+      margin: 8mm 9mm;
     }
     * {
       box-sizing: border-box;
@@ -18,8 +18,8 @@
       font-family: "Hiragino Sans", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       color: #1f2430;
       background: #f3f1ec;
-      font-size: 9.5pt;
-      line-height: 1.45;
+      font-size: 8.6pt;
+      line-height: 1.38;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -76,15 +76,39 @@
     }
     .page {
       background: #fff;
-      padding: 12mm 13mm;
+      width: 210mm;
+      height: 297mm;
+      padding: 8mm 9mm;
+      overflow: hidden;
       border-radius: 6px;
       box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
       page-break-after: always;
       break-after: page;
     }
+    .page-inner {
+      width: 100%;
+    }
     .page:last-child {
       page-break-after: auto;
       break-after: auto;
+    }
+    .day-top-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 7px;
+      margin-bottom: 7px;
+      align-items: start;
+    }
+    .day-top-grid .box {
+      margin-bottom: 0;
+    }
+    .stop-list-2col {
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 10px;
+    }
+    .stop-list-2col .stop-row {
+      border-bottom: 1px dotted #e3e6ee;
+      padding-bottom: 3px;
     }
     .cover-banner {
       border-radius: 10px;
@@ -400,10 +424,13 @@
         display: block;
       }
       .page {
+        width: auto;
+        height: 280mm;
         padding: 0;
         border-radius: 0;
         box-shadow: none;
         margin: 0;
+        overflow: hidden;
       }
     }
   </style>
@@ -421,6 +448,7 @@
   <main class="book">
     <!-- COVER & OVERVIEW -->
     <section class="page">
+      <div class="page-inner">
       <div class="cover-banner">
         <div>
           <div class="cover-kicker">Kagawa Slowpoke Quest · Offline Print Handbook</div>
@@ -591,28 +619,29 @@
         </table>
       </div>
       <div class="footer-note">手冊產出日期：2026/12/14 ｜ 班次與營業時間出發前仍建議再核對官方公告</div>
+      </div>
     </section>
 
     <!-- D01 - D10 PAGES -->
     <section class="page day-page">
-          <header class="day-header">
-            <div>
-              <div class="day-kicker">DAY 01 ｜ 2026-12-23 12/23（三）</div>
-              <h2>抵達高松</h2>
-              <p class="day-sub">日本時間 12:20 抵達高松機場。下午搭機場巴士到栗林公園附近放行李，趁天黑前用星宇贈券逛栗林公園，傍晚往市區收郵筒、寶可夢中心與南新町井蓋。</p>
-            </div>
-            <div class="day-badges">
-              <div class="stat-pill">當日井蓋 <strong>1</strong> 面（累計 1/18）</div>
-              <div class="stat-pill">住宿：ホテルサンシャイン高松</div>
-            </div>
-          </header>
-          <div class="box transit-box">
+          <div class="page-inner">
+            <header class="day-header">
+              <div>
+                <div class="day-kicker">DAY 01 ｜ 2026-12-23 12/23（三）</div>
+                <h2>抵達高松</h2>
+                <p class="day-sub">日本時間 12:20 抵達高松機場。下午搭機場巴士到栗林公園附近放行李，趁天黑前用星宇贈券逛栗林公園，傍晚往市區收郵筒、寶可夢中心與南新町井蓋。</p>
+              </div>
+              <div class="day-badges">
+                <div class="stat-pill">當日井蓋 <strong>1</strong> 面（累計 1/18）</div>
+                <div class="stat-pill">住宿：ホテルサンシャイン高松</div>
+              </div>
+            </header>
+            <div class="day-top-grid"><div class="box transit-box">
               <div class="box-title">當日時間軸與交通概覽</div>
               <ul class="compact-list">
                 <li>13:20–13:48｜高松機場 2 號站牌 → 琴電利木津巴士「栗林公園前」（星宇贈券）→ 步行約 10–12 分放行李</li><li>14:15–16:00｜步行約 12 分逛栗林公園（星宇贈券・17:00 閉園）</li><li>16:00–18:00｜琴電琴平線（栗林公園→瓦町，約 5 分）→ 步行串聯郵筒、寶可夢中心（20:00）、南新町井蓋</li><li>18:15–20:30｜JR 高松站 9 號站牌公車（約 20 分）往返 AEON MALL 高松（21:00）→ 琴電／JR 回飯店</li>
               </ul>
-            </div>
-          <div class="box">
+            </div><div class="box">
             <div class="box-title">離線交通時刻表（首選班次與備案）</div>
             <table class="data-table timetable">
               <thead>
@@ -649,10 +678,10 @@
               </tr></tbody>
             </table>
             
-          </div>
-          <div class="box">
+          </div></div>
+            <div class="box">
           <div class="box-title">主要停靠點與景點</div>
-          <ul class="stop-list">
+          <ul class="stop-list stop-list-2col">
             <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
@@ -664,16 +693,16 @@
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-port">交通</span><strong>高松機場 → 栗林公園附近</strong></div>
-              <div class="stop-meta">國際線抵達 12:20・2 號站牌搭利木津巴士 ｜ 住所：香川県高松市香南町岡1312-7 ｜ 座標：34.21870, 134.01855</div>
-              <div class="stop-desc">12/23 搭機場 2 號站牌的琴電利木津巴士（如 13:20 發車），往市區沿途會停靠「栗林公園前」（車程約 28 分鐘）再往瓦町（13:55）與 JR 高松站（14:10）。這段可用星宇贈券的機場巴士去程；入境或提領行李較久就搭下一班。</div>
+              <div class="stop-head"><span class="tag tag-port">交</span><strong>高松機場 → 栗林公園附近</strong></div>
+              <div class="stop-meta">國際線抵達 12:20・2 號站牌搭利木津巴士｜香川県高松市香南町岡1312-7</div>
+              <div class="stop-desc">12/23 搭機場 2 號站牌的琴電利木津巴士（如 13:20 發車），往市區沿途會停靠「栗林公園前」（車程約 28 分鐘）再往瓦町（13:55）與 JR 高松站（14:10）。這段可用星宇贈券的機場巴士去程；入境或提領行李較久就…</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-hotel">住宿</span><strong>ホテルサンシャイン高松（先放行李）</strong></div>
-              <div class="stop-meta">JR 栗林站步行約 1 分鐘 ｜ 住所：香川県高松市藤塚町3-17-15 ｜ 座標：34.33270, 134.05305</div>
+              <div class="stop-head"><span class="tag tag-hotel">宿</span><strong>ホテルサンシャイン高松（先放行李）</strong></div>
+              <div class="stop-meta">JR 栗林站步行約 1 分鐘｜香川県高松市藤塚町3-17-15</div>
               <div class="stop-desc">抵達後先放行李（JR 栗林站步行約 1 分鐘、步行約 12 分鐘可達栗林公園）。</div>
             </div>
           </li>
@@ -681,7 +710,7 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><strong>栗林公園</strong></div>
-              <div class="stop-meta">高松市・星宇贈券適用（12 月 07:00–17:00） ｜ 住所：香川県高松市栗林町1-20-16 ｜ 座標：34.33050, 134.04437</div>
+              <div class="stop-meta">高松市・星宇贈券適用（12 月 07:00–17:00）｜香川県高松市栗林町1-20-16</div>
               <div class="stop-desc">D1 行程最寬裕，下機場巴士放完行李即可趁 14:15–16:00 趁天黑前用星宇贈券入園散步（12 月 07:00–17:00）。若入境較晚，也可改排隔天 D2 一早 07:30 散步。</div>
             </div>
           </li>
@@ -689,7 +718,7 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><strong>呆呆獸郵筒（ヤドンのポスト）</strong></div>
-              <div class="stop-meta">高松中央郵便局門口 ｜ 住所：香川県高松市内町1-15 ｜ 座標：34.34641, 134.05053</div>
+              <div class="stop-meta">高松中央郵便局門口｜香川県高松市内町1-15</div>
               <div class="stop-desc">從玉藻公園往丸龜町商店街途中，順路停在高松中央郵便局門口。可拍照或寄明信片。郵筒在戶外，路過就能看到。</div>
             </div>
           </li>
@@ -697,15 +726,15 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><strong>Pokémon Center KAGAWA</strong></div>
-              <div class="stop-meta">丸龜町商店街 ｜ 住所：高松市丸龜町 8-23・丸龜町 Green 東館 1F ｜ 座標：34.34228, 134.05006</div>
+              <div class="stop-meta">丸龜町商店街｜高松市丸龜町 8-23・丸龜町 Green 東館 1F</div>
               <div class="stop-desc">高松市丸龜町 8-23・丸龜町 Green 東館 1F；官方目前標示每日10:00–20:00。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-lid">人孔蓋</span><strong>【呆呆獸人孔蓋】高松市</strong></div>
-              <div class="stop-meta">南新町商店街 ｜ 座標：34.338888,134.049052</div>
+              <div class="stop-head"><span class="tag tag-lid">井蓋</span><strong>【呆呆獸井蓋】高松市</strong></div>
+              <div class="stop-meta">南新町商店街｜34.338888,134.049052</div>
               <div class="stop-desc">井蓋在南新町商店街，鄰近瓦町站。</div>
             </div>
           </li>
@@ -713,26 +742,26 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><strong>AEON MALL 高松（mont-bell＋Workman Colors）</strong></div>
-              <div class="stop-meta">高松市・10:00–21:00（mont-bell 附 Outlet／免稅） ｜ 住所：香川県高松市香西本町1-1 イオンモール高松 ｜ 座標：34.35218, 134.00558</div>
+              <div class="stop-meta">高松市・10:00–21:00（mont-bell 附 Outlet／免稅）｜香川県高松市香西本町1-1 イオンモール高松</div>
               <div class="stop-desc">逛完市區後搭公車前往 AEON MALL 高松（營業至 21:00），一次逛完 mont-bell（1F，含 Outlet 與免稅）與 Workman Colors，剛好在前往小豆島與跨年寒流前補齊保暖防風裝備。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-hotel">住宿</span><strong>ホテルサンシャイン高松（入住）</strong></div>
-              <div class="stop-meta">JR 栗林站步行約 1 分鐘 ｜ 住所：香川県高松市藤塚町3-17-15 ｜ 座標：34.33270, 134.05305</div>
+              <div class="stop-head"><span class="tag tag-hotel">宿</span><strong>ホテルサンシャイン高松（入住）</strong></div>
+              <div class="stop-meta">JR 栗林站步行約 1 分鐘｜香川県高松市藤塚町3-17-15</div>
               <div class="stop-desc">返回ホテルサンシャイン高松休息。</div>
             </div>
           </li>
           </ul>
           <div class="sub-title">順路備選景點（視天氣與時間彈性增減）</div>
-                 <ul class="stop-list opt-list">
+                 <ul class="stop-list stop-list-2col opt-list">
                    <li class="stop-row is-opt">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>かがわ物産館 栗林庵</strong></div>
-              <div class="stop-meta">高松市（栗林公園東門旁） ｜ 住所：香川県高松市栗林町1-20-16 ｜ 座標：34.32974, 134.04576</div>
+              <div class="stop-meta">高松市（栗林公園東門旁）｜香川県高松市栗林町1-20-16</div>
               <div class="stop-desc">香川縣產伴手禮與「うどん県×ヤドン」聯名商品專門店，也是 2026 呆呆獸集章方形章點。11–1 月 09:00–17:00 無休。</div>
             </div>
           </li>
@@ -740,7 +769,7 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>玉藻公園（高松城跡）</strong></div>
-              <div class="stop-meta">琴電高松築港站旁 ｜ 住所：香川県高松市玉藻町2-1 ｜ 座標：34.35074, 134.05095</div>
+              <div class="stop-meta">琴電高松築港站旁｜香川県高松市玉藻町2-1</div>
               <div class="stop-desc">12 月 17:00 閉園，若逛完栗林公園已接近傍晚可直接略過，前往郵筒與寶可夢中心。</div>
             </div>
           </li>
@@ -756,44 +785,45 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>香川聖誕市集 2026</strong></div>
-              <div class="stop-meta">高松港・行程中 12/23–12/25 可前往 ｜ 住所：香川県高松市 サンポート高松多目的広場 ｜ 座標：34.35302, 134.04595</div>
-              <div class="stop-desc">2026/12/3–12/25 每日 15:00–21:00，17:00 點燈（日本時間）。免費入場，部分體驗另收費；花火只在指定日期施放，請看官網公告。</div>
+              <div class="stop-meta">高松港・行程中 12/23–12/25 可前往｜香川県高松市 サンポート高松多目的広場</div>
+              <div class="stop-desc">2026/12/3–12/25 每日 15:00–21:00，17:00 點燈（日本時間）。免費入場，部分體驗另收費；花火只在指定日期施…</div>
             </div>
           </li>
 <li class="stop-row is-opt">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>屋島（山上／やしまーる）</strong></div>
-              <div class="stop-meta">高松市（屋島山上） ｜ 住所：香川県高松市屋島東町1784-6 ｜ 座標：34.35935, 134.10258</div>
+              <div class="stop-meta">高松市（屋島山上）｜香川県高松市屋島東町1784-6</div>
               <div class="stop-desc">俯瞰高松市區與瀨戶內海多島美的熔岩台地與交流設施，2026 呆呆獸集章圓形章點（週二公休）。</div>
             </div>
           </li>
                  </ul>
         </div>
-          <div class="tips-row">
+            <div class="tips-row">
                 <div class="tip-box"><strong>小提醒：</strong>12/23–25 連住ホテルサンシャイン高松（JR 栗林站步行約 1 分鐘），步行約 12 分鐘可達栗林公園，搭 JR 高德線或琴電都很方便。</div>
                 <div class="tip-box tip-field"><strong>現場備忘：</strong>PTT近年回報：高松市區名店多為早開早收；宵夜型店較少，別把所有烏龍麵都留到晚上。</div>
               </div>
+          </div>
         </section>
 <section class="page day-page">
-          <header class="day-header">
-            <div>
-              <div class="day-kicker">DAY 02 ｜ 2026-12-24 12/24（四）</div>
-              <h2>東讚鐵道＋佛生山溫泉</h2>
-              <p class="day-sub">上午走 JR 三本松與志度，下午轉琴電到三木町，傍晚順路搭琴電琴平線到佛生山溫泉泡湯，最後回栗林公園附近住宿。</p>
-            </div>
-            <div class="day-badges">
-              <div class="stat-pill">當日井蓋 <strong>3</strong> 面（累計 4/18）</div>
-              <div class="stat-pill">住宿：ホテルサンシャイン高松</div>
-            </div>
-          </header>
-          <div class="box transit-box">
+          <div class="page-inner">
+            <header class="day-header">
+              <div>
+                <div class="day-kicker">DAY 02 ｜ 2026-12-24 12/24（四）</div>
+                <h2>東讚鐵道＋佛生山溫泉</h2>
+                <p class="day-sub">上午走 JR 三本松與志度，下午轉琴電到三木町，傍晚順路搭琴電琴平線到佛生山溫泉泡湯，最後回栗林公園附近住宿。</p>
+              </div>
+              <div class="day-badges">
+                <div class="stat-pill">當日井蓋 <strong>3</strong> 面（累計 4/18）</div>
+                <div class="stat-pill">住宿：ホテルサンシャイン高松</div>
+              </div>
+            </header>
+            <div class="day-top-grid"><div class="box transit-box">
               <div class="box-title">當日時間軸與交通概覽</div>
               <ul class="compact-list">
                 <li>08:42–09:50｜JR 栗林 → JR 高德線普通車至三本松</li><li>10:35–11:21｜JR 三本松 → JR 志度→ 步行 10 分逛志度寺</li><li>12:30–13:40｜琴電志度 → 瓦町（約 30 分）→ 琴電長尾線至學園通（約 25 分）→ 步行 10 分至三木町役場（可買琴電一日券 ¥1,400）</li><li>14:30–18:30｜學園通 → 瓦町 → 琴電琴平線至三條站（步行 10 分）逛ゆめタウン高松（EDION＋UNIQLO）</li><li>18:30–21:20｜三條站 → 佛生山站（約 5 分）步行 10 分泡佛生山溫泉 → 琴電回栗林公園站返飯店</li>
               </ul>
-            </div>
-          <div class="box">
+            </div><div class="box">
             <div class="box-title">離線交通時刻表（首選班次與備案）</div>
             <table class="data-table timetable">
               <thead>
@@ -835,31 +865,31 @@
               </tr></tbody>
             </table>
             
-          </div>
-          <div class="box">
+          </div></div>
+            <div class="box">
           <div class="box-title">主要停靠點與景點</div>
-          <ul class="stop-list">
+          <ul class="stop-list stop-list-2col">
             <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-hotel">住宿</span><strong>ホテルサンシャイン高松（出發）</strong></div>
-              <div class="stop-meta">JR 栗林站步行約 1 分鐘 ｜ 住所：香川県高松市藤塚町3-17-15 ｜ 座標：34.33270, 134.05305</div>
+              <div class="stop-head"><span class="tag tag-hotel">宿</span><strong>ホテルサンシャイン高松（出發）</strong></div>
+              <div class="stop-meta">JR 栗林站步行約 1 分鐘｜香川県高松市藤塚町3-17-15</div>
               <div class="stop-desc">從ホテルサンシャイン高松出發，步行約 1 分鐘至 JR 栗林站搭 JR 高德線往東讚。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-lid">人孔蓋</span><strong>【呆呆獸人孔蓋】東香川市</strong></div>
-              <div class="stop-meta">ひとの駅さんぼんまつ ｜ 座標：34.251174,134.333457</div>
+              <div class="stop-head"><span class="tag tag-lid">井蓋</span><strong>【呆呆獸井蓋】東香川市</strong></div>
+              <div class="stop-meta">ひとの駅さんぼんまつ｜34.251174,134.333457</div>
               <div class="stop-desc">JR 三本松站步行前往。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-lid">人孔蓋</span><strong>【呆呆獸人孔蓋】讚岐市</strong></div>
-              <div class="stop-meta">JR志度站南口 ｜ 座標：34.321305,134.173241</div>
+              <div class="stop-head"><span class="tag tag-lid">井蓋</span><strong>【呆呆獸井蓋】讚岐市</strong></div>
+              <div class="stop-meta">JR志度站南口｜34.321305,134.173241</div>
               <div class="stop-desc">就在 JR 志度站南口。</div>
             </div>
           </li>
@@ -867,7 +897,7 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><strong>志度寺</strong></div>
-              <div class="stop-meta">JR 志度站步行約 10 分鐘 ｜ 住所：香川県さぬき市志度1102 ｜ 座標：34.32360, 134.17960</div>
+              <div class="stop-meta">JR 志度站步行約 10 分鐘｜香川県さぬき市志度1102</div>
               <div class="stop-desc">從 JR 志度站步行約 10 分鐘。看五重塔與仁王門後，從琴電志度站搭車回瓦町。</div>
             </div>
           </li>
@@ -882,8 +912,8 @@
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-lid">人孔蓋</span><strong>【呆呆獸人孔蓋】三木町</strong></div>
-              <div class="stop-meta">三木町役場 ｜ 座標：34.268586,134.134567</div>
+              <div class="stop-head"><span class="tag tag-lid">井蓋</span><strong>【呆呆獸井蓋】三木町</strong></div>
+              <div class="stop-meta">三木町役場｜34.268586,134.134567</div>
               <div class="stop-desc">學園通站步行至三木町役場。</div>
             </div>
           </li>
@@ -891,7 +921,7 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><strong>ゆめタウン高松（EDION 免稅家電＋UNIQLO 大型店）</strong></div>
-              <div class="stop-meta">高松市・10:00–21:00（皆免稅・琴電三條站步行約 10 分） ｜ 住所：香川県高松市三条町608-1（南館 1F EDION／東館 3F UNIQLO） ｜ 座標：34.31698, 134.04152</div>
+              <div class="stop-meta">高松市・10:00–21:00（皆免稅・琴電三條站步行約 10 分）｜香川県高松市三条町608-1（南館 1F EDION／東館 3F UNIQLO）</div>
               <div class="stop-desc">收完三木町回瓦町後，搭琴電琴平線至三條站（步行約 10 分鐘）一次逛完 EDION 免稅家電（南館 1F）與中四國最大級 UNIQLO（東館 3F，皆免稅且開至 21:00），逛完再續搭往南一站到佛生山站泡溫泉。</div>
             </div>
           </li>
@@ -899,26 +929,26 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><strong>佛生山溫泉（天平湯）</strong></div>
-              <div class="stop-meta">琴電佛生山站步行約 10 分鐘 ｜ 住所：香川県高松市仏生山町乙114-5 ｜ 座標：34.28180, 134.04932</div>
+              <div class="stop-meta">琴電佛生山站步行約 10 分鐘｜香川県高松市仏生山町乙114-5</div>
               <div class="stop-desc">收完三木町回瓦町後，搭琴電琴平線到佛生山站（步行約 10 分鐘）泡湯放鬆，為隔天直島與小豆島暖身。12/24 週四平日營業至 24:00（最終受付 23:00），泡完搭琴電回飯店。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-hotel">住宿</span><strong>ホテルサンシャイン高松（續住）</strong></div>
-              <div class="stop-meta">JR 栗林站步行約 1 分鐘 ｜ 住所：香川県高松市藤塚町3-17-15 ｜ 座標：34.33270, 134.05305</div>
+              <div class="stop-head"><span class="tag tag-hotel">宿</span><strong>ホテルサンシャイン高松（續住）</strong></div>
+              <div class="stop-meta">JR 栗林站步行約 1 分鐘｜香川県高松市藤塚町3-17-15</div>
               <div class="stop-desc">返回ホテルサンシャイン高松休息。</div>
             </div>
           </li>
           </ul>
           <div class="sub-title">順路備選景點（視天氣與時間彈性增減）</div>
-                 <ul class="stop-list opt-list">
+                 <ul class="stop-list stop-list-2col opt-list">
                    <li class="stop-row is-opt">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>田村神社（讚岐國一宮）</strong></div>
-              <div class="stop-meta">琴電一宮站步行約 10 分（佛生山站下一站） ｜ 住所：香川県高松市一宮町286-1 ｜ 座標：34.28653, 134.02728</div>
+              <div class="stop-meta">琴電一宮站步行約 10 分（佛生山站下一站）｜香川県高松市一宮町286-1</div>
               <div class="stop-desc">讚岐國一宮，ホトカミ香川人氣御朱印神社，限定與彩色御朱印種類豐富。授與所多開至 16:30–17:00，若想順遊建議排在去佛生山溫泉前。</div>
             </div>
           </li>
@@ -926,7 +956,7 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>讃州井筒屋敷</strong></div>
-              <div class="stop-meta">東香川市（引田） ｜ 住所：香川県東かがわ市引田2163 ｜ 座標：34.22764, 134.40341</div>
+              <div class="stop-meta">東香川市（引田）｜香川県東かがわ市引田2163</div>
               <div class="stop-desc">江戶時代釀造商家改建的觀光設施，可體驗和三盆押模，設 2026 呆呆獸集章圓形章點（週三及年末年始休館）。</div>
             </div>
           </li>
@@ -934,7 +964,7 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>道の駅 津田の松原</strong></div>
-              <div class="stop-meta">讚岐市（國道 11 號） ｜ 住所：香川県さぬき市津田町津田103-3 ｜ 座標：34.28772, 134.25267</div>
+              <div class="stop-meta">讚岐市（國道 11 號）｜香川県さぬき市津田町津田103-3</div>
               <div class="stop-desc">位於縣立公園「琴林公園」內的道之驛，物產中心設 2026 呆呆獸集章圓形章點（09:00–17:00，元旦休）。</div>
             </div>
           </li>
@@ -942,36 +972,37 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>さぬき市野外音楽広場 テアトロン</strong></div>
-              <div class="stop-meta">讚岐市（大串自然公園內） ｜ 住所：香川県さぬき市鴨庄1-20 ｜ 座標：34.36713, 134.20715</div>
+              <div class="stop-meta">讚岐市（大串自然公園內）｜香川県さぬき市鴨庄1-20</div>
               <div class="stop-desc">大串自然公園內面向瀨戶內海的古希臘風格圓形劇場，徒步免費散策。</div>
             </div>
           </li>
                  </ul>
         </div>
-          <div class="tips-row">
+            <div class="tips-row">
                 <div class="tip-box"><strong>小提醒：</strong>佛生山溫泉固定週二公休，12/24（四）正常營業。從瓦町搭琴電琴平線會經過栗林公園站再到佛生山站，若想先回飯店放東西再去泡湯也很順路。</div>
                 
               </div>
+          </div>
         </section>
 <section class="page day-page">
-          <header class="day-header">
-            <div>
-              <div class="day-kicker">DAY 03 ｜ 2026-12-25 12/25（五）</div>
-              <h2>直島＋往小豆島</h2>
-              <p class="day-sub">暫定先到直島收井蓋、參觀地中美術館，再經高松轉船前往土庄。美術館場次與 17:15 飯店接駁須先確認。</p>
-            </div>
-            <div class="day-badges">
-              <div class="stat-pill">當日井蓋 <strong>1</strong> 面（累計 5/18）</div>
-              <div class="stat-pill">住宿：ベイリゾートホテル小豆島</div>
-            </div>
-          </header>
-          <div class="box transit-box">
+          <div class="page-inner">
+            <header class="day-header">
+              <div>
+                <div class="day-kicker">DAY 03 ｜ 2026-12-25 12/25（五）</div>
+                <h2>直島＋往小豆島</h2>
+                <p class="day-sub">暫定先到直島收井蓋、參觀地中美術館，再經高松轉船前往土庄。美術館場次與 17:15 飯店接駁須先確認。</p>
+              </div>
+              <div class="day-badges">
+                <div class="stat-pill">當日井蓋 <strong>1</strong> 面（累計 5/18）</div>
+                <div class="stat-pill">住宿：ベイリゾートホテル小豆島</div>
+              </div>
+            </header>
+            <div class="day-top-grid"><div class="box transit-box">
               <div class="box-title">當日時間軸與交通概覽</div>
               <ul class="compact-list">
                 <li>07:20–07:50｜退房 → JR 栗林站搭 1 站至 JR 高松站（約 5 分）→ 步行 5 分至高松港寄放行李（或宅急便寄琴平）</li><li>08:12–09:02｜高松港 → 宮浦港（四國汽船一般渡輪，50 分・來回 ¥1,360 現金）</li><li>10:30～11:00 場次（暫定）｜地中美術館；回程 13:15 搭館方接駁，轉 13:26 町營巴士，13:41 抵宮浦港</li><li>14:20–15:20｜宮浦港 → 高松港（一般渡輪 60 分）→ 領寄放行李</li><li>16:10–17:10｜高松港 → 土庄港（四國渡輪一般渡輪 60 分・星宇贈券；備案 17:20）</li><li>17:15–17:50｜暫定搭飯店接駁（17:10 渡輪抵港，須先向飯店確認 5 分鐘轉乘）</li>
               </ul>
-            </div>
-          <div class="box">
+            </div><div class="box">
             <div class="box-title">離線交通時刻表（首選班次與備案）</div>
             <table class="data-table timetable">
               <thead>
@@ -1018,31 +1049,31 @@
               </tr></tbody>
             </table>
             <p class="schedule-note">※ 08:12 去直島、14:20 回高松、16:10 去土庄可串接。17:10 抵港只剩 5 分鐘轉飯店接駁，12/24 18:00 前向飯店預約並確認。改搭較晚的去程船，地中美術館也要改時段。</p>
-          </div>
-          <div class="box">
+          </div></div>
+            <div class="box">
           <div class="box-title">主要停靠點與景點</div>
-          <ul class="stop-list">
+          <ul class="stop-list stop-list-2col">
             <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-hotel">住宿</span><strong>ホテルサンシャイン高松（退房出發）</strong></div>
-              <div class="stop-meta">JR 栗林站步行約 1 分鐘 ｜ 住所：香川県高松市藤塚町3-17-15 ｜ 座標：34.33270, 134.05305</div>
+              <div class="stop-head"><span class="tag tag-hotel">宿</span><strong>ホテルサンシャイン高松（退房出發）</strong></div>
+              <div class="stop-meta">JR 栗林站步行約 1 分鐘｜香川県高松市藤塚町3-17-15</div>
               <div class="stop-desc">早上退房出發，搭琴電或 JR 前往高松港／JR 高松站寄放行李。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-port">交通</span><strong>高松港（寄放行李・08:12 往直島）</strong></div>
-              <div class="stop-meta">直島・小豆島渡輪乘船處（JR 高松站步行約 5 分） ｜ 住所：香川県高松市サンポート1-1 ｜ 座標：34.35360, 134.04870</div>
+              <div class="stop-head"><span class="tag tag-port">交</span><strong>高松港（寄放行李・08:12 往直島）</strong></div>
+              <div class="stop-meta">直島・小豆島渡輪乘船處（JR 高松站步行約 5 分）｜香川県高松市サンポート1-1</div>
               <div class="stop-desc">將大行李寄放於高松港碼頭或 JR 高松站置物櫃。搭 08:12 四國汽船一般渡輪（09:02 到宮浦港；大人單程 ¥680、來回 ¥1,360，船票先到先得提早到港）。高速船單程 ¥1,590 且班次極少，全程搭一般渡輪。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-port">交通</span><strong>宮浦港（直島）</strong></div>
-              <div class="stop-meta">直島玄關港・往返高松港渡輪碼頭 ｜ 住所：香川県香川郡直島町宮ノ浦 ｜ 座標：34.45630, 133.97520</div>
+              <div class="stop-head"><span class="tag tag-port">交</span><strong>宮浦港（直島）</strong></div>
+              <div class="stop-meta">直島玄關港・往返高松港渡輪碼頭｜香川県香川郡直島町宮ノ浦</div>
               <div class="stop-desc">09:02 抵達宮浦港；回程搭 14:20 一般渡輪（15:20 回高松港；其餘班次 11:30、17:00）。</div>
             </div>
           </li>
@@ -1050,7 +1081,7 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><strong>赤かぼちゃ（紅南瓜・草間彌生）</strong></div>
-              <div class="stop-meta">直島・宮浦港碼頭旁（常設戶外作品・免費） ｜ 住所：香川県香川郡直島町2249-49 ｜ 座標：34.45597, 133.97381</div>
+              <div class="stop-meta">直島・宮浦港碼頭旁（常設戶外作品・免費）｜香川県香川郡直島町2249-49</div>
               <div class="stop-desc">下船出碼頭步行 1 分鐘即達草間彌生《紅南瓜》，常設戶外作品免費參觀，可進入內部拍照；接著步行約 2 分鐘前往直島 Pavilion 與呆呆獸井蓋。</div>
             </div>
           </li>
@@ -1058,15 +1089,15 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><strong>直島 Pavilion</strong></div>
-              <div class="stop-meta">宮浦港旁 ｜ 住所：香川県香川郡直島町宮ノ浦 ｜ 座標：34.45598, 133.97542</div>
+              <div class="stop-meta">宮浦港旁｜香川県香川郡直島町宮ノ浦</div>
               <div class="stop-desc">抵達宮浦港後先看港邊的白色網格裝置。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-lid">人孔蓋</span><strong>【呆呆獸人孔蓋】直島町</strong></div>
-              <div class="stop-meta">直島Pavilion旁 ｜ 座標：34.455827,133.975492</div>
+              <div class="stop-head"><span class="tag tag-lid">井蓋</span><strong>【呆呆獸井蓋】直島町</strong></div>
+              <div class="stop-meta">直島Pavilion旁｜34.455827,133.975492</div>
               <div class="stop-desc">在直島 Pavilion 旁收井蓋。</div>
             </div>
           </li>
@@ -1074,61 +1105,62 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><strong>地中美術館</strong></div>
-              <div class="stop-meta">直島南岸・採預約入場制 ｜ 住所：香川県香川郡直島町3449-1 ｜ 座標：34.44980, 133.98580</div>
+              <div class="stop-meta">直島南岸・採預約入場制｜香川県香川郡直島町3449-1</div>
               <div class="stop-desc">暫定預約 10:30～11:00 的場次。搭町營巴士至つつじ荘再轉免費接駁；回程以地中美術館 13:15 接駁、つつじ荘 13:26 町營巴士、13:41 抵達宮浦港為目標。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-port">交通</span><strong>高松港（15:20 返抵領行李・16:10 往土庄）</strong></div>
-              <div class="stop-meta">直島・小豆島渡輪乘船處（JR 高松站步行約 5 分） ｜ 住所：香川県高松市サンポート1-1 ｜ 座標：34.35360, 134.04870</div>
+              <div class="stop-head"><span class="tag tag-port">交</span><strong>高松港（15:20 返抵領行李・16:10 往土庄）</strong></div>
+              <div class="stop-meta">直島・小豆島渡輪乘船處（JR 高松站步行約 5 分）｜香川県高松市サンポート1-1</div>
               <div class="stop-desc">14:20 宮浦港開船 → 15:20 回到高松港。取回寄放行李後步行至小豆島渡輪碼頭，搭 16:10 一般渡輪往土庄港（17:10 到，使用星宇贈券；平日 15:10 為危險品班次不可搭，備案 17:20）。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-port">交通</span><strong>土庄港（小豆島）（17:10 抵達）</strong></div>
-              <div class="stop-meta">小豆島渡輪進出港・橄欖巴士樞紐 ｜ 住所：香川県小豆郡土庄町甲6194-10 ｜ 座標：34.48920, 134.17190</div>
+              <div class="stop-head"><span class="tag tag-port">交</span><strong>土庄港（小豆島）（17:10 抵達）</strong></div>
+              <div class="stop-meta">小豆島渡輪進出港・橄欖巴士樞紐｜香川県小豆郡土庄町甲6194-10</div>
               <div class="stop-desc">16:10 從高松搭船，17:10 抵土庄，只剩 5 分鐘接 17:15 飯店巴士。12/24 18:00 前報上船班與抵達時間，請飯店確認能否接駁；若搭晚船或錯過接駁，先確認橄欖巴士班次或預約計程車。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-hotel">住宿</span><strong>ベイリゾートホテル小豆島（入住）</strong></div>
-              <div class="stop-meta">小豆島古江・坂手港周邊 ｜ 住所：香川県小豆郡小豆島町古江乙16-3 ｜ 座標：34.46171, 134.31603</div>
+              <div class="stop-head"><span class="tag tag-hotel">宿</span><strong>ベイリゾートホテル小豆島（入住）</strong></div>
+              <div class="stop-meta">小豆島古江・坂手港周邊｜香川県小豆郡小豆島町古江乙16-3</div>
               <div class="stop-desc">12/25–12/27 連住ベイリゾートホテル小豆島兩晚，門口即有橄欖巴士「ベイリゾートホテル前」站牌，隔天免扛行李即可輕裝搭公車遊島。</div>
             </div>
           </li>
           </ul>
           
         </div>
-          <div class="tips-row">
+            <div class="tips-row">
                 <div class="tip-box"><strong>小提醒：</strong>若錯過 16:10 船班，17:20 的船 18:20 才抵土庄，請先安排路線巴士或計程車；平日 15:10 是危險品班次，一般旅客不可搭乘。</div>
                 
               </div>
+          </div>
         </section>
 <section class="page day-page">
-          <header class="day-header">
-            <div>
-              <div class="day-kicker">DAY 04 ｜ 2026-12-26 12/26（六）</div>
-              <h2>小豆島公車① 寒霞溪＋橄欖公園＋小豆島町井蓋</h2>
-              <p class="day-sub">連住兩晚免扛行李，從飯店門口「ベイリゾートホテル前」搭坂手線出發：上午搭寒霞溪纜車賞溪谷、中午橄欖公園室內午餐暖身、下午於池田港轉三都西線收小豆島町井蓋。</p>
-            </div>
-            <div class="day-badges">
-              <div class="stat-pill">當日井蓋 <strong>1</strong> 面（累計 6/18）</div>
-              <div class="stat-pill">住宿：ベイリゾートホテル小豆島</div>
-            </div>
-          </header>
-          <div class="box transit-box">
+          <div class="page-inner">
+            <header class="day-header">
+              <div>
+                <div class="day-kicker">DAY 04 ｜ 2026-12-26 12/26（六）</div>
+                <h2>小豆島公車① 寒霞溪＋橄欖公園＋小豆島町井蓋</h2>
+                <p class="day-sub">連住兩晚免扛行李，從飯店門口「ベイリゾートホテル前」搭坂手線出發：上午搭寒霞溪纜車賞溪谷、中午橄欖公園室內午餐暖身、下午於池田港轉三都西線收小豆島町井蓋。</p>
+              </div>
+              <div class="day-badges">
+                <div class="stat-pill">當日井蓋 <strong>1</strong> 面（累計 6/18）</div>
+                <div class="stat-pill">住宿：ベイリゾートホテル小豆島</div>
+              </div>
+            </header>
+            <div class="day-top-grid"><div class="box transit-box">
               <div class="box-title">當日時間軸與交通概覽</div>
               <ul class="compact-list">
                 <li>09:00–10:15｜「ベイリゾートホテル前」搭坂手線（約 15 分）→ 草壁港轉町營寒霞溪線（約 12 分，不適用一日券、另付現金；或計程車 10–15 分約 ¥1,200–1,500）→ 紅雲亭</li><li>10:15–12:00｜寒霞溪纜車往返山頂展望台（冬季 08:30–16:30，每 12 分一班，大人往返 ¥2,160）→ 搭町營巴士回草壁港</li><li>12:15–13:45｜草壁港搭坂手線（約 5 分）→ 小豆島橄欖公園（風車廣場＋室內午餐暖身）</li><li>14:00–15:30｜橄欖公園搭坂手線（約 10 分）→ 池田港轉町營三都西線（約 15–20 分，班距約 1–2 小時，適用一日券；或計程車約 5 分）→ 道の駅小豆島ふるさと村收井蓋</li><li>15:30–17:00｜返回池田港搭坂手線回「ベイリゾートホテル前」（時間充裕可於 16:00 前順遊飯店附近的馬爾金醬油紀念館）</li>
               </ul>
-            </div>
-          <div class="box">
+            </div><div class="box">
             <div class="box-title">離線交通時刻表（首選班次與備案）</div>
             <table class="data-table timetable">
               <thead>
@@ -1180,15 +1212,15 @@
               </tr></tbody>
             </table>
             <p class="schedule-note">※ 三都西線 14–15 時段無去程班次：若錯過 13:30 班次（例如在橄欖公園慢慢吃完午餐搭 13:45 坂手線到池田港），可直接在池田港搭計程車約 5 分鐘至ふるさと村，回程仍能搭 14:49 三都西線接 15:40 坂手線回飯店。</p>
-          </div>
-          <div class="box">
+          </div></div>
+            <div class="box">
           <div class="box-title">主要停靠點與景點</div>
-          <ul class="stop-list">
+          <ul class="stop-list stop-list-2col">
             <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-hotel">住宿</span><strong>ベイリゾートホテル小豆島（輕裝出發）</strong></div>
-              <div class="stop-meta">小豆島古江・坂手港周邊 ｜ 住所：香川県小豆郡小豆島町古江乙16-3 ｜ 座標：34.46171, 134.31603</div>
+              <div class="stop-head"><span class="tag tag-hotel">宿</span><strong>ベイリゾートホテル小豆島（輕裝出發）</strong></div>
+              <div class="stop-meta">小豆島古江・坂手港周邊｜香川県小豆郡小豆島町古江乙16-3</div>
               <div class="stop-desc">大行李留置飯店，於飯店門口「ベイリゾートホテル前」站牌搭小豆島橄欖巴士坂手線（車程約 15 分至草壁港），建議購買橄欖巴士一日券（¥1,600，涵蓋橄欖巴士各線與町營三都西線）。</div>
             </div>
           </li>
@@ -1196,79 +1228,80 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><strong>寒霞渓（寒霞溪纜車山頂站）</strong></div>
-              <div class="stop-meta">小豆島・冬季 08:30–16:30（每 12 分一班） ｜ 住所：香川県小豆郡小豆島町神懸通乙168 ｜ 座標：34.51564, 134.30064</div>
-              <div class="stop-desc">從草壁港轉乘小豆島町營巴士寒霞溪線（約 12 分，12–3 月每日運行、不適用橄欖巴士一日券；備案計程車約 10–15 分 ¥1,200–1,500）抵紅雲亭，搭冬季寒霞溪纜車（08:30–16:30，每 12 分一班，大人往返 ¥2,160）登頂賞景與蓋 2026 呆呆獸集章，下山回草壁港。</div>
+              <div class="stop-meta">小豆島・冬季 08:30–16:30（每 12 分一班）｜香川県小豆郡小豆島町神懸通乙168</div>
+              <div class="stop-desc">從草壁港轉乘小豆島町營巴士寒霞溪線（約 12 分，12–3 月每日運行、不適用橄欖巴士一日券；備案計程車約 10–15 分 ¥1,200–1,500）抵紅雲亭，搭冬季寒霞溪纜車（08:30–16:30，每 12 分一班，大人往返 …</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><strong>小豆島橄欖公園</strong></div>
-              <div class="stop-meta">小豆島南岸・道之驛 ｜ 住所：香川県小豆郡小豆島町西村甲1941-1 ｜ 座標：34.47289, 134.27367</div>
+              <div class="stop-meta">小豆島南岸・道之驛｜香川県小豆郡小豆島町西村甲1941-1</div>
               <div class="stop-desc">從草壁港搭坂手線約 5 分鐘抵達，逛希臘風車廣場並於園區室內餐廳用午餐暖身，避開冬季海風。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-lid">人孔蓋</span><strong>【呆呆獸人孔蓋】小豆島町</strong></div>
-              <div class="stop-meta">小豆島ふるさと村 ｜ 座標：34.4708542,134.2358695</div>
-              <div class="stop-desc">由橄欖公園搭坂手線至池田港（約 10 分），再轉乘町營三都西線（約 15–20 分，班距約 1–2 小時，適用橄欖巴士一日券；若接不上可由池田港搭計程車約 5 分）前往道の駅小豆島ふるさと村收第 6 面井蓋。坂手線不直達ふるさと村，請留意轉乘。</div>
+              <div class="stop-head"><span class="tag tag-lid">井蓋</span><strong>【呆呆獸井蓋】小豆島町</strong></div>
+              <div class="stop-meta">小豆島ふるさと村｜34.4708542,134.2358695</div>
+              <div class="stop-desc">由橄欖公園搭坂手線至池田港（約 10 分），再轉乘町營三都西線（約 15–20 分，班距約 1–2 小時，適用橄欖巴士一日券；若接不上可由池田港搭計程車約 5 分）前往道の駅小豆島ふるさと村收第 6 面井蓋。坂手線不直達ふるさと村…</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-hotel">住宿</span><strong>ベイリゾートホテル小豆島（續住）</strong></div>
-              <div class="stop-meta">小豆島古江・坂手港周邊 ｜ 住所：香川県小豆郡小豆島町古江乙16-3 ｜ 座標：34.46171, 134.31603</div>
+              <div class="stop-head"><span class="tag tag-hotel">宿</span><strong>ベイリゾートホテル小豆島（續住）</strong></div>
+              <div class="stop-meta">小豆島古江・坂手港周邊｜香川県小豆郡小豆島町古江乙16-3</div>
               <div class="stop-desc">由池田港搭坂手線回到「ベイリゾートホテル前」，進飯店泡湯吃晚餐。</div>
             </div>
           </li>
           </ul>
           <div class="sub-title">順路備選景點（視天氣與時間彈性增減）</div>
-                 <ul class="stop-list opt-list">
+                 <ul class="stop-list stop-list-2col opt-list">
                    <li class="stop-row is-opt">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>醬油之鄉・馬爾金醬油紀念館</strong></div>
-              <div class="stop-meta">醬油之鄉・09:00 開館 ｜ 住所：香川県小豆郡小豆島町苗羽甲1850 ｜ 座標：34.46697, 134.31920</div>
-              <div class="stop-desc">就在飯店附近（坂手線沿線），09:00–16:00 開館（12/29 起跨年休館，12/26 正常營業）。下午返程若時間充裕，或寒霞溪因強風停駛時，很適合順路入館避寒參觀。</div>
+              <div class="stop-meta">醬油之鄉・09:00 開館｜香川県小豆郡小豆島町苗羽甲1850</div>
+              <div class="stop-desc">就在飯店附近（坂手線沿線），09:00–16:00 開館（12/29 起跨年休館，12/26 正常營業）。下午返程若時間充裕，或寒霞溪因…</div>
             </div>
           </li>
 <li class="stop-row is-opt">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>二十四の瞳映画村（二十四之瞳映畫村）</strong></div>
-              <div class="stop-meta">小豆島南岸・09:00–17:00（冬季大人 ¥850） ｜ 住所：香川県小豆郡小豆島町田浦甲931 ｜ 座標：34.44578, 134.28542</div>
-              <div class="stop-desc">強風停駛備案：若寒霞溪纜車因冬季強風停駛，可改搭公車造訪木造校舍與室內展館避風（09:00–17:00，冬季大人 ¥850），再搭配馬爾金醬油紀念館與ふるさと村井蓋。</div>
+              <div class="stop-meta">小豆島南岸・09:00–17:00（冬季大人 ¥850）｜香川県小豆郡小豆島町田浦甲931</div>
+              <div class="stop-desc">強風停駛備案：若寒霞溪纜車因冬季強風停駛，可改搭公車造訪木造校舍與室內展館避風（09:00–17:00，冬季大人 ¥850），再搭配馬爾…</div>
             </div>
           </li>
                  </ul>
         </div>
-          <div class="tips-row">
+            <div class="tips-row">
                 <div class="tip-box"><strong>小提醒：</strong>小豆島橄欖巴士一日券 ¥1,600 可涵蓋坂手線與町營三都西線，但不含町營寒霞溪線（草壁港↔紅雲亭，請備現金或搭計程車）。寒霞溪遇強風可能停駛，建議一早查官網，若停駛改走馬爾金醬油紀念館＋二十四之瞳映畫村＋ふるさと村井蓋。</div>
                 
               </div>
+          </div>
         </section>
 <section class="page day-page">
-          <header class="day-header">
-            <div>
-              <div class="day-kicker">DAY 05 ｜ 2026-12-27 12/27（日）</div>
-              <h2>小豆島公車② 土庄町井蓋＋妖怪美術館 → 琴平</h2>
-              <p class="day-sub">上午退房前往土庄港寄放行李，輕裝搭公車到土庄本町收小豆島第 2 面井蓋，接著步行參觀迷路之町「妖怪美術館（01–04 號館）」與土淵海峽；回港午餐後搭渡輪回高松、轉 JR 前往琴平連住 5 晚。</p>
-            </div>
-            <div class="day-badges">
-              <div class="stat-pill">當日井蓋 <strong>1</strong> 面（累計 7/18）</div>
-              <div class="stat-pill">住宿：コトリ コワーキング＆ホステル琴平</div>
-            </div>
-          </header>
-          <div class="box transit-box">
+          <div class="page-inner">
+            <header class="day-header">
+              <div>
+                <div class="day-kicker">DAY 05 ｜ 2026-12-27 12/27（日）</div>
+                <h2>小豆島公車② 土庄町井蓋＋妖怪美術館 → 琴平</h2>
+                <p class="day-sub">上午退房前往土庄港寄放行李，輕裝搭公車到土庄本町收小豆島第 2 面井蓋，接著步行參觀迷路之町「妖怪美術館（01–04 號館）」與土淵海峽；回港午餐後搭渡輪回高松、轉 JR 前往琴平連住 5 晚。</p>
+              </div>
+              <div class="day-badges">
+                <div class="stat-pill">當日井蓋 <strong>1</strong> 面（累計 7/18）</div>
+                <div class="stat-pill">住宿：コトリ コワーキング＆ホステル琴平</div>
+              </div>
+            </header>
+            <div class="day-top-grid"><div class="box transit-box">
               <div class="box-title">當日時間軸與交通概覽</div>
               <ul class="compact-list">
                 <li>08:30–09:05｜飯店退房 → 搭飯店預約免費接駁巴士《ホテル発 1 便》（08:30 發 → 09:05 到；備案坂手線 08:43）至土庄港寄放行李</li><li>09:30–12:15｜土庄港搭坂手線（約 5–8 分）→ 土庄本町收井蓋 → 步行參觀妖怪美術館（01–04 號館，約 60–90 分）與迷路之町・土淵海峽</li><li>12:15–13:30｜搭坂手線回土庄港（約 8 分）→ 領行李並於港邊用午餐（若想更從容可改搭 14:45 船班）</li><li>13:55–14:55（或 14:45–15:45）｜土庄港 → 高松港（四國渡輪一般渡輪 60 分・星宇贈券；備案 15:45→16:45）</li><li>15:13–16:12｜JR 高松 → 多度津轉車 → JR 琴平（16:25 有直達車）→ 步行 6 分入住</li>
               </ul>
-            </div>
-          <div class="box">
+            </div><div class="box">
             <div class="box-title">離線交通時刻表（首選班次與備案）</div>
             <table class="data-table timetable">
               <thead>
@@ -1300,31 +1333,31 @@
               </tr></tbody>
             </table>
             <p class="schedule-note">※ 第一組在高松有 18 分鐘轉乘。若船班延誤，改搭 16:25 的直達列車。</p>
-          </div>
-          <div class="box">
+          </div></div>
+            <div class="box">
           <div class="box-title">主要停靠點與景點</div>
-          <ul class="stop-list">
+          <ul class="stop-list stop-list-2col">
             <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-hotel">住宿</span><strong>ベイリゾートホテル小豆島（退房出發）</strong></div>
-              <div class="stop-meta">小豆島古江・坂手港周邊 ｜ 住所：香川県小豆郡小豆島町古江乙16-3 ｜ 座標：34.46171, 134.31603</div>
+              <div class="stop-head"><span class="tag tag-hotel">宿</span><strong>ベイリゾートホテル小豆島（退房出發）</strong></div>
+              <div class="stop-meta">小豆島古江・坂手港周邊｜香川県小豆郡小豆島町古江乙16-3</div>
               <div class="stop-desc">早上退房，搭預約好的飯店免費送客接駁巴士《ホテル発 1 便》（08:30 發 → 09:05 抵土庄港）；若改搭路線巴士，門口「ベイリゾートホテル前」08:43 坂手線亦直達土庄港。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-port">交通</span><strong>土庄港（小豆島）（寄放行李）</strong></div>
-              <div class="stop-meta">小豆島渡輪進出港・橄欖巴士樞紐 ｜ 住所：香川県小豆郡土庄町甲6194-10 ｜ 座標：34.48920, 134.17190</div>
+              <div class="stop-head"><span class="tag tag-port">交</span><strong>土庄港（小豆島）（寄放行李）</strong></div>
+              <div class="stop-meta">小豆島渡輪進出港・橄欖巴士樞紐｜香川県小豆郡土庄町甲6194-10</div>
               <div class="stop-desc">先於土庄港碼頭置物櫃寄放行李（若大行李已提前宅急便寄琴平則更輕便），再搭坂手線約 8 分鐘前往土庄本町。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-lid">人孔蓋</span><strong>【呆呆獸人孔蓋】土庄町</strong></div>
-              <div class="stop-meta">迷路之町 ｜ 座標：34.482694,134.187512</div>
+              <div class="stop-head"><span class="tag tag-lid">井蓋</span><strong>【呆呆獸井蓋】土庄町</strong></div>
+              <div class="stop-meta">迷路之町｜34.482694,134.187512</div>
               <div class="stop-desc">坂手線直達「土庄本町」站，下車步行即達迷路之町收小豆島第 2 面井蓋（累計 7/18）。</div>
             </div>
           </li>
@@ -1332,50 +1365,50 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><strong>妖怪美術館（迷路のまち）</strong></div>
-              <div class="stop-meta">土庄本町・09:00–18:00（最終受付 17:30，週三休） ｜ 住所：香川県小豆郡土庄町甲398 ｜ 座標：34.48456, 134.18653</div>
-              <div class="stop-desc">就在土庄本町迷路之町內（距井蓋步行約 2 分鐘），由古民家改建的 01–04 號館組成，搭配手機語音導覽步行參觀約 60–90 分，冬季室內展館避風又好逛。09:00–18:00（週三公休，12/27 週日正常營業），建議先買 WEB 預售票省 ¥400（大人 ¥2,500／現場 ¥2,900）。</div>
+              <div class="stop-meta">土庄本町・09:00–18:00（最終受付 17:30，週三休）｜香川県小豆郡土庄町甲398</div>
+              <div class="stop-desc">就在土庄本町迷路之町內（距井蓋步行約 2 分鐘），由古民家改建的 01–04 號館組成，搭配手機語音導覽步行參觀約 60–90 分，冬季室內展館避風又好逛。09:00–18:00（週三公休，12/27 週日正常營業），建議先買 W…</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><strong>迷路之町・土淵海峽與土庄午餐</strong></div>
-              <div class="stop-meta">土庄本町・永代橋 ｜ 住所：香川県小豆郡土庄町甲 ｜ 座標：34.48585, 134.18695</div>
+              <div class="stop-meta">土庄本町・永代橋｜香川県小豆郡土庄町甲</div>
               <div class="stop-desc">逛完妖怪美術館後順遊世界最窄的土淵海峽，接著搭公車回土庄港（約 8 分），於土庄本町或土庄港周邊用午餐。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-port">交通</span><strong>土庄港（小豆島）（13:55 或 14:45 往高松）</strong></div>
-              <div class="stop-meta">小豆島渡輪進出港・橄欖巴士樞紐 ｜ 住所：香川県小豆郡土庄町甲6194-10 ｜ 座標：34.48920, 134.17190</div>
+              <div class="stop-head"><span class="tag tag-port">交</span><strong>土庄港（小豆島）（13:55 或 14:45 往高松）</strong></div>
+              <div class="stop-meta">小豆島渡輪進出港・橄欖巴士樞紐｜香川県小豆郡土庄町甲6194-10</div>
               <div class="stop-desc">領取行李後搭 13:55（14:55 到高松）或 14:45（15:45 到高松）一般渡輪回高松港（大人單程原價 ¥700；本行程使用星宇贈券回程；備案 15:45→16:45）。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-port">交通</span><strong>高松港（轉乘 JR 往琴平）</strong></div>
-              <div class="stop-meta">直島・小豆島渡輪乘船處（JR 高松站步行約 5 分） ｜ 住所：香川県高松市サンポート1-1 ｜ 座標：34.35360, 134.04870</div>
+              <div class="stop-head"><span class="tag tag-port">交</span><strong>高松港（轉乘 JR 往琴平）</strong></div>
+              <div class="stop-meta">直島・小豆島渡輪乘船處（JR 高松站步行約 5 分）｜香川県高松市サンポート1-1</div>
               <div class="stop-desc">抵達高松港後步行約 5 分鐘至 JR 高松站，15:13 搭快速 Sunport 往觀音寺，在多度津轉 JR 土讚線至琴平；16:25 與 17:25 有直達車。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-hotel">住宿</span><strong>コトリ コワーキング＆ホステル琴平（入住）</strong></div>
-              <div class="stop-meta">金刀比羅宮表參道旁・JR 琴平站步行約 6 分 ｜ 住所：香川県仲多度郡琴平町720-15 ｜ 座標：34.18754, 133.81925</div>
+              <div class="stop-head"><span class="tag tag-hotel">宿</span><strong>コトリ コワーキング＆ホステル琴平（入住）</strong></div>
+              <div class="stop-meta">金刀比羅宮表參道旁・JR 琴平站步行約 6 分｜香川県仲多度郡琴平町720-15</div>
               <div class="stop-desc">抵達 JR 琴平站後步行約 6 分鐘入住，12/27–1/1 連住 5 晚。</div>
             </div>
           </li>
           </ul>
           <div class="sub-title">順路備選景點（視天氣與時間彈性增減）</div>
-                 <ul class="stop-list opt-list">
+                 <ul class="stop-list stop-list-2col opt-list">
                    <li class="stop-row is-opt">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>西光寺（小豆島第 58 番）</strong></div>
-              <div class="stop-meta">土庄本町・迷路之町（妖怪美術館步行 1–2 分） ｜ 住所：香川県小豆郡土庄町甲200 ｜ 座標：34.48306, 134.18728</div>
+              <div class="stop-meta">土庄本町・迷路之町（妖怪美術館步行 1–2 分）｜香川県小豆郡土庄町甲200</div>
               <div class="stop-desc">小豆島八十八所第 58 番靈場，朱紅三重塔為迷路之町地標，就在妖怪美術館與土庄町井蓋旁。本堂納經所提供手寫御朱印與精緻剪紙御朱印。</div>
             </div>
           </li>
@@ -1383,36 +1416,37 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>エンジェルロード（天使之路）</strong></div>
-              <div class="stop-meta">小豆島土庄町 ｜ 住所：香川県小豆郡土庄町甲24-92 ｜ 座標：34.47899, 134.18875</div>
+              <div class="stop-meta">小豆島土庄町｜香川県小豆郡土庄町甲24-92</div>
               <div class="stop-desc">一天兩次乾潮時浮現的沙道，離土庄港很近，出發前請查官方潮汐表。</div>
             </div>
           </li>
                  </ul>
         </div>
-          <div class="tips-row">
+            <div class="tips-row">
                 <div class="tip-box"><strong>小提醒：</strong>飯店免費送客《ホテル発 1 便》（08:30 發 → 09:05 抵土庄港）需於前日 18:00 前預約；若時間不合，門口「ベイリゾートホテル前」08:43 坂手線亦直達土庄港。若要提早到琴平或提前看滿濃公園燈海，搭 13:55 船班最充裕，入住後可從 JR 琴平站搭 17:35 或 18:10 接駁（回程 20:00 班次 20:27 抵 JR 琴平站）。</div>
                 
               </div>
+          </div>
         </section>
 <section class="page day-page">
-          <header class="day-header">
-            <div>
-              <div class="day-kicker">DAY 06 ｜ 2026-12-28 12/28（一）</div>
-              <h2>粟島＋觀音寺＋滿濃公園燈海</h2>
-              <p class="day-sub">上午搭早班船到粟島。若回程順利就先收觀音寺井蓋，傍晚從琴平搭計程車到かりんの丘公園，再前往國營讚岐滿濃公園看燈海。</p>
-            </div>
-            <div class="day-badges">
-              <div class="stat-pill">當日井蓋 <strong>3</strong> 面（累計 10/18）</div>
-              <div class="stat-pill">住宿：コトリ コワーキング＆ホステル琴平</div>
-            </div>
-          </header>
-          <div class="box transit-box">
+          <div class="page-inner">
+            <header class="day-header">
+              <div>
+                <div class="day-kicker">DAY 06 ｜ 2026-12-28 12/28（一）</div>
+                <h2>粟島＋觀音寺＋滿濃公園燈海</h2>
+                <p class="day-sub">上午搭早班船到粟島。若回程順利就先收觀音寺井蓋，傍晚從琴平搭計程車到かりんの丘公園，再前往國營讚岐滿濃公園看燈海。</p>
+              </div>
+              <div class="day-badges">
+                <div class="stat-pill">當日井蓋 <strong>3</strong> 面（累計 10/18）</div>
+                <div class="stat-pill">住宿：コトリ コワーキング＆ホステル琴平</div>
+              </div>
+            </header>
+            <div class="day-top-grid"><div class="box transit-box">
               <div class="box-title">當日時間軸與交通概覽</div>
               <ul class="compact-list">
                 <li>早上｜JR 琴平經多度津到 JR 詫間，挑能接上 07:59 巴士的班次</li><li>07:59–08:16｜詫間線：JR 詫間站 → 須田站，步行至須田港</li><li>09:10–09:25／11:15–11:30｜須田港 → 粟島／粟島 → 須田港</li><li>11:40–11:59｜詫間線：須田站 → JR 詫間站，再搭 JR 去觀音寺</li><li>下午｜觀音寺收井蓋後搭 JR 回琴平，預留與計程車會合的時間</li><li>約 16:00｜從 JR 琴平站搭預約計程車，經かりんの丘公園收井蓋，再到國營讚岐滿濃公園</li><li>傍晚｜逛滿濃公園冬季燈海</li><li>18:55–19:22｜滿濃公園 → JR 琴平站（較晚班次 19:40 → 20:07）</li>
               </ul>
-            </div>
-          <div class="box">
+            </div><div class="box">
             <div class="box-title">離線交通時刻表（首選班次與備案）</div>
             <table class="data-table timetable">
               <thead>
@@ -1469,31 +1503,31 @@
               </tr></tbody>
             </table>
             <p class="schedule-note">※ 搭 07:25 的船須提早從琴平預約計程車。08:49 巴士到站後步行約 5 分鐘，請接 10:50 的船。若 14:45 才回到須田，轉 15:00 或 16:15 巴士並將觀音寺移到隔天。要先收滿濃町井蓋，從琴平搭預約計程車經 かりんの丘公園。</p>
-          </div>
-          <div class="box">
+          </div></div>
+            <div class="box">
           <div class="box-title">主要停靠點與景點</div>
-          <ul class="stop-list">
+          <ul class="stop-list stop-list-2col">
             <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-hotel">住宿</span><strong>コトリ コワーキング＆ホステル琴平（出發）</strong></div>
-              <div class="stop-meta">金刀比羅宮表參道旁・JR 琴平站步行約 6 分 ｜ 住所：香川県仲多度郡琴平町720-15 ｜ 座標：34.18754, 133.81925</div>
+              <div class="stop-head"><span class="tag tag-hotel">宿</span><strong>コトリ コワーキング＆ホステル琴平（出發）</strong></div>
+              <div class="stop-meta">金刀比羅宮表參道旁・JR 琴平站步行約 6 分｜香川県仲多度郡琴平町720-15</div>
               <div class="stop-desc">從コトリ コワーキング＆ホステル琴平出發前往搭車。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-port">交通</span><strong>JR 琴平 → JR 詫間 → 須田港</strong></div>
-              <div class="stop-meta">粟島汽船乘船處（往返粟島約 15 分） ｜ 住所：香川県三豊市詫間町須田 ｜ 座標：34.23400, 133.65200</div>
+              <div class="stop-head"><span class="tag tag-port">交</span><strong>JR 琴平 → JR 詫間 → 須田港</strong></div>
+              <div class="stop-meta">粟島汽船乘船處（往返粟島約 15 分）｜香川県三豊市詫間町須田</div>
               <div class="stop-desc">優先選能接 07:59 詫間站巴士的 JR 班次。若接不上，可預約從詫間站搭計程車到須田港，並預留購票與登船時間。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-lid">人孔蓋</span><strong>【呆呆獸人孔蓋】三豐市・粟島</strong></div>
-              <div class="stop-meta">粟島海洋記念館入口 ｜ 座標：34.2687992,133.6322219</div>
+              <div class="stop-head"><span class="tag tag-lid">井蓋</span><strong>【呆呆獸井蓋】三豐市・粟島</strong></div>
+              <div class="stop-meta">粟島海洋記念館入口｜34.2687992,133.6322219</div>
               <div class="stop-desc">從粟島港步行約 5 分鐘到粟島海洋記念館。收井蓋後看舊海員學校的木造校舍外觀，再回港搭船。</div>
             </div>
           </li>
@@ -1508,16 +1542,16 @@
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-lid">人孔蓋</span><strong>【呆呆獸人孔蓋】觀音寺市</strong></div>
-              <div class="stop-meta">大正橋Plaza／JR站旁 ｜ 座標：34.125275,133.655211</div>
+              <div class="stop-head"><span class="tag tag-lid">井蓋</span><strong>【呆呆獸井蓋】觀音寺市</strong></div>
+              <div class="stop-meta">大正橋Plaza／JR站旁｜34.125275,133.655211</div>
               <div class="stop-desc">大正橋Plaza前，JR 觀音寺站步行約 1 分鐘。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-lid">人孔蓋</span><strong>【呆呆獸人孔蓋】滿濃町</strong></div>
-              <div class="stop-meta">かりんの丘公園 ｜ 座標：34.173339,133.871387</div>
+              <div class="stop-head"><span class="tag tag-lid">井蓋</span><strong>【呆呆獸井蓋】滿濃町</strong></div>
+              <div class="stop-meta">かりんの丘公園｜34.173339,133.871387</div>
               <div class="stop-desc">12/29～1/3 休園，提前到 12/28 收井蓋。先確認入口，再請計程車等候拍照，接著載往國營讚岐滿濃公園。</div>
             </div>
           </li>
@@ -1525,26 +1559,26 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><strong>国営讃岐まんのう公園｜冬季燈海</strong></div>
-              <div class="stop-meta">滿濃町 ｜ 住所：香川県仲多度郡まんのう町吉野4243-12 ｜ 座標：34.16688, 133.87983</div>
+              <div class="stop-meta">滿濃町｜香川県仲多度郡まんのう町吉野4243-12</div>
               <div class="stop-desc">約 16:30 點燈。成人接駁單程 ¥500，門票 ¥450，計程車另計。接駁抵達時間可能因塞車延後。12/29–1/1 休園。中央案內所有呆呆獸集章圓形章，晚間能否蓋章請在入園時詢問。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-hotel">住宿</span><strong>コトリ コワーキング＆ホステル琴平（續住）</strong></div>
-              <div class="stop-meta">金刀比羅宮表參道旁・JR 琴平站步行約 6 分 ｜ 住所：香川県仲多度郡琴平町720-15 ｜ 座標：34.18754, 133.81925</div>
+              <div class="stop-head"><span class="tag tag-hotel">宿</span><strong>コトリ コワーキング＆ホステル琴平（續住）</strong></div>
+              <div class="stop-meta">金刀比羅宮表參道旁・JR 琴平站步行約 6 分｜香川県仲多度郡琴平町720-15</div>
               <div class="stop-desc">看完燈海搭接駁回 JR 琴平站，再步行回住宿。</div>
             </div>
           </li>
           </ul>
           <div class="sub-title">順路備選景點（視天氣與時間彈性增減）</div>
-                 <ul class="stop-list opt-list">
+                 <ul class="stop-list stop-list-2col opt-list">
                    <li class="stop-row is-opt">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>琴彈公園／錢形砂繪</strong></div>
-              <div class="stop-meta">象ヶ鼻錢形展望台 ｜ 住所：香川県観音寺市有明町 ｜ 座標：34.13384, 133.64561</div>
+              <div class="stop-meta">象ヶ鼻錢形展望台｜香川県観音寺市有明町</div>
               <div class="stop-desc">回程銜接充裕時從觀音寺站搭計程車上展望台；結束後搭 JR 經多度津回琴平。</div>
             </div>
           </li>
@@ -1552,7 +1586,7 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>神惠院・觀音寺（四國第 68・69 番）</strong></div>
-              <div class="stop-meta">琴彈公園旁（JR 觀音寺站車程約 5 分） ｜ 住所：香川県観音寺市八幡町1-2-7 ｜ 座標：34.13450, 133.64753</div>
+              <div class="stop-meta">琴彈公園旁（JR 觀音寺站車程約 5 分）｜香川県観音寺市八幡町1-2-7</div>
               <div class="stop-desc">四國八十八所罕見的「一寺二靈場」，同境內納經所可一次領取第 68 番神惠院與第 69 番觀音寺兩座御朱印，就位在錢形砂繪琴彈公園旁。</div>
             </div>
           </li>
@@ -1560,7 +1594,7 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>父母濱（父母ヶ浜）</strong></div>
-              <div class="stop-meta">香川・三豐市 ｜ 住所：香川県三豊市仁尾町仁尾乙273-1 ｜ 座標：34.19092, 133.64886</div>
+              <div class="stop-meta">香川・三豐市｜香川県三豊市仁尾町仁尾乙273-1</div>
               <div class="stop-desc">想拍海面倒影，可先查退潮和日落時間。</div>
             </div>
           </li>
@@ -1568,7 +1602,7 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>高屋神社本宮（天空鳥居）</strong></div>
-              <div class="stop-meta">香川・觀音寺市 ｜ 住所：香川県観音寺市高屋町 ｜ 座標：34.16073, 133.65487</div>
+              <div class="stop-meta">香川・觀音寺市｜香川県観音寺市高屋町</div>
               <div class="stop-desc">稻積山山頂的本宮，出發前可查官方交通與步道公告。</div>
             </div>
           </li>
@@ -1576,36 +1610,37 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>雲辺寺ロープウェイ（雲辺寺山頂公園）</strong></div>
-              <div class="stop-meta">觀音寺市 ｜ 住所：香川県観音寺市大野原町丸井1974-57 ｜ 座標：34.05628, 133.70850</div>
+              <div class="stop-meta">觀音寺市｜香川県観音寺市大野原町丸井1974-57</div>
               <div class="stop-desc">搭纜車登頂看天空鞦韆與山頂公園，全年無休，山麓站設 2026 呆呆獸集章圓形章點（往返纜車大人 ¥2,200）。</div>
             </div>
           </li>
                  </ul>
         </div>
-          <div class="tips-row">
+            <div class="tips-row">
                 <div class="tip-box"><strong>小提醒：</strong>若錯過 09:10 早船，可改搭 10:50 去、14:30 回，並把觀音寺井蓋移到 12/29。若白天延誤，優先保留滿濃町井蓋與燈海。</div>
                 <div class="tip-box tip-field"><strong>現場備忘：</strong>PTT實旅提醒：高屋神社天空鳥居接駁有人數限制，熱門日可能提早售罄，且道路施工或季節會停駛；本方案不把它當成必達點。父母濱則需潮汐與預約回程交通，另列為替代行程。</div>
               </div>
+          </div>
         </section>
 <section class="page day-page">
-          <header class="day-header">
-            <div>
-              <div class="day-kicker">DAY 07 ｜ 2026-12-29 12/29（二）</div>
-              <h2>善通寺＋多度津＋丸龜</h2>
-              <p class="day-sub">從 JR 琴平搭 JR 一站到善通寺逛大寺與名店，下午順路收多度津與丸龜，最後回琴平。</p>
-            </div>
-            <div class="day-badges">
-              <div class="stat-pill">當日井蓋 <strong>3</strong> 面（累計 13/18）</div>
-              <div class="stat-pill">住宿：コトリ コワーキング＆ホステル琴平</div>
-            </div>
-          </header>
-          <div class="box transit-box">
+          <div class="page-inner">
+            <header class="day-header">
+              <div>
+                <div class="day-kicker">DAY 07 ｜ 2026-12-29 12/29（二）</div>
+                <h2>善通寺＋多度津＋丸龜</h2>
+                <p class="day-sub">從 JR 琴平搭 JR 一站到善通寺逛大寺與名店，下午順路收多度津與丸龜，最後回琴平。</p>
+              </div>
+              <div class="day-badges">
+                <div class="stat-pill">當日井蓋 <strong>3</strong> 面（累計 13/18）</div>
+                <div class="stat-pill">住宿：コトリ コワーキング＆ホステル琴平</div>
+              </div>
+            </header>
+            <div class="day-top-grid"><div class="box transit-box">
               <div class="box-title">當日時間軸與交通概覽</div>
               <ul class="compact-list">
                 <li>09:00–09:06｜JR 琴平 → JR 善通寺（JR 土讚線 6 分）→ 步行 18 分至南大門＆總本山善通寺</li><li>11:00–12:30｜步行 20 分（或計程車 5 分）往返長田 in 香の香（備選・週二有開）</li><li>12:45–13:15｜JR 善通寺 → JR 多度津（7 分）→ JR 丸龜（5 分；丸龜城步行 12–15 分）</li><li>15:30–16:00｜JR 丸龜 → JR 琴平（JR 予讚／土讚線約 25–30 分）</li>
               </ul>
-            </div>
-          <div class="box">
+            </div><div class="box">
             <div class="box-title">離線交通時刻表（首選班次與備案）</div>
             <table class="data-table timetable">
               <thead>
@@ -1637,15 +1672,15 @@
               </tr></tbody>
             </table>
             <p class="schedule-note">※ 若 14:27 才到多度津，請選更晚的丸龜方向列車。</p>
-          </div>
-          <div class="box">
+          </div></div>
+            <div class="box">
           <div class="box-title">主要停靠點與景點</div>
-          <ul class="stop-list">
+          <ul class="stop-list stop-list-2col">
             <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-hotel">住宿</span><strong>コトリ コワーキング＆ホステル琴平（出發）</strong></div>
-              <div class="stop-meta">金刀比羅宮表參道旁・JR 琴平站步行約 6 分 ｜ 住所：香川県仲多度郡琴平町720-15 ｜ 座標：34.18754, 133.81925</div>
+              <div class="stop-head"><span class="tag tag-hotel">宿</span><strong>コトリ コワーキング＆ホステル琴平（出發）</strong></div>
+              <div class="stop-meta">金刀比羅宮表參道旁・JR 琴平站步行約 6 分｜香川県仲多度郡琴平町720-15</div>
               <div class="stop-desc">從コトリ コワーキング＆ホステル琴平出發前往搭車。</div>
             </div>
           </li>
@@ -1660,8 +1695,8 @@
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-lid">人孔蓋</span><strong>【呆呆獸人孔蓋】善通寺市</strong></div>
-              <div class="stop-meta">南大門前にぎわい広場 ｜ 座標：34.22531,133.7773</div>
+              <div class="stop-head"><span class="tag tag-lid">井蓋</span><strong>【呆呆獸井蓋】善通寺市</strong></div>
+              <div class="stop-meta">南大門前にぎわい広場｜34.22531,133.7773</div>
               <div class="stop-desc">在南大門前にぎわい広場收井蓋。</div>
             </div>
           </li>
@@ -1669,37 +1704,37 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><strong>總本山善通寺</strong></div>
-              <div class="stop-meta">善通寺境內 ｜ 住所：香川県善通寺市善通寺町3-3-1 ｜ 座標：34.22633, 133.77618</div>
+              <div class="stop-meta">善通寺境內｜香川県善通寺市善通寺町3-3-1</div>
               <div class="stop-desc">從井蓋旁的南大門進寺，沿金堂與五重塔散步，離開後步行或搭短程計程車前往麵店或回 JR 站。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-lid">人孔蓋</span><strong>【呆呆獸人孔蓋】多度津町</strong></div>
-              <div class="stop-meta">JR多度津站旁 ｜ 座標：34.272282,133.757247</div>
+              <div class="stop-head"><span class="tag tag-lid">井蓋</span><strong>【呆呆獸井蓋】多度津町</strong></div>
+              <div class="stop-meta">JR多度津站旁｜34.272282,133.757247</div>
               <div class="stop-desc">在 JR 多度津站旁收井蓋，轉車空檔可看車站北側展示的蒸汽機車。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-lid">人孔蓋</span><strong>【呆呆獸人孔蓋】丸龜市</strong></div>
-              <div class="stop-meta">JR丸龜站巴士總站旁 ｜ 座標：34.292014,133.793951</div>
+              <div class="stop-head"><span class="tag tag-lid">井蓋</span><strong>【呆呆獸井蓋】丸龜市</strong></div>
+              <div class="stop-meta">JR丸龜站巴士總站旁｜34.292014,133.793951</div>
               <div class="stop-desc">JR 丸龜站巴士總站旁。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-hotel">住宿</span><strong>コトリ コワーキング＆ホステル琴平（續住）</strong></div>
-              <div class="stop-meta">金刀比羅宮表參道旁・JR 琴平站步行約 6 分 ｜ 住所：香川県仲多度郡琴平町720-15 ｜ 座標：34.18754, 133.81925</div>
+              <div class="stop-head"><span class="tag tag-hotel">宿</span><strong>コトリ コワーキング＆ホステル琴平（續住）</strong></div>
+              <div class="stop-meta">金刀比羅宮表參道旁・JR 琴平站步行約 6 分｜香川県仲多度郡琴平町720-15</div>
               <div class="stop-desc">搭 JR 返回コトリ コワーキング＆ホステル琴平休息。</div>
             </div>
           </li>
           </ul>
           <div class="sub-title">順路備選景點（視天氣與時間彈性增減）</div>
-                 <ul class="stop-list opt-list">
+                 <ul class="stop-list stop-list-2col opt-list">
                    <li class="stop-row is-opt">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
@@ -1712,7 +1747,7 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>丸龜城</strong></div>
-              <div class="stop-meta">丸龜城天守周邊 ｜ 住所：香川県丸亀市一番丁 ｜ 座標：34.28599, 133.80038</div>
+              <div class="stop-meta">丸龜城天守周邊｜香川県丸亀市一番丁</div>
               <div class="stop-desc">由丸龜站步行看石垣與天守。2026 年 12 月起本丸有鋪面工程，登城當天先確認通行公告；結束後搭 JR 回琴平。</div>
             </div>
           </li>
@@ -1720,7 +1755,7 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>丸亀プラザホテル（ヤドンのお宿）</strong></div>
-              <div class="stop-meta">丸龜市 ｜ 住所：香川県丸亀市塩飽町50-3 ｜ 座標：34.28933, 133.79487</div>
+              <div class="stop-meta">丸龜市｜香川県丸亀市塩飽町50-3</div>
               <div class="stop-desc">離丸龜城步行約 10 分鐘，設有「ヤドンのお宿」呆呆獸主題房，大廳供住客蓋 2026 集章方形章。</div>
             </div>
           </li>
@@ -1728,36 +1763,37 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>飯野山（讚岐富士）</strong></div>
-              <div class="stop-meta">香川・丸龜市／坂出市 ｜ 住所：香川県丸亀市・坂出市 ｜ 座標：34.27430, 133.84581</div>
+              <div class="stop-meta">香川・丸龜市／坂出市｜香川県丸亀市・坂出市</div>
               <div class="stop-desc">標記在山頂。圓錐形山體有「讚岐富士」之稱，登山入口可查官方地圖。</div>
             </div>
           </li>
                  </ul>
         </div>
-          <div class="tips-row">
+            <div class="tips-row">
                 <div class="tip-box"><strong>小提醒：</strong>善通寺、多度津、丸龜都在同一條鐵道軸線上。若 12/28 未收觀音寺井蓋，可在多度津接 JR 往返觀音寺，並縮短丸龜停留時間。</div>
                 
               </div>
+          </div>
         </section>
 <section class="page day-page">
-          <header class="day-header">
-            <div>
-              <div class="day-kicker">DAY 08 ｜ 2026-12-30 12/30（三）</div>
-              <h2>綾川＋金刀比羅宮（日間）</h2>
-              <p class="day-sub">搭琴電到綾川與瀧宮收兩面井蓋，再回琴平收井蓋，趁白天逛金刀比羅宮表參道與御本宮。</p>
-            </div>
-            <div class="day-badges">
-              <div class="stat-pill">當日井蓋 <strong>3</strong> 面（累計 16/18）</div>
-              <div class="stat-pill">住宿：コトリ コワーキング＆ホステル琴平</div>
-            </div>
-          </header>
-          <div class="box transit-box">
+          <div class="page-inner">
+            <header class="day-header">
+              <div>
+                <div class="day-kicker">DAY 08 ｜ 2026-12-30 12/30（三）</div>
+                <h2>綾川＋金刀比羅宮（日間）</h2>
+                <p class="day-sub">搭琴電到綾川與瀧宮收兩面井蓋，再回琴平收井蓋，趁白天逛金刀比羅宮表參道與御本宮。</p>
+              </div>
+              <div class="day-badges">
+                <div class="stat-pill">當日井蓋 <strong>3</strong> 面（累計 16/18）</div>
+                <div class="stat-pill">住宿：コトリ コワーキング＆ホステル琴平</div>
+              </div>
+            </header>
+            <div class="day-top-grid"><div class="box transit-box">
               <div class="box-title">當日時間軸與交通概覽</div>
               <ul class="compact-list">
                 <li>10:30–11:05｜步行 3 分至琴電琴平站 → 琴電琴平線至綾川站（約 25 分）→ 步行 5 分至呆呆獸公園</li><li>12:30–14:15｜步行 1.5 km（或琴電 1 站）至道の駅滝宮 → 琴電瀧宮站回琴電琴平站（約 22 分）</li><li>14:30–17:00｜全程步行收琴平井蓋（飯店旁 60 m）＋白天走金刀比羅宮表參道與御本宮</li>
               </ul>
-            </div>
-          <div class="box">
+            </div><div class="box">
             <div class="box-title">離線交通時刻表（首選班次與備案）</div>
             <table class="data-table timetable">
               <thead>
@@ -1779,39 +1815,39 @@
               </tr></tbody>
             </table>
             
-          </div>
-          <div class="box">
+          </div></div>
+            <div class="box">
           <div class="box-title">主要停靠點與景點</div>
-          <ul class="stop-list">
+          <ul class="stop-list stop-list-2col">
             <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-hotel">住宿</span><strong>コトリ コワーキング＆ホステル琴平（出發）</strong></div>
-              <div class="stop-meta">金刀比羅宮表參道旁・JR 琴平站步行約 6 分 ｜ 住所：香川県仲多度郡琴平町720-15 ｜ 座標：34.18754, 133.81925</div>
+              <div class="stop-head"><span class="tag tag-hotel">宿</span><strong>コトリ コワーキング＆ホステル琴平（出發）</strong></div>
+              <div class="stop-meta">金刀比羅宮表參道旁・JR 琴平站步行約 6 分｜香川県仲多度郡琴平町720-15</div>
               <div class="stop-desc">上午從住宿步行到琴電琴平站，搭琴平線前往綾川。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-lid">人孔蓋</span><strong>【呆呆獸人孔蓋】綾川町・呆呆獸公園</strong></div>
-              <div class="stop-meta">ヤドン公園 ｜ 座標：34.247395,133.9327735</div>
+              <div class="stop-head"><span class="tag tag-lid">井蓋</span><strong>【呆呆獸井蓋】綾川町・呆呆獸公園</strong></div>
+              <div class="stop-meta">ヤドン公園｜34.247395,133.9327735</div>
               <div class="stop-desc">從琴電琴平站搭琴電琴平線約 25 分鐘到綾川站，在呆呆獸公園看造型遊具、收井蓋，再步行約 1.5 公里到瀧宮道之驛。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-lid">人孔蓋</span><strong>【呆呆獸人孔蓋】綾川町・道之驛</strong></div>
-              <div class="stop-meta">道の駅滝宮 ｜ 座標：34.250399,133.917073</div>
+              <div class="stop-head"><span class="tag tag-lid">井蓋</span><strong>【呆呆獸井蓋】綾川町・道之驛</strong></div>
+              <div class="stop-meta">道の駅滝宮｜34.250399,133.917073</div>
               <div class="stop-desc">在道の駅滝宮收第二面井蓋，再從瀧宮站搭琴電琴平線回琴平。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-lid">人孔蓋</span><strong>【呆呆獸人孔蓋】琴平町</strong></div>
-              <div class="stop-meta">金刀比羅宮參道旁 ｜ 座標：34.187735,133.819896</div>
+              <div class="stop-head"><span class="tag tag-lid">井蓋</span><strong>【呆呆獸井蓋】琴平町</strong></div>
+              <div class="stop-meta">金刀比羅宮參道旁｜34.187735,133.819896</div>
               <div class="stop-desc">回到琴平在金刀比羅宮參道旁先收井蓋。</div>
             </div>
           </li>
@@ -1819,26 +1855,26 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><strong>金刀比羅宮（日間先行參拜）</strong></div>
-              <div class="stop-meta">御本宮 ｜ 住所：香川県仲多度郡琴平町892-1 ｜ 座標：34.18402, 133.80951</div>
+              <div class="stop-meta">御本宮｜香川県仲多度郡琴平町892-1</div>
               <div class="stop-desc">趁白天先逛表參道老街、看白日山景與寶物館，或先試走 785 階到御本宮；12/31 晚上跨年時就能輕裝專心體驗除夜祭與初詣氣氛。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-hotel">住宿</span><strong>コトリ コワーキング＆ホステル琴平（續住）</strong></div>
-              <div class="stop-meta">金刀比羅宮表參道旁・JR 琴平站步行約 6 分 ｜ 住所：香川県仲多度郡琴平町720-15 ｜ 座標：34.18754, 133.81925</div>
+              <div class="stop-head"><span class="tag tag-hotel">宿</span><strong>コトリ コワーキング＆ホステル琴平（續住）</strong></div>
+              <div class="stop-meta">金刀比羅宮表參道旁・JR 琴平站步行約 6 分｜香川県仲多度郡琴平町720-15</div>
               <div class="stop-desc">步行返回コトリ コワーキング＆ホステル琴平休息。</div>
             </div>
           </li>
           </ul>
           <div class="sub-title">順路備選景點（視天氣與時間彈性增減）</div>
-                 <ul class="stop-list opt-list">
+                 <ul class="stop-list stop-list-2col opt-list">
                    <li class="stop-row is-opt">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>瀧宮天滿宮</strong></div>
-              <div class="stop-meta">琴電瀧宮站步行約 5 分（道の駅滝宮旁） ｜ 住所：香川県綾歌郡綾川町滝宮1314 ｜ 座標：34.24964, 133.91911</div>
+              <div class="stop-meta">琴電瀧宮站步行約 5 分（道の駅滝宮旁）｜香川県綾歌郡綾川町滝宮1314</div>
               <div class="stop-desc">菅原道真曾任讚岐國司時的官舍遺跡，距琴電瀧宮站與道の駅滝宮（綾川②井蓋）步行約 5 分，可順遊參拜並領取書置御朱印。</div>
             </div>
           </li>
@@ -1846,36 +1882,37 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>ことひら温泉 琴参閣（ヤドンのお宿）</strong></div>
-              <div class="stop-meta">琴平町 ｜ 住所：香川県仲多度郡琴平町685-11 ｜ 座標：34.18961, 133.81749</div>
+              <div class="stop-meta">琴平町｜香川県仲多度郡琴平町685-11</div>
               <div class="stop-desc">離金刀比羅宮參道步行約 5 分鐘的溫泉旅館，設有和洋室「ヤドンのお宿」主題房，大廳供住客蓋 2026 集章方形章。</div>
             </div>
           </li>
                  </ul>
         </div>
-          <div class="tips-row">
+            <div class="tips-row">
                 <div class="tip-box"><strong>小提醒：</strong>白天先走過金刀比羅宮與表參道，除了能看清石階動線與白天開門的土產店、寶物館，12/31 跨年夜也更輕鬆。</div>
                 
               </div>
+          </div>
         </section>
 <section class="page day-page">
-          <header class="day-header">
-            <div>
-              <div class="day-kicker">DAY 09 ｜ 2026-12-31 12/31（四）</div>
-              <h2>四國水族館＋坂出＋金刀比羅宮跨年</h2>
-              <p class="day-sub">白天只排宇多津與坂出保留體力，下午回 JR 琴平住宿休息吃晚餐，跨年前輕裝步行上金刀比羅宮參拜。</p>
-            </div>
-            <div class="day-badges">
-              <div class="stat-pill">當日井蓋 <strong>2</strong> 面（累計 18/18）</div>
-              <div class="stat-pill">住宿：コトリ コワーキング＆ホステル琴平</div>
-            </div>
-          </header>
-          <div class="box transit-box">
+          <div class="page-inner">
+            <header class="day-header">
+              <div>
+                <div class="day-kicker">DAY 09 ｜ 2026-12-31 12/31（四）</div>
+                <h2>四國水族館＋坂出＋金刀比羅宮跨年</h2>
+                <p class="day-sub">白天只排宇多津與坂出保留體力，下午回 JR 琴平住宿休息吃晚餐，跨年前輕裝步行上金刀比羅宮參拜。</p>
+              </div>
+              <div class="day-badges">
+                <div class="stat-pill">當日井蓋 <strong>2</strong> 面（累計 18/18）</div>
+                <div class="stat-pill">住宿：コトリ コワーキング＆ホステル琴平</div>
+              </div>
+            </header>
+            <div class="day-top-grid"><div class="box transit-box">
               <div class="box-title">當日時間軸與交通概覽</div>
               <ul class="compact-list">
                 <li>08:06–09:03｜JR 琴平 → 多度津轉車 → JR 宇多津→ 北口步行 12 分收井蓋＋四國水族館（09:30–11:30）</li><li>12:30–13:00｜JR 宇多津 → JR 坂出（5 分）→ 南口收第 18 面井蓋</li><li>13:30–14:10｜JR 坂出 → JR 琴平（約 35–40 分）→ 回飯店補眠晚餐</li><li>22:30–跨年後｜從飯店步行直上金刀比羅宮跨年參拜 → 步行返飯店</li>
               </ul>
-            </div>
-          <div class="box">
+            </div><div class="box">
             <div class="box-title">離線交通時刻表（首選班次與備案）</div>
             <table class="data-table timetable">
               <thead>
@@ -1902,23 +1939,23 @@
               </tr></tbody>
             </table>
             <p class="schedule-note">※ JR 採休日班表。想趕上水族館 11:00 的海豚場，優先選 08:06 出發。</p>
-          </div>
-          <div class="box">
+          </div></div>
+            <div class="box">
           <div class="box-title">主要停靠點與景點</div>
-          <ul class="stop-list">
+          <ul class="stop-list stop-list-2col">
             <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-hotel">住宿</span><strong>コトリ コワーキング＆ホステル琴平（出發）</strong></div>
-              <div class="stop-meta">金刀比羅宮表參道旁・JR 琴平站步行約 6 分 ｜ 住所：香川県仲多度郡琴平町720-15 ｜ 座標：34.18754, 133.81925</div>
+              <div class="stop-head"><span class="tag tag-hotel">宿</span><strong>コトリ コワーキング＆ホステル琴平（出發）</strong></div>
+              <div class="stop-meta">金刀比羅宮表參道旁・JR 琴平站步行約 6 分｜香川県仲多度郡琴平町720-15</div>
               <div class="stop-desc">從コトリ コワーキング＆ホステル琴平出發，步行至 JR 琴平站搭 JR 前往宇多津。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-lid">人孔蓋</span><strong>【呆呆獸人孔蓋】宇多津町</strong></div>
-              <div class="stop-meta">宇多津臨海公園 ｜ 座標：34.3134259,133.8075257</div>
+              <div class="stop-head"><span class="tag tag-lid">井蓋</span><strong>【呆呆獸井蓋】宇多津町</strong></div>
+              <div class="stop-meta">宇多津臨海公園｜34.3134259,133.8075257</div>
               <div class="stop-desc">從 JR 琴平搭 JR 到 JR 宇多津站，由北口步行到臨海公園，先收井蓋再進水族館。海ホタル室內設施跨年休館。</div>
             </div>
           </li>
@@ -1926,23 +1963,23 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><strong>四國水族館</strong></div>
-              <div class="stop-meta">宇多津臨海公園・JR 宇多津站北口步行約 12 分鐘 ｜ 住所：香川県綾歌郡宇多津町浜一番丁4 ｜ 座標：34.31264, 133.80798</div>
+              <div class="stop-meta">宇多津臨海公園・JR 宇多津站北口步行約 12 分鐘｜香川県綾歌郡宇多津町浜一番丁4</div>
               <div class="stop-desc">建議 09:30–11:30，先看「綿津見之景」與水母區，再到海豚池看 11:00 場，節目以當日公告為準。官網營業時間 09:00–18:00（17:30 最後入館），成人 ¥2,600。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-lid">人孔蓋</span><strong>【呆呆獸人孔蓋】坂出市</strong></div>
-              <div class="stop-meta">JR坂出站南口 ｜ 座標：34.312992,133.856292</div>
+              <div class="stop-head"><span class="tag tag-lid">井蓋</span><strong>【呆呆獸井蓋】坂出市</strong></div>
+              <div class="stop-meta">JR坂出站南口｜34.312992,133.856292</div>
               <div class="stop-desc">從宇多津搭一站到 JR 坂出站，出南口即達，完成第 18 面井蓋！接著搭 JR 回琴平。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-port">交通</span><strong>回琴平休息與晚餐</strong></div>
-              <div class="stop-meta">JR 琴平站前・琴空巴士 ｜ 住所：香川県仲多度郡琴平町榎井864 ｜ 座標：34.19190, 133.82129</div>
+              <div class="stop-head"><span class="tag tag-port">交</span><strong>回琴平休息與晚餐</strong></div>
+              <div class="stop-meta">JR 琴平站前・琴空巴士｜香川県仲多度郡琴平町榎井864</div>
               <div class="stop-desc">下午提早回到 JR 琴平站附近住宿補眠、吃晚餐並多穿保暖衣物，為深夜參拜保留體力。</div>
             </div>
           </li>
@@ -1950,21 +1987,21 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><strong>金刀比羅宮跨年參拜</strong></div>
-              <div class="stop-meta">御本宮 ｜ 住所：香川県仲多度郡琴平町892-1 ｜ 座標：34.18402, 133.80951</div>
+              <div class="stop-meta">御本宮｜香川県仲多度郡琴平町892-1</div>
               <div class="stop-desc">深夜從表參道輕裝走 785 階到御本宮，為人潮與排隊預留時間。神社已公告 12/31 除夜祭，跨夜開門時段請查本屆公告。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-hotel">住宿</span><strong>コトリ コワーキング＆ホステル琴平（跨年後返回）</strong></div>
-              <div class="stop-meta">金刀比羅宮表參道旁・JR 琴平站步行約 6 分 ｜ 住所：香川県仲多度郡琴平町720-15 ｜ 座標：34.18754, 133.81925</div>
+              <div class="stop-head"><span class="tag tag-hotel">宿</span><strong>コトリ コワーキング＆ホステル琴平（跨年後返回）</strong></div>
+              <div class="stop-meta">金刀比羅宮表參道旁・JR 琴平站步行約 6 分｜香川県仲多度郡琴平町720-15</div>
               <div class="stop-desc">初詣結束後步行返回コトリ コワーキング＆ホステル琴平休息。</div>
             </div>
           </li>
           </ul>
           <div class="sub-title">順路備選景點（視天氣與時間彈性增減）</div>
-                 <ul class="stop-list opt-list">
+                 <ul class="stop-list stop-list-2col opt-list">
                    <li class="stop-row is-opt">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
@@ -1977,7 +2014,7 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>瀬戸大橋記念公園</strong></div>
-              <div class="stop-meta">坂出市 ｜ 住所：香川県坂出市番の州緑町6-13 ｜ 座標：34.35002, 133.82547</div>
+              <div class="stop-meta">坂出市｜香川県坂出市番の州緑町6-13</div>
               <div class="stop-desc">位於瀨戶大橋橋腳的綜合公園，館內展示大橋資料與海景（週一公休）。</div>
             </div>
           </li>
@@ -1985,36 +2022,37 @@
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>鷲羽山展望台</strong></div>
-              <div class="stop-meta">岡山・倉敷市（瀨戶大橋岡山側） ｜ 住所：岡山県倉敷市大畠 ｜ 座標：34.43398, 133.81449</div>
+              <div class="stop-meta">岡山・倉敷市（瀨戶大橋岡山側）｜岡山県倉敷市大畠</div>
               <div class="stop-desc">在瀨戶大橋岡山側，可眺望瀨戶內海。</div>
             </div>
           </li>
                  </ul>
         </div>
-          <div class="tips-row">
+            <div class="tips-row">
                 <div class="tip-box"><strong>小提醒：</strong>收完坂出即達成 18 面全制霸！跨年夜氣溫偏低且石階易擁擠，務必穿防滑好走的鞋與保暖衣物。</div>
                 
               </div>
+          </div>
         </section>
 <section class="page day-page">
-          <header class="day-header">
-            <div>
-              <div class="day-kicker">DAY 10 ｜ 2027-01-01 1/1（五）</div>
-              <h2>JR 琴平 → 高松機場</h2>
-              <p class="day-sub">日本時間 13:20 從高松機場起飛。主方案搭 09:45 琴空巴士，10:36 抵達航廈，預留約 2 小時 44 分辦理報到。</p>
-            </div>
-            <div class="day-badges">
-              <div class="stat-pill">當日井蓋 <strong>0</strong> 面（累計 18/18）</div>
-              <div class="stat-pill">住宿：返程搭機</div>
-            </div>
-          </header>
-          <div class="box transit-box">
+          <div class="page-inner">
+            <header class="day-header">
+              <div>
+                <div class="day-kicker">DAY 10 ｜ 2027-01-01 1/1（五）</div>
+                <h2>JR 琴平 → 高松機場</h2>
+                <p class="day-sub">日本時間 13:20 從高松機場起飛。主方案搭 09:45 琴空巴士，10:36 抵達航廈，預留約 2 小時 44 分辦理報到。</p>
+              </div>
+              <div class="day-badges">
+                <div class="stat-pill">當日井蓋 <strong>0</strong> 面（累計 18/18）</div>
+                <div class="stat-pill">住宿：返程搭機</div>
+              </div>
+            </header>
+            <div class="day-top-grid"><div class="box transit-box">
               <div class="box-title">當日時間軸與交通概覽</div>
               <ul class="compact-list">
                 <li>09:15–09:25｜飯店退房 → 步行約 6 分至 JR 琴平站前巴士站牌排隊（自由座免預約）</li><li>09:45–10:36｜琴空巴士琴平線直達高松機場（約 51 分・¥2,000 現金或星宇贈券；13:20 起飛）</li><li>備案｜08:00 前後 JR 琴平 → JR 高松（60 分）轉 09:41 琴電利木津巴士（10:26 到）；或計程車約 45–50 分</li>
               </ul>
-            </div>
-          <div class="box">
+            </div><div class="box">
             <div class="box-title">離線交通時刻表（首選班次與備案）</div>
             <table class="data-table timetable">
               <thead>
@@ -2031,23 +2069,23 @@
               </tr></tbody>
             </table>
             <p class="schedule-note">※ 13:20 起飛。11:45 直達車要到 12:36 才到。若 09:45 當場客滿，優先搭計程車。</p>
-          </div>
-          <div class="box">
+          </div></div>
+            <div class="box">
           <div class="box-title">主要停靠點與景點</div>
-          <ul class="stop-list">
+          <ul class="stop-list stop-list-2col">
             <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-hotel">住宿</span><strong>コトリ コワーキング＆ホステル琴平（退房出發）</strong></div>
-              <div class="stop-meta">金刀比羅宮表參道旁・JR 琴平站步行約 6 分 ｜ 住所：香川県仲多度郡琴平町720-15 ｜ 座標：34.18754, 133.81925</div>
+              <div class="stop-head"><span class="tag tag-hotel">宿</span><strong>コトリ コワーキング＆ホステル琴平（退房出發）</strong></div>
+              <div class="stop-meta">金刀比羅宮表參道旁・JR 琴平站步行約 6 分｜香川県仲多度郡琴平町720-15</div>
               <div class="stop-desc">建議 09:20–09:30 前完成退房，步行約 6 分鐘抵達 JR 琴平站前巴士站牌排隊。</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-port">交通</span><strong>JR 琴平站前巴士站牌排隊</strong></div>
-              <div class="stop-meta">JR 琴平站前・琴空巴士 ｜ 住所：香川県仲多度郡琴平町榎井864 ｜ 座標：34.19190, 133.82129</div>
+              <div class="stop-head"><span class="tag tag-port">交</span><strong>JR 琴平站前巴士站牌排隊</strong></div>
+              <div class="stop-meta">JR 琴平站前・琴空巴士｜香川県仲多度郡琴平町榎井864</div>
               <div class="stop-desc">琴空巴士個人搭乘不需預約、全席自由座，元旦初詣人潮較多建議提早排隊。</div>
             </div>
           </li>
@@ -2056,38 +2094,40 @@
             <div class="stop-body">
               <div class="stop-head"><strong>主方案｜琴空巴士直達高松機場（09:45 → 10:36）</strong></div>
               
-              <div class="stop-desc">在 JR 琴平站前搭 09:45 琴空巴士琴平線，車程約 51 分鐘，10:36 抵達高松機場。單程大人 ¥2,000（琴平側上車於車內付現）；琴空巴士琴平線列在星宇贈券適用路線內，出發日領券時先確認同一張券能否去回分搭琴電與琴空兩家業者。</div>
+              <div class="stop-desc">在 JR 琴平站前搭 09:45 琴空巴士琴平線，車程約 51 分鐘，10:36 抵達高松機場。單程大人 ¥2,000（琴平側上車於車內付現）；琴空巴士琴平線列在星宇贈券適用路線內，出發日領券時先確認同一張券能否去回分搭琴電與琴空…</div>
             </div>
           </li>
 <li class="stop-row">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
-              <div class="stop-head"><span class="tag tag-port">交通</span><strong>高松機場辦理報到與登機</strong></div>
-              <div class="stop-meta">國際線返程起飛 13:20 ｜ 住所：香川県高松市香南町岡1312-7 ｜ 座標：34.21870, 134.01855</div>
+              <div class="stop-head"><span class="tag tag-port">交</span><strong>高松機場辦理報到與登機</strong></div>
+              <div class="stop-meta">國際線返程起飛 13:20｜香川県高松市香南町岡1312-7</div>
               <div class="stop-desc">預計 10:36 抵達航廈，距 13:20 起飛預留約 2 小時 44 分。可順便逛航廈內伴手禮與呆呆獸娃娃販售櫃位。</div>
             </div>
           </li>
           </ul>
           <div class="sub-title">順路備選景點（視天氣與時間彈性增減）</div>
-                 <ul class="stop-list opt-list">
+                 <ul class="stop-list stop-list-2col opt-list">
                    <li class="stop-row is-opt">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head"><span class="tag tag-opt">備選</span><strong>備案｜鐵道轉利木津巴士或計程車</strong></div>
               
-              <div class="stop-desc">若元旦琴空巴士客滿、時刻調整或想提早到機場：① 搭約 08:00 前後的 JR 土讚線（或琴電）到高松（約 60 分鐘），轉 09:41 JR 高松站 3 號站牌出發的琴電利木津巴士（10:26 到機場）；② 緊急時可由 JR 琴平站直接搭計程車往高松機場，車程約 45–50 分鐘。</div>
+              <div class="stop-desc">若元旦琴空巴士客滿、時刻調整或想提早到機場：① 搭約 08:00 前後的 JR 土讚線（或琴電）到高松（約 60 分鐘），轉 09:41…</div>
             </div>
           </li>
                  </ul>
         </div>
-          <div class="tips-row">
+            <div class="tips-row">
                 <div class="tip-box"><strong>小提醒：</strong>元旦琴平周邊因初詣可能實施交通管制，出發前一天可再向飯店櫃檯確認 1/1 早上 JR 琴平站前巴士站牌是否照常停靠。</div>
                 
               </div>
+          </div>
         </section>
 
     <!-- 18 POKE LIDS CHECKLIST -->
     <section class="page">
+      <div class="page-inner">
       <header class="day-header">
         <div>
           <div class="day-kicker">OFFLINE CHECKLIST ｜ 18 POKÉ LIDS</div>
@@ -2253,10 +2293,12 @@
         </tr>
         </tbody>
       </table>
+      </div>
     </section>
 
     <!-- SHRINES & PREP CHECKLIST -->
     <section class="page">
+      <div class="page-inner">
       <header class="day-header">
         <div>
           <div class="day-kicker">GOSHUIN &amp; PRE-TRIP CHECKLIST</div>
@@ -2381,11 +2423,28 @@
 
       <div class="box">
         <div class="box-title">旅途備忘空白欄（手寫班次、寄物櫃號碼、入住密碼）</div>
-        <div style="height: 28mm; border: 1px dashed #cfd6e3; border-radius: 6px; padding: 6px 8px; color: #8c93a6; font-size: 8pt;">
+        <div style="height: 20mm; border: 1px dashed #cfd6e3; border-radius: 6px; padding: 6px 8px; color: #8c93a6; font-size: 8pt;">
           ・コトリ琴平入住密碼：______________________　　・高松港／土庄港寄物櫃號碼：______________________
         </div>
       </div>
+      </div>
     </section>
   </main>
+  <script>
+    (function fitPagesToA4() {
+      const mmToPx = 96 / 25.4;
+      const maxH = 278 * mmToPx;
+      document.querySelectorAll(".page").forEach((page) => {
+        const inner = page.querySelector(".page-inner");
+        if (!inner) return;
+        inner.style.zoom = "1";
+        const h = inner.scrollHeight;
+        if (h > maxH) {
+          const scale = Math.max(0.72, Math.floor((maxH / h) * 1000) / 1000);
+          inner.style.zoom = String(scale);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

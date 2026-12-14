@@ -168,48 +168,59 @@ async function main() {
           const isLid = Boolean(stop.lid);
           const lidObj = stop.lid ? lids[stop.lid] : null;
           const title = lidObj
-            ? `【呆呆獸人孔蓋】${lidObj.n}`
+            ? `【呆呆獸井蓋】${lidObj.n}`
             : stop.title || stop.place?.name || "";
           const address = stop.place?.address || "";
           const location = lidObj ? lidObj.loc : stop.place?.location || "";
           const coords = lidObj
             ? lidObj.c
             : stop.place
-              ? stop.place.coordinates.map((v) => v.toFixed(5)).join(", ")
+              ? stop.place.coordinates.map((v) => v.toFixed(4)).join(", ")
               : "";
           const badge = isLid
-            ? `<span class="tag tag-lid">人孔蓋</span>`
+            ? `<span class="tag tag-lid">井蓋</span>`
             : stop.optional
               ? `<span class="tag tag-opt">備選</span>`
               : stop.place?.badge?.className === "hotel-badge"
-                ? `<span class="tag tag-hotel">住宿</span>`
+                ? `<span class="tag tag-hotel">宿</span>`
                 : stop.place?.badge?.className === "transit-badge"
-                  ? `<span class="tag tag-port">交通</span>`
+                  ? `<span class="tag tag-port">交</span>`
                   : "";
           const metaParts = [
             location,
-            address ? `住所：${address}` : "",
-            coords ? `座標：${coords}` : "",
+            address ? address : "",
+            isLid && coords ? coords : "",
           ].filter(Boolean);
+          const descLimit = stop.optional ? 68 : 115;
+          const rawDesc = stop.m || "";
+          const shortDesc =
+            rawDesc.length > descLimit
+              ? `${rawDesc.slice(0, descLimit)}…`
+              : rawDesc;
           return `<li class="stop-row${stop.optional ? " is-opt" : ""}">
             <span class="chk" aria-hidden="true">☐</span>
             <div class="stop-body">
               <div class="stop-head">${badge}<strong>${escapeHtml(title)}</strong></div>
-              ${metaParts.length ? `<div class="stop-meta">${escapeHtml(metaParts.join(" ｜ "))}</div>` : ""}
-              ${stop.m ? `<div class="stop-desc">${escapeHtml(stop.m)}</div>` : ""}
+              ${metaParts.length ? `<div class="stop-meta">${escapeHtml(metaParts.join("｜"))}</div>` : ""}
+              ${shortDesc ? `<div class="stop-desc">${escapeHtml(shortDesc)}</div>` : ""}
             </div>
           </li>`;
         };
 
+        const topGridHtml =
+          transitListHtml && scheduleHtml
+            ? `<div class="day-top-grid">${transitListHtml}${scheduleHtml}</div>`
+            : `${transitListHtml}${scheduleHtml}`;
+
         const stopsHtml = `<div class="box">
           <div class="box-title">主要停靠點與景點</div>
-          <ul class="stop-list">
+          <ul class="stop-list stop-list-2col">
             ${coreStops.map(renderStopItem).join("\n")}
           </ul>
           ${
             optionalStops.length
               ? `<div class="sub-title">順路備選景點（視天氣與時間彈性增減）</div>
-                 <ul class="stop-list opt-list">
+                 <ul class="stop-list stop-list-2col opt-list">
                    ${optionalStops.map(renderStopItem).join("\n")}
                  </ul>`
               : ""
@@ -225,21 +236,22 @@ async function main() {
             : "";
 
         return `<section class="page day-page">
-          <header class="day-header">
-            <div>
-              <div class="day-kicker">DAY ${String(dayNum).padStart(2, "0")} ｜ ${escapeHtml(isoDate)} ${escapeHtml(dateStr)}</div>
-              <h2>${escapeHtml(d.t)}</h2>
-              <p class="day-sub">${escapeHtml(d.sub)}</p>
-            </div>
-            <div class="day-badges">
-              <div class="stat-pill">當日井蓋 <strong>${dayLidCount}</strong> 面（累計 ${cumulativeLids}/18）</div>
-              <div class="stat-pill">住宿：${escapeHtml((d.night ?? "返程搭機").split("・")[0])}</div>
-            </div>
-          </header>
-          ${transitListHtml}
-          ${scheduleHtml}
-          ${stopsHtml}
-          ${tipsHtml}
+          <div class="page-inner">
+            <header class="day-header">
+              <div>
+                <div class="day-kicker">DAY ${String(dayNum).padStart(2, "0")} ｜ ${escapeHtml(isoDate)} ${escapeHtml(dateStr)}</div>
+                <h2>${escapeHtml(d.t)}</h2>
+                <p class="day-sub">${escapeHtml(d.sub)}</p>
+              </div>
+              <div class="day-badges">
+                <div class="stat-pill">當日井蓋 <strong>${dayLidCount}</strong> 面（累計 ${cumulativeLids}/18）</div>
+                <div class="stat-pill">住宿：${escapeHtml((d.night ?? "返程搭機").split("・")[0])}</div>
+              </div>
+            </header>
+            ${topGridHtml}
+            ${stopsHtml}
+            ${tipsHtml}
+          </div>
         </section>`;
       })
       .join("\n");
@@ -299,7 +311,7 @@ async function main() {
   <style>
     @page {
       size: A4 portrait;
-      margin: 11mm 12mm 12mm;
+      margin: 8mm 9mm;
     }
     * {
       box-sizing: border-box;
@@ -310,8 +322,8 @@ async function main() {
       font-family: "Hiragino Sans", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
       color: #1f2430;
       background: #f3f1ec;
-      font-size: 9.5pt;
-      line-height: 1.45;
+      font-size: 8.6pt;
+      line-height: 1.38;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -368,15 +380,39 @@ async function main() {
     }
     .page {
       background: #fff;
-      padding: 12mm 13mm;
+      width: 210mm;
+      height: 297mm;
+      padding: 8mm 9mm;
+      overflow: hidden;
       border-radius: 6px;
       box-shadow: 0 2px 14px rgba(0, 0, 0, 0.08);
       page-break-after: always;
       break-after: page;
     }
+    .page-inner {
+      width: 100%;
+    }
     .page:last-child {
       page-break-after: auto;
       break-after: auto;
+    }
+    .day-top-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 7px;
+      margin-bottom: 7px;
+      align-items: start;
+    }
+    .day-top-grid .box {
+      margin-bottom: 0;
+    }
+    .stop-list-2col {
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 10px;
+    }
+    .stop-list-2col .stop-row {
+      border-bottom: 1px dotted #e3e6ee;
+      padding-bottom: 3px;
     }
     .cover-banner {
       border-radius: 10px;
@@ -692,10 +728,13 @@ async function main() {
         display: block;
       }
       .page {
+        width: auto;
+        height: 280mm;
         padding: 0;
         border-radius: 0;
         box-shadow: none;
         margin: 0;
+        overflow: hidden;
       }
     }
   </style>
@@ -713,6 +752,7 @@ async function main() {
   <main class="book">
     <!-- COVER & OVERVIEW -->
     <section class="page">
+      <div class="page-inner">
       <div class="cover-banner">
         <div>
           <div class="cover-kicker">Kagawa Slowpoke Quest · Offline Print Handbook</div>
@@ -814,6 +854,7 @@ async function main() {
         </table>
       </div>
       <div class="footer-note">手冊產出日期：${escapeHtml(generatedAt)} ｜ 班次與營業時間出發前仍建議再核對官方公告</div>
+      </div>
     </section>
 
     <!-- D01 - D10 PAGES -->
@@ -821,6 +862,7 @@ async function main() {
 
     <!-- 18 POKE LIDS CHECKLIST -->
     <section class="page">
+      <div class="page-inner">
       <header class="day-header">
         <div>
           <div class="day-kicker">OFFLINE CHECKLIST ｜ 18 POKÉ LIDS</div>
@@ -843,10 +885,12 @@ async function main() {
           ${lidsRowsHtml}
         </tbody>
       </table>
+      </div>
     </section>
 
     <!-- SHRINES & PREP CHECKLIST -->
     <section class="page">
+      <div class="page-inner">
       <header class="day-header">
         <div>
           <div class="day-kicker">GOSHUIN &amp; PRE-TRIP CHECKLIST</div>
@@ -882,12 +926,29 @@ async function main() {
 
       <div class="box">
         <div class="box-title">旅途備忘空白欄（手寫班次、寄物櫃號碼、入住密碼）</div>
-        <div style="height: 28mm; border: 1px dashed #cfd6e3; border-radius: 6px; padding: 6px 8px; color: #8c93a6; font-size: 8pt;">
+        <div style="height: 20mm; border: 1px dashed #cfd6e3; border-radius: 6px; padding: 6px 8px; color: #8c93a6; font-size: 8pt;">
           ・コトリ琴平入住密碼：______________________　　・高松港／土庄港寄物櫃號碼：______________________
         </div>
       </div>
+      </div>
     </section>
   </main>
+  <script>
+    (function fitPagesToA4() {
+      const mmToPx = 96 / 25.4;
+      const maxH = 278 * mmToPx;
+      document.querySelectorAll(".page").forEach((page) => {
+        const inner = page.querySelector(".page-inner");
+        if (!inner) return;
+        inner.style.zoom = "1";
+        const h = inner.scrollHeight;
+        if (h > maxH) {
+          const scale = Math.max(0.72, Math.floor((maxH / h) * 1000) / 1000);
+          inner.style.zoom = String(scale);
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
 `;
@@ -896,10 +957,11 @@ async function main() {
     fs.writeFileSync(outHtml, html, "utf8");
     console.log(`Generated ${outHtml}`);
 
-    // Render A4 PDF via local Chrome if available
+    // Render A4 PDF via local Chrome if available (skip when --html-only is passed)
+    const skipPdf = process.argv.includes("--html-only");
     const chromePath =
       "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-    if (fs.existsSync(chromePath)) {
+    if (!skipPdf && fs.existsSync(chromePath)) {
       const outPdf = path.join(rootDir, "public", "kagawa-handbook.pdf");
       execFileSync(
         chromePath,
