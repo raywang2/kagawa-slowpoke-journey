@@ -1,3 +1,4 @@
+import type { PilgrimageId } from "../data";
 import type { Lang } from "./types";
 
 export interface UIStrings {
@@ -199,6 +200,7 @@ export interface UIStrings {
     viewOnMap: string;
     officialSite: string;
     directions: string;
+    pilgrimages: Record<PilgrimageId, string>;
   };
   noodles: {
     heading: string;
@@ -475,6 +477,13 @@ export const uiStrings: Record<Lang, UIStrings> = {
       viewOnMap: "在地圖查看 📍",
       officialSite: "官方資訊 ↗",
       directions: "導航 ↗",
+      pilgrimages: {
+        shikoku86: "四國 86 番",
+        sanuki1: "讚岐國一宮",
+        shodoshima58: "小豆島 58 番",
+        shikoku68_69: "四國 68・69 番",
+        shikoku75: "四國 75 番",
+      },
     },
     noodles: {
       heading: "香川麵店地圖",
@@ -773,6 +782,13 @@ export const uiStrings: Record<Lang, UIStrings> = {
       viewOnMap: "地図で見る 📍",
       officialSite: "公式案内 ↗",
       directions: "経路案内 ↗",
+      pilgrimages: {
+        shikoku86: "四国86番",
+        sanuki1: "讃岐國一宮",
+        shodoshima58: "小豆島58番",
+        shikoku68_69: "四国68・69番",
+        shikoku75: "四国75番",
+      },
     },
     noodles: {
       heading: "香川 麺マップ",
@@ -1074,6 +1090,13 @@ export const uiStrings: Record<Lang, UIStrings> = {
       viewOnMap: "View on Map 📍",
       officialSite: "Official Info ↗",
       directions: "Directions ↗",
+      pilgrimages: {
+        shikoku86: "Shikoku No. 86",
+        sanuki1: "Sanuki Ichinomiya",
+        shodoshima58: "Shodoshima No. 58",
+        shikoku68_69: "Shikoku No. 68 & 69",
+        shikoku75: "Shikoku No. 75",
+      },
     },
     noodles: {
       heading: "Kagawa Noodle Map",

@@ -1,5 +1,7 @@
 import { createRouteMap } from "./route-map";
 import { installNoodleList } from "./noodle-list";
+import { createOptionalStopsStore } from "./optional-stops";
+import { createShrinesPage } from "./shrines-page";
 import { getTransitSchedule } from "./transit-schedule";
 import {
   describeWmoCode,
@@ -15,6 +17,7 @@ import {
 import "./style.css";
 import {
   bookedTrip,
+  getTripDate,
   imgBase,
   G,
   getStopAttractionName,
@@ -70,8 +73,6 @@ function loadChecks(): Record<string, boolean> {
 const daySelect = requiredElement("#daySelect", HTMLSelectElement),
   panelBox = requiredElement("#panels"),
   attractionDays = requiredElement("#attractionDays"),
-  shrineList = requiredElement("#shrineList"),
-  shrineCount = requiredElement("#shrineCount"),
   overviewWeatherChart = requiredElement("#overviewWeatherChart"),
   overviewWeatherGrid = requiredElement("#overviewWeatherGrid"),
   gallery = requiredElement("#gallery"),
@@ -393,27 +394,7 @@ function applyStaticI18n() {
   attractionDialogMapBtn.textContent = s.attractions.viewOnMap;
 
   // Shrines & Goshuin
-  requiredElement("#shrinesHeading").textContent = s.shrines.heading;
-  requiredElement("#shrinesLead").textContent = s.shrines.lead;
-  const shrineFilterGroup = requiredElement("#shrineFilter");
-  shrineFilterGroup.setAttribute("aria-label", s.shrines.filterAria);
-  const filterLabels: Record<ShrineFilter, string> = {
-    all: s.shrines.filterAll,
-    core: s.shrines.filterCore,
-    optional: s.shrines.filterOptional,
-  };
-  shrineFilterGroup
-    .querySelectorAll<HTMLButtonElement>("[data-shrine-filter]")
-    .forEach((btn) => {
-      const f = btn.dataset.shrineFilter as ShrineFilter | undefined;
-      if (f && filterLabels[f]) btn.textContent = filterLabels[f];
-    });
-  requiredElement("#shrinesHotokamiLink").textContent = s.shrines.hotokamiLink;
-  requiredElement("#shrineGuideTitle").textContent = s.shrines.guideTitle;
-  const guideItems = document.querySelectorAll("#shrineGuideList li");
-  s.shrines.guideItemsHtml.forEach((html, i) => {
-    if (guideItems[i]) guideItems[i].innerHTML = html;
-  });
+  shrinesPage.applyI18n();
 
   // Noodles
   requiredElement("#noodleHeading").textContent = s.noodles.heading;
@@ -641,8 +622,7 @@ function renderDayWeatherBlocks() {
   const wText = t().weather;
   const { days } = getLocalizedData();
   const chartPoints: ChartDayPoint[] = days.map((_, idx) => {
-    const dayDate = new Date(bookedTrip.departure);
-    dayDate.setUTCDate(dayDate.getUTCDate() + idx);
+    const dayDate = getTripDate(idx);
     const dateTime = dayDate.toISOString().split("T")[0];
     const loc = getDayWeatherLocation(idx);
     return {
@@ -837,8 +817,7 @@ function renderDynamicContent() {
   let sequence = 0;
   days.forEach((d, idx) => {
     const n = idx + 1;
-    const dayDate = new Date(bookedTrip.departure);
-    dayDate.setUTCDate(dayDate.getUTCDate() + idx);
+    const dayDate = getTripDate(idx);
     const dateLabel = formatFullDate(dayDate);
     const dateTime = dayDate.toISOString().split("T")[0];
     const shortDateLabel = formatShortDate(dayDate);
@@ -983,168 +962,26 @@ function renderDynamicContent() {
     label.append(input, text);
     prep.append(label);
   });
-  renderShrines();
+  shrinesPage.render();
   renderDayWeatherBlocks();
 }
 
-type ShrineFilter = "all" | "core" | "optional";
-let shrineFilter: ShrineFilter = "all";
-
-function renderShrines() {
-  const { days } = getLocalizedData();
-  const s = t().shrines;
-  interface ShrineEntry {
-    key: string;
-    name: string;
-    address: string;
-    location: string;
-    description: string;
-    photo?: string;
-    website: string;
-    mapUrl: string;
-    kind: "shrine" | "temple";
-    pilgrimage?: string;
-    optional: boolean;
-    firstDay: number;
-    firstStop: Stop;
-    dayTags: string[];
-  }
-  const map = new Map<string, ShrineEntry>();
-  days.forEach((d, idx) => {
-    const n = idx + 1;
-    const dayDate = new Date(bookedTrip.departure);
-    dayDate.setUTCDate(dayDate.getUTCDate() + idx);
-    const dayTag = `D${String(n).padStart(2, "0")} · ${formatShortDate(dayDate)}`;
-    for (const stop of d.stops) {
-      const place = stop.place;
-      if (!place?.goshuin) continue;
-      const key = place.coordinates.join(",");
-      const existing = map.get(key);
-      if (existing) {
-        if (!existing.dayTags.includes(dayTag)) existing.dayTags.push(dayTag);
-        if (!stop.optional) existing.optional = false;
-      } else {
-        map.set(key, {
-          key,
-          name: place.name,
-          address: place.address,
-          location: place.location,
-          description: place.description,
-          photo: place.photo,
-          website: place.website,
-          mapUrl: place.mapUrl ?? G(place.coordinates.join(",")),
-          kind: place.goshuin.kind,
-          pilgrimage: place.goshuin.pilgrimage,
-          optional: Boolean(stop.optional),
-          firstDay: n,
-          firstStop: stop,
-          dayTags: [dayTag],
-        });
-      }
-    }
-  });
-
-  const allEntries = [...map.values()];
-  const filtered = allEntries.filter((entry) => {
-    if (shrineFilter === "core") return !entry.optional;
-    if (shrineFilter === "optional") return entry.optional;
-    return true;
-  });
-
-  shrineCount.textContent = s.countLabel(filtered.length, allEntries.length);
-  shrineList.replaceChildren();
-
-  for (const entry of filtered) {
-    const card = document.createElement("article");
-    card.className = `shrine-card${entry.optional ? " is-optional" : ""}`;
-
-    if (entry.photo) {
-      const img = document.createElement("img");
-      img.className = "shrine-photo";
-      img.src = entry.photo;
-      img.alt = entry.name;
-      img.loading = "lazy";
-      card.append(img);
-    }
-
-    const body = document.createElement("div");
-    body.className = "shrine-card-body";
-
-    const meta = document.createElement("div");
-    meta.className = "shrine-card-meta";
-
-    for (const tag of entry.dayTags) {
-      const dayPill = document.createElement("span");
-      dayPill.className = "shrine-day-pill";
-      dayPill.textContent = tag;
-      meta.append(dayPill);
-    }
-
-    const statusPill = document.createElement("span");
-    statusPill.className = entry.optional
-      ? "shrine-status-pill is-optional"
-      : "shrine-status-pill is-core";
-    statusPill.textContent = entry.optional ? s.optionalBadge : s.coreBadge;
-    meta.append(statusPill);
-
-    const kindPill = document.createElement("span");
-    kindPill.className = `shrine-kind-pill is-${entry.kind}`;
-    kindPill.textContent =
-      entry.kind === "shrine" ? s.kindShrine : s.kindTemple;
-    meta.append(kindPill);
-
-    if (entry.pilgrimage) {
-      const pilg = document.createElement("span");
-      pilg.className = "shrine-pilgrimage-pill";
-      pilg.textContent = entry.pilgrimage;
-      meta.append(pilg);
-    }
-
-    const title = document.createElement("h3");
-    title.className = "shrine-card-title";
-    title.textContent = entry.name;
-
-    const loc = document.createElement("p");
-    loc.className = "shrine-card-loc";
-    loc.textContent = `${entry.location}｜${entry.address}`;
-
-    const desc = document.createElement("p");
-    desc.className = "shrine-card-desc";
-    desc.textContent = entry.description;
-
-    const actions = document.createElement("div");
-    actions.className = "shrine-card-actions";
-
-    const mapBtn = document.createElement("button");
-    mapBtn.type = "button";
-    mapBtn.className = "mini shrine-map-btn";
-    mapBtn.textContent = s.viewOnMap;
-    mapBtn.addEventListener("click", () => {
-      showPage("route", { scroll: false });
-      routeMap.focusAttraction(entry.firstDay, entry.firstStop);
-      scrollToRouteMap();
-    });
-
-    const siteLink = document.createElement("a");
-    siteLink.className = "mini";
-    siteLink.href = entry.website;
-    siteLink.target = "_blank";
-    siteLink.rel = "noopener noreferrer";
-    siteLink.textContent = s.officialSite;
-
-    const navLink = document.createElement("a");
-    navLink.className = "mini";
-    navLink.href = entry.mapUrl;
-    navLink.target = "_blank";
-    navLink.rel = "noopener noreferrer";
-    navLink.textContent = s.directions;
-
-    actions.append(mapBtn, siteLink, navLink);
-    body.append(meta, title, loc, desc, actions);
-    card.append(body);
-    shrineList.append(card);
-  }
-}
+const shrinesPage = createShrinesPage({
+  headingEl: requiredElement("#shrinesHeading"),
+  leadEl: requiredElement("#shrinesLead"),
+  filterGroupEl: requiredElement("#shrineFilter"),
+  hotokamiLinkEl: requiredElement("#shrinesHotokamiLink"),
+  guideTitleEl: requiredElement("#shrineGuideTitle"),
+  guideListItems: document.querySelectorAll("#shrineGuideList li"),
+  countEl: requiredElement("#shrineCount"),
+  listEl: requiredElement("#shrineList"),
+  formatShortDate,
+  onFocusOnMap(day, stop) {
+    showPage("route", { scroll: false });
+    routeMap.focusAttraction(day, stop);
+    scrollToRouteMap();
+  },
+});
 
 applyStaticI18n();
 renderDynamicContent();
@@ -1157,50 +994,13 @@ if (
   localStorage.getItem("kagawa-shop-layer") === null
 )
   localStorage.setItem("kagawa-shop-layer", "true");
-const OPTIONAL_STORAGE_KEY = "kagawa-show-optional";
-const optionalToggles = [
+const optionalStops = createOptionalStopsStore([
   requiredElement("#mapOptionalLayer", HTMLInputElement),
   requiredElement("#itineraryOptionalToggle", HTMLInputElement),
   requiredElement("#attractionsOptionalToggle", HTMLInputElement),
-];
+]);
 
-function getInitialShowOptional(): boolean {
-  try {
-    return localStorage.getItem(OPTIONAL_STORAGE_KEY) !== "false";
-  } catch {
-    return true;
-  }
-}
-
-let showOptionalStops = getInitialShowOptional();
-
-function syncOptionalUI(next: boolean) {
-  showOptionalStops = next;
-  document.body.classList.toggle("hide-optional", !next);
-  for (const input of optionalToggles) {
-    input.checked = next;
-  }
-  try {
-    localStorage.setItem(OPTIONAL_STORAGE_KEY, String(next));
-  } catch {
-    // Ignore storage errors.
-  }
-}
-
-syncOptionalUI(showOptionalStops);
-
-const routeMap = createRouteMap(showDay, scrollToRouteMap, {
-  initialShowOptional: showOptionalStops,
-  onEnsureOptionalShown: () => syncOptionalUI(true),
-});
-
-for (const input of optionalToggles) {
-  input.addEventListener("change", () => {
-    const next = input.checked;
-    syncOptionalUI(next);
-    routeMap.setShowOptional(next);
-  });
-}
+const routeMap = createRouteMap(showDay, scrollToRouteMap, optionalStops);
 
 const splitLayoutMedia = matchMedia("(min-width: 980px)");
 requiredElement("#overviewWeatherRefresh").addEventListener("click", () => {
@@ -1421,21 +1221,6 @@ onLangChange(() => {
   renderDynamicContent();
   update();
   routeMap.refreshLanguage();
-});
-
-requiredElement("#shrineFilter").addEventListener("click", (event) => {
-  const btn =
-    event.target instanceof Element
-      ? event.target.closest<HTMLButtonElement>("[data-shrine-filter]")
-      : null;
-  if (!btn) return;
-  const next = btn.dataset.shrineFilter as ShrineFilter | undefined;
-  if (!next || next === shrineFilter) return;
-  shrineFilter = next;
-  requiredElement("#shrineFilter")
-    .querySelectorAll<HTMLButtonElement>("[data-shrine-filter]")
-    .forEach((b) => b.classList.toggle("is-active", b === btn));
-  renderShrines();
 });
 
 const pageAliases: Record<string, PageId> = {

@@ -10,6 +10,7 @@ import {
   days as baseDays,
   lids as baseLids,
   imgBase,
+  placeKey,
   pokemonCenter as basePokemonCenter,
   shodoshimaGpx,
   G,
@@ -18,6 +19,7 @@ import {
   type PlaceBadge,
   type Stop,
 } from "./data";
+import type { OptionalStopsStore } from "./optional-stops";
 import {
   getLocalizedData,
   getLocalizedPhotoAttribution,
@@ -47,10 +49,6 @@ const numbered = baseRoutes.flatMap((route) =>
   route.ids.map((id, index) => ({ id, route, order: index + 1 })),
 );
 
-function placeKey(place: ItineraryPlace): string {
-  return `${place.coordinates[0]},${place.coordinates[1]}:${place.badge.className}`;
-}
-
 function coordinates(id: LidId): L.LatLngTuple {
   const [lat, lng] = baseLids[id].c.split(",").map(Number);
   if (!Number.isFinite(lat) || !Number.isFinite(lng))
@@ -70,10 +68,7 @@ function requiredElement<T extends HTMLElement>(
 export function createRouteMap(
   onSelectDay: (day: number | "all") => void,
   scrollToRouteMap: () => void,
-  options?: {
-    initialShowOptional?: boolean;
-    onEnsureOptionalShown?: () => void;
-  },
+  optionalStops: OptionalStopsStore,
 ) {
   const card = requiredElement("routeMapCard", HTMLElement);
   const container = requiredElement("routeMap", HTMLElement);
@@ -138,7 +133,6 @@ export function createRouteMap(
   const lines = L.layerGroup().addTo(map);
   let selected: number | null = null;
   let completed = new Set<LidId>();
-  let showOptional = options?.initialShowOptional ?? true;
   let visiblePoints: L.LatLngTuple[] = [];
   let centerMarker: L.Marker | undefined;
   let highlightedMarker: L.Marker | undefined;
@@ -778,7 +772,7 @@ export function createRouteMap(
           list.append(item);
         } else if (stop.place) {
           const isOptional = Boolean(stop.optional);
-          if (isOptional && !showOptional) continue;
+          if (isOptional && !optionalStops.isShown()) continue;
           const marker = addItineraryPlace(stop.place, isOptional);
           markerByPlaceKey.set(placeKey(stop.place), marker);
           addPlaceToList(
@@ -944,8 +938,11 @@ export function createRouteMap(
     },
   );
 
+  const unsubscribeOptional = optionalStops.subscribe(() => render(false));
+
   if (import.meta.hot)
     import.meta.hot.dispose(() => {
+      unsubscribeOptional();
       cleanupBikeOverlay();
       cleanupShopOverlay();
       cleanupNoodleOverlay();
@@ -1006,9 +1003,8 @@ export function createRouteMap(
   return {
     focusNoodle,
     focusAttraction(day: number, stop: Stop) {
-      if (stop.optional && !showOptional) {
-        showOptional = true;
-        options?.onEnsureOptionalShown?.();
+      if (stop.optional && !optionalStops.isShown()) {
+        optionalStops.set(true);
       }
       onSelectDay(day);
       const marker = stop.place
@@ -1035,11 +1031,6 @@ export function createRouteMap(
     setDay(day: number | null) {
       selected = day;
       render();
-    },
-    setShowOptional(next: boolean) {
-      if (showOptional === next) return;
-      showOptional = next;
-      render(false);
     },
     setHighlight,
     invalidate(refit = false) {

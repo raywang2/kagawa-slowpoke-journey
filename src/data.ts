@@ -33,6 +33,12 @@ export const bookedTrip = {
   takeoffTime: "13:20",
 };
 
+export function getTripDate(dayIndex: number): Date {
+  const date = new Date(bookedTrip.departure);
+  date.setUTCDate(date.getUTCDate() + dayIndex);
+  return date;
+}
+
 // Coordinates are from the Google Maps link on the official shop page.
 export const pokemonCenter = {
   name: "香川寶可夢中心",
@@ -53,6 +59,9 @@ export interface PlaceBadge {
   className: string;
 }
 
+export type PilgrimageId =
+  "shikoku86" | "sanuki1" | "shodoshima58" | "shikoku68_69" | "shikoku75";
+
 export interface ItineraryPlace {
   name: string;
   address: string;
@@ -66,8 +75,14 @@ export interface ItineraryPlace {
   badge: PlaceBadge;
   goshuin?: {
     kind: "shrine" | "temple";
-    pilgrimage?: string;
+    pilgrimage?: PilgrimageId;
   };
+}
+
+export function placeKey(
+  place: Pick<ItineraryPlace, "coordinates" | "badge">,
+): string {
+  return `${place.coordinates[0]},${place.coordinates[1]}:${place.badge.className}`;
 }
 
 const spotBadge: PlaceBadge = { label: "景", className: "spot-badge" };
@@ -128,7 +143,7 @@ const tamuraShrine: ItineraryPlace = {
   description:
     "讚岐國一宮，ホトカミ香川人氣御朱印神社，限定與彩色御朱印種類豐富。授與所多開至 16:30–17:00，若想順遊建議排在去佛生山溫泉前。",
   badge: spotBadge,
-  goshuin: { kind: "shrine", pilgrimage: "讚岐國一宮" },
+  goshuin: { kind: "shrine", pilgrimage: "sanuki1" },
 };
 
 const saikojiTemple: ItineraryPlace = {
@@ -142,7 +157,7 @@ const saikojiTemple: ItineraryPlace = {
   description:
     "小豆島八十八所第 58 番靈場，朱紅三重塔為迷路之町地標，就在妖怪美術館與土庄町井蓋旁。本堂納經所提供手寫御朱印與精緻剪紙御朱印。",
   badge: spotBadge,
-  goshuin: { kind: "temple", pilgrimage: "小豆島 58 番" },
+  goshuin: { kind: "temple", pilgrimage: "shodoshima58" },
 };
 
 const jinneinKanonji: ItineraryPlace = {
@@ -156,7 +171,7 @@ const jinneinKanonji: ItineraryPlace = {
   description:
     "四國八十八所罕見的「一寺二靈場」，同境內納經所可一次領取第 68 番神惠院與第 69 番觀音寺兩座御朱印，就位在錢形砂繪琴彈公園旁。",
   badge: spotBadge,
-  goshuin: { kind: "temple", pilgrimage: "四國 68・69 番" },
+  goshuin: { kind: "temple", pilgrimage: "shikoku68_69" },
 };
 
 const takinomiyaTenmangu: ItineraryPlace = {
@@ -213,7 +228,7 @@ const zentsujiTemple: ItineraryPlace = {
   ticket: ["寶物館與戒壇巡禮票價", "https://zentsuji.com/拝観時間・料金/"],
   description: "從南大門進寺，步行參觀金堂與五重塔。",
   badge: spotBadge,
-  goshuin: { kind: "temple", pilgrimage: "四國 75 番" },
+  goshuin: { kind: "temple", pilgrimage: "shikoku75" },
 };
 
 const naoshimaPavilion: ItineraryPlace = {
@@ -620,7 +635,7 @@ const shidoji: ItineraryPlace = {
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Sidoji20210416_1.jpg/330px-Sidoji20210416_1.jpg",
   description: "四國八十八箇所第 86 番札所，可看五重塔與仁王門。",
   badge: spotBadge,
-  goshuin: { kind: "temple", pilgrimage: "四國 86 番" },
+  goshuin: { kind: "temple", pilgrimage: "shikoku86" },
 };
 
 const takamatsuPort: ItineraryPlace = {
