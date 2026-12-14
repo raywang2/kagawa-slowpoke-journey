@@ -14,6 +14,7 @@ export interface UIStrings {
     overview: string;
     route: string;
     attractions: string;
+    shrines: string;
     noodles: string;
     collection: string;
     prep: string;
@@ -181,6 +182,25 @@ export interface UIStrings {
     viewOnMap: string;
     googleMapsNav: string;
   };
+  shrines: {
+    heading: string;
+    lead: string;
+    filterAria: string;
+    filterAll: string;
+    filterCore: string;
+    filterOptional: string;
+    hotokamiLink: string;
+    guideTitle: string;
+    guideItemsHtml: [string, string, string];
+    countLabel: (shown: number, total: number) => string;
+    kindShrine: string;
+    kindTemple: string;
+    coreBadge: string;
+    optionalBadge: string;
+    viewOnMap: string;
+    officialSite: string;
+    directions: string;
+  };
   noodles: {
     heading: string;
     typeLegend: string;
@@ -231,6 +251,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       overview: "總覽＆票券",
       route: "地圖＆行程",
       attractions: "景點總覽",
+      shrines: "寺社御朱印",
       noodles: "麵店地圖",
       collection: "人孔蓋圖鑑",
       prep: "行前清單",
@@ -435,6 +456,29 @@ export const uiStrings: Record<Lang, UIStrings> = {
       viewOnMap: "在地圖查看 📍",
       googleMapsNav: "Google Maps 導航",
     },
+    shrines: {
+      heading: "香川寺社・御朱印",
+      lead: "整理 10 天行程內的主線與順路備選寺廟／神社，方便規劃御朱印收集與開本順序。",
+      filterAria: "篩選寺社類型",
+      filterAll: "全部",
+      filterCore: "行程必訪",
+      filterOptional: "順路備選",
+      hotokamiLink: "ホトカミ香川御朱印 ↗",
+      guideTitle: "御朱印帳購買與參拜提醒",
+      guideItemsHtml: [
+        "<strong>哪裡買御朱印帳</strong>：D02 志度寺可直接開本；D08 金刀比羅宮（御本宮授與所）有香川代表性的大判原創款；想挑文創封面也可在 D02 ゆめタウン高松或高松市區書店購買。",
+        "<strong>別買錯遍路納經帳</strong>：選購內頁為空白蛇腹式的大判「御朱印帳（約 18×12 cm）」，避免買到已印好寺名的四國八十八所專用納經帳。",
+        "<strong>時間與現金</strong>：納經所／授與所多於 16:00–17:00 結束，初穗料與納經料收現金（每份約 ¥300–¥1,000），建議多備硬幣。",
+      ],
+      countLabel: (shown, total) => `顯示 ${shown} / ${total} 處寺廟與神社`,
+      kindShrine: "神社",
+      kindTemple: "寺院",
+      coreBadge: "行程必訪",
+      optionalBadge: "順路備選",
+      viewOnMap: "在地圖查看 📍",
+      officialSite: "官方資訊 ↗",
+      directions: "導航 ↗",
+    },
     noodles: {
       heading: "香川麵店地圖",
       typeLegend: "麵種",
@@ -503,6 +547,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       overview: "概要・きっぷ",
       route: "地図・日程",
       attractions: "スポット一覧",
+      shrines: "寺社・御朱印",
       noodles: "麺マップ",
       collection: "ポケふた図鑑",
       prep: "出発前リスト",
@@ -711,6 +756,29 @@ export const uiStrings: Record<Lang, UIStrings> = {
       viewOnMap: "地図で見る 📍",
       googleMapsNav: "Google マップでナビ",
     },
+    shrines: {
+      heading: "香川の寺社・御朱印",
+      lead: "10日間の日程に含まれるメインおよび立ち寄り候補の神社・お寺をまとめました。",
+      filterAria: "寺社の絞り込み",
+      filterAll: "すべて",
+      filterCore: "メイン日程",
+      filterOptional: "立ち寄り候補",
+      hotokamiLink: "ホトカミ香川の御朱印 ↗",
+      guideTitle: "御朱印帳の購入と参拝メモ",
+      guideItemsHtml: [
+        "<strong>御朱印帳の購入先</strong>：D02 志度寺で1冊目を開始でき、D08 金刀比羅宮（御本宮授与所）には大判オリジナル御朱印帳があります。デザイン重視なら D02 ゆめタウン高松や高松市内の書店も便利です。",
+        "<strong>遍路用納経帳との違いに注意</strong>：神社にも使える白紙蛇腹式の大判「御朱印帳（約18×12cm）」を選びましょう（札所名が印刷された四国八十八ヶ所専用納経帳と区別）。",
+        "<strong>受付時間と現金</strong>：納経所・授与所は16:00〜17:00終了が多いため早めの参拝が安心です。初穂料・納経料は現金（300〜1,000円目安）を用意しましょう。",
+      ],
+      countLabel: (shown, total) => `${total}ヶ所中 ${shown}ヶ所を表示`,
+      kindShrine: "神社",
+      kindTemple: "寺院",
+      coreBadge: "メイン日程",
+      optionalBadge: "立ち寄り候補",
+      viewOnMap: "地図で見る 📍",
+      officialSite: "公式案内 ↗",
+      directions: "経路案内 ↗",
+    },
     noodles: {
       heading: "香川 麺マップ",
       typeLegend: "ジャンル",
@@ -781,6 +849,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       overview: "Overview & Passes",
       route: "Map & Itinerary",
       attractions: "Attractions",
+      shrines: "Shrines & Goshuin",
       noodles: "Noodle Map",
       collection: "Poké Lid Dex",
       prep: "Checklist",
@@ -988,6 +1057,30 @@ export const uiStrings: Record<Lang, UIStrings> = {
       dialogCloseAria: "Close attraction details",
       viewOnMap: "View on Map 📍",
       googleMapsNav: "Google Maps",
+    },
+    shrines: {
+      heading: "Kagawa Shrines, Temples & Goshuin",
+      lead: "Core and optional shrines and temples along the 10-day route for planning your goshuin stamp collection.",
+      filterAria: "Filter shrines and temples",
+      filterAll: "All",
+      filterCore: "Core Stops",
+      filterOptional: "Optional Detours",
+      hotokamiLink: "Hotokami Kagawa Goshuin ↗",
+      guideTitle: "Goshuin-cho Buying & Visiting Tips",
+      guideItemsHtml: [
+        "<strong>Where to buy a goshuin-cho</strong>: Start on D02 at Shido-ji Temple, pick up an iconic large-format original book at D08 Kotohira-gu Main Shrine, or browse designs at bookstores in Youme Town Takamatsu (D02).",
+        "<strong>Choose blank accordion pages</strong>: Pick a blank large-format goshuin-cho (~18×12 cm) rather than a pre-printed Shikoku 88 Pilgrimage nokyo-cho so it works for both shrines and temples.",
+        "<strong>Hours & cash</strong>: Most stamp offices close around 16:00–17:00 and accept cash only (typically ¥300–¥1,000 per stamp)—carry coins.",
+      ],
+      countLabel: (shown, total) =>
+        `Showing ${shown} of ${total} shrines & temples`,
+      kindShrine: "Shrine",
+      kindTemple: "Temple",
+      coreBadge: "Core Stop",
+      optionalBadge: "Optional",
+      viewOnMap: "View on Map 📍",
+      officialSite: "Official Info ↗",
+      directions: "Directions ↗",
     },
     noodles: {
       heading: "Kagawa Noodle Map",

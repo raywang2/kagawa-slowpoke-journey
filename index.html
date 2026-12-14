@@ -59,6 +59,7 @@
           <a class="btn" href="#attractions" data-page-link="attractions"
             >景點總覽</a
           >
+          <a class="btn" href="#shrines" data-page-link="shrines">寺社御朱印</a>
           <a class="btn" href="#noodles" data-page-link="noodles">麵店地圖</a>
           <a class="btn" href="#collection" data-page-link="collection"
             >人孔蓋圖鑑</a
@@ -574,6 +575,81 @@
           </div>
         </div>
       </dialog>
+      <section
+        class="card shrine-section"
+        id="shrines"
+        data-page="shrines"
+        aria-labelledby="shrinesHeading"
+      >
+        <div class="shrine-header">
+          <div>
+            <h2 class="section-title" id="shrinesHeading">香川寺社・御朱印</h2>
+            <p class="shrine-lead" id="shrinesLead">
+              整理 10
+              天行程內的主線與順路備選寺廟／神社，方便規劃御朱印收集與開本順序。
+            </p>
+          </div>
+          <div class="shrine-controls">
+            <div
+              class="shrine-filter-group"
+              id="shrineFilter"
+              role="group"
+              aria-label="篩選寺社類型"
+            >
+              <button
+                type="button"
+                class="shrine-filter-btn is-active"
+                data-shrine-filter="all"
+              >
+                全部
+              </button>
+              <button
+                type="button"
+                class="shrine-filter-btn"
+                data-shrine-filter="core"
+              >
+                行程必訪
+              </button>
+              <button
+                type="button"
+                class="shrine-filter-btn"
+                data-shrine-filter="optional"
+              >
+                順路備選
+              </button>
+            </div>
+            <a
+              class="btn shrine-hotokami-link"
+              id="shrinesHotokamiLink"
+              href="https://hotokami.jp/goshuin/kagawa/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >ホトカミ香川御朱印 ↗</a
+            >
+          </div>
+        </div>
+        <div class="shrine-guide" id="shrineGuide">
+          <h3 id="shrineGuideTitle">御朱印帳購買與參拜提醒</h3>
+          <ul id="shrineGuideList">
+            <li>
+              <strong>哪裡買御朱印帳</strong>：D02 志度寺可直接開本；D08
+              金刀比羅宮（御本宮授與所）有香川代表性的大判原創款；想挑文創封面也可在
+              D02 ゆめタウン高松或高松市區書店購買。
+            </li>
+            <li>
+              <strong>別買錯遍路納經帳</strong
+              >：選購內頁為空白蛇腹式的大判「御朱印帳（約 18×12
+              cm）」，避免買到已印好寺名的四國八十八所專用納經帳。
+            </li>
+            <li>
+              <strong>時間與現金</strong>：納經所／授與所多於 16:00–17:00
+              結束，初穗料與納經料收現金（每份約 ¥300–¥1,000），建議多備硬幣。
+            </li>
+          </ul>
+        </div>
+        <p class="shrine-count" id="shrineCount" role="status"></p>
+        <div class="shrine-grid" id="shrineList"></div>
+      </section>
       <section
         class="card noodle-section"
         id="noodles"

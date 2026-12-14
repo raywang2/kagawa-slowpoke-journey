@@ -3317,3 +3317,228 @@ body.nav-is-hidden .map-header {
   border-radius: 8px;
   background: var(--tip-bg);
 }
+
+/* Shrines & Goshuin page */
+.shrine-section {
+  padding: 20px;
+  display: grid;
+  gap: 16px;
+}
+
+.shrine-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+
+.shrine-lead {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.shrine-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.shrine-filter-group {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  gap: 3px;
+}
+
+.shrine-filter-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.shrine-filter-btn.is-active {
+  background: var(--pink2);
+  color: #fff;
+}
+
+.shrine-hotokami-link {
+  font-size: 13px;
+  padding: 7px 13px;
+}
+
+.shrine-guide {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-left: 4px solid #c44536;
+  border-radius: 10px;
+  background: var(--surface-soft);
+}
+
+.shrine-guide h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.shrine-guide ul {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.shrine-count {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.shrine-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.shrine-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.shrine-card.is-optional {
+  border-style: dashed;
+  border-color: #c46b1480;
+}
+
+.shrine-photo {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+  background: var(--surface-soft);
+}
+
+.shrine-card-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.shrine-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.shrine-day-pill,
+.shrine-status-pill,
+.shrine-kind-pill,
+.shrine-pilgrimage-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.shrine-day-pill {
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.shrine-status-pill.is-core {
+  background: var(--pink-tint);
+  border: 1px solid var(--pink-border);
+  color: var(--pink2);
+}
+
+.shrine-status-pill.is-optional {
+  background: rgba(196, 107, 20, 0.12);
+  border: 1px solid rgba(196, 107, 20, 0.45);
+  color: #b45309;
+}
+
+.shrine-kind-pill.is-shrine {
+  background: rgba(196, 69, 54, 0.12);
+  color: #b83227;
+}
+
+.shrine-kind-pill.is-temple {
+  background: rgba(58, 63, 129, 0.12);
+  color: #3a3f81;
+}
+
+.shrine-pilgrimage-pill {
+  background: rgba(20, 122, 90, 0.12);
+  color: #147a5a;
+}
+
+.shrine-card-title {
+  margin: 2px 0 0;
+  font-size: 16.5px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.shrine-card-loc {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.shrine-card-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  flex: 1;
+}
+
+.shrine-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .shrine-status-pill.is-optional {
+    color: #f59e0b;
+  }
+  .shrine-kind-pill.is-shrine {
+    color: #f87171;
+  }
+  .shrine-kind-pill.is-temple {
+    color: #a5b4fc;
+  }
+  .shrine-pilgrimage-pill {
+    color: #6ee7b7;
+  }
+}
