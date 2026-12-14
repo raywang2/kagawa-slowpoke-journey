@@ -50,6 +50,8 @@ const chichuBus =
   "https://www.benesse-artsite.jp/stay/FreeBus_timetable_jp.pdf";
 const shodoshimaFerry = "https://www.shikokuferry.com/route2";
 const oliveBus = "https://www.shodoshima-olive-bus.com/dia/";
+const shodoshimaTownBus =
+  "https://www.town.shodoshima.lg.jp/gyosei/kakuka/kikaku/kotsu/index.html";
 const awashimaFerry = "https://www.city.mitoyo.lg.jp/bunka/jikoku/5332.html";
 const takumaBus =
   "https://www.city.mitoyo.lg.jp/material/files/group/10/08_takuma-line_2026.pdf";
@@ -80,6 +82,12 @@ const stops = {
   tonosho: "土庄港 フェリーターミナル",
   hotel: "ベイリゾートホテル小豆島",
   hotelBus: "ベイリゾートホテル前 バス停",
+  kusakabe: "草壁港 バス停 小豆島",
+  kountei: "紅雲亭 寒霞渓ロープウェイ",
+  oliveParkBus: "オリーブ公園口 バス停 小豆島",
+  ikedaPort: "池田港ターミナル前 バス停 小豆島",
+  furusato: "小豆島ふるさと村 バス停",
+  tonoshoHonmachi: "土庄本町 バス停 小豆島",
   kotohira: "JR琴平駅",
   takuma: "JR詫間駅",
   sudaBus: "須田 バス停 三豊市詫間町",
@@ -345,8 +353,140 @@ const schedule: Partial<Record<string, Schedule>> = {
       ),
     },
   },
+  "2026-12-26": {
+    legs: [
+      leg(
+        "hotel-to-kankakei",
+        [stops.hotelBus, stops.kusakabe],
+        words(
+          "ベイリゾートホテル前 → 草壁港（橄欖巴士坂手線）",
+          "ベイリゾートホテル前 → 草壁港（オリーブバス坂手線）",
+          "Bay Resort Hotel-mae → Kusakabe Port (Olive Bus Sakate Line)",
+        ),
+        oliveBus,
+        "09:44 → 09:58",
+        "08:43 → 08:57",
+        "10:43 → 10:57",
+      ),
+      leg(
+        "hotel-to-kankakei",
+        [stops.kusakabe, stops.kountei],
+        words(
+          "草壁港 → 紅雲亭（町營寒霞溪線・不適用一日券）",
+          "草壁港 → 紅雲亭（町営寒霞渓線・1日券対象外）",
+          "Kusakabe Port → Kountei (Town Bus Kankakei Line · not covered by 1-Day Pass)",
+        ),
+        [shodoshimaTownBus, oliveBus],
+        "10:30 → 10:42",
+        "09:50 → 10:02",
+        "11:10 → 11:22",
+        "12:10 → 12:22",
+      ),
+      leg(
+        "kankakei-to-olive-park",
+        [stops.kountei, stops.kusakabe],
+        words(
+          "紅雲亭 → 草壁港（町營寒霞溪線）",
+          "紅雲亭 → 草壁港（町営寒霞渓線）",
+          "Kountei → Kusakabe Port (Town Bus Kankakei Line)",
+        ),
+        [shodoshimaTownBus, oliveBus],
+        "11:40 → 11:52",
+        "10:50 → 11:02",
+        "12:30 → 12:42",
+        "13:10 → 13:22",
+      ),
+      leg(
+        "kankakei-to-olive-park",
+        [stops.kusakabe, stops.oliveParkBus],
+        words(
+          "草壁港 → オリーブ公園口（橄欖巴士坂手線）",
+          "草壁港 → オリーブ公園口（オリーブバス坂手線）",
+          "Kusakabe Port → Olive Park-guchi (Olive Bus Sakate Line)",
+        ),
+        oliveBus,
+        "12:25 → 12:30",
+        "11:10 → 11:15",
+        "13:40 → 13:45",
+      ),
+      leg(
+        "olive-park-to-furusato",
+        [stops.oliveParkBus, stops.ikedaPort],
+        words(
+          "オリーブ公園口 → 池田港（橄欖巴士坂手線）",
+          "オリーブ公園口 → 池田港（オリーブバス坂手線）",
+          "Olive Park-guchi → Ikeda Port (Olive Bus Sakate Line)",
+        ),
+        oliveBus,
+        "12:30 → 12:36",
+        "11:15 → 11:21",
+        "13:45 → 13:51",
+      ),
+      leg(
+        "olive-park-to-furusato",
+        [stops.ikedaPort, stops.furusato],
+        words(
+          "池田港ターミナル前 → 小豆島ふるさと村（町營三都西線・適用一日券）",
+          "池田港ターミナル前 → 小豆島ふるさと村（町営三都西線・1日券対象）",
+          "Ikeda Port Terminal → Furusato Village (Town Bus Mito-Nishi Line · 1-Day Pass OK)",
+        ),
+        [shodoshimaTownBus, oliveBus],
+        "13:30 → 13:43",
+        "11:10 → 11:23",
+        "16:00 → 16:13",
+      ),
+      leg(
+        "furusato-to-hotel",
+        [stops.furusato, stops.ikedaPort],
+        words(
+          "小豆島ふるさと村 → 池田港ターミナル前（町營三都西線）",
+          "小豆島ふるさと村 → 池田港ターミナル前（町営三都西線）",
+          "Furusato Village → Ikeda Port Terminal (Town Bus Mito-Nishi Line)",
+        ),
+        [shodoshimaTownBus, oliveBus],
+        "14:49 → 15:02",
+        "13:34 → 13:47",
+        "17:29 → 17:42",
+      ),
+      leg(
+        "furusato-to-hotel",
+        [stops.ikedaPort, stops.hotelBus],
+        words(
+          "池田港ターミナル前 → ベイリゾートホテル前（橄欖巴士坂手線）",
+          "池田港ターミナル前 → ベイリゾートホテル前（オリーブバス坂手線）",
+          "Ikeda Port Terminal → Bay Resort Hotel-mae (Olive Bus Sakate Line)",
+        ),
+        oliveBus,
+        "15:40 → 16:05",
+        "13:00 → 13:25",
+        "17:50 → 18:15",
+      ),
+    ],
+    note: {
+      before: "olive-park-to-furusato",
+      text: words(
+        "三都西線 14–15 時段無去程班次：若錯過 13:30 班次（例如在橄欖公園慢慢吃完午餐搭 13:45 坂手線到池田港），可直接在池田港搭計程車約 5 分鐘至ふるさと村，回程仍能搭 14:49 三都西線接 15:40 坂手線回飯店。",
+        "三都西線は14〜15時台の下り便がありません。オリーブ公園で昼食後に13:45発の坂手線で池田港へ着いた場合は、池田港からタクシー（約5分）でふるさと村へ向かうと、帰りは14:49発の三都西線→15:40発の坂手線でホテルへ戻れます。",
+        "The Mito-Nishi Line has no outbound buses between 14:00 and 15:59. If you take the 13:45 bus from Olive Park after lunch, take a ~5 min taxi from Ikeda Port to Furusato Village, then catch the 14:49 return bus and 15:40 Sakate Line back to the hotel.",
+      ),
+    },
+  },
   "2026-12-27": {
     legs: [
+      leg(
+        "tonosho-to-honmachi",
+        [stops.tonosho, stops.tonoshoHonmachi],
+        words(
+          "土庄港 → 土庄本町（橄欖巴士坂手線）",
+          "土庄港 → 土庄本町（オリーブバス坂手線）",
+          "Tonosho Port → Tonosho Honmachi (Olive Bus Sakate Line)",
+        ),
+        oliveBus,
+        "10:20 → 10:25",
+        "11:30 → 11:35",
+        "12:00 → 12:05",
+        "13:00 → 13:05",
+      ),
       leg(
         "tonosho-to-takamatsu",
         [stops.tonosho, stops.shodoshimaFerry],

@@ -1173,6 +1173,7 @@ export const days: Day[] = [
         ],
       },
       {
+        transitAnchor: "hotel-to-kankakei",
         title: kankakei.name,
         place: kankakei,
         attraction: true,
@@ -1184,6 +1185,7 @@ export const days: Day[] = [
         ],
       },
       {
+        transitAnchor: "kankakei-to-olive-park",
         title: "小豆島橄欖公園",
         m: "從草壁港搭坂手線約 5 分鐘抵達，逛希臘風車廣場並於園區室內餐廳用午餐暖身，避開冬季海風。",
         place: olivePark,
@@ -1191,6 +1193,7 @@ export const days: Day[] = [
         links: [["導航", G("道の駅 小豆島オリーブ公園")]],
       },
       {
+        transitAnchor: "olive-park-to-furusato",
         lid: "shodoshima",
         m: "由橄欖公園搭坂手線至池田港（約 10 分），再轉乘町營三都西線（約 15–20 分，班距約 1–2 小時，適用橄欖巴士一日券；若接不上可由池田港搭計程車約 5 分）前往道の駅小豆島ふるさと村收第 6 面井蓋。坂手線不直達ふるさと村，請留意轉乘。",
       },
@@ -1213,6 +1216,7 @@ export const days: Day[] = [
         optional: true,
       },
       {
+        transitAnchor: "furusato-to-hotel",
         title: `${bayResortShodoshima.name}（續住）`,
         m: "由池田港搭坂手線回到「ベイリゾートホテル前」，進飯店泡湯吃晚餐。",
         place: bayResortShodoshima,
@@ -1260,6 +1264,7 @@ export const days: Day[] = [
         ],
       },
       {
+        transitAnchor: "tonosho-to-honmachi",
         lid: "tonosho",
         m: "坂手線直達「土庄本町」站，下車步行即達迷路之町收小豆島第 2 面井蓋（累計 7/18）。",
       },
