@@ -1454,6 +1454,13 @@ main {
   font-weight: 850;
   text-decoration: none;
 }
+button.mini {
+  border: 0;
+  border-bottom: 2px solid var(--yellow);
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
 .lid {
   display: grid;
   grid-template-columns: 58px 1fr auto;
