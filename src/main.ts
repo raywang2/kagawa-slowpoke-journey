@@ -442,7 +442,12 @@ function lidHTML(k: LidId, i: number) {
   return `<div class="lid"><img loading="lazy" src="${imgBase + x.img}" alt="${it.lidAlt(x.n)}"><div><div class="lid-name">${x.n}<span class="pill">${i}/18</span></div><div class="meta">${x.loc}</div><div class="links"><button type="button" class="mini stop-map-focus" data-stop-lid="${k}">${it.locateOnMap}</button><a class="mini" target="_blank" rel="noopener noreferrer" href="${G(x.c)}">${it.openLocation}</a></div></div><input type="checkbox" id="lid-${k}" data-lid="${k}" aria-label="${it.markCollectedAria(x.n)}"></div>`;
 }
 
-function addAttractionDay(day: number, date: string, stops: Stop[]) {
+function addAttractionDay(
+  day: number,
+  date: string,
+  dateTime: string,
+  stops: Stop[],
+) {
   const { lids } = getLocalizedData();
   const badges = t().badges;
   const list = document.createElement("ul");
@@ -518,7 +523,12 @@ function addAttractionDay(day: number, date: string, stops: Stop[]) {
   const group = document.createElement("section");
   const heading = document.createElement("h3");
   heading.textContent = `D${day} · ${date}`;
-  group.append(heading, list);
+  const weather = document.createElement("div");
+  weather.className = "attraction-day-weather";
+  weather.dataset.weatherDay = String(day - 1);
+  weather.dataset.weatherDate = dateTime;
+  weather.setAttribute("aria-live", "polite");
+  group.append(heading, weather, list);
   attractionDays.append(group);
 }
 
@@ -614,6 +624,46 @@ function renderDayWeatherBlocks() {
           ? `<span class="weather-wind-warn">⚠️ ${wText.highWind}</span>`
           : "";
       el.innerHTML = `<div class="weather-row"><span class="weather-main"><span class="weather-icon" aria-hidden="true">${cond.icon}</span><strong>${locName}</strong><span>${cond.label}</span></span><span class="weather-metrics">${metrics.join('<span aria-hidden="true">·</span>')}${windWarn}</span><span class="weather-actions">${refreshBtn}${jmaLink}</span></div>`;
+    });
+
+  document
+    .querySelectorAll<HTMLElement>(".attraction-day-weather[data-weather-day]")
+    .forEach((el) => {
+      const dayIdx = Number(el.dataset.weatherDay);
+      const dateTime = el.dataset.weatherDate ?? "";
+      const loc = getDayWeatherLocation(dayIdx);
+      const locName = loc.name[lang];
+
+      if (weatherStatus === "loading") {
+        el.innerHTML = `<span class="weather-meta">${locName} · ${wText.loading}</span>`;
+        return;
+      }
+      if (weatherStatus === "error" || !weatherSnapshot) {
+        el.innerHTML = `<span class="weather-meta">${locName} · ${wText.error}</span><span class="attraction-weather-links"><button type="button" class="mini weather-refresh">${wText.refresh}</button><a class="mini" href="${JMA_KAGAWA_URL}" target="_blank" rel="noopener noreferrer">${wText.jmaLink}</a></span>`;
+        return;
+      }
+
+      const forecast = weatherSnapshot.byLocation[loc.id]?.[dateTime];
+      if (!forecast) {
+        el.innerHTML = `<span class="weather-meta">${locName} · ${wText.unavailable}</span>`;
+        return;
+      }
+
+      const cond = describeWmoCode(forecast.weatherCode, lang);
+      const parts = [
+        `<span class="weather-temp">${forecast.tempMin}° / ${forecast.tempMax}°C</span>`,
+      ];
+      if (forecast.precipProb !== null) {
+        parts.push(`<span>${wText.rain(forecast.precipProb)}</span>`);
+      }
+      if (forecast.windMaxMs !== null) {
+        parts.push(`<span>${wText.wind(forecast.windMaxMs)}</span>`);
+      }
+      const windWarn =
+        forecast.windMaxMs !== null && forecast.windMaxMs >= 10
+          ? `<span class="weather-wind-warn">⚠️ ${wText.highWind}</span>`
+          : "";
+      el.innerHTML = `<div class="attraction-weather-top"><span class="weather-icon" aria-hidden="true">${cond.icon}</span><strong>${locName}</strong><span>${cond.label}</span></div><div class="attraction-weather-metrics">${parts.join('<span aria-hidden="true">·</span>')}${windWarn}</div>`;
     });
 }
 
@@ -714,7 +764,7 @@ function renderDynamicContent() {
       : "";
     p.innerHTML = `<aside class="card day-aside"><div class="day-no">${String(n).padStart(2, "0")}</div><div><div class="day-label">${d.t}</div><time class="night" datetime="${dateTime}">${dateLabel}</time>${d.night ? `<div class="night">${it.lodgingPrefix}${d.night}</div>` : ""}</div></aside><article class="card day-main"><h3>${d.h}</h3><p class="subtitle">${d.sub}</p><div class="day-weather" data-weather-day="${idx}" data-weather-date="${dateTime}" aria-live="polite"></div><p class="bike-plan"><strong>${it.bikePrefix}</strong>${d.bike}</p>${transitHtml}${schedule ? `<p class="schedule-timezone">${it.scheduleHeading}</p>` : ""}<div class="timeline">${stops}</div>${d.tip ? `<div class="tip">${d.tip}</div>` : ""}${d.field ? `<div class="field-note"><b>${it.fieldNotePrefix}</b>${d.field}</div>` : ""}</article>`;
     panelBox.appendChild(p);
-    addAttractionDay(n, shortDateLabel, d.stops);
+    addAttractionDay(n, shortDateLabel, dateTime, d.stops);
   });
   if (sequence !== 18) console.error("Poké Lid count mismatch", sequence);
   daySelect.value = prevDay;
@@ -806,6 +856,13 @@ if (
 const routeMap = createRouteMap(showDay, scrollToRouteMap);
 
 const splitLayoutMedia = matchMedia("(min-width: 980px)");
+attractionDays.addEventListener("click", (event) => {
+  const refreshBtn =
+    event.target instanceof Element
+      ? event.target.closest<HTMLButtonElement>(".weather-refresh")
+      : null;
+  if (refreshBtn) void loadTripWeather(true);
+});
 panelBox.addEventListener("click", (event) => {
   const refreshBtn =
     event.target instanceof Element

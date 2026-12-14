@@ -1030,9 +1030,39 @@ main {
   background: #fffdf8;
 }
 .attraction-days h3 {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   font-size: 14px;
   color: var(--muted);
+}
+.attraction-day-weather {
+  margin: 0 0 10px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--blue);
+  border-radius: 0 8px 8px 0;
+  background: var(--surface-soft);
+  font-size: 12.5px;
+  line-height: 1.45;
+  display: grid;
+  gap: 3px;
+}
+.attraction-weather-top,
+.attraction-weather-metrics,
+.attraction-weather-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+.attraction-day-weather .weather-icon {
+  font-size: 15px;
+}
+.attraction-day-weather .weather-refresh {
+  width: auto;
+  min-height: 28px;
+  padding: 2px 8px;
+  font-size: 12px;
+  justify-content: center;
 }
 .attraction-days ul {
   list-style: none;
