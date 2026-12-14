@@ -580,7 +580,7 @@ function renderDynamicContent() {
     const dateLabel = formatFullDate(dayDate);
     const dateTime = dayDate.toISOString().split("T")[0];
     const shortDateLabel = formatShortDate(dayDate);
-    const option = new Option(`D${n} · ${shortDateLabel}`, String(n));
+    const option = new Option(`D${n} · ${shortDateLabel}｜${d.t}`, String(n));
     option.title = `${dateLabel}｜${d.t}`;
     daySelect.add(option);
     const schedule = getTransitSchedule(dateTime);

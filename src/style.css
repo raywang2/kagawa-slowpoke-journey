@@ -1790,6 +1790,8 @@ body.nav-is-hidden .map-header {
   pointer-events: auto;
 }
 .map-overlay-top .map-day-picker {
+  max-width: 100%;
+  min-width: 0;
   padding: 4px 8px 4px 12px;
   border: 1px solid #cfc4b8;
   border-radius: 12px;
@@ -2409,8 +2411,10 @@ body.nav-is-hidden .map-header {
   font-weight: 800;
 }
 .map-day-picker select {
-  width: min(14rem, 100%);
+  width: min(24rem, 100%);
+  max-width: 100%;
   min-width: 0;
+  text-overflow: ellipsis;
 }
 .map-noodle-filters select {
   width: min(100%, 15rem);
