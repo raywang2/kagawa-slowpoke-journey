@@ -3627,3 +3627,45 @@ body.hide-optional .stop.optional,
 body.hide-optional #attractionDays li.is-optional {
   display: none;
 }
+
+/* Offline print handbook callout */
+.handbook-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--pink-border);
+  border-left: 4px solid var(--pink2);
+  border-radius: 12px;
+  background: var(--pink-tint);
+}
+
+.handbook-box strong {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.handbook-box p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 56ch;
+}
+
+.handbook-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.handbook-btn-primary {
+  background: var(--pink2);
+  border-color: var(--pink2);
+  color: #fff;
+}
