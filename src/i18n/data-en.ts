@@ -71,6 +71,14 @@ const naoshimaPavilionEn: PlaceTranslation = {
   badgeLabel: "Spot",
 };
 
+const redPumpkinEn: PlaceTranslation = {
+  name: "Red Pumpkin (Yayoi Kusama)",
+  location: "Next to Miyanoura Port, Naoshima (Permanent outdoor work · Free)",
+  description:
+    "Yayoi Kusama's iconic Red Pumpkin stands 1 min from the Miyanoura ferry pier. Open year-round for free—step inside for photos, then walk ~2 min to Naoshima Pavilion and the Poké Lid.",
+  badgeLabel: "Spot",
+};
+
 const marugameCastleEn: PlaceTranslation = {
   name: "Marugame Castle",
   location: "Around Marugame Castle Keep",
@@ -704,6 +712,12 @@ export const dataEn: DataTranslationBundle = {
           place: miyanouraPortEn,
           m: "Arrive at Miyanoura Port at 09:02; return on the 14:20 standard ferry (arrives Takamatsu Port 15:20; other sailings at 11:30 and 17:00).",
           linkLabels: ["Shikoku Kisen｜Takamatsu–Miyanoura Schedule & Fares"],
+        },
+        {
+          title: redPumpkinEn.name,
+          place: redPumpkinEn,
+          m: "Just 1 min from the ferry pier—Yayoi Kusama's permanent outdoor Red Pumpkin is free to visit and enter for photos, only ~2 min on foot from Naoshima Pavilion and the Poké Lid.",
+          linkLabels: ["Setouchi Triennale Artwork Page", "Directions"],
         },
         {
           title: "Naoshima Pavilion",

@@ -165,6 +165,18 @@ const naoshimaPavilion: ItineraryPlace = {
   badge: spotBadge,
 };
 
+const redPumpkin: ItineraryPlace = {
+  name: "赤かぼちゃ（紅南瓜・草間彌生）",
+  address: "香川県香川郡直島町2249-49",
+  location: "直島・宮浦港碼頭旁（常設戶外作品・免費）",
+  coordinates: [34.455972, 133.973806],
+  website:
+    "https://setouchi-artfest.jp/tw/artworks/detail/eb4b590a-7f2b-4fe7-ba24-c3fade979a1f",
+  description:
+    "草間彌生代表作《紅南瓜》，就在宮浦港渡輪碼頭旁步行 1 分鐘處。戶外常設作品全年免費參觀，可走進南瓜內部拍照，距直島 Pavilion 與呆呆獸井蓋步行約 2 分鐘。",
+  badge: spotBadge,
+};
+
 const marugameCastle = {
   name: "丸龜城",
   address: "香川県丸亀市一番丁",
@@ -1105,6 +1117,16 @@ export const days: Day[] = [
         attraction: true,
         m: "09:02 抵達宮浦港；回程搭 14:20 一般渡輪（15:20 回高松港；其餘班次 11:30、17:00）。",
         links: [["四國汽船｜高松—宮浦時刻與票價", naoshimaFerry]],
+      },
+      {
+        title: redPumpkin.name,
+        place: redPumpkin,
+        attraction: true,
+        m: "下船出碼頭步行 1 分鐘即達草間彌生《紅南瓜》，常設戶外作品免費參觀，可進入內部拍照；接著步行約 2 分鐘前往直島 Pavilion 與呆呆獸井蓋。",
+        links: [
+          ["瀨戶內國際藝術祭作品頁", redPumpkin.website],
+          ["導航", G(redPumpkin.coordinates.join(","))],
+        ],
       },
       {
         title: naoshimaPavilion.name,

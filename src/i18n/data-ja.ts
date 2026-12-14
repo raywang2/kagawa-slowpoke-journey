@@ -182,6 +182,14 @@ const naoshimaPavilionJa: PlaceTranslation = {
   badgeLabel: spotBadge,
 };
 
+const redPumpkinJa: PlaceTranslation = {
+  name: "赤かぼちゃ（草間彌生）",
+  location: "直島・宮浦港そば（常設屋外作品・無料）",
+  description:
+    "宮浦港フェリー乗り場から徒歩1分にある草間彌生氏の代表作。通年無料で中に入って撮影でき、直島パヴィリオンやポケふたへも徒歩約2分です。",
+  badgeLabel: spotBadge,
+};
+
 const chichuMuseumJa: PlaceTranslation = {
   name: "地中美術館",
   location: "直島南岸・日時指定予約制",
@@ -641,6 +649,12 @@ export const dataJa: DataTranslationBundle = {
           place: miyanouraPortJa,
           m: "09:02に宮浦港到着。帰りは14:20発のフェリー（15:20高松港着／他便は11:30・17:00）を利用します。",
           linkLabels: ["四国汽船｜高松—宮浦 時刻表・運賃"],
+        },
+        {
+          title: redPumpkinJa.name,
+          place: redPumpkinJa,
+          m: "フェリー下船後徒歩1分の宮浦港そばにある草間彌生《赤かぼちゃ》（常設屋外作品・無料）。中に入って記念撮影してから徒歩約2分の直島パヴィリオン・ポケふたへ向かいます。",
+          linkLabels: ["瀬戸内国際芸術祭 作品ページ", "ルート案内"],
         },
         {
           title: naoshimaPavilionJa.name,
