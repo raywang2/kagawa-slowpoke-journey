@@ -106,6 +106,7 @@ const yokaiMuseum: ItineraryPlace = {
   location: "土庄本町・09:00–18:00（最終受付 17:30，週三休）",
   coordinates: [34.484556, 134.186528],
   website: "https://meipam.net/",
+  photo: "https://meipam.net/assets/images/ogp.png",
   ticket: ["官網開館日曆與 WEB 預售票（省 ¥400）", "https://meipam.net/"],
   description:
     "位於迷路之町古民家群，共 01–04 號館，搭配手機語音導覽步行巡館約 60–90 分。現場大人 ¥2,900／WEB 預售 ¥2,500（12 月舉辦「妖怪詣」冬季企劃，12/27 週日非公休日，出發前仍建議確認開館日曆）。",
@@ -172,6 +173,7 @@ const redPumpkin: ItineraryPlace = {
   coordinates: [34.455972, 133.973806],
   website:
     "https://setouchi-artfest.jp/tw/artworks/detail/eb4b590a-7f2b-4fe7-ba24-c3fade979a1f",
+  photo: "https://naoshima.net/wp-content/uploads/2015/09/artmiyanoura-05.jpg",
   description:
     "草間彌生代表作《紅南瓜》，就在宮浦港渡輪碼頭旁步行 1 分鐘處。戶外常設作品全年免費參觀，可走進南瓜內部拍照，距直島 Pavilion 與呆呆獸井蓋步行約 2 分鐘。",
   badge: spotBadge,
@@ -265,6 +267,8 @@ const edionYoumeTown: ItineraryPlace = {
   location: "高松市・10:00–21:00（皆免稅・琴電三條站步行約 10 分）",
   coordinates: [34.31698, 134.04152],
   website: "https://search.edion.co.jp/e_store/spot/detail?code=0000000450",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Youme_Town_Takamatsu_20201226.jpg/500px-Youme_Town_Takamatsu_20201226.jpg",
   description:
     "南館 1F 為 EDION 免稅家電（家電、3C、美容儀、Apple 專櫃），東館 3F 為中四國最大級免稅 UNIQLO 大型店（含 UTme!），1F 另有販售呆呆獸娃娃的 KIDDY LAND。註：AEON MALL 高松的 UNIQLO 已於 2026/2/28 歇業。",
   badge: spotBadge,
@@ -276,6 +280,8 @@ const montbellTakamatsu: ItineraryPlace = {
   location: "高松市・10:00–21:00（mont-bell 附 Outlet／免稅）",
   coordinates: [34.3521798, 134.005583],
   website: "https://store.montbell.jp/search/shop.php?shop_no=618887",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/AEON_MALL_Takamatsu_20201212.jpg/500px-AEON_MALL_Takamatsu_20201212.jpg",
   description:
     "1F 為附設 Factory Outlet 與免稅服務的 mont-bell 高松店，同商場內亦有 Workman Colors イオンモール高松店。由 JR 高松站 9 號站牌或琴電高松築港站 1 號站牌搭公車約 20 分鐘，商場亦設 HELLO CYCLING 站點。",
   badge: spotBadge,
@@ -405,6 +411,8 @@ const twentyFourEyes: ItineraryPlace = {
   location: "小豆島南岸・09:00–17:00（冬季大人 ¥850）",
   coordinates: [34.445778, 134.285417],
   website: "https://24hitomi.or.jp/",
+  photo:
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/201211_Twenty-four_eyes07s3.jpg/500px-201211_Twenty-four_eyes07s3.jpg",
   ticket: ["官方開園時間與門票", "https://24hitomi.or.jp/"],
   description:
     "保留昭和木造校舍與室內展館的電影主題園區，12 月正常營業，可作為寒霞溪遇強風停駛時的室內友善公車備案。",
