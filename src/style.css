@@ -3542,3 +3542,81 @@ body.nav-is-hidden .map-header {
     color: #6ee7b7;
   }
 }
+
+/* Optional stops toggle (Attractions & Map/Itinerary) */
+.attractions-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+}
+
+.attractions-head .section-title {
+  margin: 0;
+}
+
+.optional-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface-soft);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+}
+
+.optional-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.optional-toggle-track {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--line);
+  transition: background 0.18s ease;
+  flex: none;
+}
+
+.optional-toggle-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.18s ease;
+}
+
+.optional-toggle input:checked + .optional-toggle-track {
+  background: #c46b14;
+}
+
+.optional-toggle input:checked + .optional-toggle-track::after {
+  transform: translateX(14px);
+}
+
+.optional-toggle input:focus-visible + .optional-toggle-track {
+  outline: 2px solid var(--pink2);
+  outline-offset: 2px;
+}
+
+body.hide-optional .stop.optional,
+body.hide-optional #attractionDays li.is-optional {
+  display: none;
+}

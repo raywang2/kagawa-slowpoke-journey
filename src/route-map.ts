@@ -70,6 +70,10 @@ function requiredElement<T extends HTMLElement>(
 export function createRouteMap(
   onSelectDay: (day: number | "all") => void,
   scrollToRouteMap: () => void,
+  options?: {
+    initialShowOptional?: boolean;
+    onEnsureOptionalShown?: () => void;
+  },
 ) {
   const card = requiredElement("routeMapCard", HTMLElement);
   const container = requiredElement("routeMap", HTMLElement);
@@ -134,6 +138,7 @@ export function createRouteMap(
   const lines = L.layerGroup().addTo(map);
   let selected: number | null = null;
   let completed = new Set<LidId>();
+  let showOptional = options?.initialShowOptional ?? true;
   let visiblePoints: L.LatLngTuple[] = [];
   let centerMarker: L.Marker | undefined;
   let highlightedMarker: L.Marker | undefined;
@@ -773,6 +778,7 @@ export function createRouteMap(
           list.append(item);
         } else if (stop.place) {
           const isOptional = Boolean(stop.optional);
+          if (isOptional && !showOptional) continue;
           const marker = addItineraryPlace(stop.place, isOptional);
           markerByPlaceKey.set(placeKey(stop.place), marker);
           addPlaceToList(
@@ -1000,6 +1006,10 @@ export function createRouteMap(
   return {
     focusNoodle,
     focusAttraction(day: number, stop: Stop) {
+      if (stop.optional && !showOptional) {
+        showOptional = true;
+        options?.onEnsureOptionalShown?.();
+      }
       onSelectDay(day);
       const marker = stop.place
         ? markerByPlaceKey.get(placeKey(stop.place))
@@ -1025,6 +1035,11 @@ export function createRouteMap(
     setDay(day: number | null) {
       selected = day;
       render();
+    },
+    setShowOptional(next: boolean) {
+      if (showOptional === next) return;
+      showOptional = next;
+      render(false);
     },
     setHighlight,
     invalidate(refit = false) {

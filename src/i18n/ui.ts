@@ -76,6 +76,7 @@ export interface UIStrings {
     layerBike: string;
     layerShop: string;
     layerNoodle: string;
+    layerOptional: string;
     touchHint: string;
     offlineStatus: string;
     retryTiles: string;
@@ -126,6 +127,7 @@ export interface UIStrings {
   };
   itinerary: {
     heading: string;
+    showOptionalToggle: string;
     selectHint: string;
     lodgingPrefix: string;
     bikePrefix: string;
@@ -349,6 +351,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       layerBike: "HELLO CYCLING",
       layerShop: "娃娃販售點",
       layerNoodle: "麵店",
+      layerOptional: "備選景點",
       touchHint: "雙指移動或縮放地圖",
       offlineStatus: "底圖暫時無法載入；仍可使用地點清單與導航連結。",
       retryTiles: "重試底圖",
@@ -395,6 +398,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
     },
     itinerary: {
       heading: "逐日行程",
+      showOptionalToggle: "顯示備選景點",
       selectHint: "選擇 D1–D10，即可查看詳細行程。",
       lodgingPrefix: "住宿｜",
       bikePrefix: "移動｜",
@@ -641,6 +645,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       layerBike: "HELLO CYCLING",
       layerShop: "ぬいぐるみ取扱店",
       layerNoodle: "麺店",
+      layerOptional: "予備スポット",
       touchHint: "2本指で地図を移動・拡大縮小",
       offlineStatus:
         "地図タイルを読み込めません。スポット一覧とナビリンクは利用できます。",
@@ -690,6 +695,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
     },
     itinerary: {
       heading: "日別スケジュール",
+      showOptionalToggle: "予備スポットを表示",
       selectHint: "D1〜D10を選ぶと詳細スケジュールが表示されます。",
       lodgingPrefix: "宿泊｜",
       bikePrefix: "移動｜",
@@ -939,6 +945,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       layerBike: "HELLO CYCLING",
       layerShop: "Plush Shops",
       layerNoodle: "Noodles",
+      layerOptional: "Optional",
       touchHint: "Use two fingers to pan or zoom",
       offlineStatus:
         "Map tiles unavailable; stop lists and navigation links still work.",
@@ -988,6 +995,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
     },
     itinerary: {
       heading: "Daily Itinerary",
+      showOptionalToggle: "Show optional stops",
       selectHint: "Choose D1–D10 to view the detailed schedule.",
       lodgingPrefix: "Stay | ",
       bikePrefix: "Transit | ",

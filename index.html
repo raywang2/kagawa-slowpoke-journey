@@ -458,6 +458,15 @@
                 />
                 <span id="layerNoodleLabel">麵店</span>
               </label>
+              <label class="map-layer-toggle">
+                <input
+                  type="checkbox"
+                  id="mapOptionalLayer"
+                  aria-controls="routeMap mapStops panels"
+                  checked
+                />
+                <span id="layerOptionalLabel">備選景點</span>
+              </label>
             </div>
             <p class="map-touch-hint" id="mapTouchHint">雙指移動或縮放地圖</p>
             <div id="mapStatus" class="map-status" role="status" hidden>
@@ -490,6 +499,16 @@
         <section id="itinerary" aria-labelledby="itineraryHeading">
           <div class="day-head">
             <h2 class="section-title" id="itineraryHeading">逐日行程</h2>
+            <label class="optional-toggle">
+              <input
+                type="checkbox"
+                id="itineraryOptionalToggle"
+                aria-controls="routeMap mapStops panels"
+                checked
+              />
+              <span class="optional-toggle-track" aria-hidden="true"></span>
+              <span id="itineraryOptionalLabel">顯示備選景點</span>
+            </label>
           </div>
           <p id="itineraryHint" class="itinerary-hint">
             選擇 D1–D10，即可查看詳細行程。
@@ -503,7 +522,19 @@
         data-page="attractions"
         aria-labelledby="attractionsHeading"
       >
-        <h2 class="section-title" id="attractionsHeading">景點總覽</h2>
+        <div class="attractions-head">
+          <h2 class="section-title" id="attractionsHeading">景點總覽</h2>
+          <label class="optional-toggle">
+            <input
+              type="checkbox"
+              id="attractionsOptionalToggle"
+              aria-controls="attractionDays"
+              checked
+            />
+            <span class="optional-toggle-track" aria-hidden="true"></span>
+            <span id="attractionsOptionalLabel">顯示備選景點</span>
+          </label>
+        </div>
         <div class="attraction-days" id="attractionDays"></div>
       </section>
       <dialog

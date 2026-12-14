@@ -366,6 +366,7 @@ function applyStaticI18n() {
     layersGroup.setAttribute("aria-label", s.map.layersAriaLabel);
   requiredElement("#layerShopLabel").textContent = s.map.layerShop;
   requiredElement("#layerNoodleLabel").textContent = s.map.layerNoodle;
+  requiredElement("#layerOptionalLabel").textContent = s.map.layerOptional;
   requiredElement("#mapTouchHint").textContent = s.map.touchHint;
   requiredElement("#mapStatusText").textContent = s.map.offlineStatus;
   requiredElement("#mapRetry").textContent = s.map.retryTiles;
@@ -377,6 +378,10 @@ function applyStaticI18n() {
 
   // Itinerary header
   requiredElement("#itineraryHeading").textContent = s.itinerary.heading;
+  requiredElement("#itineraryOptionalLabel").textContent =
+    s.itinerary.showOptionalToggle;
+  requiredElement("#attractionsOptionalLabel").textContent =
+    s.itinerary.showOptionalToggle;
   requiredElement("#itineraryHint").textContent = s.itinerary.selectHint;
 
   // Attractions & Dialog
@@ -484,6 +489,7 @@ function addAttractionDay(
     const name = attractionName ?? lid?.n;
     if (!name || (!stop.place && !lid)) continue;
     const item = document.createElement("li");
+    if (stop.optional) item.className = "is-optional";
     const button = document.createElement("button");
     button.type = "button";
     button.setAttribute("aria-controls", "routeMap");
@@ -1151,7 +1157,50 @@ if (
   localStorage.getItem("kagawa-shop-layer") === null
 )
   localStorage.setItem("kagawa-shop-layer", "true");
-const routeMap = createRouteMap(showDay, scrollToRouteMap);
+const OPTIONAL_STORAGE_KEY = "kagawa-show-optional";
+const optionalToggles = [
+  requiredElement("#mapOptionalLayer", HTMLInputElement),
+  requiredElement("#itineraryOptionalToggle", HTMLInputElement),
+  requiredElement("#attractionsOptionalToggle", HTMLInputElement),
+];
+
+function getInitialShowOptional(): boolean {
+  try {
+    return localStorage.getItem(OPTIONAL_STORAGE_KEY) !== "false";
+  } catch {
+    return true;
+  }
+}
+
+let showOptionalStops = getInitialShowOptional();
+
+function syncOptionalUI(next: boolean) {
+  showOptionalStops = next;
+  document.body.classList.toggle("hide-optional", !next);
+  for (const input of optionalToggles) {
+    input.checked = next;
+  }
+  try {
+    localStorage.setItem(OPTIONAL_STORAGE_KEY, String(next));
+  } catch {
+    // Ignore storage errors.
+  }
+}
+
+syncOptionalUI(showOptionalStops);
+
+const routeMap = createRouteMap(showDay, scrollToRouteMap, {
+  initialShowOptional: showOptionalStops,
+  onEnsureOptionalShown: () => syncOptionalUI(true),
+});
+
+for (const input of optionalToggles) {
+  input.addEventListener("change", () => {
+    const next = input.checked;
+    syncOptionalUI(next);
+    routeMap.setShowOptional(next);
+  });
+}
 
 const splitLayoutMedia = matchMedia("(min-width: 980px)");
 requiredElement("#overviewWeatherRefresh").addEventListener("click", () => {
