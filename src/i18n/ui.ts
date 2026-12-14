@@ -151,13 +151,17 @@ export interface UIStrings {
   };
   weather: {
     heading: string;
+    overviewHeading: string;
+    overviewNote: string;
     loading: string;
     unavailable: string;
+    unavailableShort: string;
     error: string;
     refresh: string;
     rain: (pct: number) => string;
     wind: (ms: number) => string;
     highWind: string;
+    highWindShort: string;
     jmaLink: string;
   };
   badges: {
@@ -395,13 +399,18 @@ export const uiStrings: Record<Lang, UIStrings> = {
     },
     weather: {
       heading: "當日天氣預報",
+      overviewHeading: "10 天天氣預報",
+      overviewNote:
+        "依每日行程主要區域顯示 Open-Meteo 16 天預報，點選卡片可切換至當日行程。",
       loading: "載入天氣預報中…",
       unavailable: "尚未進入 16 天預報區間（出發前兩週內將自動顯示）",
+      unavailableShort: "未進入 16 天預報",
       error: "暫時無法取得即時天氣，請重試或查看日本氣象廳。",
       refresh: "更新",
       rain: (pct) => `降雨 ${pct}%`,
       wind: (ms) => `風速 ${ms} m/s`,
       highWind: "強風留意船班／纜車",
+      highWindShort: "強風注意",
       jmaLink: "日本氣象廳 ↗",
     },
     badges: {
@@ -660,14 +669,19 @@ export const uiStrings: Record<Lang, UIStrings> = {
     },
     weather: {
       heading: "当日の天気予報",
+      overviewHeading: "10日間の天気予報",
+      overviewNote:
+        "各日の主要エリア別に Open-Meteo 16日予報を表示します。カードを押すと当日の日程へ移動します。",
       loading: "天気予報を読み込み中…",
       unavailable: "16日予報の対象期間外です（出発2週間前から自動表示）",
+      unavailableShort: "16日予報対象外",
       error:
         "天気予報を取得できませんでした。再試行するか気象庁をご確認ください。",
       refresh: "更新",
       rain: (pct) => `降水 ${pct}%`,
       wind: (ms) => `最大風速 ${ms} m/s`,
       highWind: "強風注意（船・ロープウェイ）",
+      highWindShort: "強風注意",
       jmaLink: "気象庁 ↗",
     },
     badges: {
@@ -928,14 +942,19 @@ export const uiStrings: Record<Lang, UIStrings> = {
     },
     weather: {
       heading: "Daily Forecast",
+      overviewHeading: "10-Day Weather Forecast",
+      overviewNote:
+        "Live Open-Meteo 16-day forecast by each day's main area. Select a card to jump to that day's itinerary.",
       loading: "Loading forecast…",
       unavailable:
         "Outside the 16-day forecast window (updates automatically closer to the trip)",
+      unavailableShort: "Outside 16-day window",
       error: "Could not load live weather. Retry or check JMA.",
       refresh: "Refresh",
       rain: (pct) => `Rain ${pct}%`,
       wind: (ms) => `Wind ${ms} m/s`,
       highWind: "High wind — check ferries & ropeway",
+      highWindShort: "High wind",
       jmaLink: "JMA ↗",
     },
     badges: {

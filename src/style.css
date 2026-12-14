@@ -2112,6 +2112,87 @@ body.nav-is-hidden .map-header {
 .map-layer-hint {
   padding-top: 0;
 }
+.weather-overview {
+  margin-top: 20px;
+  scroll-margin-top: 84px;
+}
+.weather-overview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 14px;
+}
+.weather-overview-head h2 {
+  margin: 0 0 4px;
+}
+.weather-overview-note {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.weather-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  gap: 10px;
+}
+.weather-day-card {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--blue);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+.weather-day-card:hover {
+  border-color: var(--pink2);
+  transform: translateY(-1px);
+}
+.weather-day-card:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.weather-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 6px;
+  font-size: 12.5px;
+}
+.weather-card-loc {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--blue);
+}
+.weather-card-cond {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.weather-card-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.weather-card-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
 .day-weather {
   margin: 0 0 14px;
   padding: 10px 14px;

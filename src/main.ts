@@ -66,6 +66,7 @@ function loadChecks(): Record<string, boolean> {
 const daySelect = requiredElement("#daySelect", HTMLSelectElement),
   panelBox = requiredElement("#panels"),
   attractionDays = requiredElement("#attractionDays"),
+  overviewWeatherGrid = requiredElement("#overviewWeatherGrid"),
   gallery = requiredElement("#gallery"),
   prep = requiredElement("#prep");
 
@@ -290,6 +291,13 @@ function applyStaticI18n() {
       });
     }
   }
+
+  // Overview: 10-day Weather
+  requiredElement("#tripWeatherHeading").textContent =
+    s.weather.overviewHeading;
+  requiredElement("#tripWeatherNote").textContent = s.weather.overviewNote;
+  requiredElement("#overviewWeatherRefresh").textContent = s.weather.refresh;
+  requiredElement("#overviewWeatherJma").textContent = s.weather.jmaLink;
 
   // Airline Vouchers
   const vouchers = document.querySelector<HTMLElement>("#airlineVouchers");
@@ -665,6 +673,54 @@ function renderDayWeatherBlocks() {
           : "";
       el.innerHTML = `<div class="attraction-weather-top"><span class="weather-icon" aria-hidden="true">${cond.icon}</span><strong>${locName}</strong><span>${cond.label}</span></div><div class="attraction-weather-metrics">${parts.join('<span aria-hidden="true">·</span>')}${windWarn}</div>`;
     });
+
+  // Overview 10-day weather grid
+  const { days } = getLocalizedData();
+  overviewWeatherGrid.replaceChildren();
+  days.forEach((d, idx) => {
+    const n = idx + 1;
+    const dayDate = new Date(bookedTrip.departure);
+    dayDate.setUTCDate(dayDate.getUTCDate() + idx);
+    const dateTime = dayDate.toISOString().split("T")[0];
+    const shortDateLabel = formatShortDate(dayDate);
+    const loc = getDayWeatherLocation(idx);
+    const locName = loc.name[lang];
+
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "weather-day-card";
+    card.dataset.weatherJumpDay = String(n);
+    card.title = `${d.t}`;
+
+    let bodyHtml: string;
+    if (weatherStatus === "loading") {
+      bodyHtml = `<span class="weather-meta">${wText.loading}</span>`;
+    } else if (weatherStatus === "error" || !weatherSnapshot) {
+      bodyHtml = `<span class="weather-meta">${wText.error}</span>`;
+    } else {
+      const forecast = weatherSnapshot.byLocation[loc.id]?.[dateTime];
+      if (!forecast) {
+        bodyHtml = `<span class="weather-meta">${wText.unavailableShort}</span>`;
+      } else {
+        const cond = describeWmoCode(forecast.weatherCode, lang);
+        const subParts: string[] = [];
+        if (forecast.precipProb !== null) {
+          subParts.push(wText.rain(forecast.precipProb));
+        }
+        if (forecast.windMaxMs !== null) {
+          subParts.push(wText.wind(forecast.windMaxMs));
+        }
+        const windBadge =
+          forecast.windMaxMs !== null && forecast.windMaxMs >= 10
+            ? `<span class="weather-wind-warn">⚠️ ${wText.highWindShort}</span>`
+            : "";
+        bodyHtml = `<div class="weather-card-cond"><span class="weather-icon" aria-hidden="true">${cond.icon}</span><span class="weather-temp">${forecast.tempMin}° / ${forecast.tempMax}°C</span></div><div class="weather-card-label">${cond.label}</div><div class="weather-card-sub">${subParts.join(" · ")}${windBadge}</div>`;
+      }
+    }
+
+    card.innerHTML = `<div class="weather-card-head"><strong>D${n} · ${shortDateLabel}</strong><span class="weather-card-loc">${locName}</span></div>${bodyHtml}`;
+    overviewWeatherGrid.append(card);
+  });
 }
 
 async function loadTripWeather(force = false) {
@@ -856,6 +912,21 @@ if (
 const routeMap = createRouteMap(showDay, scrollToRouteMap);
 
 const splitLayoutMedia = matchMedia("(min-width: 980px)");
+requiredElement("#overviewWeatherRefresh").addEventListener("click", () => {
+  void loadTripWeather(true);
+});
+overviewWeatherGrid.addEventListener("click", (event) => {
+  const card =
+    event.target instanceof Element
+      ? event.target.closest<HTMLButtonElement>("[data-weather-jump-day]")
+      : null;
+  if (!card) return;
+  const dayNum = Number(card.dataset.weatherJumpDay);
+  if (!Number.isInteger(dayNum)) return;
+  showPage("route", { scroll: false });
+  showDay(dayNum);
+  scrollToRouteMap();
+});
 attractionDays.addEventListener("click", (event) => {
   const refreshBtn =
     event.target instanceof Element
@@ -1063,6 +1134,7 @@ onLangChange(() => {
 
 const pageAliases: Record<string, PageId> = {
   overview: "overview",
+  tripWeather: "overview",
   airlineVouchers: "overview",
   passGuide: "overview",
   route: "route",

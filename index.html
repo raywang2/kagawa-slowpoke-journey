@@ -191,6 +191,44 @@
         </aside>
       </section>
       <section
+        class="card pad weather-overview"
+        id="tripWeather"
+        data-page="overview"
+        aria-labelledby="tripWeatherHeading"
+      >
+        <div class="weather-overview-head">
+          <div>
+            <h2 id="tripWeatherHeading">10 天天氣預報</h2>
+            <p id="tripWeatherNote" class="weather-overview-note">
+              依每日行程主要區域顯示 Open-Meteo 16
+              天預報，點選卡片可切換至當日行程。
+            </p>
+          </div>
+          <div class="weather-actions">
+            <button
+              type="button"
+              id="overviewWeatherRefresh"
+              class="mini weather-refresh"
+            >
+              更新
+            </button>
+            <a
+              id="overviewWeatherJma"
+              class="mini"
+              href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=370000"
+              target="_blank"
+              rel="noopener noreferrer"
+              >日本氣象廳 ↗</a
+            >
+          </div>
+        </div>
+        <div
+          id="overviewWeatherGrid"
+          class="weather-overview-grid"
+          aria-live="polite"
+        ></div>
+      </section>
+      <section
         class="card pad"
         id="airlineVouchers"
         data-page="overview"
