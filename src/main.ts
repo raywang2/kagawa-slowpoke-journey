@@ -377,17 +377,6 @@ function applyStaticI18n() {
 
   // Itinerary header
   requiredElement("#itineraryHeading").textContent = s.itinerary.heading;
-  const itineraryLead = document.querySelector("#itinerary .day-head p");
-  if (itineraryLead) itineraryLead.innerHTML = s.itinerary.leadHtml;
-  const jumpAttractions = document.querySelector(
-    '#itinerary [data-page-link="attractions"]',
-  );
-  if (jumpAttractions)
-    jumpAttractions.textContent = s.itinerary.jumpAttractions;
-  const jumpNoodles = document.querySelector(
-    '#itinerary [data-page-link="noodles"]',
-  );
-  if (jumpNoodles) jumpNoodles.textContent = s.itinerary.jumpNoodles;
   requiredElement("#itineraryHint").textContent = s.itinerary.selectHint;
 
   // Attractions & Dialog

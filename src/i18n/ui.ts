@@ -126,9 +126,6 @@ export interface UIStrings {
   };
   itinerary: {
     heading: string;
-    leadHtml: string;
-    jumpAttractions: string;
-    jumpNoodles: string;
     selectHint: string;
     lodgingPrefix: string;
     bikePrefix: string;
@@ -398,10 +395,6 @@ export const uiStrings: Record<Lang, UIStrings> = {
     },
     itinerary: {
       heading: "逐日行程",
-      leadHtml:
-        '使用地圖上方的<a href="#daySelect">日期下拉選單</a>，同步查看地圖與當日行程。',
-      jumpAttractions: "景點總覽 →",
-      jumpNoodles: "麵店地圖 →",
       selectHint: "選擇 D1–D10，即可查看詳細行程。",
       lodgingPrefix: "住宿｜",
       bikePrefix: "移動｜",
@@ -697,10 +690,6 @@ export const uiStrings: Record<Lang, UIStrings> = {
     },
     itinerary: {
       heading: "日別スケジュール",
-      leadHtml:
-        '地図上部の<a href="#daySelect">日程プルダウン</a>から、地図と当日の詳細を連動して確認できます。',
-      jumpAttractions: "スポット一覧 →",
-      jumpNoodles: "麺マップ →",
       selectHint: "D1〜D10を選ぶと詳細スケジュールが表示されます。",
       lodgingPrefix: "宿泊｜",
       bikePrefix: "移動｜",
@@ -999,10 +988,6 @@ export const uiStrings: Record<Lang, UIStrings> = {
     },
     itinerary: {
       heading: "Daily Itinerary",
-      leadHtml:
-        'Use the <a href="#daySelect">Day selector</a> above the map to sync the map and daily plan.',
-      jumpAttractions: "Attractions →",
-      jumpNoodles: "Noodle Map →",
       selectHint: "Choose D1–D10 to view the detailed schedule.",
       lodgingPrefix: "Stay | ",
       bikePrefix: "Transit | ",
