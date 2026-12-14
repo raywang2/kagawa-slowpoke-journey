@@ -1,6 +1,7 @@
 import L from "leaflet";
 import { MarkerClusterGroup } from "leaflet.markercluster";
 import { installFullscreen } from "./fullscreen";
+import { dayPhysicalRoutes } from "./day-routes";
 import { mascotShopList } from "./mascot-shops";
 import helloCycling from "./hello-cycling-stations.json";
 import { noodleShops } from "./noodle-shops";
@@ -626,6 +627,26 @@ export function createRouteMap(
       for (const item of routes.filter(
         (r) => selected === null || r.number === selected,
       )) {
+        const physical = dayPhysicalRoutes[item.number - 1];
+        if (physical?.length) {
+          for (const seg of physical) {
+            if (seg.points.length < 2) continue;
+            if (selected === item.number) visiblePoints.push(...seg.points);
+            const isSea = seg.kind === "ferry";
+            const isRopeway = seg.kind === "ropeway";
+            L.polyline(seg.points, {
+              color: item.color,
+              weight:
+                selected === null ? (isSea ? 2.5 : 3) : isRopeway ? 4.5 : 4,
+              dashArray: isSea ? "6 7" : isRopeway ? "3 5" : undefined,
+              opacity: selected === null ? 0.72 : 0.88,
+              lineCap: "round",
+              lineJoin: "round",
+              interactive: false,
+            }).addTo(lines);
+          }
+          continue;
+        }
         const linePoints =
           item.ids.length >= 2
             ? item.ids.map(coordinates)

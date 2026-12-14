@@ -338,7 +338,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       stopsAriaLabel: "地圖路線與收集順序",
       shopListSummary: "娃娃販售點清單",
       hintHtml:
-        '<span class="map-line-key" aria-hidden="true"></span>虛線表示井蓋與單日主要行程順序。點選井蓋縮圖可查看位置，✓ 表示已收集。單日檢視會一併標出當日主要景點、備選景點、飯店與港口／機場（「郵」呆呆獸郵筒、「水」四國水族館、「景」景點、「宿」飯店、「港／站／機」交通節點）。金色精靈球是香川寶可夢中心，可在全覽或 D1 查看；右上角仍保留 HELLO CYCLING 站點圖層供備用參考。',
+        '<span class="map-line-key" aria-hidden="true"></span>實線依實際道路路線繪製，虛線／點線表示海上渡輪與寒霞溪纜車路段。點選井蓋縮圖可查看位置，✓ 表示已收集。單日檢視會一併標出當日主要景點、備選景點、飯店與港口／機場（「郵」呆呆獸郵筒、「水」四國水族館、「景」景點、「宿」飯店、「港／站／機」交通節點）。金色精靈球是香川寶可夢中心，可在全覽或 D1 查看；右上角仍保留 HELLO CYCLING 站點圖層供備用參考。',
       zoomIn: "放大地圖",
       zoomOut: "縮小地圖",
       overviewTitle: "18 面井蓋，一張地圖看懂",
@@ -611,7 +611,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       stopsAriaLabel: "ルートと訪問順",
       shopListSummary: "ぬいぐるみ取扱店リスト",
       hintHtml:
-        '<span class="map-line-key" aria-hidden="true"></span>破線はポケふた巡りおよび単日の主要ルート順を示します。ポケふたのサムネイルをクリックすると場所を表示し、✓は収集済を示します。単日表示では主要スポット・予備スポット・ホテル・港／駅／空港（「郵」ヤドンポスト、「水」四国水族館、「景」観光地、「宿」宿泊先、「港／駅／空」交通拠点）も併せて表示します。金色のモンスターボールはポケモンセンターカガワ（全体表示またはD1）です。右上のHELLO CYCLINGレイヤーも参考用として残しています。',
+        '<span class="map-line-key" aria-hidden="true"></span>実線は実際の道路ルート、破線・点線はフェリー航路と寒霞渓ロープウェイ区間を示します。ポケふたのサムネイルをクリックすると場所を表示し、✓は収集済を示します。単日表示では主要スポット・予備スポット・ホテル・港／駅／空港（「郵」ヤドンポスト、「水」四国水族館、「景」観光地、「宿」宿泊先、「港／駅／空」交通拠点）も併せて表示します。金色のモンスターボールはポケモンセンターカガワ（全体表示またはD1）です。右上のHELLO CYCLINGレイヤーも参考用として残しています。',
       zoomIn: "拡大",
       zoomOut: "縮小",
       overviewTitle: "全18枚のポケふたを1枚の地図で",
@@ -889,7 +889,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       stopsAriaLabel: "Map route and collection order",
       shopListSummary: "Slowpoke Plush Shops",
       hintHtml:
-        '<span class="map-line-key" aria-hidden="true"></span>Dashed lines show Poké Lid collection order and single-day main stop sequences. Tap a lid thumbnail for details; ✓ marks collected. Single-day view also pins main sights, backup spots, hotels, and ports/stations/airport. The gold Poké Ball marks Pokémon Center KAGAWA (visible in All or D1); the HELLO CYCLING station overlay remains available in the top-right toggles for reference.',
+        '<span class="map-line-key" aria-hidden="true"></span>Solid lines follow actual road routes; dashed/dotted lines mark ferry crossings and the Kankakei Ropeway. Tap a lid thumbnail for details; ✓ marks collected. Single-day view also pins main sights, backup spots, hotels, and ports/stations/airport. The gold Poké Ball marks Pokémon Center KAGAWA (visible in All or D1); the HELLO CYCLING station overlay remains available in the top-right toggles for reference.',
       zoomIn: "Zoom in",
       zoomOut: "Zoom out",
       overviewTitle: "All 18 Poké Lids on One Map",
