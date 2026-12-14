@@ -363,17 +363,26 @@ export function createRouteMap(
     badge: PlaceBadge,
     target = list,
     openPopup: () => void = () => marker.openPopup(),
+    optional = false,
   ) {
     const item = document.createElement("li");
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "map-stop";
+    button.className = optional ? "map-stop is-optional" : "map-stop";
     button.innerHTML =
       '<span class="map-stop-number" aria-hidden="true"></span><span><b></b><small></small></span><span aria-hidden="true">📍</span>';
     const icon = button.querySelector(".map-stop-number")!;
     icon.classList.add(badge.className);
+    if (optional) icon.classList.add("is-optional");
     icon.textContent = badge.label;
-    button.querySelector("b")!.textContent = name;
+    const titleEl = button.querySelector("b")!;
+    titleEl.textContent = name;
+    if (optional) {
+      const tag = document.createElement("span");
+      tag.className = "stop-backup-badge";
+      tag.textContent = t().badges.backup;
+      titleEl.append(" ", tag);
+    }
     button.querySelector("small")!.textContent = detail;
     button.addEventListener("click", () => {
       map.setView(marker.getLatLng(), 17, { animate: false });
@@ -385,25 +394,32 @@ export function createRouteMap(
     target.append(item);
   }
 
-  function addItineraryPlace(place: ItineraryPlace) {
+  function addItineraryPlace(place: ItineraryPlace, optional = false) {
     const { badge } = place;
     const pc = getLocalizedData().pokemonCenter;
     const mapText = t().map;
     visiblePoints.push(place.coordinates);
     if (placeKey(place) === placeKey(pc)) return addPokemonCenter();
     const marker = L.marker(place.coordinates, {
-      title: place.name,
+      title: optional ? `${place.name}（${t().badges.backup}）` : place.name,
       pane: "shopMarkers",
       riseOnHover: true,
       icon: L.divIcon({
-        className: "itinerary-place-marker",
-        html: `<span class="map-stop-number ${badge.className}" aria-hidden="true">${badge.label}</span>`,
+        className: optional
+          ? "itinerary-place-marker is-optional-marker"
+          : "itinerary-place-marker",
+        html: `<span class="map-stop-number ${badge.className}${optional ? " is-optional" : ""}" aria-hidden="true">${badge.label}</span>`,
         iconSize: [44, 44],
         iconAnchor: [22, 22],
         popupAnchor: [0, -23],
       }),
     }).addTo(markers);
-    marker.getElement()?.setAttribute("aria-label", place.name);
+    marker
+      .getElement()
+      ?.setAttribute(
+        "aria-label",
+        optional ? `${place.name} (${t().badges.backup})` : place.name,
+      );
     const popup = document.createElement("div");
     popup.className = "map-popup";
     if (place.photo) {
@@ -416,6 +432,12 @@ export function createRouteMap(
     }
     const heading = document.createElement("strong");
     heading.textContent = place.name;
+    if (optional) {
+      const tag = document.createElement("span");
+      tag.className = "stop-backup-badge";
+      tag.textContent = t().badges.backup;
+      heading.append(" ", tag);
+    }
     const address = document.createElement("p");
     address.textContent = `${place.location}｜${place.address}`;
     const note = document.createElement("p");
@@ -750,13 +772,17 @@ export function createRouteMap(
           item.append(button);
           list.append(item);
         } else if (stop.place) {
-          const marker = addItineraryPlace(stop.place);
+          const isOptional = Boolean(stop.optional);
+          const marker = addItineraryPlace(stop.place, isOptional);
           markerByPlaceKey.set(placeKey(stop.place), marker);
           addPlaceToList(
             marker,
             stop.place.name,
             stop.place.location,
             stop.place.badge,
+            list,
+            undefined,
+            isOptional,
           );
         }
       }

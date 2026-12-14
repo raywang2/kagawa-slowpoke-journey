@@ -2087,6 +2087,13 @@ body.nav-is-hidden .map-header {
 .transit-badge {
   --route-color: #4e467c;
 }
+.map-stop-number.is-optional {
+  --route-color: #c46b14;
+}
+.itinerary-place-marker .map-stop-number.is-optional {
+  border: 2px dashed rgba(255, 255, 255, 0.92);
+  opacity: 0.92;
+}
 .bike-station-marker .map-stop-number,
 .bike-cluster-marker .map-stop-number {
   --route-color: #3a3f81;
