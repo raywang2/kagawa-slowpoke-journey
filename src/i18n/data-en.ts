@@ -808,8 +808,8 @@ export const dataEn: DataTranslationBundle = {
       h: "Check out, collect Tonosho lid & Maze Town, then ferry to Takamatsu & JR Kotohira",
       sub: "After check-out, store bags at Tonosho Port and ride the bus light to Tonosho Honmachi for Shodoshima's second Poké Lid, Maze Town, and Dofuchi Strait. Have lunch by the port, then ferry to Takamatsu and ride JR to Kotohira for 5 nights.",
       transit: [
-        "09:00–09:45｜Check out → Reserved free hotel shuttle (or Sakate Line ~35–40 min) to Tonosho Port to store luggage",
-        "10:00–12:15｜Tonosho Port → Sakate Line (~8 min) → Tonosho Honmachi lid → Walk Maze Town & Dofuchi Strait (optional Angel Road if tide/weather permits)",
+        "08:30–09:05｜Check out → Reserved free hotel shuttle #1 (08:30 → 09:05; backup 08:43 Sakate Line) to Tonosho Port to store luggage",
+        "09:30–12:15｜Tonosho Port → Sakate Line (~5–8 min) → Tonosho Honmachi lid → Walk Maze Town & Dofuchi Strait (optional Angel Road if tide/weather permits)",
         "12:15–13:30｜Sakate Line back to Tonosho Port (~8 min) → Pick up luggage & lunch near the port",
         "13:55–14:55 (or 14:45–15:45)｜Tonosho Port → Takamatsu Port (Shikoku Ferry standard ferry 60 min · STARLUX voucher; backup 15:45→16:45)",
         "15:13–16:12｜JR Takamatsu → transfer at Tadotsu → JR Kotohira (direct train at 16:25) → 6 min walk to check in",
@@ -818,7 +818,7 @@ export const dataEn: DataTranslationBundle = {
         {
           title: "Bay Resort Hotel Shodoshima (Check-out)",
           place: bayResortShodoshimaEn,
-          m: "Check out in the morning and board the reserved free hotel drop-off shuttle, or take the Sakate Line (~35–40 min) from 'Bay Resort Hotel-mae' outside to Tonosho Port.",
+          m: "Check out in the morning and board the reserved free hotel drop-off shuttle #1 (08:30 → 09:05 to Tonosho Port), or take the 08:43 Sakate Line from 'Bay Resort Hotel-mae' outside.",
           linkLabels: [
             "Hotel Website & Shuttle",
             "Shodoshima Olive Bus Timetables",
@@ -872,7 +872,7 @@ export const dataEn: DataTranslationBundle = {
           ],
         },
       ],
-      tip: "Confirm the 12/27 morning hotel drop-off shuttle time at check-in; if times don't match, the Sakate Line right outside also serves Tonosho Honmachi and Tonosho Port directly. Take the 13:55 ferry for a relaxed arrival in Kotohira—or catch the 17:35/18:10 shuttle from JR Kotohira Station for an early visit to Manno Park lights (20:00 return shuttle arrives 20:27).",
+      tip: "Reserve the free hotel drop-off shuttle #1 (08:30 → 09:05 to Tonosho Port) by 18:00 the day before; backup is the 08:43 Sakate Line right outside. Take the 13:55 ferry for a relaxed arrival in Kotohira—or catch the 17:35/18:10 shuttle from JR Kotohira Station for an early visit to Manno Park lights (20:00 return shuttle arrives 20:27).",
     },
     // D06
     {
@@ -1256,12 +1256,12 @@ export const dataEn: DataTranslationBundle = {
       { text: "New Year's Day Kinku Bus", url: kotohiraAirportTimetable },
     ],
     [
-      "Book the hotel shuttle with ",
+      "Book the free hotel shuttle with ",
       {
         text: "Bay Resort Hotel Shodoshima",
         url: "https://bayresort-shodoshima.jp/access/bus.php",
       },
-      " by Dec 24, 18:00 (confirm both the Dec 25 17:15 pickup and Dec 27 check-out drop-off to Tonosho Port)",
+      " by Dec 24, 18:00 (Dec 25 17:15 pickup #3 + Dec 27 08:30 drop-off #1 to Tonosho Port)",
     ],
     [
       "Verify full outbound and return ",

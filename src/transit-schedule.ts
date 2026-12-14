@@ -474,6 +474,19 @@ const schedule: Partial<Record<string, Schedule>> = {
   "2026-12-27": {
     legs: [
       leg(
+        "hotel-to-tonosho",
+        [stops.hotel, stops.tonosho],
+        words(
+          "小豆島灣度假飯店 → 土庄港（首選為預約接駁《ホテル発 1 便》，其餘為橄欖巴士）",
+          "ベイリゾートホテル小豆島 → 土庄港（第1候補は予約送迎《ホテル発1便》、ほかは路線バス）",
+          "Bay Resort Hotel → Tonosho Port (first choice: reserved shuttle #1, others: Olive Bus)",
+        ),
+        [hotel, oliveBus],
+        "08:30 → 09:05",
+        "08:43 → 09:20",
+        "09:58 → 10:35",
+      ),
+      leg(
         "tonosho-to-honmachi",
         [stops.tonosho, stops.tonoshoHonmachi],
         words(
