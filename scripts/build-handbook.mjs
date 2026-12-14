@@ -103,7 +103,7 @@ async function main() {
           <td class="col-date">${escapeHtml(dateStr)}</td>
           <td>${escapeHtml(d.t)}</td>
           <td class="col-center">${lidCount > 0 ? `${lidCount} 面` : "—"}</td>
-          <td>${escapeHtml(d.night ?? "返程搭機")}</td>
+          <td>${escapeHtml((d.night ?? "返程搭機").split("・")[0])}</td>
         </tr>`;
       })
       .join("\n");
@@ -844,7 +844,7 @@ async function main() {
               <th>天數</th>
               <th>日期</th>
               <th>當日主題</th>
-              <th>井蓋</th>
+              <th class="col-center">井蓋</th>
               <th>住宿</th>
             </tr>
           </thead>
