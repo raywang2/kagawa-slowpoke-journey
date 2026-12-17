@@ -1,4 +1,4 @@
-import { renderFoodGuide, dailyFood } from "./food-guide";
+import { renderFoodGuide, dailyFood, extraFood } from "./food-guide";
 import { createRouteMap } from "./route-map";
 import { installNoodleList } from "./noodle-list";
 import { createOptionalStopsStore } from "./optional-stops";
@@ -544,6 +544,7 @@ function addAttractionDay(
   weather.dataset.weatherDate = dateTime;
   weather.setAttribute("aria-live", "polite");
   group.append(heading, weather, list);
+  group.insertAdjacentHTML("beforeend", dailyFood(day - 1, getLang(), t().nav.food));
   attractionDays.append(group);
 }
 
@@ -814,6 +815,7 @@ function renderDynamicContent() {
   daySelect.replaceChildren(new Option(s.map.allLidsOption, "all"));
   panelBox.replaceChildren();
   attractionDays.replaceChildren();
+  requiredElement("#attractionFoodExtra").innerHTML = extraFood(getLang());
   renderFoodGuide(requiredElement("#food"), getLang(), formatFullDate);
 
   let sequence = 0;

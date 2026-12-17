@@ -40,6 +40,9 @@ async function main() {
     const { bookedTrip, days, getTripDate, lids, placeKey, prepItems } =
       dataMod;
     const { getTransitSchedule } = transitMod;
+    const { meals, extraFood, intro } = await server.ssrLoadModule("/src/food-guide.ts");
+    const { default: food } = await server.ssrLoadModule("/src/food-guide.json");
+    if (food.days.length !== days.length) throw new Error("Food guide and itinerary day counts differ");
     const zhShrines = uiMod.uiStrings.zh.shrines;
 
     // Collect 18 lids in collection order with day number
@@ -250,6 +253,10 @@ async function main() {
             </header>
             ${topGridHtml}
             ${stopsHtml}
+            <div class="box food-box">
+              <div class="box-title">順路美食 ｜ ${escapeHtml(food.days[idx].area.zh)}</div>
+              ${meals(food.days[idx], "zh")}
+            </div>
             ${tipsHtml}
           </div>
         </section>`;
@@ -396,6 +403,16 @@ async function main() {
       page-break-after: auto;
       break-after: auto;
     }
+    .box.food-box {
+      background: #fff6e8;
+      font-size: 9pt;
+      line-height: 1.45;
+    }
+    .food-box h3 { margin: 4px 0; font-size: 9pt; }
+    .food-box a { color: #244b83; }
+    .food-list { list-style: none; margin: 0; padding: 0; }
+    .food-list li + li { margin-top: 4px; }
+    .food-list strong::after { content: "　"; }
     .day-top-grid {
       display: grid;
       grid-template-columns: 0.92fr 1.08fr;
@@ -852,6 +869,11 @@ async function main() {
             ${overviewRows}
           </tbody>
         </table>
+      </div>
+      <div class="box food-box">
+        <div class="box-title">順路美食 ｜ 詳見每日行程</div>
+        ${escapeHtml(intro.zh.picks)}
+        ${extraFood("zh")}
       </div>
       <div class="footer-note">手冊產出日期：${escapeHtml(generatedAt)} ｜ 班次與營業時間出發前仍建議再核對官方公告</div>
       </div>

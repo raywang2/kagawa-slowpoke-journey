@@ -2,7 +2,7 @@ import guide from "./food-guide.json";
 import { getTripDate } from "./data";
 import type { Lang } from "./i18n/types";
 
-const intro = {
+export const intro = {
   zh: {
     title: "香川跨年 10 天｜順路美食與小吃",
     picks:
@@ -27,7 +27,7 @@ function link(url: string, label: string) {
   return `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
 }
 
-function meals(group: (typeof guide.days)[number], lang: Lang) {
+export function meals(group: (typeof guide.days)[number], lang: Lang) {
   const rows = group.items.map(({ name, url, text, ref }) => {
     const title = url ? link(url, name[lang]) : name[lang];
     // Brackets mark the linked phrase in each translation.
@@ -37,6 +37,10 @@ function meals(group: (typeof guide.days)[number], lang: Lang) {
     return `<li><strong>${title}</strong>${body}</li>`;
   });
   return `<ul class="food-list">${rows.join("")}</ul>`;
+}
+
+export function extraFood(lang: Lang) {
+  return `<h3>${guide.extra.area[lang]}</h3>${meals(guide.extra, lang)}`;
 }
 
 export function dailyFood(index: number, lang: Lang, label: string) {
@@ -61,5 +65,5 @@ export function renderFoodGuide(
   container.innerHTML = `<header class="card pad"><h2 id="foodHeading">${title}</h2>
     <strong>${picks}</strong><p>${note}</p></header>
     <div class="food-grid">${cards.join("")}</div>
-    <article class="card pad"><h3>${guide.extra.area[lang]}</h3>${meals(guide.extra, lang)}</article>`;
+    <article class="card pad">${extraFood(lang)}</article>`;
 }

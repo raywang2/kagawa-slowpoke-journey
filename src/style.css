@@ -1064,7 +1064,7 @@ main {
   font-size: 12px;
   justify-content: center;
 }
-.attraction-days ul {
+.attraction-days > section > ul {
   list-style: none;
   display: grid;
   gap: 8px;
@@ -3724,4 +3724,20 @@ ul.food-list {
 }
 .daily-food[open] {
   padding-bottom: 16px;
+}
+.attraction-days .daily-food {
+  font-size: 14px;
+  padding-inline: 12px;
+  margin-bottom: 0;
+  overflow-wrap: anywhere;
+}
+#attractionFoodExtra {
+  background: var(--orange-tint);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 12px;
+}
+#attractionFoodExtra h3 {
+  margin: 0;
+  font-size: 1rem;
 }
