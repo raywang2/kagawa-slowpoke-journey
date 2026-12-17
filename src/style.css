@@ -540,7 +540,7 @@ a {
 }
 @media (max-width: 760px) {
   .nav-wrap.is-menu-open {
-    box-shadow: 0 14px 32px rgba(56, 42, 40, 0.16);
+    box-shadow: var(--shadow);
   }
   .nav-bar {
     flex-wrap: wrap;
@@ -556,18 +556,22 @@ a {
     min-width: 0;
     min-height: 40px;
     padding: 0 14px;
-    border: 1.5px solid var(--nav-active-bg);
+    border: 1px solid var(--line);
     border-radius: 999px;
-    background: var(--nav-active-bg);
-    color: var(--nav-active-ink);
-    box-shadow: var(--nav-active-shadow);
+    background: var(--overlay-bg);
+    color: var(--ink);
     font: inherit;
     font-size: 14px;
-    font-weight: 850;
+    font-weight: 800;
     cursor: pointer;
     transition:
-      transform 0.15s ease,
-      box-shadow 0.15s ease;
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+  }
+  .nav-menu-toggle:hover,
+  .nav-wrap.is-menu-open .nav-menu-toggle {
+    background: var(--pink-tint);
+    border-color: var(--pink2);
   }
   .nav-menu-toggle:focus-visible {
     outline: 3px solid var(--blue);
@@ -580,6 +584,7 @@ a {
   }
   .nav-menu-chevron {
     flex: 0 0 auto;
+    color: var(--pink2);
     transition: transform 0.2s ease;
   }
   .nav-wrap.is-menu-open .nav-menu-chevron {
@@ -594,14 +599,34 @@ a {
     gap: 8px;
     flex: 1 0 100%;
     order: 3;
-    padding: 6px 0 4px;
+    padding: 10px 0 6px;
+    border-top: 1px solid var(--line);
     overflow: visible;
   }
   .nav-wrap.is-menu-open .section-nav .btn {
     width: 100%;
     min-height: 44px;
     padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--overlay-bg);
+    color: var(--ink);
+    box-shadow: none;
     font-size: 13.5px;
+    font-weight: 750;
+  }
+  .nav-wrap.is-menu-open .section-nav .btn:hover {
+    background: var(--pink-hover);
+    border-color: var(--pink2);
+    transform: none;
+    box-shadow: none;
+  }
+  .nav-wrap.is-menu-open .section-nav .btn.is-active {
+    background: var(--pill-bg);
+    color: var(--pill-ink);
+    border-color: var(--pink2);
+    box-shadow: none;
+    font-weight: 850;
   }
 }
 @media (max-width: 640px) {
