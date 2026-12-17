@@ -218,6 +218,12 @@ attractionDialogMapBtn.addEventListener("click", () => {
   scrollToRouteMap();
 });
 
+const LANG_EMOJI: Record<Lang, string> = {
+  zh: "🇹🇼",
+  ja: "🇯🇵",
+  en: "🇺🇸",
+};
+
 function applyStaticI18n() {
   syncDocumentLang();
   const s = t();
@@ -227,7 +233,12 @@ function applyStaticI18n() {
   const langSelect = document.querySelector<HTMLSelectElement>("#langSelect");
   if (langSelect) {
     langSelect.setAttribute("aria-label", s.langSwitcherAriaLabel);
+    langSelect.title = s.langSwitcherAriaLabel;
     langSelect.value = lang;
+  }
+  const langBadge = document.getElementById("langBadge");
+  if (langBadge) {
+    langBadge.textContent = LANG_EMOJI[lang];
   }
   const toDark = document.getElementById("themeToDarkLabel");
   if (toDark) toDark.textContent = s.themeToDark;
