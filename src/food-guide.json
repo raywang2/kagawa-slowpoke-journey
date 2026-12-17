@@ -1,0 +1,369 @@
+{
+  "days": [
+    {
+      "area": {
+        "zh": "栗林公園、高松",
+        "ja": "栗林公園・高松",
+        "en": "Ritsurin Garden & Takamatsu"
+      },
+      "items": [
+        {
+          "name": {
+            "zh": "花園亭",
+            "ja": "花園亭",
+            "en": "Hanazono-tei"
+          },
+          "url": "https://hanazonotei.com/",
+          "text": {
+            "zh": "冬季的白味噌紅豆年糕湯（あん餅雑煮）¥850。鹹甜白味噌湯裡有一顆甜紅豆餡麻糬，是這趟最值得試的香川冬季小吃。",
+            "ja": "冬のあん餅雑煮（¥850）。甘じょっぱい白味噌の汁にあん入りの丸餅が浮かぶ、香川の冬の味。",
+            "en": "Try the winter specialty, an-mochi zoni (¥850). Sweet red bean mochi sits in a savory white miso broth."
+          },
+          "ref": null
+        },
+        {
+          "name": {
+            "zh": "一鶴高松店",
+            "ja": "一鶴 高松店",
+            "en": "Ikkaku Takamatsu"
+          },
+          "url": "https://www.ikkaku.co.jp/takamatsu/info.html",
+          "text": {
+            "zh": "晚餐吃骨付鳥，第一次可點比較嫩的「ひなどり」¥1,090。[年末營業表]列當天 17:00–23:00。",
+            "ja": "夕食は骨付鳥。初めてなら柔らかいひなどり（¥1,090）がおすすめ。[年末営業表]では17:00–23:00。",
+            "en": "Start with the tender hinadori chicken leg (¥1,090) for dinner. The [holiday schedule] lists 17:00–23:00."
+          },
+          "ref": "https://www.ikkaku.co.jp/timetable.pdf?v=261117#page=1"
+        }
+      ]
+    },
+    {
+      "area": {
+        "zh": "三本松",
+        "ja": "三本松",
+        "en": "Sanbonmatsu"
+      },
+      "items": [
+        {
+          "name": {
+            "zh": "吉本食品",
+            "ja": "吉本食品",
+            "en": "Yoshimoto Shokuhin"
+          },
+          "url": "https://sanukiudon-yoshimoto.com/access.html",
+          "text": {
+            "zh": "點一小碗釜揚烏龍。JR 三本松站步行約 6 分鐘，店內 08:00–14:00。如果搭 09:50 到、10:35 往志度的車，排隊太長就跳過。",
+            "ja": "JR三本松駅から徒歩約6分。店内飲食は08:00–14:00。釜揚げうどんの小を。09:50着、10:35発の志度行きなら行列次第で見送り。",
+            "en": "Order a small kama-age udon. Dine in 08:00–14:00, about six minutes on foot from JR Sanbonmatsu. Skip a long line if arriving at 09:50 and leaving for Shido at 10:35."
+          },
+          "ref": null
+        }
+      ]
+    },
+    {
+      "area": {
+        "zh": "直島、前往小豆島",
+        "ja": "直島から小豆島へ",
+        "en": "Naoshima to Shodoshima"
+      },
+      "items": [
+        {
+          "name": {
+            "zh": "地中咖啡館（地中カフェ）",
+            "ja": "地中カフェ",
+            "en": "Chichu Café"
+          },
+          "url": "https://benesse-artsite.jp/art/chichu.html",
+          "text": {
+            "zh": "在地中美術館內，看完展直接吃輕午餐，還能看瀨戶內海。",
+            "ja": "地中美術館の鑑賞後は館内で瀬戸内海を眺めながら軽いランチを。",
+            "en": "After the exhibits, have a light lunch overlooking the Seto Inland Sea inside Chichu Art Museum."
+          },
+          "ref": null
+        },
+        {
+          "name": {
+            "zh": "晚餐備案",
+            "ja": "夕食の予備案",
+            "en": "Dinner backup"
+          },
+          "url": null,
+          "text": {
+            "zh": "若住宿不含晚餐，在高松搭 16:10 的船前先買便當。抵達土庄港只留了 5 分鐘轉飯店接駁，不適合再找吃的。[灣景飯店自助晚餐] ¥6,600 起，需事先預約。",
+            "ja": "夕食なしのプランなら高松で16:10の船に乗る前に弁当を。土庄港では送迎バスまで5分しかありません。[ベイリゾートホテルの夕食ビュッフェ]は¥6,600から、要予約。",
+            "en": "If dinner is excluded, buy a bento in Takamatsu before the 16:10 ferry. You have only five minutes to catch the shuttle at Tonosho Port. The [Bay Resort Hotel buffet] starts at ¥6,600 and requires a reservation."
+          },
+          "ref": "https://bayresort-shodoshima.jp/faq/"
+        }
+      ]
+    },
+    {
+      "area": {
+        "zh": "小豆島",
+        "ja": "小豆島",
+        "en": "Shodoshima"
+      },
+      "items": [
+        {
+          "name": {
+            "zh": "小豆島ふるさと村",
+            "ja": "小豆島ふるさと村",
+            "en": "Shodoshima Furusato Village"
+          },
+          "url": "https://www.shodoshima.jp/eat/meal-menu/",
+          "text": {
+            "zh": "午餐點橄欖手延素麵，再試橄欖油海鹽霜淇淋。[冬季公告]列餐飲區週六 10:00–15:00。預計 13:43 抵達、14:49 搭回程，午餐留在這裡比在橄欖公園趕著吃從容。",
+            "ja": "オリーブ手延べそうめんとオリーブオイルの塩ソフトを。[冬季案内]では土曜の食事は10:00–15:00。13:43着、14:49発ならオリーブ公園よりゆっくり食べられます。",
+            "en": "Try hand-stretched olive somen and olive oil sea salt soft serve. [Winter hours] for Saturday dining are 10:00–15:00. The 13:43–14:49 stop gives you more time than Olive Park."
+          },
+          "ref": "https://www.shodoshima.jp/news/topics/5142.html"
+        }
+      ]
+    },
+    {
+      "area": {
+        "zh": "土庄港、琴平",
+        "ja": "土庄港・琴平",
+        "en": "Tonosho Port & Kotohira"
+      },
+      "items": [
+        {
+          "name": {
+            "zh": "別邸 銀四郎",
+            "ja": "別邸 銀四郎",
+            "en": "Bettei Ginshiro"
+          },
+          "url": "https://shodoshima.or.jp/sightseeing/spot/ginshiro-bettei/",
+          "text": {
+            "zh": "離土庄港約 1 分鐘。搭 13:55 的船前，可以試試未乾燥的生素麵，口感和前一天不同。店家不定休，沒開就改到港邊的[おおみねのうどん屋さん]，通常 11:00–14:00，售完就收。",
+            "ja": "土庄港から約1分。13:55の船の前に、前日と食感の違う生そうめんを。不定休なので、休みなら港の[おおみねのうどん屋さん]へ。通常11:00–14:00、売り切れ次第終了。",
+            "en": "A minute from Tonosho Port, try fresh, undried somen before the 13:55 ferry and compare textures with yesterday’s noodles. Closures vary. [Omine Udon] by the port usually serves 11:00–14:00 or until sold out."
+          },
+          "ref": "https://www.town.tonosho.kagawa.jp/kanko/gourmet/1748.html"
+        },
+        {
+          "name": {
+            "zh": "田中屋",
+            "ja": "田中屋",
+            "en": "Tanakaya"
+          },
+          "url": "https://honetsukidori-tanakaya.com/shopinfo/",
+          "text": {
+            "zh": "抵達琴平後想坐下吃晚餐，可選參道附近這家骨付鳥居酒屋。",
+            "ja": "琴平到着後、ゆっくり夕食を取るなら参道近くの骨付鳥居酒屋へ。",
+            "en": "After arriving in Kotohira, settle in for chicken on the bone at this izakaya near the shrine approach."
+          },
+          "ref": null
+        }
+      ]
+    },
+    {
+      "area": {
+        "zh": "觀音寺",
+        "ja": "観音寺",
+        "en": "Kanonji"
+      },
+      "items": [
+        {
+          "name": {
+            "zh": "白栄堂 柳町本店",
+            "ja": "白栄堂 柳町本店",
+            "en": "Hakueido Yanagimachi"
+          },
+          "url": "https://hakueido.jp/store",
+          "text": {
+            "zh": "買「銘菓 観音寺」，適合帶著走。",
+            "ja": "持ち歩きやすい「銘菓 観音寺」をお土産に。",
+            "en": "Pick up a portable local sweet called Meika Kanonji."
+          },
+          "ref": null
+        },
+        {
+          "name": {
+            "zh": "柳川製麵所",
+            "ja": "柳川製麺所",
+            "en": "Yanagawa Seimensho"
+          },
+          "url": "https://yanagawaudon.com/",
+          "text": {
+            "zh": "想坐下吃午餐就選湯烏龍，麵條比典型的讚岐烏龍細。從粟島回來若還要趕滿濃接駁，和白栄堂二選一就好。",
+            "ja": "昼食は讃岐うどんとしては細めのかけうどんを。粟島から戻ってまんのう行きの送迎に急ぐなら白栄堂とどちらか一軒に。",
+            "en": "Try kake udon with thinner noodles than usual for Sanuki. Choose this or Hakueido if you need to catch the Manno shuttle after Awashima."
+          },
+          "ref": null
+        }
+      ]
+    },
+    {
+      "area": {
+        "zh": "丸龜",
+        "ja": "丸亀",
+        "en": "Marugame"
+      },
+      "items": [
+        {
+          "name": {
+            "zh": "寳月堂",
+            "ja": "寳月堂",
+            "en": "Hogetsudo"
+          },
+          "url": "https://www.love-marugame.jp/food/5959",
+          "text": {
+            "zh": "丸龜城回車站途中，買丸龜城最中或彩色米果「おいり」。[店家年末公告]列 12/29 正常營業。",
+            "ja": "丸亀城から駅へ戻る途中で丸亀城最中やおいりを。[年末のお知らせ]では12/29は通常営業。",
+            "en": "On the walk from Marugame Castle to the station, pick up castle monaka wafers or colorful oiri rice puffs. The [holiday notice] lists regular hours on Dec 29."
+          },
+          "ref": "https://hougetudou.com/2026/12/13/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B-3/"
+        },
+        {
+          "name": {
+            "zh": "一鶴丸龜本店",
+            "ja": "一鶴 丸亀本店",
+            "en": "Ikkaku Marugame Main Store"
+          },
+          "url": "https://ikkaku.co.jp/honten/info.html",
+          "text": {
+            "zh": "想在骨付鳥發源地吃，就留到 17:00 再去。首選列車 14:07 才到丸龜，[當天午市] 14:00 已結束。若第一天在高松吃過，不用特地等。",
+            "ja": "骨付鳥発祥の地で食べるなら17:00まで待ちましょう。おすすめの列車は14:07着で、[昼営業]は14:00まで。高松で食べたなら無理に待たずに。",
+            "en": "Dinner starts at 17:00 in the birthplace of bone-in chicken. The suggested train arrives at 14:07, after [lunch service] ends at 14:00. Skip the wait if you tried it in Takamatsu."
+          },
+          "ref": "https://www.ikkaku.co.jp/timetable.pdf?v=261117#page=1"
+        }
+      ]
+    },
+    {
+      "area": {
+        "zh": "綾川、瀧宮",
+        "ja": "綾川・滝宮",
+        "en": "Ayagawa & Takinomiya"
+      },
+      "items": [
+        {
+          "name": {
+            "zh": "道の駅滝宮",
+            "ja": "道の駅滝宮",
+            "en": "Roadside Station Takinomiya"
+          },
+          "url": "https://michinoeki-takinomiya.com/facility/",
+          "text": {
+            "zh": "一站吃完午餐和點心。在「さぬきうどんの駅綾川」點小碗烏龍，再到「うふ、いちご。」挑草莓甜點。",
+            "ja": "「さぬきうどんの駅綾川」でうどんの小を食べたら「うふ、いちご。」でいちごスイーツを。",
+            "en": "Pair a small udon at さぬきうどんの駅綾川 with a strawberry dessert from うふ、いちご。 in the same complex."
+          },
+          "ref": null
+        }
+      ]
+    },
+    {
+      "area": {
+        "zh": "宇多津、坂出、琴平跨年",
+        "ja": "宇多津・坂出・琴平で年越し",
+        "en": "Utazu, Sakaide & New Year’s Eve in Kotohira"
+      },
+      "items": [
+        {
+          "name": {
+            "zh": "おか泉",
+            "ja": "おか泉",
+            "en": "Okasen"
+          },
+          "url": "https://www.okasen.com/honten/",
+          "text": {
+            "zh": "官方月曆列 12/31 營業，建議 11:00 開門就去。[招牌ひや天おろし] ¥1,280，冷烏龍配兩尾熱炸蝦。排隊會影響 12:40 往坂出的車，就別等。",
+            "ja": "公式カレンダーでは12/31営業。開店の11:00に行き、冷たいうどんに熱々の海老天が2本のった[ひや天おろし]（¥1,280）を。12:40の坂出行きに間に合わなければ見送り。",
+            "en": "The official calendar lists Dec 31 as open. Go at 11:00 for [hiya-ten oroshi] (¥1,280), cold udon with two hot tempura shrimp. Leave the queue if it risks the 12:40 departure for Sakaide."
+          },
+          "ref": "https://www.okasen.com/honten/menu/"
+        },
+        {
+          "name": {
+            "zh": "名物かまど 坂出站南口店",
+            "ja": "名物かまど 坂出駅南口店",
+            "en": "Meibutsu Kamado, Sakaide Station South Exit"
+          },
+          "url": "https://kamado.co.jp/shop/",
+          "text": {
+            "zh": "轉車時可順手買在地菓子。[日の出製麵所]當天不供內用。",
+            "ja": "乗り換えの合間に地元のお菓子を。[日の出製麺所]は当日店内飲食なし。",
+            "en": "Buy local sweets between trains. [Hinode Seimensho] has no dine-in service today."
+          },
+          "ref": "https://www.hinode.net/view/news/20261130154330"
+        },
+        {
+          "name": {
+            "zh": "跨年晚餐",
+            "ja": "大晦日の夕食",
+            "en": "New Year’s Eve dinner"
+          },
+          "url": null,
+          "text": {
+            "zh": "回琴平後先買好，不把正餐押在參道攤位上。",
+            "ja": "琴平に戻ったら先に夕食を確保。参道の屋台だけに頼らずに。",
+            "en": "Buy dinner when you return to Kotohira. Stalls along the shrine approach may have limited options."
+          },
+          "ref": null
+        }
+      ]
+    },
+    {
+      "area": {
+        "zh": "琴平、高松機場",
+        "ja": "琴平・高松空港",
+        "en": "Kotohira & Takamatsu Airport"
+      },
+      "items": [
+        {
+          "name": {
+            "zh": "こんぴらうどん 參道店",
+            "ja": "こんぴらうどん 参道店",
+            "en": "Konpira Udon, shrine approach"
+          },
+          "url": "https://www.kensanpin.org/toshiakeudonmap/detail.php?id=91",
+          "text": {
+            "zh": "資料列 08:00 開門，元旦有紅豆麻糬「年明けうどん」¥630。有排隊就先去搭 09:45 的機場巴士。",
+            "ja": "案内では08:00開店。元日はあん餅入りの年明けうどん（¥630）。行列なら09:45の空港バスを優先。",
+            "en": "Listed opening time is 08:00. Try New Year’s udon with red bean mochi (¥630). Skip the queue to catch the 09:45 airport bus."
+          },
+          "ref": null
+        },
+        {
+          "name": {
+            "zh": "高松機場 2F さぬき麺業",
+            "ja": "高松空港 2F さぬき麺業",
+            "en": "Sanuki Mengyo, Takamatsu Airport 2F"
+          },
+          "url": "https://www.takamatsu-airport.com/shop/sanukimengyo/",
+          "text": {
+            "zh": "報到後有空再吃，別為早餐趕飛機。",
+            "ja": "チェックイン後、時間に余裕があれば朝食を。搭乗優先で。",
+            "en": "Only stop for breakfast if you have time after check-in. Allow enough time for boarding."
+          },
+          "ref": null
+        }
+      ]
+    }
+  ],
+  "extra": {
+    "area": {
+      "zh": "琴平白天加吃｜嫁入りおいり霜淇淋",
+      "ja": "琴平の昼のおやつ｜おいりソフト",
+      "en": "Daytime treat in Kotohira · Oiri soft serve"
+    },
+    "items": [
+      {
+        "name": {
+          "zh": "ことひらテラス",
+          "ja": "ことひらテラス",
+          "en": "Kotohira Terrace"
+        },
+        "url": "https://www.kotohirakankou.jp/spot/eat/entry-90.html",
+        "text": {
+          "zh": "推薦和三盆口味。上面那圈彩色米果「おいり」是香川傳統的婚禮點心。",
+          "ja": "和三盆味がおすすめ。カラフルな「おいり」は香川の伝統的な婚礼菓子です。",
+          "en": "Try the wasanbon sugar flavor topped with colorful oiri, traditional Kagawa wedding rice puffs."
+        },
+        "ref": null
+      }
+    ]
+  }
+}

@@ -3669,3 +3669,59 @@ body.hide-optional #attractionDays li.is-optional {
   border-color: var(--pink2);
   color: #fff;
 }
+
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 16px;
+  margin-block: 16px;
+}
+#food header,
+.daily-food {
+  background: var(--orange-tint);
+}
+#food header p {
+  margin: 8px 0 0;
+  font-size: 0.92rem;
+}
+#food h3 {
+  margin: 4px 0 0;
+  font-size: 1.25rem;
+}
+#food time,
+.food-list a {
+  color: var(--blue);
+  font-weight: 700;
+}
+.food-list a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.food-list strong {
+  display: block;
+  margin-bottom: 4px;
+}
+ul.food-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  line-height: 1.7;
+}
+.food-list li {
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.daily-food {
+  margin-block: 14px;
+  padding-inline: 16px;
+  border-radius: 14px;
+}
+.daily-food summary {
+  cursor: pointer;
+  padding-block: 12px;
+  font-weight: 800;
+}
+.daily-food[open] {
+  padding-bottom: 16px;
+}

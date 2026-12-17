@@ -1,3 +1,4 @@
+import { renderFoodGuide, dailyFood } from "./food-guide";
 import { createRouteMap } from "./route-map";
 import { installNoodleList } from "./noodle-list";
 import { createOptionalStopsStore } from "./optional-stops";
@@ -813,6 +814,7 @@ function renderDynamicContent() {
   daySelect.replaceChildren(new Option(s.map.allLidsOption, "all"));
   panelBox.replaceChildren();
   attractionDays.replaceChildren();
+  renderFoodGuide(requiredElement("#food"), getLang(), formatFullDate);
 
   let sequence = 0;
   days.forEach((d, idx) => {
@@ -885,7 +887,7 @@ function renderDynamicContent() {
     const transitHtml = d.transit?.length
       ? `<div class="transit-plan"><strong>${it.transitHeading}</strong><ul>${d.transit.map((line) => `<li>${line}</li>`).join("")}</ul></div>`
       : "";
-    p.innerHTML = `<aside class="card day-aside"><div class="day-no">${String(n).padStart(2, "0")}</div><div><div class="day-label">${d.t}</div><time class="night" datetime="${dateTime}">${dateLabel}</time>${d.night ? `<div class="night">${it.lodgingPrefix}${d.night}</div>` : ""}</div></aside><article class="card day-main"><h3>${d.h}</h3><p class="subtitle">${d.sub}</p><div class="day-weather" data-weather-day="${idx}" data-weather-date="${dateTime}" aria-live="polite"></div><p class="bike-plan"><strong>${it.bikePrefix}</strong>${d.bike}</p>${transitHtml}${schedule ? `<p class="schedule-timezone">${it.scheduleHeading}</p>` : ""}<div class="timeline">${stops}</div>${d.tip ? `<div class="tip">${d.tip}</div>` : ""}${d.field ? `<div class="field-note"><b>${it.fieldNotePrefix}</b>${d.field}</div>` : ""}</article>`;
+    p.innerHTML = `<aside class="card day-aside"><div class="day-no">${String(n).padStart(2, "0")}</div><div><div class="day-label">${d.t}</div><time class="night" datetime="${dateTime}">${dateLabel}</time>${d.night ? `<div class="night">${it.lodgingPrefix}${d.night}</div>` : ""}</div></aside><article class="card day-main"><h3>${d.h}</h3><p class="subtitle">${d.sub}</p><div class="day-weather" data-weather-day="${idx}" data-weather-date="${dateTime}" aria-live="polite"></div><p class="bike-plan"><strong>${it.bikePrefix}</strong>${d.bike}</p>${transitHtml}${dailyFood(idx, getLang(), s.nav.food)}${schedule ? `<p class="schedule-timezone">${it.scheduleHeading}</p>` : ""}<div class="timeline">${stops}</div>${d.tip ? `<div class="tip">${d.tip}</div>` : ""}${d.field ? `<div class="field-note"><b>${it.fieldNotePrefix}</b>${d.field}</div>` : ""}</article>`;
     panelBox.appendChild(p);
     addAttractionDay(n, shortDateLabel, dateTime, d.stops);
   });
@@ -1234,6 +1236,7 @@ const pageAliases: Record<string, PageId> = {
   daySelect: "route",
   attractions: "attractions",
   shrines: "shrines",
+  food: "food",
   noodles: "noodles",
   collection: "collection",
   prep: "prep",
@@ -1244,6 +1247,7 @@ type PageId =
   | "route"
   | "attractions"
   | "shrines"
+  | "food"
   | "noodles"
   | "collection"
   | "prep";

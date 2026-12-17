@@ -16,6 +16,7 @@ export interface UIStrings {
     route: string;
     attractions: string;
     shrines: string;
+    food: string;
     noodles: string;
     collection: string;
     prep: string;
@@ -253,6 +254,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       route: "地圖＆行程",
       attractions: "景點總覽",
       shrines: "寺社御朱印",
+      food: "順路美食",
       noodles: "麵店地圖",
       collection: "人孔蓋圖鑑",
       prep: "行前清單",
@@ -554,6 +556,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       route: "地図・日程",
       attractions: "スポット一覧",
       shrines: "寺社・御朱印",
+      food: "旅グルメ",
       noodles: "麺マップ",
       collection: "ポケふた図鑑",
       prep: "出発前リスト",
@@ -861,6 +864,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       route: "Map & Itinerary",
       attractions: "Attractions",
       shrines: "Shrines & Goshuin",
+      food: "Food Guide",
       noodles: "Noodle Map",
       collection: "Poké Lid Dex",
       prep: "Checklist",
