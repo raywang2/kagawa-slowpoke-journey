@@ -417,7 +417,8 @@ a {
   transform: translateY(-100%);
   pointer-events: none;
 }
-.nav-wrap:focus-within {
+.nav-wrap:focus-within,
+.nav-wrap.is-menu-open {
   transform: translateY(0);
   pointer-events: auto;
 }
@@ -425,6 +426,9 @@ a {
   display: flex;
   align-items: center;
   gap: 10px;
+}
+.nav-menu-toggle {
+  display: none;
 }
 .section-nav {
   display: flex;
@@ -534,9 +538,80 @@ a {
   .theme-opt-to-light {
   display: inline-grid;
 }
+@media (max-width: 760px) {
+  .nav-wrap.is-menu-open {
+    box-shadow: 0 14px 32px rgba(56, 42, 40, 0.16);
+  }
+  .nav-bar {
+    flex-wrap: wrap;
+    padding: 8px 0;
+    gap: 8px;
+  }
+  .nav-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1.5px solid var(--nav-active-bg);
+    border-radius: 999px;
+    background: var(--nav-active-bg);
+    color: var(--nav-active-ink);
+    box-shadow: var(--nav-active-shadow);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 850;
+    cursor: pointer;
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  .nav-menu-toggle:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+  }
+  .nav-menu-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .nav-menu-chevron {
+    flex: 0 0 auto;
+    transition: transform 0.2s ease;
+  }
+  .nav-wrap.is-menu-open .nav-menu-chevron {
+    transform: rotate(180deg);
+  }
+  .section-nav {
+    display: none;
+  }
+  .nav-wrap.is-menu-open .section-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    flex: 1 0 100%;
+    order: 3;
+    padding: 6px 0 4px;
+    overflow: visible;
+  }
+  .nav-wrap.is-menu-open .section-nav .btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 10px;
+    font-size: 13.5px;
+  }
+}
 @media (max-width: 640px) {
   .nav-bar {
     gap: 6px;
+  }
+  .nav-menu-toggle {
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 13.5px;
   }
   .lang-picker {
     width: 36px;

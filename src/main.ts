@@ -256,6 +256,10 @@ function applyStaticI18n() {
   // Nav
   const nav = document.querySelector(".section-nav");
   if (nav) nav.setAttribute("aria-label", s.navAriaLabel);
+  const navMenuToggleEl = document.getElementById("navMenuToggle");
+  if (navMenuToggleEl) {
+    navMenuToggleEl.setAttribute("aria-label", s.navAriaLabel);
+  }
   const navMap: Record<string, string> = s.nav;
   document
     .querySelectorAll<HTMLAnchorElement>(".section-nav [data-page-link]")
@@ -263,6 +267,14 @@ function applyStaticI18n() {
       const key = link.dataset.pageLink;
       if (key && navMap[key]) link.textContent = navMap[key];
     });
+  const activeNavLink = document.querySelector<HTMLAnchorElement>(
+    ".section-nav [data-page-link].is-active",
+  );
+  const navCurrentLabelEl = document.getElementById("navCurrentLabel");
+  if (navCurrentLabelEl && activeNavLink?.dataset.pageLink) {
+    const activeKey = activeNavLink.dataset.pageLink;
+    if (navMap[activeKey]) navCurrentLabelEl.textContent = navMap[activeKey];
+  }
 
   // Overview: Booked dates & Accommodation
   const bookedDeparture = formatFullDate(new Date(bookedTrip.departure));
@@ -1278,6 +1290,33 @@ function resolvePage(raw: string | null | undefined): PageId {
   return pageAliases[key] ?? "route";
 }
 
+const navWrap = requiredElement(".nav-wrap");
+const navMenuToggle = document.querySelector<HTMLButtonElement>("#navMenuToggle");
+const navCurrentLabel = document.getElementById("navCurrentLabel");
+
+function setNavMenuOpen(open: boolean) {
+  navWrap.classList.toggle("is-menu-open", open);
+  navMenuToggle?.setAttribute("aria-expanded", String(open));
+}
+
+navMenuToggle?.addEventListener("click", () => {
+  setNavMenuOpen(!navWrap.classList.contains("is-menu-open"));
+});
+
+document.addEventListener("click", (event) => {
+  if (!navWrap.classList.contains("is-menu-open")) return;
+  if (event.target instanceof Node && !navWrap.contains(event.target)) {
+    setNavMenuOpen(false);
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && navWrap.classList.contains("is-menu-open")) {
+    setNavMenuOpen(false);
+    navMenuToggle?.focus();
+  }
+});
+
 function showPage(
   page: PageId,
   options: { scroll?: boolean; updateHash?: boolean } = {},
@@ -1285,6 +1324,7 @@ function showPage(
   const { scroll = true, updateHash = true } = options;
   const changed = currentPage !== page;
   currentPage = page;
+  setNavMenuOpen(false);
   for (const section of pageSections) {
     section.hidden = section.dataset.page !== page;
   }
@@ -1293,6 +1333,10 @@ function showPage(
     link.classList.toggle("is-active", active);
     if (active) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
+  }
+  if (navCurrentLabel) {
+    const navMap: Record<string, string> = t().nav;
+    navCurrentLabel.textContent = navMap[page] ?? page;
   }
   localStorage.setItem("kagawa-page", page);
   if (updateHash && location.hash !== `#${page}`) {
@@ -1327,7 +1371,6 @@ window.addEventListener("hashchange", () => {
   showPage(resolvePage(location.hash), { updateHash: false });
 });
 
-const navWrap = requiredElement(".nav-wrap");
 const hero = document.querySelector<HTMLElement>(".hero");
 showPage(
   resolvePage(location.hash || localStorage.getItem("kagawa-page") || "route"),
@@ -1344,7 +1387,11 @@ window.addEventListener(
       const currentY = Math.max(0, window.scrollY);
       const delta = currentY - lastScrollY;
       const threshold = (hero?.offsetHeight ?? 0) + navWrap.offsetHeight;
-      if (currentY <= threshold) {
+      if (navWrap.classList.contains("is-menu-open")) {
+        navWrap.classList.remove("is-hidden");
+        document.body.classList.remove("nav-is-hidden");
+        lastScrollY = currentY;
+      } else if (currentY <= threshold) {
         navWrap.classList.remove("is-hidden");
         document.body.classList.remove("nav-is-hidden");
         lastScrollY = currentY;
