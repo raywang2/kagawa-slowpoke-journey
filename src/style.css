@@ -3741,3 +3741,36 @@ ul.food-list {
   margin: 0;
   font-size: 1rem;
 }
+.food-marker,
+.food-cluster .map-stop-number {
+  display: grid;
+  place-items: center;
+  background: #ac430d;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 2px 5px #45210055;
+  color: white;
+  font-size: 18px;
+}
+.food-cluster {
+  translate: 0 -40px;
+  display: grid;
+  place-items: center;
+}
+.food-cluster .map-stop-number {
+  font-size: 13px;
+  width: 44px;
+  border-radius: 16px;
+  display: flex;
+  justify-content: center;
+}
+.food-cluster .map-stop-number::before {
+  content: "🍴";
+}
+.food-popup .food-list li {
+  padding-top: 6px;
+  margin-top: 6px;
+}
+.food-popup .food-list a {
+  display: inline;
+}

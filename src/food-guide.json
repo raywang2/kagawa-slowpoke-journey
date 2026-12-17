@@ -13,13 +13,19 @@
             "ja": "花園亭",
             "en": "Hanazono-tei"
           },
+          "locationNote": {
+            "zh": "標記為園區概略位置。從東門入園後，沿松樹道往南約 50 公尺。",
+            "ja": "ピンは園内の目安です。東門から入り、松並木に沿って南へ約50m。",
+            "en": "Approximate garden location. Enter through the East Gate and follow the pines south for about 50 m."
+          },
           "url": "https://hanazonotei.com/",
           "text": {
             "zh": "冬季的白味噌紅豆年糕湯（あん餅雑煮）¥850。鹹甜白味噌湯裡有一顆甜紅豆餡麻糬，是這趟最值得試的香川冬季小吃。",
             "ja": "冬のあん餅雑煮（¥850）。甘じょっぱい白味噌の汁にあん入りの丸餅が浮かぶ、香川の冬の味。",
             "en": "Try the winter specialty, an-mochi zoni (¥850). Sweet red bean mochi sits in a savory white miso broth."
           },
-          "ref": null
+          "ref": null,
+          "coordinates": [34.329384, 134.044535]
         },
         {
           "name": {
@@ -33,7 +39,8 @@
             "ja": "夕食は骨付鳥。初めてなら柔らかいひなどり（¥1,090）がおすすめ。[年末営業表]では17:00–23:00。",
             "en": "Start with the tender hinadori chicken leg (¥1,090) for dinner. The [holiday schedule] lists 17:00–23:00."
           },
-          "ref": "https://www.ikkaku.co.jp/timetable.pdf?v=261117#page=1"
+          "ref": "https://www.ikkaku.co.jp/timetable.pdf?v=261117#page=1",
+          "coordinates": [34.3430306, 134.0486781]
         }
       ]
     },
@@ -56,7 +63,8 @@
             "ja": "JR三本松駅から徒歩約6分。店内飲食は08:00–14:00。釜揚げうどんの小を。09:50着、10:35発の志度行きなら行列次第で見送り。",
             "en": "Order a small kama-age udon. Dine in 08:00–14:00, about six minutes on foot from JR Sanbonmatsu. Skip a long line if arriving at 09:50 and leaving for Shido at 10:35."
           },
-          "ref": null
+          "ref": null,
+          "coordinates": [34.2505323, 134.3396832]
         }
       ]
     },
@@ -79,7 +87,8 @@
             "ja": "地中美術館の鑑賞後は館内で瀬戸内海を眺めながら軽いランチを。",
             "en": "After the exhibits, have a light lunch overlooking the Seto Inland Sea inside Chichu Art Museum."
           },
-          "ref": null
+          "ref": null,
+          "coordinates": [34.4498, 133.9858]
         },
         {
           "name": {
@@ -93,7 +102,9 @@
             "ja": "夕食なしのプランなら高松で16:10の船に乗る前に弁当を。土庄港では送迎バスまで5分しかありません。[ベイリゾートホテルの夕食ビュッフェ]は¥6,600から、要予約。",
             "en": "If dinner is excluded, buy a bento in Takamatsu before the 16:10 ferry. You have only five minutes to catch the shuttle at Tonosho Port. The [Bay Resort Hotel buffet] starts at ¥6,600 and requires a reservation."
           },
-          "ref": "https://bayresort-shodoshima.jp/faq/"
+          "ref": "https://bayresort-shodoshima.jp/faq/",
+          "venue": "ベイリゾートホテル小豆島",
+          "coordinates": [34.461711, 134.316035]
         }
       ]
     },
@@ -116,7 +127,8 @@
             "ja": "オリーブ手延べそうめんとオリーブオイルの塩ソフトを。[冬季案内]では土曜の食事は10:00–15:00。13:43着、14:49発ならオリーブ公園よりゆっくり食べられます。",
             "en": "Try hand-stretched olive somen and olive oil sea salt soft serve. [Winter hours] for Saturday dining are 10:00–15:00. The 13:43–14:49 stop gives you more time than Olive Park."
           },
-          "ref": "https://www.shodoshima.jp/news/topics/5142.html"
+          "ref": "https://www.shodoshima.jp/news/topics/5142.html",
+          "coordinates": [34.4710286, 134.2360549]
         }
       ]
     },
@@ -139,7 +151,12 @@
             "ja": "土庄港から約1分。13:55の船の前に、前日と食感の違う生そうめんを。不定休なので、休みなら港の[おおみねのうどん屋さん]へ。通常11:00–14:00、売り切れ次第終了。",
             "en": "A minute from Tonosho Port, try fresh, undried somen before the 13:55 ferry and compare textures with yesterday’s noodles. Closures vary. [Omine Udon] by the port usually serves 11:00–14:00 or until sold out."
           },
-          "ref": "https://www.town.tonosho.kagawa.jp/kanko/gourmet/1748.html"
+          "ref": "https://www.town.tonosho.kagawa.jp/kanko/gourmet/1748.html",
+          "coordinates": [34.4884481, 134.1710556],
+          "alternative": {
+            "name": "おおみねのうどん屋さん",
+            "coordinates": [34.4874121, 134.1698932]
+          }
         },
         {
           "name": {
@@ -153,7 +170,8 @@
             "ja": "琴平到着後、ゆっくり夕食を取るなら参道近くの骨付鳥居酒屋へ。",
             "en": "After arriving in Kotohira, settle in for chicken on the bone at this izakaya near the shrine approach."
           },
-          "ref": null
+          "ref": null,
+          "coordinates": [34.1876854, 133.8194383]
         }
       ]
     },
@@ -176,7 +194,8 @@
             "ja": "持ち歩きやすい「銘菓 観音寺」をお土産に。",
             "en": "Pick up a portable local sweet called Meika Kanonji."
           },
-          "ref": null
+          "ref": null,
+          "coordinates": [34.129423, 133.652515]
         },
         {
           "name": {
@@ -190,7 +209,8 @@
             "ja": "昼食は讃岐うどんとしては細めのかけうどんを。粟島から戻ってまんのう行きの送迎に急ぐなら白栄堂とどちらか一軒に。",
             "en": "Try kake udon with thinner noodles than usual for Sanuki. Choose this or Hakueido if you need to catch the Manno shuttle after Awashima."
           },
-          "ref": null
+          "ref": null,
+          "coordinates": [34.128542, 133.647319]
         }
       ]
     },
@@ -213,7 +233,8 @@
             "ja": "丸亀城から駅へ戻る途中で丸亀城最中やおいりを。[年末のお知らせ]では12/29は通常営業。",
             "en": "On the walk from Marugame Castle to the station, pick up castle monaka wafers or colorful oiri rice puffs. The [holiday notice] lists regular hours on Dec 29."
           },
-          "ref": "https://hougetudou.com/2026/12/13/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B-3/"
+          "ref": "https://hougetudou.com/2026/12/13/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B-3/",
+          "coordinates": [34.292052, 133.797096]
         },
         {
           "name": {
@@ -227,7 +248,8 @@
             "ja": "骨付鳥発祥の地で食べるなら17:00まで待ちましょう。おすすめの列車は14:07着で、[昼営業]は14:00まで。高松で食べたなら無理に待たずに。",
             "en": "Dinner starts at 17:00 in the birthplace of bone-in chicken. The suggested train arrives at 14:07, after [lunch service] ends at 14:00. Skip the wait if you tried it in Takamatsu."
           },
-          "ref": "https://www.ikkaku.co.jp/timetable.pdf?v=261117#page=1"
+          "ref": "https://www.ikkaku.co.jp/timetable.pdf?v=261117#page=1",
+          "coordinates": [34.2928485, 133.7945656]
         }
       ]
     },
@@ -250,7 +272,8 @@
             "ja": "「さぬきうどんの駅綾川」でうどんの小を食べたら「うふ、いちご。」でいちごスイーツを。",
             "en": "Pair a small udon at さぬきうどんの駅綾川 with a strawberry dessert from うふ、いちご。 in the same complex."
           },
-          "ref": null
+          "ref": null,
+          "coordinates": [34.250399, 133.917073]
         }
       ]
     },
@@ -273,7 +296,8 @@
             "ja": "公式カレンダーでは12/31営業。開店の11:00に行き、冷たいうどんに熱々の海老天が2本のった[ひや天おろし]（¥1,280）を。12:40の坂出行きに間に合わなければ見送り。",
             "en": "The official calendar lists Dec 31 as open. Go at 11:00 for [hiya-ten oroshi] (¥1,280), cold udon with two hot tempura shrimp. Leave the queue if it risks the 12:40 departure for Sakaide."
           },
-          "ref": "https://www.okasen.com/honten/menu/"
+          "ref": "https://www.okasen.com/honten/menu/",
+          "coordinates": [34.309295, 133.821002]
         },
         {
           "name": {
@@ -287,7 +311,8 @@
             "ja": "乗り換えの合間に地元のお菓子を。[日の出製麺所]は当日店内飲食なし。",
             "en": "Buy local sweets between trains. [Hinode Seimensho] has no dine-in service today."
           },
-          "ref": "https://www.hinode.net/view/news/20261130154330"
+          "ref": "https://www.hinode.net/view/news/20261130154330",
+          "coordinates": [34.311985, 133.85673]
         },
         {
           "name": {
@@ -301,7 +326,8 @@
             "ja": "琴平に戻ったら先に夕食を確保。参道の屋台だけに頼らずに。",
             "en": "Buy dinner when you return to Kotohira. Stalls along the shrine approach may have limited options."
           },
-          "ref": null
+          "ref": null,
+          "coordinates": null
         }
       ]
     },
@@ -324,7 +350,8 @@
             "ja": "案内では08:00開店。元日はあん餅入りの年明けうどん（¥630）。行列なら09:45の空港バスを優先。",
             "en": "Listed opening time is 08:00. Try New Year’s udon with red bean mochi (¥630). Skip the queue to catch the 09:45 airport bus."
           },
-          "ref": null
+          "ref": null,
+          "coordinates": [34.186991, 133.817909]
         },
         {
           "name": {
@@ -338,7 +365,8 @@
             "ja": "チェックイン後、時間に余裕があれば朝食を。搭乗優先で。",
             "en": "Only stop for breakfast if you have time after check-in. Allow enough time for boarding."
           },
-          "ref": null
+          "ref": null,
+          "coordinates": [34.218705, 134.018547]
         }
       ]
     }
@@ -362,7 +390,8 @@
           "ja": "和三盆味がおすすめ。カラフルな「おいり」は香川の伝統的な婚礼菓子です。",
           "en": "Try the wasanbon sugar flavor topped with colorful oiri, traditional Kagawa wedding rice puffs."
         },
-        "ref": null
+        "ref": null,
+        "coordinates": [34.188017, 133.81918]
       }
     ]
   }

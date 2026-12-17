@@ -27,7 +27,18 @@ function link(url: string, label: string) {
   return `<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
 }
 
-export function meals(group: (typeof guide.days)[number], lang: Lang) {
+interface FoodItem {
+  name: Record<Lang, string>;
+  text: Record<Lang, string>;
+  url: string | null;
+  ref: string | null;
+  coordinates: number[] | null;
+  venue?: string;
+  locationNote?: Record<Lang, string>;
+  alternative?: { name: string; coordinates: number[] };
+}
+
+export function meals(group: { items: FoodItem[] }, lang: Lang) {
   const rows = group.items.map(({ name, url, text, ref }) => {
     const title = url ? link(url, name[lang]) : name[lang];
     // Brackets mark the linked phrase in each translation.
@@ -66,4 +77,44 @@ export function renderFoodGuide(
     <strong>${picks}</strong><p>${note}</p></header>
     <div class="food-grid">${cards.join("")}</div>
     <article class="card pad">${extraFood(lang)}</article>`;
+}
+
+export function* foodLocations(selected: number | null, lang: Lang) {
+  const groups: { area: Record<Lang, string>; items: FoodItem[] }[] = [
+    ...guide.days,
+    guide.extra,
+  ];
+  for (const [index, group] of groups.entries()) {
+    const extra = group === guide.extra;
+    const day = index + 1;
+    // Kotohira is the base from arrival on D5 until departure on D10.
+    if (selected !== null && (extra ? selected < 5 : day !== selected))
+      continue;
+    for (const item of group.items) {
+      if (!item.coordinates) continue;
+      const alternative = item.alternative;
+      const name = item.venue ?? item.name[lang];
+      const query = item.venue ?? item.name.ja;
+      const description = meals({ items: [item] }, lang);
+      for (const point of [
+        { name, coordinates: item.coordinates },
+        alternative,
+      ]) {
+        if (!point) continue;
+        const [lat, lng] = point.coordinates;
+        const position: [number, number] = [lat, lng];
+        yield {
+          position,
+          title: extra ? point.name : `D${day} · ${point.name}`,
+          query: `香川県 ${point === alternative ? point.name : query}`,
+          heading: extra
+            ? group.area[lang]
+            : `D${day} · ${point === alternative || item.venue ? point.name : group.area[lang]}`,
+          description: item.locationNote
+            ? description + `<p>${item.locationNote[lang]}</p>`
+            : description,
+        };
+      }
+    }
+  }
 }

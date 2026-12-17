@@ -77,6 +77,7 @@ export interface UIStrings {
     layersAriaLabel: string;
     layerBike: string;
     layerShop: string;
+    layerFood: string;
     layerNoodle: string;
     layerOptional: string;
     touchHint: string;
@@ -354,6 +355,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       layersAriaLabel: "地圖圖層",
       layerBike: "HELLO CYCLING",
       layerShop: "娃娃販售點",
+      layerFood: "美食",
       layerNoodle: "麵店",
       layerOptional: "備選景點",
       touchHint: "雙指移動或縮放地圖",
@@ -656,6 +658,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       layersAriaLabel: "地図レイヤー",
       layerBike: "HELLO CYCLING",
       layerShop: "ぬいぐるみ取扱店",
+      layerFood: "グルメ",
       layerNoodle: "麺店",
       layerOptional: "予備スポット",
       touchHint: "2本指で地図を移動・拡大縮小",
@@ -964,6 +967,7 @@ export const uiStrings: Record<Lang, UIStrings> = {
       layersAriaLabel: "Map layers",
       layerBike: "HELLO CYCLING",
       layerShop: "Plush Shops",
+      layerFood: "Food",
       layerNoodle: "Noodles",
       layerOptional: "Optional",
       touchHint: "Use two fingers to pan or zoom",

@@ -367,6 +367,7 @@ function applyStaticI18n() {
   if (layersGroup)
     layersGroup.setAttribute("aria-label", s.map.layersAriaLabel);
   requiredElement("#layerShopLabel").textContent = s.map.layerShop;
+  requiredElement("#layerFoodLabel").textContent = s.map.layerFood;
   requiredElement("#layerNoodleLabel").textContent = s.map.layerNoodle;
   requiredElement("#layerOptionalLabel").textContent = s.map.layerOptional;
   requiredElement("#mapTouchHint").textContent = s.map.touchHint;

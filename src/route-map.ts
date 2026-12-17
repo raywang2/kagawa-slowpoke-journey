@@ -4,6 +4,7 @@ import { installFullscreen } from "./fullscreen";
 import { dayPhysicalRoutes } from "./day-routes";
 import { mascotShopList } from "./mascot-shops";
 import helloCycling from "./hello-cycling-stations.json";
+import { foodLocations } from "./food-guide";
 import { noodleShops } from "./noodle-shops";
 import "leaflet/dist/leaflet.css";
 import {
@@ -21,6 +22,7 @@ import {
 } from "./data";
 import type { OptionalStopsStore } from "./optional-stops";
 import {
+  getLang,
   getLocalizedData,
   getLocalizedPhotoAttribution,
   localizeNoodleShop,
@@ -86,6 +88,7 @@ export function createRouteMap(
   const shopStops = requiredElement("mapShopStops", HTMLUListElement);
   const bikeToggle = requiredElement("mapBikeLayer", HTMLInputElement);
   const bikeHint = requiredElement("mapBikeHint", HTMLElement);
+  const foodToggle = requiredElement("mapFoodLayer", HTMLInputElement);
   const noodleToggle = requiredElement("mapNoodleLayer", HTMLInputElement);
 
   const map = L.map(container, {
@@ -126,6 +129,8 @@ export function createRouteMap(
   map.createPane("mascotShopMarkers").style.zIndex = "585";
   map.createPane("bikeMarkers").style.zIndex = "580";
   map.createPane("noodleMarkers").style.zIndex = "575";
+  // Food pins sit above their host venue with a separate click target.
+  map.createPane("foodMarkers").style.zIndex = "605";
   const markers = L.layerGroup().addTo(map);
   const userLocationLayer = L.layerGroup().addTo(map);
   const markerById = new Map<LidId, L.Marker>();
@@ -215,13 +220,15 @@ export function createRouteMap(
   function fit() {
     if (!visiblePoints.length) return;
     const bounds = L.latLngBounds(visiblePoints);
+    if (foodToggle.checked) bounds.extend(foodLayer.getBounds());
     if (selected === null) {
       if (bikeToggle.checked) bounds.extend(bikeLayer.getBounds());
       if (shopToggle.checked) bounds.extend(shopLayer.getBounds());
       if (noodleToggle.checked) bounds.extend(noodleLayer.getBounds());
     }
     map.fitBounds(bounds, {
-      padding: [36, 36],
+      paddingTopLeft: [36, foodToggle.checked ? 68 : 36],
+      paddingBottomRight: [36, 36],
       maxZoom: 14,
       animate: false,
     });
@@ -346,7 +353,7 @@ export function createRouteMap(
     function handleChange() {
       localStorage.setItem(storageKey, String(toggle.checked));
       update();
-      if (selected === null && toggle.checked) fit();
+      if ((selected === null || toggle === foodToggle) && toggle.checked) fit();
     }
     const saved = localStorage.getItem(storageKey);
     toggle.checked = saved === null ? toggle.defaultChecked : saved === "true";
@@ -581,6 +588,53 @@ export function createRouteMap(
   }
   populateNoodleLayer();
 
+  const foodLayer = createClusterLayer(
+    "foodMarkers",
+    "food-cluster",
+    () => t().map.layerFood,
+  );
+  const cleanupFoodOverlay = connectOverlay(
+    foodToggle,
+    foodLayer,
+    "kagawa-food-layer",
+  );
+
+  function populateFoodLayer() {
+    foodLayer.clearLayers();
+    for (const {
+      position,
+      title,
+      heading: caption,
+      description,
+      query,
+    } of foodLocations(selected, getLang())) {
+      const marker = L.marker(position, {
+        title,
+        pane: "foodMarkers",
+        icon: L.divIcon({
+          className: "food-marker",
+          html: '<span aria-hidden="true">🍴</span>',
+          iconSize: [36, 36],
+          iconAnchor: [18, 58],
+          popupAnchor: [0, -58],
+        }),
+      });
+      marker.on("add", () =>
+        marker.getElement()?.setAttribute("aria-label", title),
+      );
+      const popup = document.createElement("div");
+      popup.className = "map-popup food-popup";
+      const heading = document.createElement("strong");
+      heading.textContent = caption;
+      popup.append(heading);
+      popup.insertAdjacentHTML("beforeend", description);
+      popup.append(
+        externalLink(t().map.openInGoogleMaps, G(encodeURIComponent(query))),
+      );
+      foodLayer.addLayer(marker.bindPopup(popup, { maxHeight: 215 }));
+    }
+  }
+
   const cleanupNoodleOverlay = connectOverlay(
     noodleToggle,
     noodleLayer,
@@ -606,6 +660,7 @@ export function createRouteMap(
     const itText = t().itinerary;
     const routes = baseRoutes.map((r, i) => ({ ...r, day: data.days[i] }));
     markers.clearLayers();
+    populateFoodLayer();
     centerMarker = undefined;
     highlightedMarker = undefined;
     markerById.clear();
@@ -946,6 +1001,7 @@ export function createRouteMap(
       cleanupBikeOverlay();
       cleanupShopOverlay();
       cleanupNoodleOverlay();
+      cleanupFoodOverlay();
       cleanupFullscreen();
       touchPrimary.removeEventListener("change", syncDragging);
       observer.disconnect();
